@@ -1,27 +1,26 @@
 """Transition feasibility test.
 Usage: python scripts/run_feasibility.py [--datasets dkasc sg1] [--thresholds absolute|percentile|sensitivity|dkasc-locked]
-'sensitivity' repeats the absolute test for every pair in config.SENSITIVITY_THRESHOLDS.
+Default: dkasc-locked (the main protocol). 'sensitivity' repeats the absolute test for every pair in config.SENSITIVITY_THRESHOLDS.
 'dkasc-locked' takes the percentile thresholds of the DKASC training split and applies them unchanged to every
 dataset, so no threshold is fitted on, or chosen after looking at, State Grid."""
 import argparse
 
 import pandas as pd
-from _common import DATASETS, load_prepared
+from _common import DATASETS, dkasc_locked_thresholds, load_prepared
 
 from pvtr import config
 from pvtr.experiments import run_feasibility
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--datasets", nargs="+", default=DATASETS)
-ap.add_argument("--thresholds", choices=["absolute", "percentile", "sensitivity", "dkasc-locked"], default="absolute")
+ap.add_argument("--thresholds", choices=["absolute", "percentile", "sensitivity", "dkasc-locked"], default="dkasc-locked")
 ap.add_argument("--out", default=None)
 a = ap.parse_args()
 if a.thresholds == "sensitivity":
     settings = [("absolute", v) for v in config.SENSITIVITY_THRESHOLDS]
 elif a.thresholds == "dkasc-locked":
-    ref = load_prepared("dkasc", "percentile")
-    settings = [("absolute", (ref.attrs["lo"], ref.attrs["hi"]))]
-    print(f"DKASC training percentiles locked: {ref.attrs['lo']:.4f} / {ref.attrs['hi']:.4f}")
+    settings = [("absolute", dkasc_locked_thresholds())]
+    print("DKASC training percentiles locked: %.4f / %.4f" % settings[0][1])
 else:
     settings = [(a.thresholds, None)]
 res = []

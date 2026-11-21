@@ -115,3 +115,17 @@ def test_ece_rejects_bad_bins(bins):
 def test_scores_reject_bad_threshold(thr):
     with pytest.raises(ValueError):
         metrics.classification_scores(np.array([0, 1]), np.array([0.2, 0.8]), thr, base_rate=0.5)
+
+
+@pytest.mark.parametrize("seed", range(5))
+def test_threshold_never_worse_than_all_negative(seed):
+    # "predict no change everywhere" (MCC 0, F1 0) is never better than the chosen threshold: the lowest
+    # candidate, "p >= min(p)", predicts change everywhere and also has MCC 0.
+    from sklearn.metrics import f1_score, matthews_corrcoef
+    rng = np.random.default_rng(seed)
+    y = (rng.uniform(size=200) < 0.3).astype(int)
+    p = np.clip(0.6 - 0.3 * y + rng.normal(0, 0.1, y.size), 0, 1)  # anti-correlated predictions
+    t = metrics.best_threshold(y, p, "mcc")
+    assert matthews_corrcoef(y, (p >= t).astype(int)) >= matthews_corrcoef(y, np.zeros_like(y)) == 0
+    t = metrics.best_threshold(y, p, "f1")
+    assert f1_score(y, (p >= t).astype(int), zero_division=0) >= f1_score(y, np.zeros_like(y), zero_division=0)

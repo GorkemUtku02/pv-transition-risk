@@ -1,0 +1,217 @@
+dataset,thresholds,horizon,subset,n,model,nRMSE %,nMAE %,nMBE %,MSE (pu^2),R2,skill vs SP %
+dkasc,dkasc-locked 0.014/0.073,15 min,all daytime,6863,persistence,8.453,5.5724,0.0023,0.0071,0.9245,-14.3324
+dkasc,dkasc-locked 0.014/0.073,15 min,all daytime,6863,smart persistence,7.3934,3.1691,0.0564,0.0055,0.9422,0.0
+dkasc,dkasc-locked 0.014/0.073,15 min,all daytime,6863,LightGBM,6.9357,3.4431,-0.1896,0.0048,0.9492,6.1901
+dkasc,dkasc-locked 0.014/0.073,15 min,stable at origin,3363,persistence,4.8362,3.6684,0.8281,0.0023,0.9629,-76.7574
+dkasc,dkasc-locked 0.014/0.073,15 min,stable at origin,3363,smart persistence,2.7361,0.7783,0.0938,0.0007,0.9881,0.0
+dkasc,dkasc-locked 0.014/0.073,15 min,stable at origin,3363,LightGBM,2.6685,1.1579,-0.5358,0.0007,0.9887,2.468
+dkasc,dkasc-locked 0.014/0.073,15 min,variable at origin,1366,persistence,9.1247,6.1867,-0.4333,0.0083,0.9097,-13.1013
+dkasc,dkasc-locked 0.014/0.073,15 min,variable at origin,1366,smart persistence,8.0677,3.9079,0.015,0.0065,0.9294,0.0
+dkasc,dkasc-locked 0.014/0.073,15 min,variable at origin,1366,LightGBM,7.5915,4.0891,0.0502,0.0058,0.9375,5.9023
+dkasc,dkasc-locked 0.014/0.073,15 min,highly variable at origin,1693,persistence,12.9901,9.1353,-0.1872,0.0169,0.7734,-5.2139
+dkasc,dkasc-locked 0.014/0.073,15 min,highly variable at origin,1693,smart persistence,12.3463,7.8283,0.1008,0.0152,0.7953,0.0
+dkasc,dkasc-locked 0.014/0.073,15 min,highly variable at origin,1693,LightGBM,11.5097,7.8802,0.4364,0.0132,0.8221,6.7766
+dkasc,dkasc-locked 0.014/0.073,15 min,transition window,631,persistence,9.2502,6.5507,-1.8365,0.0086,0.9013,-12.8135
+dkasc,dkasc-locked 0.014/0.073,15 min,transition window,631,smart persistence,8.1996,3.9551,-1.0651,0.0067,0.9224,0.0
+dkasc,dkasc-locked 0.014/0.073,15 min,transition window,631,LightGBM,7.3823,4.0748,-0.8516,0.0054,0.9371,9.967
+dkasc,dkasc-locked 0.014/0.073,15 min,no transition,5791,persistence,8.5575,5.5466,0.524,0.0073,0.9146,-13.408
+dkasc,dkasc-locked 0.014/0.073,15 min,no transition,5791,smart persistence,7.5457,3.2314,0.2035,0.0057,0.9336,0.0
+dkasc,dkasc-locked 0.014/0.073,15 min,no transition,5791,LightGBM,7.1077,3.4967,-0.0789,0.0051,0.9411,5.8048
+dkasc,dkasc-locked 0.014/0.073,1 h,all daytime,6424,persistence,19.309,15.9225,-0.0682,0.0373,0.5705,-76.8435
+dkasc,dkasc-locked 0.014/0.073,1 h,all daytime,6424,smart persistence,10.9187,5.3274,0.1382,0.0119,0.8626,0.0
+dkasc,dkasc-locked 0.014/0.073,1 h,all daytime,6424,LightGBM,9.763,5.6559,-0.4587,0.0095,0.8902,10.5848
+dkasc,dkasc-locked 0.014/0.073,1 h,stable at origin,3187,persistence,16.0263,13.351,4.3015,0.0257,0.6296,-300.5407
+dkasc,dkasc-locked 0.014/0.073,1 h,stable at origin,3187,smart persistence,4.0012,1.4631,0.4461,0.0016,0.9769,0.0
+dkasc,dkasc-locked 0.014/0.073,1 h,stable at origin,3187,LightGBM,4.1829,2.3841,-1.2025,0.0017,0.9748,-4.5416
+dkasc,dkasc-locked 0.014/0.073,1 h,variable at origin,1215,persistence,19.7781,16.1266,-2.9736,0.0391,0.5744,-59.998
+dkasc,dkasc-locked 0.014/0.073,1 h,variable at origin,1215,smart persistence,12.3615,6.9385,-0.3038,0.0153,0.8337,0.0
+dkasc,dkasc-locked 0.014/0.073,1 h,variable at origin,1215,LightGBM,11.5674,7.4231,-0.4381,0.0134,0.8544,6.4238
+dkasc,dkasc-locked 0.014/0.073,1 h,highly variable at origin,1581,persistence,23.485,19.3929,-0.7348,0.0552,0.2893,-31.9989
+dkasc,dkasc-locked 0.014/0.073,1 h,highly variable at origin,1581,smart persistence,17.7918,11.9245,0.4095,0.0317,0.5921,0.0
+dkasc,dkasc-locked 0.014/0.073,1 h,highly variable at origin,1581,LightGBM,15.434,11.0738,1.3234,0.0238,0.693,13.2519
+dkasc,dkasc-locked 0.014/0.073,1 h,transition window,1691,persistence,20.6674,17.2699,-1.1517,0.0427,0.5106,-71.5998
+dkasc,dkasc-locked 0.014/0.073,1 h,transition window,1691,smart persistence,12.0439,6.5534,0.2046,0.0145,0.8338,0.0
+dkasc,dkasc-locked 0.014/0.073,1 h,transition window,1691,LightGBM,11.3987,7.1678,-0.3384,0.013,0.8511,5.3578
+dkasc,dkasc-locked 0.014/0.073,1 h,no transition,4290,persistence,18.3295,14.812,2.5233,0.0336,0.5947,-71.3171
+dkasc,dkasc-locked 0.014/0.073,1 h,no transition,4290,smart persistence,10.6992,4.8562,0.3101,0.0114,0.8619,0.0
+dkasc,dkasc-locked 0.014/0.073,1 h,no transition,4290,LightGBM,9.3442,5.1217,-0.4004,0.0087,0.8947,12.6648
+dkasc,dkasc-locked 0.014/0.073,4 h,all daytime,4674,persistence,49.8003,42.4774,0.2443,0.248,-1.5198,-200.7023
+dkasc,dkasc-locked 0.014/0.073,4 h,all daytime,4674,smart persistence,16.5613,8.9991,0.1139,0.0274,0.7213,0.0
+dkasc,dkasc-locked 0.014/0.073,4 h,all daytime,4674,LightGBM,13.9013,8.9327,-0.0437,0.0193,0.8037,16.0619
+dkasc,dkasc-locked 0.014/0.073,4 h,stable at origin,2195,persistence,45.9422,38.7413,20.2658,0.2111,-1.4093,-526.7131
+dkasc,dkasc-locked 0.014/0.073,4 h,stable at origin,2195,smart persistence,7.3307,3.0425,1.7841,0.0054,0.9387,0.0
+dkasc,dkasc-locked 0.014/0.073,4 h,stable at origin,2195,LightGBM,7.5927,4.8131,-1.7732,0.0058,0.9342,-3.5747
+dkasc,dkasc-locked 0.014/0.073,4 h,variable at origin,926,persistence,45.1273,37.9894,-5.4799,0.2036,-0.7297,-162.9518
+dkasc,dkasc-locked 0.014/0.073,4 h,variable at origin,926,smart persistence,17.1618,10.4299,0.4193,0.0295,0.7498,0.0
+dkasc,dkasc-locked 0.014/0.073,4 h,variable at origin,926,LightGBM,15.528,10.8918,1.2898,0.0241,0.7952,9.5203
+dkasc,dkasc-locked 0.014/0.073,4 h,highly variable at origin,1115,persistence,48.5373,41.7616,-5.836,0.2356,-1.101,-112.4066
+dkasc,dkasc-locked 0.014/0.073,4 h,highly variable at origin,1115,smart persistence,22.8511,16.0837,-0.1743,0.0522,0.5343,0.0
+dkasc,dkasc-locked 0.014/0.073,4 h,highly variable at origin,1115,LightGBM,19.6708,14.708,2.608,0.0387,0.6549,13.9178
+dkasc,dkasc-locked 0.014/0.073,4 h,transition window,1745,persistence,50.8322,44.2156,3.1936,0.2584,-1.2408,-199.3275
+dkasc,dkasc-locked 0.014/0.073,4 h,transition window,1745,smart persistence,16.9821,10.4928,1.6031,0.0288,0.7499,0.0
+dkasc,dkasc-locked 0.014/0.073,4 h,transition window,1745,LightGBM,15.0972,10.342,0.735,0.0228,0.8023,11.0994
+dkasc,dkasc-locked 0.014/0.073,4 h,no transition,2488,persistence,43.1287,35.961,10.9232,0.186,-1.0509,-214.3258
+dkasc,dkasc-locked 0.014/0.073,4 h,no transition,2488,smart persistence,13.721,6.3931,0.5091,0.0188,0.7924,0.0
+dkasc,dkasc-locked 0.014/0.073,4 h,no transition,2488,LightGBM,12.4014,7.6187,-0.4439,0.0154,0.8304,9.6177
+sg1,dkasc-locked 0.014/0.073,15 min,all daytime,6453,persistence,6.4534,4.5426,-0.0078,0.0042,0.9445,-19.7467
+sg1,dkasc-locked 0.014/0.073,15 min,all daytime,6453,smart persistence,5.3892,2.9399,-0.1016,0.0029,0.9613,0.0
+sg1,dkasc-locked 0.014/0.073,15 min,all daytime,6453,LightGBM,5.098,2.8949,0.181,0.0026,0.9654,5.4037
+sg1,dkasc-locked 0.014/0.073,15 min,stable at origin,1678,persistence,4.532,3.0145,1.0644,0.0021,0.9548,-36.592
+sg1,dkasc-locked 0.014/0.073,15 min,stable at origin,1678,smart persistence,3.3179,1.3101,0.3852,0.0011,0.9758,0.0
+sg1,dkasc-locked 0.014/0.073,15 min,stable at origin,1678,LightGBM,3.3493,1.6334,-0.0056,0.0011,0.9753,-0.9472
+sg1,dkasc-locked 0.014/0.073,15 min,variable at origin,1792,persistence,6.3428,4.7715,0.9527,0.004,0.9248,-24.2239
+sg1,dkasc-locked 0.014/0.073,15 min,variable at origin,1792,smart persistence,5.1059,3.0095,0.2968,0.0026,0.9513,0.0
+sg1,dkasc-locked 0.014/0.073,15 min,variable at origin,1792,LightGBM,4.8854,2.9265,0.5636,0.0024,0.9554,4.3193
+sg1,dkasc-locked 0.014/0.073,15 min,highly variable at origin,2542,persistence,7.902,5.8092,-1.0293,0.0062,0.8884,-14.6631
+sg1,dkasc-locked 0.014/0.073,15 min,highly variable at origin,2542,smart persistence,6.8915,4.2302,-0.49,0.0047,0.9151,0.0
+sg1,dkasc-locked 0.014/0.073,15 min,highly variable at origin,2542,LightGBM,6.4363,4.0386,0.1178,0.0041,0.926,6.6052
+sg1,dkasc-locked 0.014/0.073,15 min,transition window,792,persistence,6.3634,4.8341,0.1856,0.004,0.9271,-26.8535
+sg1,dkasc-locked 0.014/0.073,15 min,transition window,792,smart persistence,5.0163,2.9849,-0.104,0.0025,0.9547,0.0
+sg1,dkasc-locked 0.014/0.073,15 min,transition window,792,LightGBM,4.9451,3.1016,0.2393,0.0024,0.956,1.4207
+sg1,dkasc-locked 0.014/0.073,15 min,no transition,5220,persistence,6.6841,4.7025,0.1398,0.0045,0.9378,-18.5332
+sg1,dkasc-locked 0.014/0.073,15 min,no transition,5220,smart persistence,5.639,3.0614,0.0029,0.0032,0.9557,0.0
+sg1,dkasc-locked 0.014/0.073,15 min,no transition,5220,LightGBM,5.3163,3.0258,0.2128,0.0028,0.9606,5.7234
+sg1,dkasc-locked 0.014/0.073,1 h,all daytime,6012,persistence,18.0336,14.7248,-0.0187,0.0325,0.5331,-56.4299
+sg1,dkasc-locked 0.014/0.073,1 h,all daytime,6012,smart persistence,11.5282,7.58,-1.2544,0.0133,0.8092,0.0
+sg1,dkasc-locked 0.014/0.073,1 h,all daytime,6012,LightGBM,9.6349,6.8193,0.239,0.0093,0.8667,16.4237
+sg1,dkasc-locked 0.014/0.073,1 h,stable at origin,1675,persistence,14.8813,11.2058,5.9246,0.0221,0.6274,-108.4892
+sg1,dkasc-locked 0.014/0.073,1 h,stable at origin,1675,smart persistence,7.1377,3.6223,1.2415,0.0051,0.9143,0.0
+sg1,dkasc-locked 0.014/0.073,1 h,stable at origin,1675,LightGBM,7.2466,4.7634,-0.4273,0.0053,0.9116,-1.5261
+sg1,dkasc-locked 0.014/0.073,1 h,variable at origin,1750,persistence,18.2311,14.9644,4.2524,0.0332,0.5306,-57.133
+sg1,dkasc-locked 0.014/0.073,1 h,variable at origin,1750,smart persistence,11.6023,7.6112,0.6557,0.0135,0.8099,0.0
+sg1,dkasc-locked 0.014/0.073,1 h,variable at origin,1750,LightGBM,10.4125,7.4044,1.6719,0.0108,0.8469,10.2554
+sg1,dkasc-locked 0.014/0.073,1 h,highly variable at origin,2146,persistence,19.892,16.9695,-4.8276,0.0396,0.2549,-49.1851
+sg1,dkasc-locked 0.014/0.073,1 h,highly variable at origin,2146,smart persistence,13.3337,9.5981,-2.4793,0.0178,0.6652,0.0
+sg1,dkasc-locked 0.014/0.073,1 h,highly variable at origin,2146,LightGBM,11.0175,8.2132,0.0256,0.0121,0.7714,17.371
+sg1,dkasc-locked 0.014/0.073,1 h,transition window,2520,persistence,19.1482,15.9588,2.3098,0.0367,0.4307,-72.6554
+sg1,dkasc-locked 0.014/0.073,1 h,transition window,2520,smart persistence,11.0904,7.0976,0.4661,0.0123,0.809,0.0
+sg1,dkasc-locked 0.014/0.073,1 h,transition window,2520,LightGBM,10.1634,7.0769,1.0786,0.0103,0.8396,8.3593
+sg1,dkasc-locked 0.014/0.073,1 h,no transition,3048,persistence,16.9646,13.4906,0.3761,0.0288,0.5914,-49.8001
+sg1,dkasc-locked 0.014/0.073,1 h,no transition,3048,smart persistence,11.3248,7.2279,-1.0945,0.0128,0.8179,0.0
+sg1,dkasc-locked 0.014/0.073,1 h,no transition,3048,LightGBM,9.5306,6.7825,-0.1667,0.0091,0.871,15.843
+sg1,dkasc-locked 0.014/0.073,4 h,all daytime,4259,persistence,44.2091,37.01,0.1625,0.1954,-1.5108,-83.4034
+sg1,dkasc-locked 0.014/0.073,4 h,all daytime,4259,smart persistence,24.1048,15.6411,-5.9668,0.0581,0.2536,0.0
+sg1,dkasc-locked 0.014/0.073,4 h,all daytime,4259,LightGBM,15.8327,11.762,0.8621,0.0251,0.678,34.3173
+sg1,dkasc-locked 0.014/0.073,4 h,stable at origin,1191,persistence,46.3191,38.6821,31.9128,0.2145,-1.7139,-372.894
+sg1,dkasc-locked 0.014/0.073,4 h,stable at origin,1191,smart persistence,9.7948,6.4752,3.5667,0.0096,0.8786,0.0
+sg1,dkasc-locked 0.014/0.073,4 h,stable at origin,1191,LightGBM,8.721,6.9625,-0.1505,0.0076,0.9038,10.9629
+sg1,dkasc-locked 0.014/0.073,4 h,variable at origin,1043,persistence,35.9744,29.4292,7.6651,0.1294,-0.7458,-94.7137
+sg1,dkasc-locked 0.014/0.073,4 h,variable at origin,1043,smart persistence,18.4756,11.9481,-1.1259,0.0341,0.5395,0.0
+sg1,dkasc-locked 0.014/0.073,4 h,variable at origin,1043,LightGBM,15.2223,11.4782,2.0833,0.0232,0.6874,17.6086
+sg1,dkasc-locked 0.014/0.073,4 h,highly variable at origin,1584,persistence,40.5571,34.1617,-11.8242,0.1645,-1.2564,-87.2939
+sg1,dkasc-locked 0.014/0.073,4 h,highly variable at origin,1584,smart persistence,21.6542,15.8679,-4.6451,0.0469,0.3568,0.0
+sg1,dkasc-locked 0.014/0.073,4 h,highly variable at origin,1584,LightGBM,18.5287,14.1902,1.5207,0.0343,0.5291,14.4336
+sg1,dkasc-locked 0.014/0.073,4 h,transition window,2374,persistence,45.3369,38.369,6.9821,0.2055,-1.3898,-139.7771
+sg1,dkasc-locked 0.014/0.073,4 h,transition window,2374,smart persistence,18.908,12.9435,-1.6225,0.0358,0.5843,0.0
+sg1,dkasc-locked 0.014/0.073,4 h,transition window,2374,LightGBM,15.6588,11.4878,1.2595,0.0245,0.7149,17.1839
+sg1,dkasc-locked 0.014/0.073,4 h,no transition,1444,persistence,33.6072,27.5549,7.4084,0.1129,-0.7695,-111.5851
+sg1,dkasc-locked 0.014/0.073,4 h,no transition,1444,smart persistence,15.8836,10.0975,-0.2995,0.0252,0.6048,0.0
+sg1,dkasc-locked 0.014/0.073,4 h,no transition,1444,LightGBM,14.2682,10.7128,0.9782,0.0204,0.6811,10.1702
+sg2,dkasc-locked 0.014/0.073,15 min,all daytime,6427,persistence,5.1294,3.4281,-0.0001,0.0026,0.9377,-16.7062
+sg2,dkasc-locked 0.014/0.073,15 min,all daytime,6427,smart persistence,4.3951,2.5948,-0.0175,0.0019,0.9543,0.0
+sg2,dkasc-locked 0.014/0.073,15 min,all daytime,6427,LightGBM,4.2075,2.5276,0.2895,0.0018,0.9581,4.2698
+sg2,dkasc-locked 0.014/0.073,15 min,stable at origin,457,persistence,4.4221,2.0215,-0.0359,0.002,0.9543,-4.852
+sg2,dkasc-locked 0.014/0.073,15 min,stable at origin,457,smart persistence,4.2175,1.8277,-0.2899,0.0018,0.9585,0.0
+sg2,dkasc-locked 0.014/0.073,15 min,stable at origin,457,LightGBM,4.1057,1.911,-0.1167,0.0017,0.9606,2.6512
+sg2,dkasc-locked 0.014/0.073,15 min,variable at origin,3276,persistence,4.4745,3.0449,0.4503,0.002,0.9462,-16.7991
+sg2,dkasc-locked 0.014/0.073,15 min,variable at origin,3276,smart persistence,3.831,2.4245,0.0687,0.0015,0.9606,0.0
+sg2,dkasc-locked 0.014/0.073,15 min,variable at origin,3276,LightGBM,3.6184,2.3061,0.2974,0.0013,0.9648,5.5487
+sg2,dkasc-locked 0.014/0.073,15 min,highly variable at origin,2256,persistence,6.3892,4.5742,-0.2902,0.0041,0.8921,-17.2188
+sg2,dkasc-locked 0.014/0.073,15 min,highly variable at origin,2256,smart persistence,5.4506,3.2889,0.0823,0.003,0.9215,0.0
+sg2,dkasc-locked 0.014/0.073,15 min,highly variable at origin,2256,LightGBM,5.2642,3.2964,0.4504,0.0028,0.9268,3.4204
+sg2,dkasc-locked 0.014/0.073,15 min,transition window,884,persistence,5.3426,3.5575,0.0261,0.0029,0.9294,-17.9936
+sg2,dkasc-locked 0.014/0.073,15 min,transition window,884,smart persistence,4.5279,2.6611,-0.0203,0.0021,0.9493,0.0
+sg2,dkasc-locked 0.014/0.073,15 min,transition window,884,LightGBM,4.3529,2.6839,0.2633,0.0019,0.9531,3.8646
+sg2,dkasc-locked 0.014/0.073,15 min,no transition,5105,persistence,5.2627,3.5404,0.153,0.0028,0.9301,-15.9807
+sg2,dkasc-locked 0.014/0.073,15 min,no transition,5105,smart persistence,4.5376,2.7121,0.058,0.0021,0.948,0.0
+sg2,dkasc-locked 0.014/0.073,15 min,no transition,5105,LightGBM,4.3447,2.643,0.3339,0.0019,0.9523,4.2507
+sg2,dkasc-locked 0.014/0.073,1 h,all daytime,5986,persistence,14.3106,11.0073,0.0663,0.0205,0.4846,-46.9105
+sg2,dkasc-locked 0.014/0.073,1 h,all daytime,5986,smart persistence,9.741,6.9611,-0.6057,0.0095,0.7612,0.0
+sg2,dkasc-locked 0.014/0.073,1 h,all daytime,5986,LightGBM,8.123,5.7847,0.8856,0.0066,0.834,16.611
+sg2,dkasc-locked 0.014/0.073,1 h,stable at origin,449,persistence,11.1521,6.3568,0.2607,0.0124,0.6558,-13.1531
+sg2,dkasc-locked 0.014/0.073,1 h,stable at origin,449,smart persistence,9.8557,5.7442,-1.9906,0.0097,0.7312,0.0
+sg2,dkasc-locked 0.014/0.073,1 h,stable at origin,449,LightGBM,8.9238,4.9774,-0.7552,0.008,0.7796,9.4561
+sg2,dkasc-locked 0.014/0.073,1 h,variable at origin,3133,persistence,13.2358,9.901,2.7521,0.0175,0.5381,-45.3547
+sg2,dkasc-locked 0.014/0.073,1 h,variable at origin,3133,smart persistence,9.1058,6.5935,0.2724,0.0083,0.7814,0.0
+sg2,dkasc-locked 0.014/0.073,1 h,variable at origin,3133,LightGBM,7.5922,5.4639,1.2177,0.0058,0.848,16.6223
+sg2,dkasc-locked 0.014/0.073,1 h,highly variable at origin,1966,persistence,16.3989,13.5251,-1.486,0.0269,0.3578,-54.9021
+sg2,dkasc-locked 0.014/0.073,1 h,highly variable at origin,1966,smart persistence,10.5866,7.5947,-0.1492,0.0112,0.7324,0.0
+sg2,dkasc-locked 0.014/0.073,1 h,highly variable at origin,1966,LightGBM,9.0507,6.694,1.2856,0.0082,0.8044,14.5079
+sg2,dkasc-locked 0.014/0.073,1 h,transition window,2452,persistence,15.1565,11.6073,0.9057,0.023,0.4418,-49.5165
+sg2,dkasc-locked 0.014/0.073,1 h,transition window,2452,smart persistence,10.137,6.9553,-0.141,0.0103,0.7503,0.0
+sg2,dkasc-locked 0.014/0.073,1 h,transition window,2452,LightGBM,8.6962,6.0569,1.0289,0.0076,0.8162,14.2134
+sg2,dkasc-locked 0.014/0.073,1 h,no transition,3096,persistence,13.5702,10.3369,1.1619,0.0184,0.5186,-44.8396
+sg2,dkasc-locked 0.014/0.073,1 h,no transition,3096,smart persistence,9.3691,6.8196,0.0039,0.0088,0.7705,0.0
+sg2,dkasc-locked 0.014/0.073,1 h,no transition,3096,LightGBM,7.8743,5.7048,1.1243,0.0062,0.8379,15.9551
+sg2,dkasc-locked 0.014/0.073,4 h,all daytime,4229,persistence,33.4222,27.2066,1.4853,0.1117,-1.6014,-65.3701
+sg2,dkasc-locked 0.014/0.073,4 h,all daytime,4229,smart persistence,20.2105,14.5198,-3.3339,0.0408,0.0487,0.0
+sg2,dkasc-locked 0.014/0.073,4 h,all daytime,4229,LightGBM,12.4675,9.3902,3.0388,0.0155,0.638,38.3118
+sg2,dkasc-locked 0.014/0.073,4 h,stable at origin,360,persistence,33.1736,27.0358,21.4202,0.11,-3.3005,-147.987
+sg2,dkasc-locked 0.014/0.073,4 h,stable at origin,360,smart persistence,13.3772,8.7361,0.9451,0.0179,0.3007,0.0
+sg2,dkasc-locked 0.014/0.073,4 h,stable at origin,360,LightGBM,9.5514,6.1845,2.55,0.0091,0.6435,28.5993
+sg2,dkasc-locked 0.014/0.073,4 h,variable at origin,2136,persistence,30.7944,24.4536,11.8128,0.0948,-1.4464,-97.1793
+sg2,dkasc-locked 0.014/0.073,4 h,variable at origin,2136,smart persistence,15.6175,11.2761,-0.478,0.0244,0.3708,0.0
+sg2,dkasc-locked 0.014/0.073,4 h,variable at origin,2136,LightGBM,10.5539,7.771,2.468,0.0111,0.7126,32.4222
+sg2,dkasc-locked 0.014/0.073,4 h,highly variable at origin,1295,persistence,30.5836,25.0182,-4.61,0.0935,-1.3334,-57.9835
+sg2,dkasc-locked 0.014/0.073,4 h,highly variable at origin,1295,smart persistence,19.3588,15.0036,0.7339,0.0375,0.0651,0.0
+sg2,dkasc-locked 0.014/0.073,4 h,highly variable at origin,1295,LightGBM,14.5324,11.724,4.5896,0.0211,0.4732,24.931
+sg2,dkasc-locked 0.014/0.073,4 h,transition window,2266,persistence,32.4901,26.5437,7.3527,0.1056,-1.3748,-90.9892
+sg2,dkasc-locked 0.014/0.073,4 h,transition window,2266,smart persistence,17.0115,12.5368,0.858,0.0289,0.3489,0.0
+sg2,dkasc-locked 0.014/0.073,4 h,transition window,2266,LightGBM,12.5628,9.5439,4.0004,0.0158,0.6449,26.1511
+sg2,dkasc-locked 0.014/0.073,4 h,no transition,1525,persistence,28.5269,22.437,6.7621,0.0814,-1.2727,-72.9366
+sg2,dkasc-locked 0.014/0.073,4 h,no transition,1525,smart persistence,16.4956,11.9685,-1.0982,0.0272,0.2401,0.0
+sg2,dkasc-locked 0.014/0.073,4 h,no transition,1525,LightGBM,11.0625,8.1188,2.012,0.0122,0.6582,32.937
+sg6,dkasc-locked 0.014/0.073,15 min,all daytime,6472,persistence,6.9373,4.5694,-0.0051,0.0048,0.9273,-11.0681
+sg6,dkasc-locked 0.014/0.073,15 min,all daytime,6472,smart persistence,6.246,3.2997,-0.159,0.0039,0.9411,0.0
+sg6,dkasc-locked 0.014/0.073,15 min,all daytime,6472,LightGBM,5.9586,3.3532,0.1545,0.0036,0.9464,4.601
+sg6,dkasc-locked 0.014/0.073,15 min,stable at origin,1366,persistence,3.6119,2.5108,1.2289,0.0013,0.9781,-50.7169
+sg6,dkasc-locked 0.014/0.073,15 min,stable at origin,1366,smart persistence,2.3965,0.9272,0.2169,0.0006,0.9904,0.0
+sg6,dkasc-locked 0.014/0.073,15 min,stable at origin,1366,LightGBM,2.4756,1.224,0.1945,0.0006,0.9897,-3.3031
+sg6,dkasc-locked 0.014/0.073,15 min,variable at origin,2329,persistence,6.1911,4.2837,0.0478,0.0038,0.9307,-16.4717
+sg6,dkasc-locked 0.014/0.073,15 min,variable at origin,2329,smart persistence,5.3155,2.8695,-0.3322,0.0028,0.9489,0.0
+sg6,dkasc-locked 0.014/0.073,15 min,variable at origin,2329,LightGBM,5.0715,2.9177,0.1713,0.0026,0.9535,4.5912
+sg6,dkasc-locked 0.014/0.073,15 min,highly variable at origin,2308,persistence,9.2612,6.4717,-0.3602,0.0086,0.8355,-6.1795
+sg6,dkasc-locked 0.014/0.073,15 min,highly variable at origin,2308,smart persistence,8.7222,5.4729,-0.0412,0.0076,0.8541,0.0
+sg6,dkasc-locked 0.014/0.073,15 min,highly variable at origin,2308,LightGBM,8.3089,5.4748,0.1285,0.0069,0.8676,4.7377
+sg6,dkasc-locked 0.014/0.073,15 min,transition window,838,persistence,6.3048,4.4035,-0.3126,0.004,0.933,-16.4708
+sg6,dkasc-locked 0.014/0.073,15 min,transition window,838,smart persistence,5.4132,2.9529,-0.2389,0.0029,0.9506,0.0
+sg6,dkasc-locked 0.014/0.073,15 min,transition window,838,LightGBM,5.2716,3.0947,0.1598,0.0028,0.9531,2.6162
+sg6,dkasc-locked 0.014/0.073,15 min,no transition,5165,persistence,7.2533,4.7731,0.2363,0.0053,0.919,-9.9742
+sg6,dkasc-locked 0.014/0.073,15 min,no transition,5165,smart persistence,6.5955,3.5056,-0.072,0.0044,0.933,0.0
+sg6,dkasc-locked 0.014/0.073,15 min,no transition,5165,LightGBM,6.2897,3.5837,0.1602,0.004,0.9391,4.6367
+sg6,dkasc-locked 0.014/0.073,1 h,all daytime,6027,persistence,16.0651,12.603,-0.0822,0.0258,0.598,-47.7853
+sg6,dkasc-locked 0.014/0.073,1 h,all daytime,6027,smart persistence,10.8706,6.7019,-1.1199,0.0118,0.816,0.0
+sg6,dkasc-locked 0.014/0.073,1 h,all daytime,6027,LightGBM,9.594,6.3445,0.3617,0.0092,0.8566,11.7438
+sg6,dkasc-locked 0.014/0.073,1 h,stable at origin,1351,persistence,12.8603,9.8619,6.6057,0.0165,0.748,-148.582
+sg6,dkasc-locked 0.014/0.073,1 h,stable at origin,1351,smart persistence,5.1734,2.2628,0.9111,0.0027,0.9592,0.0
+sg6,dkasc-locked 0.014/0.073,1 h,stable at origin,1351,LightGBM,5.3975,3.039,0.5999,0.0029,0.9556,-4.3299
+sg6,dkasc-locked 0.014/0.073,1 h,variable at origin,2115,persistence,15.1912,11.8037,-0.0699,0.0231,0.6257,-52.2409
+sg6,dkasc-locked 0.014/0.073,1 h,variable at origin,2115,smart persistence,9.9784,6.0473,-1.5231,0.01,0.8385,0.0
+sg6,dkasc-locked 0.014/0.073,1 h,variable at origin,2115,LightGBM,8.9818,5.954,0.5236,0.0081,0.8692,9.9869
+sg6,dkasc-locked 0.014/0.073,1 h,highly variable at origin,2099,persistence,18.685,15.188,-1.908,0.0349,0.3695,-32.903
+sg6,dkasc-locked 0.014/0.073,1 h,highly variable at origin,2099,smart persistence,14.0591,9.9696,-0.9382,0.0198,0.6431,0.0
+sg6,dkasc-locked 0.014/0.073,1 h,highly variable at origin,2099,LightGBM,12.4599,9.186,0.1173,0.0155,0.7196,11.3746
+sg6,dkasc-locked 0.014/0.073,1 h,transition window,2325,persistence,16.5463,13.4011,-0.1539,0.0274,0.5597,-61.973
+sg6,dkasc-locked 0.014/0.073,1 h,transition window,2325,smart persistence,10.2154,6.2221,-0.9599,0.0104,0.8322,0.0
+sg6,dkasc-locked 0.014/0.073,1 h,transition window,2325,LightGBM,9.3973,6.1177,0.1658,0.0088,0.858,8.0085
+sg6,dkasc-locked 0.014/0.073,1 h,no transition,3217,persistence,15.8047,12.0478,1.5387,0.025,0.6224,-38.9637
+sg6,dkasc-locked 0.014/0.073,1 h,no transition,3217,smart persistence,11.3733,6.8754,-0.5631,0.0129,0.8045,0.0
+sg6,dkasc-locked 0.014/0.073,1 h,no transition,3217,LightGBM,10.0864,6.6927,0.5361,0.0102,0.8462,11.3149
+sg6,dkasc-locked 0.014/0.073,4 h,all daytime,4289,persistence,39.5534,32.7152,-1.8059,0.1564,-1.2453,-91.8979
+sg6,dkasc-locked 0.014/0.073,4 h,all daytime,4289,smart persistence,20.6117,13.4824,-6.5119,0.0425,0.3903,0.0
+sg6,dkasc-locked 0.014/0.073,4 h,all daytime,4289,LightGBM,13.8703,9.7971,0.8954,0.0192,0.7239,32.7067
+sg6,dkasc-locked 0.014/0.073,4 h,stable at origin,865,persistence,40.8748,33.6202,28.8217,0.1671,-2.4599,-314.1539
+sg6,dkasc-locked 0.014/0.073,4 h,stable at origin,865,smart persistence,9.8695,4.9932,1.3304,0.0097,0.7983,0.0
+sg6,dkasc-locked 0.014/0.073,4 h,stable at origin,865,LightGBM,9.8983,5.8432,1.4743,0.0098,0.7971,-0.2921
+sg6,dkasc-locked 0.014/0.073,4 h,variable at origin,1455,persistence,32.7167,25.8271,-1.6216,0.107,-0.5844,-79.3706
+sg6,dkasc-locked 0.014/0.073,4 h,variable at origin,1455,smart persistence,18.2398,11.8161,-5.8482,0.0333,0.5075,0.0
+sg6,dkasc-locked 0.014/0.073,4 h,variable at origin,1455,LightGBM,13.9591,9.7859,1.7029,0.0195,0.7116,23.4691
+sg6,dkasc-locked 0.014/0.073,4 h,highly variable at origin,1519,persistence,39.777,34.0926,-5.8857,0.1582,-1.1165,-99.1765
+sg6,dkasc-locked 0.014/0.073,4 h,highly variable at origin,1519,smart persistence,19.9707,14.591,-4.9469,0.0399,0.4665,0.0
+sg6,dkasc-locked 0.014/0.073,4 h,highly variable at origin,1519,LightGBM,14.5541,10.8754,0.9608,0.0212,0.7166,27.1227
+sg6,dkasc-locked 0.014/0.073,4 h,transition window,2206,persistence,40.0731,33.6076,0.9012,0.1606,-1.1816,-123.4146
+sg6,dkasc-locked 0.014/0.073,4 h,transition window,2206,smart persistence,17.9367,11.7853,-4.8465,0.0322,0.5629,0.0
+sg6,dkasc-locked 0.014/0.073,4 h,transition window,2206,LightGBM,13.4396,9.1727,0.5672,0.0181,0.7546,25.0718
+sg6,dkasc-locked 0.014/0.073,4 h,no transition,1611,persistence,33.7516,27.0995,7.0177,0.1139,-0.943,-99.2885
+sg6,dkasc-locked 0.014/0.073,4 h,no transition,1611,smart persistence,16.9361,10.867,-2.5812,0.0287,0.5108,0.0
+sg6,dkasc-locked 0.014/0.073,4 h,no transition,1611,LightGBM,13.3843,9.5462,2.4087,0.0179,0.6945,20.9717

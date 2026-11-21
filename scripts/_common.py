@@ -6,6 +6,29 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from pvtr import data, prepare  # noqa: E402
 
 DATASETS = ["dkasc", "sg1", "sg2", "sg6"]
+# Regime-threshold protocols. dkasc-locked is the main one: the 50th / 75th percentiles of the DKASC training
+# split, applied unchanged to every dataset, so no State Grid value enters a threshold.
+PROTOCOLS = ["dkasc-locked", "percentile", "absolute"]
+_locked = None
+
+
+def dkasc_locked_thresholds():
+    """(lo, hi) = 50th / 75th percentile of daytime std_k on the DKASC TRAINING split."""
+    global _locked
+    if _locked is None:
+        ref = load_prepared("dkasc", "percentile")
+        _locked = (ref.attrs["lo"], ref.attrs["hi"])
+    return _locked
+
+
+def load_protocol(name: str, protocol: str):
+    """dkasc-locked (main), percentile (each dataset's own training split: replication check) or
+    absolute (common 0.05 / 0.10, chosen after seeing State Grid: sensitivity only)."""
+    if protocol == "dkasc-locked":
+        return load_prepared(name, "absolute", dkasc_locked_thresholds())
+    if protocol in ("percentile", "absolute"):
+        return load_prepared(name, protocol)
+    raise ValueError(f"unknown protocol {protocol!r}; choose from {PROTOCOLS}")
 
 
 def load_prepared(name: str, threshold_mode: str = "absolute", threshold_values=None):

@@ -3,12 +3,14 @@
 Code for a short-term PV power forecasting study: **can a weather-regime transition be anticipated from past
 measurements only (no NWP), and does that help forecasting?** DKASC Alice Springs is the main dataset; the State
 Grid solar stations (Chen & Xu, 2022) are used only to check that results repeat on another climate.
-All design choices are made on DKASC; nothing is chosen or changed on State Grid. State Grid is used two ways.
-Replication: the percentile rule (50th / 75th percentile, fixed beforehand) is fitted on each station's own training
-split, as the method would be on any new site. Strict check: the DKASC-locked setting applies the DKASC training
-percentiles to State Grid unchanged, so no threshold is fitted there at all. The common absolute thresholds were chosen
-after the State Grid percentiles had been seen, so State Grid results under them are **not** independent; a sensitivity
-grid shows that the conclusion does not depend on that choice (see Results).
+All design choices are made on DKASC; nothing is chosen or changed after looking at State Grid results.
+**Main protocol (decided 21 November 2026):** the regime thresholds are the 50th / 75th percentiles of the DKASC
+training split (0.014 / 0.073), applied unchanged to every dataset ("DKASC-locked"), so no State Grid value enters a
+threshold. State Grid is then used two ways: replication (the method retrained on each station's training split with
+the settings locked on DKASC, as the supervisor's "same algorithm on 2–3 datasets" rule asks) and transfer (models
+trained on DKASC applied without retraining; phase 2). Two other threshold settings are kept as sensitivity checks
+only: percentiles fitted on each dataset's own training split, and the common absolute 0.05 / 0.10, which were chosen
+after the State Grid percentiles had been seen and are therefore **not** independent.
 
 This repository is **phase 1**: leakage-safe data preparation, regime and transition labels, the transition
 feasibility test and the forecasting baselines. Not included yet: the deep hybrid experts (to be trained on a GPU),
@@ -22,7 +24,7 @@ pip install -r requirements.txt
 python -m pytest -q
 ```
 
-The 26 tests run on synthetic data and need no data files. Most of them are leakage tests (see below).
+The 51 tests run on synthetic data and need no data files. Most of them are leakage tests (see below).
 
 ## Data (not in the repository)
 
@@ -34,11 +36,13 @@ The 26 tests run on synthetic data and need no data files. Most of them are leak
 Paths can be changed with `PVTR_DATA_DIR` (DKASC cut files) and `PVTR_SG_DIR` (State Grid folder).
 
 ```bash
-python scripts/run_feasibility.py                         # common absolute thresholds -> results/feasibility_absolute.csv
-python scripts/run_feasibility.py --thresholds percentile # replication protocol -> results/feasibility_percentile.csv
-python scripts/run_feasibility.py --thresholds dkasc-locked # DKASC percentiles on every dataset -> results/feasibility_dkasc_locked.csv
+python scripts/run_feasibility.py                          # main: DKASC-locked -> results/feasibility_dkasc_locked.csv
+python scripts/run_baselines.py                            # main: DKASC-locked -> results/baselines_dkasc_locked.csv
+python scripts/run_feasibility.py --thresholds percentile  # sensitivity -> results/feasibility_percentile.csv
+python scripts/run_baselines.py --thresholds percentile    # sensitivity -> results/baselines_percentile.csv
+python scripts/run_feasibility.py --thresholds absolute    # sensitivity (0.05/0.10) -> results/feasibility_absolute.csv
+python scripts/run_baselines.py --thresholds absolute      # sensitivity (0.05/0.10) -> results/baselines.csv
 python scripts/run_feasibility.py --thresholds sensitivity # 0.04/0.08, 0.05/0.10, 0.06/0.12 -> results/feasibility_sensitivity.csv
-python scripts/run_baselines.py                           # -> results/baselines.csv
 python scripts/summarize_feasibility.py                   # win counts quoted in Results
 ```
 
@@ -54,7 +58,7 @@ python scripts/summarize_feasibility.py                   # win counts quoted in
 | Daytime | Clear-sky power above 2 % of capacity and irradiance present. | `pvtr/prepare.py` |
 | Clear-sky index | k = P / clear-sky power, clipped to [0, 1.5]. | `pvtr/prepare.py` |
 | Variability | Std of k over the trailing 60 min (4 values). | `pvtr/regimes.py` |
-| Regimes | Common absolute thresholds 0.05 / 0.10 → stable / variable / highly variable on both datasets. Percentile thresholds (50th / 75th of daytime training values of the same dataset, as in Hathat et al. 2026) are the replication protocol; 0.04 / 0.08 and 0.06 / 0.12 are a sensitivity grid. A fourth setting, DKASC-locked, applies the DKASC training percentiles (0.014 / 0.073) unchanged to every dataset, so no State Grid threshold is fitted there or chosen after looking at it. A new regime counts only after 30 min (2 steps). | `pvtr/regimes.py` |
+| Regimes | Std of k → stable / variable / highly variable. Main: DKASC-locked thresholds, the 50th / 75th percentiles of daytime std_k on the DKASC training split (0.014 / 0.073, as in Hathat et al. 2026 but fitted on DKASC only), applied unchanged to every dataset. Sensitivity only: the same percentiles fitted on each dataset's own training split; the common absolute 0.05 / 0.10 with a 0.04 / 0.08 and 0.06 / 0.12 grid. A new regime counts only after 30 min (2 steps). | `pvtr/regimes.py`, `scripts/_common.py` |
 | Transition label | Regime at t+h differs from regime at t (target only). Predicted for 1 h and 4 h; at 15 min the label overlaps the inputs. | `pvtr/regimes.py` |
 | Feasibility model | LightGBM classifier on past-only features vs a naive classifier that knows only the current regime and time of day. | `pvtr/experiments.py` |
 | Baselines | Persistence, smart persistence (k(t) × clear-sky power at t+h), LightGBM regressor. Trained, validated and scored on rows whose origin and target are both daytime and in the same split. All models are scored on one common set of rows. Horizons 15 min, 1 h, 4 h. | `pvtr/experiments.py` |
@@ -76,51 +80,63 @@ python scripts/summarize_feasibility.py                   # win counts quoted in
 
 ## Results (test split, last 20 % of 2019–2020)
 
-Feasibility, common thresholds (`results/feasibility_absolute.csv`):
+Main protocol, DKASC-locked thresholds 0.014 / 0.073 on every dataset.
+
+Feasibility (`results/feasibility_dkasc_locked.csv`):
 
 | Dataset | Horizon | Change rate % | ROC-AUC full / naive | Brier skill % full / naive | MCC full / naive | ECE full / naive |
 |---|---|---|---|---|---|---|
-| DKASC | 1 h | 23.3 | 0.92 / 0.76 | 45 / 18 | 0.59 / 0.40 | 0.017 / 0.053 |
-| DKASC | 4 h | 33.3 | 0.87 / 0.75 | 39 / 18 | 0.50 / 0.42 | 0.040 / 0.066 |
-| SG 1 | 1 h | 42.6 | 0.88 / 0.75 | 43 / 19 | 0.60 / 0.37 | 0.036 / 0.045 |
-| SG 1 | 4 h | 57.1 | 0.83 / 0.76 | 33 / 18 | 0.52 / 0.37 | 0.020 / 0.103 |
-| SG 2 | 1 h | 50.6 | 0.78 / 0.72 | 25 / 15 | 0.44 / 0.35 | 0.032 / 0.058 |
-| SG 2 | 4 h | 65.6 | 0.77 / 0.74 | 23 / 19 | 0.40 / 0.29 | 0.048 / 0.084 |
-| SG 6 | 1 h | 37.0 | 0.86 / 0.75 | 37 / 17 | 0.55 / 0.39 | 0.037 / 0.059 |
-| SG 6 | 4 h | 50.4 | 0.78 / 0.74 | 20 / 14 | 0.42 / 0.39 | 0.081 / 0.110 |
+| DKASC | 1 h | 28.3 | 0.87 / 0.76 | 36 / 16 | 0.53 / 0.36 | 0.030 / 0.048 |
+| DKASC | 4 h | 41.2 | 0.84 / 0.75 | 36 / 18 | 0.50 / 0.38 | 0.040 / 0.085 |
+| SG 1 | 1 h | 45.3 | 0.84 / 0.69 | 33 / 11 | 0.50 / 0.33 | 0.036 / 0.057 |
+| SG 1 | 4 h | 62.2 | 0.78 / 0.74 | 21 / 11 | 0.32 / 0.12 | 0.034 / 0.105 |
+| SG 2 | 1 h | 44.2 | 0.74 / 0.63 | 16 / 5 | 0.36 / 0.21 | 0.058 / 0.039 |
+| SG 2 | 4 h | 59.8 | 0.73 / 0.73 | 14 / 13 | 0.28 / 0.37 | 0.070 / 0.088 |
+| SG 6 | 1 h | 42.0 | 0.79 / 0.65 | 25 / 5 | 0.43 / 0.19 | 0.032 / 0.052 |
+| SG 6 | 4 h | 57.8 | 0.71 / 0.64 | 13 / 6 | 0.32 / 0.18 | 0.050 / 0.023 |
 
-LightGBM baseline, nRMSE % of capacity (`results/baselines.csv`):
+LightGBM baseline, nRMSE % of capacity (`results/baselines_dkasc_locked.csv`):
 
 | Dataset | Subset | 15 min | 1 h | 4 h |
 |---|---|---|---|---|
 | DKASC | all daytime | 6.94 | 9.76 | 13.90 |
-| DKASC | transition window | 8.92 | 13.65 | 18.03 |
-| DKASC | no transition | 6.96 | 8.54 | 10.68 |
-| SG 1 | transition / no transition | 5.32 / 5.26 | 10.92 / 8.92 | 15.96 / 14.00 |
-| SG 2 | transition / no transition | 4.33 / 4.35 | 8.82 / 7.62 | 12.00 / 11.95 |
-| SG 6 | transition / no transition | 6.13 / 6.16 | 11.13 / 8.93 | 14.88 / 11.74 |
+| DKASC | transition window | 7.38 | 11.40 | 15.10 |
+| DKASC | no transition | 7.11 | 9.34 | 12.40 |
+| SG 1 | transition / no transition | 4.95 / 5.32 | 10.16 / 9.53 | 15.66 / 14.27 |
+| SG 2 | transition / no transition | 4.35 / 4.34 | 8.70 / 7.87 | 12.56 / 11.06 |
+| SG 6 | transition / no transition | 5.27 / 6.29 | 9.40 / 10.09 | 13.44 / 13.38 |
 
-Threshold choice (`results/feasibility_percentile.csv`, `results/feasibility_sensitivity.csv`,
-`results/feasibility_dkasc_locked.csv`; the counts below are printed by `python scripts/summarize_feasibility.py`):
+How much higher the LightGBM error is inside transition windows than outside them depends strongly on the regime
+thresholds (nRMSE in transition windows / no-transition windows − 1):
 
-- Percentile thresholds (8 cells): the full model beats the naive one on ROC-AUC, PR-AUC, Brier skill, log-loss skill,
-  MCC and calibration error in all 8.
-- Sensitivity grid (24 cells): all 24 on ROC-AUC, PR-AUC, Brier skill, log-loss skill and calibration error; 23 of 24
-  on MCC. The exception is State Grid station 6 at 4 h with 0.06 / 0.12 (MCC 0.44 vs 0.45, ROC-AUC 0.79 vs 0.75).
-- DKASC-locked thresholds (8 cells): all 8 on ROC-AUC, PR-AUC, Brier skill and log-loss skill; 7 of 8 on MCC and 6 of 8
-  on calibration error. At State Grid station 2, 4 h, the full model has no real advantage (ROC-AUC 0.732 vs 0.732,
-  MCC 0.28 vs 0.38). With thresholds set only on DKASC, the State Grid margins shrink.
+| Thresholds | DKASC 1 h | DKASC 4 h | SG 1 1 h | SG 1 4 h | SG 2 1 h | SG 2 4 h | SG 6 1 h | SG 6 4 h |
+|---|---|---|---|---|---|---|---|---|
+| DKASC-locked (main) | +22 % | +22 % | +7 % | +10 % | +10 % | +14 % | -7 % | +0 % |
+| own-percentile | +22 % | +22 % | +23 % | +15 % | +16 % | 0 % | +23 % | +25 % |
+| absolute 0.05 / 0.10 | +60 % | +69 % | +23 % | +14 % | +16 % | +0 % | +25 % | +27 % |
+
+Reading: transitions can be predicted from past data under every threshold setting (ROC-AUC 0.71–0.87 under the main
+protocol, never below the naive model). Whether transition windows are clearly harder to forecast is less robust:
+under the main protocol they are about 22 % harder on DKASC and between 7 % easier and 14 % harder on State Grid; the
+large DKASC gaps (60–69 %) appear only with the 0.05 / 0.10 thresholds, which were not chosen independently.
+
+Threshold sensitivity (`results/feasibility_percentile.csv`, `results/feasibility_sensitivity.csv`,
+`results/feasibility_absolute.csv`; the counts are printed by `python scripts/summarize_feasibility.py`):
+
+- DKASC-locked, main (8 cells): the full model beats the naive one on ROC-AUC, PR-AUC, Brier skill and log-loss skill in
+  all 8, on MCC in 7 and on calibration error in 6. At State Grid station 2, 4 h, it has no real advantage (ROC-AUC
+  0.732 vs 0.732, MCC 0.28 vs 0.38).
+- Own-percentile thresholds (8 cells): all 8 on ROC-AUC, PR-AUC, Brier skill, log-loss skill, MCC and calibration error.
+- Absolute grid 0.04 / 0.08, 0.05 / 0.10, 0.06 / 0.12 (24 cells): all 24 on ROC-AUC, PR-AUC, Brier skill, log-loss skill
+  and calibration error; 23 of 24 on MCC (exception: State Grid station 6, 4 h, 0.06 / 0.12, MCC 0.44 vs 0.45).
 
 Accuracy and F1 are reported but not used to judge the classifier: where changes are the majority (State Grid at 4 h),
 predicting "change" everywhere already gives a high F1, and plain accuracy moves with the change rate.
 
-Reading: on DKASC, errors in transition windows are 60 % (1 h) and 69 % (4 h) higher than outside them; on State Grid
-the gap is smaller and almost absent at 4 h for station 2.
-
 ### Caveats
 
 - The DKASC capacity is a proxy, so DKASC nRMSE values shift if the nominal capacity differs.
-- The 0.05 / 0.10 thresholds were chosen after seeing the State Grid percentiles, so State Grid results under them are not independent validation. The percentile version is the replication protocol and the DKASC-locked version the strict check; the sensitivity grid checks that conclusions do not hinge on the exact values.
+- The 0.05 / 0.10 thresholds were chosen after seeing the State Grid percentiles, so results under them are a sensitivity check, not independent validation. Every threshold setting has now been looked at; the main protocol was fixed by the rule "nothing fitted on State Grid", not by which results looked best.
 - State Grid results above use the original files (with humidity). `results/data_checksums.txt` lists the SHA-256 of every input file behind the results.
 - The two test periods (August–December 2020) fall in opposite seasons (southern vs northern hemisphere).
 - One LightGBM seed; no hyperparameter search.

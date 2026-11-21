@@ -1,0 +1,217 @@
+dataset,thresholds,horizon,subset,n,model,nRMSE %,nMAE %,nMBE %,MSE (pu^2),R2,skill vs SP %
+dkasc,percentile 0.014/0.073,15 min,all daytime,6863,persistence,8.453,5.5724,0.0023,0.0071,0.9245,-14.3324
+dkasc,percentile 0.014/0.073,15 min,all daytime,6863,smart persistence,7.3934,3.1691,0.0564,0.0055,0.9422,0.0
+dkasc,percentile 0.014/0.073,15 min,all daytime,6863,LightGBM,6.9357,3.4431,-0.1896,0.0048,0.9492,6.1901
+dkasc,percentile 0.014/0.073,15 min,stable at origin,3363,persistence,4.8362,3.6684,0.8281,0.0023,0.9629,-76.7574
+dkasc,percentile 0.014/0.073,15 min,stable at origin,3363,smart persistence,2.7361,0.7783,0.0938,0.0007,0.9881,0.0
+dkasc,percentile 0.014/0.073,15 min,stable at origin,3363,LightGBM,2.6685,1.1579,-0.5358,0.0007,0.9887,2.468
+dkasc,percentile 0.014/0.073,15 min,variable at origin,1366,persistence,9.1247,6.1867,-0.4333,0.0083,0.9097,-13.1013
+dkasc,percentile 0.014/0.073,15 min,variable at origin,1366,smart persistence,8.0677,3.9079,0.015,0.0065,0.9294,0.0
+dkasc,percentile 0.014/0.073,15 min,variable at origin,1366,LightGBM,7.5915,4.0891,0.0502,0.0058,0.9375,5.9023
+dkasc,percentile 0.014/0.073,15 min,highly variable at origin,1693,persistence,12.9901,9.1353,-0.1872,0.0169,0.7734,-5.2139
+dkasc,percentile 0.014/0.073,15 min,highly variable at origin,1693,smart persistence,12.3463,7.8283,0.1008,0.0152,0.7953,0.0
+dkasc,percentile 0.014/0.073,15 min,highly variable at origin,1693,LightGBM,11.5097,7.8802,0.4364,0.0132,0.8221,6.7766
+dkasc,percentile 0.014/0.073,15 min,transition window,631,persistence,9.2502,6.5507,-1.8365,0.0086,0.9013,-12.8135
+dkasc,percentile 0.014/0.073,15 min,transition window,631,smart persistence,8.1996,3.9551,-1.0651,0.0067,0.9224,0.0
+dkasc,percentile 0.014/0.073,15 min,transition window,631,LightGBM,7.3823,4.0748,-0.8516,0.0054,0.9371,9.967
+dkasc,percentile 0.014/0.073,15 min,no transition,5791,persistence,8.5575,5.5466,0.524,0.0073,0.9146,-13.408
+dkasc,percentile 0.014/0.073,15 min,no transition,5791,smart persistence,7.5457,3.2314,0.2035,0.0057,0.9336,0.0
+dkasc,percentile 0.014/0.073,15 min,no transition,5791,LightGBM,7.1077,3.4967,-0.0789,0.0051,0.9411,5.8048
+dkasc,percentile 0.014/0.073,1 h,all daytime,6424,persistence,19.309,15.9225,-0.0682,0.0373,0.5705,-76.8435
+dkasc,percentile 0.014/0.073,1 h,all daytime,6424,smart persistence,10.9187,5.3274,0.1382,0.0119,0.8626,0.0
+dkasc,percentile 0.014/0.073,1 h,all daytime,6424,LightGBM,9.763,5.6559,-0.4587,0.0095,0.8902,10.5848
+dkasc,percentile 0.014/0.073,1 h,stable at origin,3187,persistence,16.0263,13.351,4.3015,0.0257,0.6296,-300.5407
+dkasc,percentile 0.014/0.073,1 h,stable at origin,3187,smart persistence,4.0012,1.4631,0.4461,0.0016,0.9769,0.0
+dkasc,percentile 0.014/0.073,1 h,stable at origin,3187,LightGBM,4.1829,2.3841,-1.2025,0.0017,0.9748,-4.5416
+dkasc,percentile 0.014/0.073,1 h,variable at origin,1215,persistence,19.7781,16.1266,-2.9736,0.0391,0.5744,-59.998
+dkasc,percentile 0.014/0.073,1 h,variable at origin,1215,smart persistence,12.3615,6.9385,-0.3038,0.0153,0.8337,0.0
+dkasc,percentile 0.014/0.073,1 h,variable at origin,1215,LightGBM,11.5674,7.4231,-0.4381,0.0134,0.8544,6.4238
+dkasc,percentile 0.014/0.073,1 h,highly variable at origin,1581,persistence,23.485,19.3929,-0.7348,0.0552,0.2893,-31.9989
+dkasc,percentile 0.014/0.073,1 h,highly variable at origin,1581,smart persistence,17.7918,11.9245,0.4095,0.0317,0.5921,0.0
+dkasc,percentile 0.014/0.073,1 h,highly variable at origin,1581,LightGBM,15.434,11.0738,1.3234,0.0238,0.693,13.2519
+dkasc,percentile 0.014/0.073,1 h,transition window,1691,persistence,20.6674,17.2699,-1.1517,0.0427,0.5106,-71.5998
+dkasc,percentile 0.014/0.073,1 h,transition window,1691,smart persistence,12.0439,6.5534,0.2046,0.0145,0.8338,0.0
+dkasc,percentile 0.014/0.073,1 h,transition window,1691,LightGBM,11.3987,7.1678,-0.3384,0.013,0.8511,5.3578
+dkasc,percentile 0.014/0.073,1 h,no transition,4290,persistence,18.3295,14.812,2.5233,0.0336,0.5947,-71.3171
+dkasc,percentile 0.014/0.073,1 h,no transition,4290,smart persistence,10.6992,4.8562,0.3101,0.0114,0.8619,0.0
+dkasc,percentile 0.014/0.073,1 h,no transition,4290,LightGBM,9.3442,5.1217,-0.4004,0.0087,0.8947,12.6648
+dkasc,percentile 0.014/0.073,4 h,all daytime,4674,persistence,49.8003,42.4774,0.2443,0.248,-1.5198,-200.7023
+dkasc,percentile 0.014/0.073,4 h,all daytime,4674,smart persistence,16.5613,8.9991,0.1139,0.0274,0.7213,0.0
+dkasc,percentile 0.014/0.073,4 h,all daytime,4674,LightGBM,13.9013,8.9327,-0.0437,0.0193,0.8037,16.0619
+dkasc,percentile 0.014/0.073,4 h,stable at origin,2195,persistence,45.9422,38.7413,20.2658,0.2111,-1.4093,-526.7131
+dkasc,percentile 0.014/0.073,4 h,stable at origin,2195,smart persistence,7.3307,3.0425,1.7841,0.0054,0.9387,0.0
+dkasc,percentile 0.014/0.073,4 h,stable at origin,2195,LightGBM,7.5927,4.8131,-1.7732,0.0058,0.9342,-3.5747
+dkasc,percentile 0.014/0.073,4 h,variable at origin,926,persistence,45.1273,37.9894,-5.4799,0.2036,-0.7297,-162.9518
+dkasc,percentile 0.014/0.073,4 h,variable at origin,926,smart persistence,17.1618,10.4299,0.4193,0.0295,0.7498,0.0
+dkasc,percentile 0.014/0.073,4 h,variable at origin,926,LightGBM,15.528,10.8918,1.2898,0.0241,0.7952,9.5203
+dkasc,percentile 0.014/0.073,4 h,highly variable at origin,1115,persistence,48.5373,41.7616,-5.836,0.2356,-1.101,-112.4066
+dkasc,percentile 0.014/0.073,4 h,highly variable at origin,1115,smart persistence,22.8511,16.0837,-0.1743,0.0522,0.5343,0.0
+dkasc,percentile 0.014/0.073,4 h,highly variable at origin,1115,LightGBM,19.6708,14.708,2.608,0.0387,0.6549,13.9178
+dkasc,percentile 0.014/0.073,4 h,transition window,1745,persistence,50.8322,44.2156,3.1936,0.2584,-1.2408,-199.3275
+dkasc,percentile 0.014/0.073,4 h,transition window,1745,smart persistence,16.9821,10.4928,1.6031,0.0288,0.7499,0.0
+dkasc,percentile 0.014/0.073,4 h,transition window,1745,LightGBM,15.0972,10.342,0.735,0.0228,0.8023,11.0994
+dkasc,percentile 0.014/0.073,4 h,no transition,2488,persistence,43.1287,35.961,10.9232,0.186,-1.0509,-214.3258
+dkasc,percentile 0.014/0.073,4 h,no transition,2488,smart persistence,13.721,6.3931,0.5091,0.0188,0.7924,0.0
+dkasc,percentile 0.014/0.073,4 h,no transition,2488,LightGBM,12.4014,7.6187,-0.4439,0.0154,0.8304,9.6177
+sg1,percentile 0.044/0.102,15 min,all daytime,6453,persistence,6.4534,4.5426,-0.0078,0.0042,0.9445,-19.7467
+sg1,percentile 0.044/0.102,15 min,all daytime,6453,smart persistence,5.3892,2.9399,-0.1016,0.0029,0.9613,0.0
+sg1,percentile 0.044/0.102,15 min,all daytime,6453,LightGBM,5.098,2.8949,0.181,0.0026,0.9654,5.4037
+sg1,percentile 0.044/0.102,15 min,stable at origin,2868,persistence,5.2348,3.6973,1.1079,0.0027,0.9539,-32.6073
+sg1,percentile 0.044/0.102,15 min,stable at origin,2868,smart persistence,3.9476,1.8901,0.3635,0.0016,0.9738,0.0
+sg1,percentile 0.044/0.102,15 min,stable at origin,2868,LightGBM,3.8672,2.0454,0.2384,0.0015,0.9749,2.0369
+sg1,percentile 0.044/0.102,15 min,variable at origin,1158,persistence,7.2258,5.3521,0.3524,0.0052,0.9088,-14.3316
+sg1,percentile 0.044/0.102,15 min,variable at origin,1158,smart persistence,6.3201,4.0575,-0.1059,0.004,0.9303,0.0
+sg1,percentile 0.044/0.102,15 min,variable at origin,1158,LightGBM,5.9956,3.9368,0.273,0.0036,0.9372,5.1335
+sg1,percentile 0.044/0.102,15 min,highly variable at origin,1986,persistence,7.9724,5.8279,-1.364,0.0064,0.8858,-15.2895
+sg1,percentile 0.044/0.102,15 min,highly variable at origin,1986,smart persistence,6.9151,4.1416,-0.497,0.0048,0.9141,0.0
+sg1,percentile 0.044/0.102,15 min,highly variable at origin,1986,LightGBM,6.4405,3.9407,0.1513,0.0041,0.9254,6.8638
+sg1,percentile 0.044/0.102,15 min,transition window,824,persistence,6.6745,5.083,-0.1735,0.0045,0.9197,-20.8279
+sg1,percentile 0.044/0.102,15 min,transition window,824,smart persistence,5.524,3.3888,-0.3084,0.0031,0.945,0.0
+sg1,percentile 0.044/0.102,15 min,transition window,824,LightGBM,5.2981,3.3565,0.1575,0.0028,0.9494,4.0901
+sg1,percentile 0.044/0.102,15 min,no transition,5188,persistence,6.6377,4.6622,0.1965,0.0044,0.9379,-19.2364
+sg1,percentile 0.044/0.102,15 min,no transition,5188,smart persistence,5.5668,2.9977,0.036,0.0031,0.9563,0.0
+sg1,percentile 0.044/0.102,15 min,no transition,5188,LightGBM,5.2642,2.9849,0.2256,0.0028,0.961,5.4359
+sg1,percentile 0.044/0.102,1 h,all daytime,6012,persistence,18.0336,14.7248,-0.0187,0.0325,0.5331,-56.4299
+sg1,percentile 0.044/0.102,1 h,all daytime,6012,smart persistence,11.5282,7.58,-1.2544,0.0133,0.8092,0.0
+sg1,percentile 0.044/0.102,1 h,all daytime,6012,LightGBM,9.6349,6.8193,0.239,0.0093,0.8667,16.4237
+sg1,percentile 0.044/0.102,1 h,stable at origin,2837,persistence,16.3316,12.7935,5.6092,0.0267,0.6401,-85.5027
+sg1,percentile 0.044/0.102,1 h,stable at origin,2837,smart persistence,8.8039,5.0316,1.0297,0.0078,0.8954,0.0
+sg1,percentile 0.044/0.102,1 h,stable at origin,2837,LightGBM,8.3031,5.6199,0.3567,0.0069,0.907,5.6884
+sg1,percentile 0.044/0.102,1 h,variable at origin,1102,persistence,18.396,15.1263,1.6315,0.0338,0.4846,-40.4849
+sg1,percentile 0.044/0.102,1 h,variable at origin,1102,smart persistence,13.0947,8.9506,-0.81,0.0171,0.7389,0.0
+sg1,percentile 0.044/0.102,1 h,variable at origin,1102,LightGBM,11.3727,8.3606,1.2518,0.0129,0.803,13.15
+sg1,percentile 0.044/0.102,1 h,highly variable at origin,1632,persistence,20.2938,17.4077,-6.5599,0.0412,0.184,-51.3049
+sg1,percentile 0.044/0.102,1 h,highly variable at origin,1632,smart persistence,13.4125,9.7098,-2.5258,0.018,0.6436,0.0
+sg1,percentile 0.044/0.102,1 h,highly variable at origin,1632,LightGBM,11.0721,8.2138,-0.0775,0.0123,0.7571,17.4498
+sg1,percentile 0.044/0.102,1 h,transition window,2503,persistence,19.903,16.7541,1.3104,0.0396,0.3701,-60.129
+sg1,percentile 0.044/0.102,1 h,transition window,2503,smart persistence,12.4293,8.4659,-0.2331,0.0154,0.7543,0.0
+sg1,percentile 0.044/0.102,1 h,transition window,2503,LightGBM,10.898,7.8134,1.1251,0.0119,0.8111,12.3201
+sg1,percentile 0.044/0.102,1 h,no transition,3065,persistence,16.2532,12.8548,1.2031,0.0264,0.6006,-60.5328
+sg1,percentile 0.044/0.102,1 h,no transition,3065,smart persistence,10.1246,6.1097,-0.5149,0.0103,0.845,0.0
+sg1,percentile 0.044/0.102,1 h,no transition,3065,LightGBM,8.8468,6.1827,-0.1978,0.0078,0.8817,12.6199
+sg1,percentile 0.044/0.102,4 h,all daytime,4259,persistence,44.2091,37.01,0.1625,0.1954,-1.5108,-83.4034
+sg1,percentile 0.044/0.102,4 h,all daytime,4259,smart persistence,24.1048,15.6411,-5.9668,0.0581,0.2536,0.0
+sg1,percentile 0.044/0.102,4 h,all daytime,4259,LightGBM,15.8327,11.762,0.8621,0.0251,0.678,34.3173
+sg1,percentile 0.044/0.102,4 h,stable at origin,1849,persistence,42.3608,34.663,24.0984,0.1794,-1.3084,-243.5811
+sg1,percentile 0.044/0.102,4 h,stable at origin,1849,smart persistence,12.3292,7.8424,2.5585,0.0152,0.8045,0.0
+sg1,percentile 0.044/0.102,4 h,stable at origin,1849,LightGBM,11.5863,8.6049,0.909,0.0134,0.8273,6.0251
+sg1,percentile 0.044/0.102,4 h,variable at origin,685,persistence,38.4876,32.4867,0.8918,0.1481,-1.119,-68.1899
+sg1,percentile 0.044/0.102,4 h,variable at origin,685,smart persistence,22.8834,15.7953,-5.694,0.0524,0.2509,0.0
+sg1,percentile 0.044/0.102,4 h,variable at origin,685,LightGBM,16.7906,12.512,1.6557,0.0282,0.5967,26.6253
+sg1,percentile 0.044/0.102,4 h,highly variable at origin,1284,persistence,41.1851,34.6822,-13.9374,0.1696,-1.3299,-94.9141
+sg1,percentile 0.044/0.102,4 h,highly variable at origin,1284,smart persistence,21.1299,15.5671,-3.9833,0.0446,0.3867,0.0
+sg1,percentile 0.044/0.102,4 h,highly variable at origin,1284,LightGBM,18.4006,14.2214,1.2365,0.0339,0.5349,12.9167
+sg1,percentile 0.044/0.102,4 h,transition window,2283,persistence,45.7494,38.7362,5.8392,0.2093,-1.4256,-130.8494
+sg1,percentile 0.044/0.102,4 h,transition window,2283,smart persistence,19.8178,13.9352,-2.3072,0.0393,0.5448,0.0
+sg1,percentile 0.044/0.102,4 h,transition window,2283,LightGBM,15.9594,11.9222,1.798,0.0255,0.7048,19.4693
+sg1,percentile 0.044/0.102,4 h,no transition,1535,persistence,33.5927,27.6498,9.0829,0.1128,-0.8061,-133.9839
+sg1,percentile 0.044/0.102,4 h,no transition,1535,smart persistence,14.3569,8.7913,0.6405,0.0206,0.6701,0.0
+sg1,percentile 0.044/0.102,4 h,no transition,1535,LightGBM,13.8532,10.1126,0.1939,0.0192,0.6928,3.5078
+sg2,percentile 0.051/0.099,15 min,all daytime,6427,persistence,5.1294,3.4281,-0.0001,0.0026,0.9377,-16.7062
+sg2,percentile 0.051/0.099,15 min,all daytime,6427,smart persistence,4.3951,2.5948,-0.0175,0.0019,0.9543,0.0
+sg2,percentile 0.051/0.099,15 min,all daytime,6427,LightGBM,4.2075,2.5276,0.2895,0.0018,0.9581,4.2698
+sg2,percentile 0.051/0.099,15 min,stable at origin,2945,persistence,4.0506,2.5941,0.3606,0.0016,0.9571,-13.3474
+sg2,percentile 0.051/0.099,15 min,stable at origin,2945,smart persistence,3.5736,2.1649,0.0124,0.0013,0.9666,0.0
+sg2,percentile 0.051/0.099,15 min,stable at origin,2945,LightGBM,3.3826,2.1001,0.2905,0.0011,0.9701,5.3463
+sg2,percentile 0.051/0.099,15 min,variable at origin,1468,persistence,5.788,4.1904,0.4953,0.0034,0.9102,-20.0649
+sg2,percentile 0.051/0.099,15 min,variable at origin,1468,smart persistence,4.8208,3.0948,0.1331,0.0023,0.9377,0.0
+sg2,percentile 0.051/0.099,15 min,variable at origin,1468,LightGBM,4.6044,2.9624,0.3062,0.0021,0.9432,4.4871
+sg2,percentile 0.051/0.099,15 min,highly variable at origin,1576,persistence,6.6225,4.7127,-0.6249,0.0044,0.8851,-15.8431
+sg2,percentile 0.051/0.099,15 min,highly variable at origin,1576,smart persistence,5.7168,3.3497,0.0294,0.0033,0.9144,0.0
+sg2,percentile 0.051/0.099,15 min,highly variable at origin,1576,LightGBM,5.5357,3.3827,0.401,0.0031,0.9197,3.1688
+sg2,percentile 0.051/0.099,15 min,transition window,967,persistence,5.3936,3.7605,-0.0779,0.0029,0.9273,-19.2751
+sg2,percentile 0.051/0.099,15 min,transition window,967,smart persistence,4.522,2.7473,-0.106,0.002,0.9489,0.0
+sg2,percentile 0.051/0.099,15 min,transition window,967,LightGBM,4.3274,2.6717,0.1931,0.0019,0.9532,4.3039
+sg2,percentile 0.051/0.099,15 min,no transition,5022,persistence,5.2513,3.501,0.1751,0.0028,0.9305,-15.6974
+sg2,percentile 0.051/0.099,15 min,no transition,5022,smart persistence,4.5388,2.6964,0.0758,0.0021,0.9481,0.0
+sg2,percentile 0.051/0.099,15 min,no transition,5022,LightGBM,4.3495,2.6446,0.3486,0.0019,0.9523,4.1727
+sg2,percentile 0.051/0.099,1 h,all daytime,5986,persistence,14.3106,11.0073,0.0663,0.0205,0.4846,-46.9105
+sg2,percentile 0.051/0.099,1 h,all daytime,5986,smart persistence,9.741,6.9611,-0.6057,0.0095,0.7612,0.0
+sg2,percentile 0.051/0.099,1 h,all daytime,5986,LightGBM,8.123,5.7847,0.8856,0.0066,0.834,16.611
+sg2,percentile 0.051/0.099,1 h,stable at origin,2835,persistence,11.8223,8.3857,2.2388,0.014,0.6168,-35.1243
+sg2,percentile 0.051/0.099,1 h,stable at origin,2835,smart persistence,8.7492,6.1898,-0.0794,0.0077,0.7901,0.0
+sg2,percentile 0.051/0.099,1 h,stable at origin,2835,LightGBM,7.5382,5.2507,0.9322,0.0057,0.8442,13.8407
+sg2,percentile 0.051/0.099,1 h,variable at origin,1365,persistence,16.2618,13.1258,2.6256,0.0264,0.372,-55.9683
+sg2,percentile 0.051/0.099,1 h,variable at origin,1365,smart persistence,10.4263,7.4158,0.2572,0.0109,0.7418,0.0
+sg2,percentile 0.051/0.099,1 h,variable at origin,1365,LightGBM,8.4616,6.116,1.3473,0.0072,0.83,18.8443
+sg2,percentile 0.051/0.099,1 h,highly variable at origin,1348,persistence,16.7056,13.9275,-3.0511,0.0279,0.3312,-54.1427
+sg2,percentile 0.051/0.099,1 h,highly variable at origin,1348,smart persistence,10.8377,7.7871,-0.341,0.0117,0.7185,0.0
+sg2,percentile 0.051/0.099,1 h,highly variable at origin,1348,LightGBM,9.3785,6.8838,1.1288,0.0088,0.7892,13.4649
+sg2,percentile 0.051/0.099,1 h,transition window,2780,persistence,15.9516,12.7475,1.0146,0.0254,0.3785,-48.779
+sg2,percentile 0.051/0.099,1 h,transition window,2780,smart persistence,10.7217,7.7535,-0.0951,0.0115,0.7192,0.0
+sg2,percentile 0.051/0.099,1 h,transition window,2780,LightGBM,8.8487,6.2938,0.9921,0.0078,0.8087,17.4687
+sg2,percentile 0.051/0.099,1 h,no transition,2768,persistence,12.406,9.0413,1.0828,0.0154,0.5945,-44.4541
+sg2,percentile 0.051/0.099,1 h,no transition,2768,smart persistence,8.5882,6.0018,-0.025,0.0074,0.8057,0.0
+sg2,percentile 0.051/0.099,1 h,no transition,2768,LightGBM,7.5962,5.4251,1.1725,0.0058,0.848,11.5509
+sg2,percentile 0.051/0.099,4 h,all daytime,4229,persistence,33.4222,27.2066,1.4853,0.1117,-1.6014,-65.3701
+sg2,percentile 0.051/0.099,4 h,all daytime,4229,smart persistence,20.2105,14.5198,-3.3339,0.0408,0.0487,0.0
+sg2,percentile 0.051/0.099,4 h,all daytime,4229,LightGBM,12.4675,9.3902,3.0388,0.0155,0.638,38.3118
+sg2,percentile 0.051/0.099,4 h,stable at origin,2047,persistence,30.9417,24.6763,15.4893,0.0957,-1.7398,-113.1491
+sg2,percentile 0.051/0.099,4 h,stable at origin,2047,smart persistence,14.5165,10.3611,0.6024,0.0211,0.3969,0.0
+sg2,percentile 0.051/0.099,4 h,stable at origin,2047,LightGBM,10.1429,7.2746,2.818,0.0103,0.7056,30.128
+sg2,percentile 0.051/0.099,4 h,variable at origin,807,persistence,32.1193,25.9732,1.4151,0.1032,-1.3332,-72.4982
+sg2,percentile 0.051/0.099,4 h,variable at origin,807,smart persistence,18.6201,13.5706,-3.569,0.0347,0.2159,0.0
+sg2,percentile 0.051/0.099,4 h,variable at origin,807,LightGBM,12.1843,9.4403,1.5702,0.0148,0.6643,34.5639
+sg2,percentile 0.051/0.099,4 h,highly variable at origin,937,persistence,29.9538,24.4308,-6.2702,0.0897,-1.3244,-52.909
+sg2,percentile 0.051/0.099,4 h,highly variable at origin,937,smart persistence,19.5893,15.4746,2.0455,0.0384,0.0059,0.0
+sg2,percentile 0.051/0.099,4 h,highly variable at origin,937,LightGBM,15.1075,12.2715,5.4404,0.0228,0.4087,22.8791
+sg2,percentile 0.051/0.099,4 h,transition window,2478,persistence,32.8858,27.031,7.7078,0.1081,-1.4219,-93.9395
+sg2,percentile 0.051/0.099,4 h,transition window,2478,smart persistence,16.9567,12.5171,0.3994,0.0288,0.3561,0.0
+sg2,percentile 0.051/0.099,4 h,transition window,2478,LightGBM,11.9778,8.9914,3.2329,0.0143,0.6787,29.3628
+sg2,percentile 0.051/0.099,4 h,no transition,1313,persistence,26.9429,20.8542,5.9966,0.0726,-1.1058,-63.1181
+sg2,percentile 0.051/0.099,4 h,no transition,1313,smart persistence,16.5174,11.914,-0.5485,0.0273,0.2086,0.0
+sg2,percentile 0.051/0.099,4 h,no transition,1313,LightGBM,11.9896,8.9316,3.1394,0.0144,0.583,27.4123
+sg6,percentile 0.044/0.112,15 min,all daytime,6472,persistence,6.9373,4.5694,-0.0051,0.0048,0.9273,-11.0681
+sg6,percentile 0.044/0.112,15 min,all daytime,6472,smart persistence,6.246,3.2997,-0.159,0.0039,0.9411,0.0
+sg6,percentile 0.044/0.112,15 min,all daytime,6472,LightGBM,5.9586,3.3532,0.1545,0.0036,0.9464,4.601
+sg6,percentile 0.044/0.112,15 min,stable at origin,2940,persistence,4.6086,3.1813,0.8761,0.0021,0.9713,-32.0654
+sg6,percentile 0.044/0.112,15 min,stable at origin,2940,smart persistence,3.4896,1.5953,0.0516,0.0012,0.9836,0.0
+sg6,percentile 0.044/0.112,15 min,stable at origin,2940,LightGBM,3.4158,1.7805,0.2507,0.0012,0.9843,2.1166
+sg6,percentile 0.044/0.112,15 min,variable at origin,1463,persistence,7.7569,5.4261,-0.8267,0.006,0.8834,-7.3435
+sg6,percentile 0.044/0.112,15 min,variable at origin,1463,smart persistence,7.2262,4.4737,-0.5372,0.0052,0.8988,0.0
+sg6,percentile 0.044/0.112,15 min,variable at origin,1463,LightGBM,7.0813,4.5738,0.014,0.005,0.9028,2.0049
+sg6,percentile 0.044/0.112,15 min,highly variable at origin,1600,persistence,9.829,6.9074,-0.2548,0.0097,0.8082,-6.2061
+sg6,percentile 0.044/0.112,15 min,highly variable at origin,1600,smart persistence,9.2547,5.8411,0.0386,0.0086,0.8299,0.0
+sg6,percentile 0.044/0.112,15 min,highly variable at origin,1600,LightGBM,8.6584,5.7357,0.1271,0.0075,0.8511,6.4424
+sg6,percentile 0.044/0.112,15 min,transition window,815,persistence,6.6538,4.8483,-0.59,0.0044,0.9168,-11.1577
+sg6,percentile 0.044/0.112,15 min,transition window,815,smart persistence,5.9859,3.6243,-0.2663,0.0036,0.9327,0.0
+sg6,percentile 0.044/0.112,15 min,transition window,815,LightGBM,5.9119,3.7297,0.0947,0.0035,0.9344,1.2361
+sg6,percentile 0.044/0.112,15 min,no transition,5188,persistence,7.2002,4.7016,0.2775,0.0052,0.9208,-10.5612
+sg6,percentile 0.044/0.112,15 min,no transition,5188,smart persistence,6.5124,3.3977,-0.0685,0.0042,0.9352,0.0
+sg6,percentile 0.044/0.112,15 min,no transition,5188,LightGBM,6.1954,3.4818,0.1704,0.0038,0.9413,4.8684
+sg6,percentile 0.044/0.112,1 h,all daytime,6027,persistence,16.0651,12.603,-0.0822,0.0258,0.598,-47.7853
+sg6,percentile 0.044/0.112,1 h,all daytime,6027,smart persistence,10.8706,6.7019,-1.1199,0.0118,0.816,0.0
+sg6,percentile 0.044/0.112,1 h,all daytime,6027,LightGBM,9.594,6.3445,0.3617,0.0092,0.8566,11.7438
+sg6,percentile 0.044/0.112,1 h,stable at origin,2776,persistence,13.6792,10.5584,4.2895,0.0187,0.7478,-101.5184
+sg6,percentile 0.044/0.112,1 h,stable at origin,2776,smart persistence,6.7881,3.5527,0.1365,0.0046,0.9379,0.0
+sg6,percentile 0.044/0.112,1 h,stable at origin,2776,LightGBM,6.3828,3.9124,0.8541,0.0041,0.9451,5.9708
+sg6,percentile 0.044/0.112,1 h,variable at origin,1317,persistence,16.705,13.3043,-3.3997,0.0279,0.4779,-28.2054
+sg6,percentile 0.044/0.112,1 h,variable at origin,1317,smart persistence,13.0299,8.9092,-2.1358,0.017,0.6823,0.0
+sg6,percentile 0.044/0.112,1 h,variable at origin,1317,LightGBM,12.0673,8.6891,0.1604,0.0146,0.7275,7.3875
+sg6,percentile 0.044/0.112,1 h,highly variable at origin,1472,persistence,19.4589,15.8533,-1.8061,0.0379,0.3172,-34.0625
+sg6,percentile 0.044/0.112,1 h,highly variable at origin,1472,smart persistence,14.5148,10.3108,-1.0367,0.0211,0.6201,0.0
+sg6,percentile 0.044/0.112,1 h,highly variable at origin,1472,LightGBM,12.5265,9.2905,-0.284,0.0157,0.717,13.6983
+sg6,percentile 0.044/0.112,1 h,transition window,2164,persistence,17.4334,14.1685,-1.4342,0.0304,0.4842,-45.3168
+sg6,percentile 0.044/0.112,1 h,transition window,2164,smart persistence,11.9968,7.9837,-1.2661,0.0144,0.7558,0.0
+sg6,percentile 0.044/0.112,1 h,transition window,2164,LightGBM,10.9957,7.5665,0.1205,0.0121,0.7948,8.3449
+sg6,percentile 0.044/0.112,1 h,no transition,3378,persistence,15.2191,11.6207,2.2782,0.0232,0.6555,-50.0956
+sg6,percentile 0.044/0.112,1 h,no transition,3378,smart persistence,10.1396,5.7157,-0.3859,0.0103,0.8471,0.0
+sg6,percentile 0.044/0.112,1 h,no transition,3378,LightGBM,8.9563,5.7372,0.5475,0.008,0.8807,11.6706
+sg6,percentile 0.044/0.112,4 h,all daytime,4289,persistence,39.5534,32.7152,-1.8059,0.1564,-1.2453,-91.8979
+sg6,percentile 0.044/0.112,4 h,all daytime,4289,smart persistence,20.6117,13.4824,-6.5119,0.0425,0.3903,0.0
+sg6,percentile 0.044/0.112,4 h,all daytime,4289,LightGBM,13.8703,9.7971,0.8954,0.0192,0.7239,32.7067
+sg6,percentile 0.044/0.112,4 h,stable at origin,1785,persistence,36.4583,28.8429,14.2426,0.1329,-1.2397,-160.3309
+sg6,percentile 0.044/0.112,4 h,stable at origin,1785,smart persistence,14.0046,7.732,-2.158,0.0196,0.6695,0.0
+sg6,percentile 0.044/0.112,4 h,stable at origin,1785,LightGBM,11.7153,7.4685,1.4094,0.0137,0.7687,16.3471
+sg6,percentile 0.044/0.112,4 h,variable at origin,1041,persistence,36.0717,30.3969,-3.5838,0.1301,-0.9493,-85.4158
+sg6,percentile 0.044/0.112,4 h,variable at origin,1041,smart persistence,19.4545,13.9911,-5.9159,0.0378,0.433,0.0
+sg6,percentile 0.044/0.112,4 h,variable at origin,1041,LightGBM,14.6952,10.8995,1.9539,0.0216,0.6765,24.4638
+sg6,percentile 0.044/0.112,4 h,highly variable at origin,1013,persistence,40.7097,34.8656,-7.958,0.1657,-1.18,-97.579
+sg6,percentile 0.044/0.112,4 h,highly variable at origin,1013,smart persistence,20.6042,15.1125,-4.7998,0.0425,0.4416,0.0
+sg6,percentile 0.044/0.112,4 h,highly variable at origin,1013,LightGBM,14.7447,10.9919,0.654,0.0217,0.714,28.4386
+sg6,percentile 0.044/0.112,4 h,transition window,2051,persistence,40.7229,34.6163,-1.2672,0.1658,-1.1969,-105.7699
+sg6,percentile 0.044/0.112,4 h,transition window,2051,smart persistence,19.7905,13.8338,-5.4692,0.0392,0.4811,0.0
+sg6,percentile 0.044/0.112,4 h,transition window,2051,LightGBM,14.7021,10.4613,0.9151,0.0216,0.7137,25.7113
+sg6,percentile 0.044/0.112,4 h,no transition,1766,persistence,33.4539,26.4993,8.9993,0.1119,-0.8583,-131.5905
+sg6,percentile 0.044/0.112,4 h,no transition,1766,smart persistence,14.4453,8.5685,-2.0569,0.0209,0.6535,0.0
+sg6,percentile 0.044/0.112,4 h,no transition,1766,LightGBM,11.7477,8.0169,1.843,0.0138,0.7708,18.6748
