@@ -20,7 +20,7 @@ pip install -r requirements.txt
 python -m pytest -q
 ```
 
-The 25 tests run on synthetic data and need no data files. Most of them are leakage tests (see below).
+The 26 tests run on synthetic data and need no data files. Most of them are leakage tests (see below).
 
 ## Data (not in the repository)
 
@@ -46,7 +46,7 @@ python scripts/run_baselines.py                           # -> results/baselines
 | Split | Chronological 70 / 10 / 20 % (train / validation / test), per dataset. | `pvtr/split.py` |
 | Power range | Negative power is set to 0; power above 130 % of capacity is set to NaN and counted (no such values in the data used here). | `pvtr/data.py`, `pvtr/prepare.py` |
 | Capacity | State Grid: nominal capacity from the file name. DKASC array `78_DKA_M11_3_Phase`: 99.9th percentile of **training** power (nominal value not in the data). Power is divided by capacity, so nRMSE and nMAE are % of capacity. | `pvtr/prepare.py` |
-| Clear-sky power | Empirical envelope: for each 15-min slot of day d, the 95th percentile of the same slot over days d−30 … d−1, smoothed over neighbouring slots. | `pvtr/clearsky.py` |
+| Clear-sky power | Empirical envelope: for each 15-min slot of day d, the 95th percentile of the same slot over days d−30 … d−1, smoothed over neighbouring slots. A slot with fewer than 10 past values stays empty without blanking the rest of the day (on the data used here only the first 30 days are empty). | `pvtr/clearsky.py` |
 | Daytime | Clear-sky power above 2 % of capacity and irradiance present. | `pvtr/prepare.py` |
 | Clear-sky index | k = P / clear-sky power, clipped to [0, 1.5]. | `pvtr/prepare.py` |
 | Variability | Std of k over the trailing 60 min (4 values). | `pvtr/regimes.py` |
@@ -107,7 +107,7 @@ the gap is smaller and almost absent at 4 h for station 2.
 
 - The DKASC capacity is a proxy, so DKASC nRMSE values shift if the nominal capacity differs.
 - The 0.05 / 0.10 thresholds were chosen after seeing the State Grid percentiles, so State Grid results under them are not independent validation. The independent protocol is the percentile version; the sensitivity grid checks that conclusions do not hinge on the exact values.
-- State Grid results above use the original files (with humidity).
+- State Grid results above use the original files (with humidity). `results/data_checksums.txt` lists the SHA-256 of every input file behind the results.
 - The two test periods (August–December 2020) fall in opposite seasons (southern vs northern hemisphere).
 - One LightGBM seed; no hyperparameter search.
 - At 15 min the transition label overlaps the 60-min variability window, so 15-min transition subsets are partly mechanical.

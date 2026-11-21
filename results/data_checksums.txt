@@ -1,0 +1,8 @@
+# SHA-256 of the input files behind results/*.csv (files themselves are not in the repository)
+# DKASC: column cut of the DKASC Alice Springs yearly CSVs made with scripts/make_dkasc_cut.py
+dbedcd4176352b247cb8f0e7be8d13f555628495101c4a75e9e86a55210de88e  dkasc_kesit_2019.csv.gz
+bd479350c84cdccad6e723573c1a7f8a02dfc647f34eac2970cf83ee620802ff  dkasc_kesit_2020.csv.gz
+# State Grid: ORIGINAL files (data_original, with humidity), Chen & Xu (2022)
+09714eb3f3a1cde6ddb69d459f7a02dde8d3c21f37455deb3546924b51b128ee  Solar station site 1 (Nominal capacity-50MW).xlsx
+1bdf865eb23f3ee98e739f7cc86721cf3d91a580cf2b94f82f1cd2d62b200c22  Solar station site 2 (Nominal capacity-130MW).xlsx
+54fb85b49b3ebc3855e564a39595758653ce78019e48ac87e548f506b6b4c552  Solar station site 6 (Nominal capacity-35MW).xlsx
