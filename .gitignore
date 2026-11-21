@@ -1,0 +1,17 @@
+# data (never committed; see README)
+data/
+*.csv.gz
+*.xlsx
+# secrets
+.env
+*.env
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+# local runner and its scratch files (not part of the project)
+_calistir/
+inceleme_tmp.txt
+codex_log.txt
