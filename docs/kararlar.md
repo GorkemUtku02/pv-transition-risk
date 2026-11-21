@@ -1,0 +1,45 @@
+﻿# Karar kaydı
+
+Makalenin sonucunu etkileyen kararlar, sonuçlar görülmeden önce buraya tarihiyle yazılır. Sonradan değişen bir karar silinmez; altına yeni tarihli satır eklenir.
+
+## 1. State Grid'in kullanımı — 21 Kasım 2026
+
+- Rejim eşikleri DKASC eğitim bölümünün 50. ve 75. yüzdelikleri (0,014 / 0,073); her veri setine değiştirilmeden uygulanır.
+- State Grid iki biçimde raporlanır: (a) tekrar: yöntem, DKASC'de kilitlenen ayar ve eşiklerle her istasyonun kendi eğitim bölümünde yeniden eğitilir; (b) transfer: DKASC'de eğitilen modeller yeniden eğitilmeden uygulanır.
+- İstasyonun kendi yüzdelikleri ve mutlak 0,05 / 0,10 eşikleri yalnızca duyarlılık analizidir.
+
+## 2. Birincil ölçüt ve ana iddia — 21 Kasım 2026
+
+Bu karar, hiçbir derin modelin, TRG-Net'in ya da rakip birleştirme yöntemlerinin sonucu görülmeden verildi. O ana kadar yalnızca persistence, smart persistence ve LightGBM sonuçları vardı. İlk sürüm GPT incelemeleri 8 ve 9'dan sonra aynı gün netleştirildi (`incelemeler/yanit-8.md`, `incelemeler/yanit-9.md`); bu netleştirmeler de sonuç görülmeden yapıldı.
+
+### 2.1 Ölçüt
+
+- **Birincil ölçüt:** geçiş pencerelerinde nRMSE, 1 saat (h = 4 adım) ve 4 saat (h = 16 adım) ufkunda, DKASC test bölümünde.
+- **nRMSE:** kapasiteye bölünmüş güçte RMSE × 100, yani kapasitenin yüzdesi. DKASC kapasitesi, eğitim bölümündeki gücün 99,9. yüzdeliği.
+- **Geçiş penceresi satırları:** test bölümündeki tahmin anları t için (1) t ve t + h gündüz, (2) t ve t + h aynı bölümde, (3) t ve t + h anlarında rejim tanımlı, (4) rejim(t + h) ≠ rejim(t). Rejimler karar 1'deki DKASC eşikleriyle.
+- **Ortak satır kümesi:** test skorlarından bağımsız olarak, yalnızca veriye göre tanımlanır: yukarıdaki dört koşulu sağlayan ve hedef ile ortak giriş penceresinin (uzunluğu, eğitimden önce notebook ayarında sabitlenir) bütün girdileri sonlu olan satırlar. Her model bu satırların hepsine tahmin üretmek zorundadır; bir modelin bu satırlarda tahmin üretememesi düzeltilecek bir hatadır, satır atılmaz. Persistence ve smart persistence de aynı satırlarda puanlanır.
+
+### 2.2 Rakip ve ana iddia
+
+- **Rakip havuzu:** B1a, B1b, B2, statik topluluk ve tek başına çalıştırılan her model (xLSTM, Mamba, TimeXer, CNN-BiLSTM-Attention, TCN-BiLSTM, LightGBM, DLinear, Chronos-2, smart persistence).
+- **En güçlü rakip:** her ufuk için ayrı seçilir: DKASC doğrulama bölümünde, üç tohumun ortalama tahmininden hesaplanan geçiş penceresi nRMSE'si en düşük olan. Tolerans yoktur; yalnızca değerler birebir eşitse doğrulama tüm gündüz nRMSE'si düşük olan, o da eşitse yukarıdaki listede önce gelen seçilir. Seçim, test sonucu hesaplanmadan bir dosyaya yazılır.
+- **Ana iddia (bileşik):** "DKASC testinde, her iki ufukta da TRG-Net'in geçiş penceresi nRMSE'si en güçlü rakipten düşüktür." Her ufukta tek yönlü test yapılır (H0: TRG-Net nRMSE ≥ rakip nRMSE), α = 0,05. İddia yalnızca iki ufkun ikisinde de H0 reddedilirse desteklenir (kesişim-birleşim testi). Bu nedenle bu bileşik iddia için çoklu karşılaştırma düzeltmesi gerekmez; ufuk başına ya da başka alt kümeler için ayrı bir üstünlük iddiası kurulmaz, onlar yalnızca betimsel raporlanır.
+- **Etki büyüklüğü:** göreli azalma % = 100 × (1 − nRMSE_TRG / nRMSE_rakip), %95 güven aralığıyla.
+
+### 2.3 Koruma şartı (genel performans kötüleşmemeli)
+
+- Tüm gündüz nRMSE'sinde TRG-Net / rakip oranının %95 tek yönlü bootstrap üst sınırı **1,02'nin altında** olmalı (en fazla %2 kötüleşme, non-inferiority), her iki ufukta da.
+- Marj bir yargıdır, bağımsız bir ölçüte dayanmaz. Gerekçesi: geçiş pencereleri DKASC test satırlarının yaklaşık %26 (1 saat) ve %37'si (4 saat; LightGBM baseline'ının ortak satır kümesinde); geçişlerde anlamlı bir kazanç, genelde %2'den büyük bir kayıpla ödeniyorsa yöntem pratikte işe yaramaz. Proje sahibi %2'yi üst sınır olarak onayladı (21 Kasım 2026). Güven aralığı her durumda raporlanır; duyarlılık için %1 ve %3 marjlarındaki sonuç da verilir, ama karar %2'ye göre verilir ve sonuç görüldükten sonra değiştirilmez.
+- Ana iddia sağlanır ama koruma şartı sağlanmazsa sonuç "geçişlerde kazanç, genelde kayıp" olarak raporlanır; ana iddia desteklenmiş sayılmaz.
+
+### 2.4 Çıkarım
+
+- **Ana yöntem: iki aşamalı blok bootstrap.** Blok, test bölümünün bir takvim günüdür ve o günün bütün satırlarını birlikte taşır. Her tekrarda test günü sayısı kadar gün yerine koyarak çekilir. Tohumlar eşleştirilir: her tekrarda üç tohum indeksinden biri çekilir ve bütün modellere aynı indeks uygulanır (her model 0, 1, 2 indeksli tohumlarla eğitilir). 10 000 tekrar; yüzdelik güven aralığı. İstatistik: nRMSE farkı (geçiş pencerelerinde) ve nRMSE oranı (tüm gündüzde).
+- **Sınırlar:** Güven aralıkları gözlenen üç tohuma ve test günlerine koşulludur; üç tohum, tohum dağılımını güvenilir biçimde tahmin etmeye yetmez ve tekrar sayısını artırmak bunu düzeltmez. Günlerin bağımsız çekilmesi ardışık günler arasındaki bağımlılığı korumaz.
+- **Duyarlılık:** (1) ardışık 3 günlük hareketli bloklarla aynı bootstrap; (2) Kaggle bütçesi yeterse TRG-Net ve seçilen rakip için 5 tohum; (3) tohum başına farklar ayrı ayrı.
+- **İkincil: Diebold–Mariano.** Kayıp farkı dₜ = (e²_TRG − e²_rakip) × 1[geçiş] tüm test serisi üzerinde, zaman sırası korunarak hesaplanır; HLN düzeltmesi ve HAC varyansı kullanılır. h − 1 gecikmesinin yeterli olduğu gösterilmediği için sonuç h − 1, 2h ve Newey–West otomatik bant genişliğiyle verilir. Tohum ortalaması tahminlere uygulanır; ana çıkarım değildir.
+
+### 2.5 State Grid ve yorum sınırları
+
+- State Grid'de aynı ölçütler hesaplanır ve her istasyon ve ufuk için olduğu gibi raporlanır; State Grid bir başarı şartı değildir.
+- Baseline sonuçları (LightGBM) geçişlerin DKASC'de yaklaşık %22 daha zor, State Grid'de ise belirgin biçimde zor olmadığını gösteriyor. Bu yalnızca LightGBM için geçerli bir betimlemedir; ana iddianın gerekçesi ya da beklenen kazancın kanıtı olarak sunulmaz.

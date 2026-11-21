@@ -22,3 +22,5 @@ Claude'un yaptığı her iş paketi, makaleye girmeden önce GPT'ye (Codex) kont
 | 5 | Model seçimi dokümanı, ikinci kontrol | ONAY: hayır → K2, E1, Y1 kabul; K1 ret (State Grid'de kilitli ayarlarla eğitim, Görkem'in onayına sunuldu); K3 kodlama hatası. Paket iki turla kapatıldı (`yanit-5.md`) |
 | 6 | Yeni metrikler (kod, testler, yeniden üretilen sonuçlar) | ONAY: hayır → MCC hatası (K1) ve 5 eksik düzeltildi; State Grid eşikleri (K2) kısmen ret, DKASC'de kilitli ek protokol eklendi (`yanit-6.md`) |
 | 7 | Yeni metrikler, ikinci kontrol | ONAY: hayır → K1 ret (hata yok, testle gösterildi); K2 Görkem'in kararıyla çözüldü: ana protokol DKASC'de kilitli eşikler. Paket iki turla kapatıldı (`yanit-7.md`) |
+| 8 | Birincil ölçüt kararı (`docs/kararlar.md`) | ONAY: hayır → 10 maddenin hepsi kabul, karar netleştirildi (`yanit-8.md`) |
+| 9 | Birincil ölçüt kararı, ikinci kontrol | Bekliyor |

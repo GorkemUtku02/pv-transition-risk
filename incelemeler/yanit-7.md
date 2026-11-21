@@ -1,4 +1,4 @@
-# Yanıt 7 — İnceleme 7'ye verilen kararlar
+﻿# Yanıt 7 — İnceleme 7'ye verilen kararlar
 
 İncelenen: yeni metrikler, ikinci tur. İnceleme sonucu: ONAY: hayır. 6 numaralı paket bu turla kapatıldı (paket başına en fazla iki tur).
 

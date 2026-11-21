@@ -117,8 +117,10 @@ thresholds (nRMSE in transition windows / no-transition windows − 1):
 
 Reading: transitions can be predicted from past data under every threshold setting (ROC-AUC 0.71–0.87 under the main
 protocol, never below the naive model). Whether transition windows are clearly harder to forecast is less robust:
-under the main protocol they are about 22 % harder on DKASC and between 7 % easier and 14 % harder on State Grid; the
-large DKASC gaps (60–69 %) appear only with the 0.05 / 0.10 thresholds, which were not chosen independently.
+for the LightGBM baseline under the main protocol they are about 22 % harder on DKASC and between 7 % easier and 14 %
+harder on State Grid; the large DKASC gaps (60–69 %) appear only with the 0.05 / 0.10 thresholds, which were not
+chosen independently. This describes one baseline only; deep models may differ. The primary metric and the test of the
+main claim are fixed in `docs/kararlar.md`.
 
 Threshold sensitivity (`results/feasibility_percentile.csv`, `results/feasibility_sensitivity.csv`,
 `results/feasibility_absolute.csv`; the counts are printed by `python scripts/summarize_feasibility.py`):

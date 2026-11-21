@@ -1,4 +1,4 @@
-## 1. Kritik hatalar
+﻿## 1. Kritik hatalar
 
 **K1 — `best_threshold`, tüm olasılıkları “negatif” sınıflandıran eşiği değerlendirmiyor.** `threshold_counts` her benzersiz olasılık için `p >= t` kuralını doğru sayıyor; eşit olasılıklar birlikte sayılıyor. Ancak en yüksek olasılık eşiği bile en az bir örneği pozitif tahmin eder. Bütün aday eşikler negatif MCC verirse, tüm örnekleri negatif tahmin etmenin MCC’si 0 olsa bile seçilemez ve daha kötü bir eşik dönebilir. Mevcut ters sıralı test bu açığı yakalamıyor. **Düzeltme:** tüm-negatif tahminini de MCC/F1 adayları arasına ekleyin ve eşik davranışını test edin.
 
