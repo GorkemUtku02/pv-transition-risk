@@ -1,4 +1,4 @@
-## 1) Kritik hatalar
+﻿## 1) Kritik hatalar
 
 - **State Grid doğrulama verisi eşik seçiminde kullanılmış.** README, ortak `0.05/0.10` eşiklerinin State Grid yüzdelikleri görüldükten sonra seçildiğini açıkça belirtiyor. Görevde State Grid yalnızca bağımsız doğrulama için kullanılmalı; dolayısıyla bu sonuçlar “bağımsız doğrulama” olarak yorumlanamaz. Kodda mutlak eşikler sabit, ama bu deney tasarımı sorununu gidermez.
 

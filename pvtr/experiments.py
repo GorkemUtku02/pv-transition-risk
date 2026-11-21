@@ -1,7 +1,6 @@
 """The two experiments reported in results/: transition feasibility and forecasting baselines."""
 import numpy as np
 import pandas as pd
-from sklearn.metrics import average_precision_score, brier_score_loss, roc_auc_score
 
 from . import config, features, metrics, models, regimes
 
@@ -37,19 +36,19 @@ def run_feasibility(df: pd.DataFrame, name: str, horizons=None, **model_params) 
     rows = []
     for hn, h in horizons.items():
         y = transition_target(df, h)
-        pf = models.fit_predict_proba(X, y, tr, va, te, **model_params)
-        pn = models.fit_predict_proba(Xn, y, tr, va, te, **model_params)
-        yt = y[pf.index]
-        if yt.nunique() < 2:
-            raise ValueError(f"{name} {hn}: test labels contain one class only")
         base = float(y[tr].mean())
-        b_ref = brier_score_loss(yt, np.full(len(yt), base))
-        rows.append({"dataset": name, "horizon": hn, "n test": int(len(yt)),
-                     "change rate test %": 100 * float(yt.mean()), "base rate train %": 100 * base,
-                     "ROC-AUC full": roc_auc_score(yt, pf), "ROC-AUC naive": roc_auc_score(yt, pn),
-                     "PR-AUC full": average_precision_score(yt, pf), "PR-AUC naive": average_precision_score(yt, pn),
-                     "Brier skill full %": 100 * (1 - brier_score_loss(yt, pf) / b_ref),
-                     "Brier skill naive %": 100 * (1 - brier_score_loss(yt, pn) / b_ref)})
+        row = {"dataset": name, "horizon": hn}
+        for tag, feats in (("full", X), ("naive", Xn)):
+            pv, pt = models.fit_predict_proba(feats, y, tr, va, te, also_val=True, **model_params)
+            yt = y[pt.index]
+            if yt.nunique() < 2:
+                raise ValueError(f"{name} {hn}: test labels contain one class only")
+            row.update({"n test": int(len(yt)), "change rate test %": 100 * float(yt.mean()),
+                        "base rate train %": 100 * base})
+            thr = metrics.best_threshold(y[pv.index], pv)  # chosen on validation only
+            for k, v in metrics.classification_scores(yt, pt, thr, base).items():
+                row[k.replace(" %", f" {tag} %") if k.endswith(" %") else f"{k} {tag}"] = v
+        rows.append(row)
     return pd.DataFrame(rows)
 
 

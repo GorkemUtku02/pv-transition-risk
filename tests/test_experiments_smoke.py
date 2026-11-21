@@ -13,5 +13,6 @@ def test_baselines_and_feasibility_run():
     assert np.allclose(sp, 0)
     f = experiments.run_feasibility(d, "synthetic", n_estimators=50)
     assert set(f["horizon"]) == {"1 h", "4 h"}
-    v = f[["ROC-AUC full", "ROC-AUC naive"]].to_numpy()
-    assert ((v >= 0) & (v <= 1)).all()
+    v = f[["ROC-AUC full", "ROC-AUC naive", "F1 full", "F1 naive", "ECE full", "threshold full"]].to_numpy()
+    assert np.isfinite(v).all() and ((v >= 0) & (v <= 1)).all()
+    assert np.isfinite(b["nMBE %"]).all()

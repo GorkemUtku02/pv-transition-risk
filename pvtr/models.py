@@ -18,7 +18,9 @@ def fit_predict_regressor(X, y, train, val, test, **params):
     return pd.Series(m.predict(X[test]), index=X.index[test])
 
 
-def fit_predict_proba(X, y, train, val, test, **params):
+def fit_predict_proba(X, y, train, val, test, also_val=False, **params):
+    """Probability of class 1 on the labelled test rows. With also_val=True, returns (val, test) so that a
+    decision threshold can be chosen on validation predictions without touching the test split."""
     m = _fit(lgb.LGBMClassifier(**{**DEFAULT, **params}), X, y, train, val)
-    t = test & y.notna()
-    return pd.Series(m.predict_proba(X[t])[:, 1], index=X.index[t])
+    pred = lambda mask: pd.Series(m.predict_proba(X[mask & y.notna()])[:, 1], index=X.index[mask & y.notna()])
+    return (pred(val), pred(test)) if also_val else pred(test)

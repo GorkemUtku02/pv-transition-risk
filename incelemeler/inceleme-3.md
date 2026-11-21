@@ -1,4 +1,4 @@
-## 1) Kritik hatalar
+﻿## 1) Kritik hatalar
 
 - **Gerçek veri sonuçları burada bağımsız olarak doğrulanamıyor.** `data/` klasörü yok; bu nedenle README’deki gerçek veri çalıştırmaları ve `results/` CSV’lerinin kaynak veriden yeniden üretilebilirliği bu incelemede kontrol edilemedi. Bu, kodda kanıtlanmış bir sızıntı değil; sonuçların doğrulanabilirliği için bir sınır.
 - **Clear-sky zarfı nedensel, ancak geçmiş verinin tamamı kullanılamadığında ilgili günün bütün zarfı siliniyor.** [clearsky.py](/C:/Users/gutku_zfmr6br/Desktop/pv-transition-risk/pvtr/clearsky.py) her gün için tüm saat yuvalarında en az 10 gözlem arıyor; tek bir yuvanın yetersiz olması, diğer yuvalarda yeterli geçmiş olsa bile tüm günün `Pcs` değerlerini `NaN` yapıyor. Bu uç durumda kullanılabilir gündüz örnekleri gereksiz yere kaybolabilir. Yuvalar bazında geçerli gözlem sayısını kontrol edip yalnızca yetersiz yuvaları `NaN` bırakmak daha sağlam olur.

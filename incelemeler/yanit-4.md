@@ -1,0 +1,20 @@
+﻿# Yanıt 4 — İnceleme 4'e verilen kararlar
+
+İncelenen: `docs/model-secimi.md` (model seçimi dokümanı). İnceleme sonucu: ONAY: hayır.
+Düzeltilmiş sürüm: `docs/model-secimi.md` (claude.ai dokümanı, revizyon 11).
+
+| Madde | Karar | Gerekçe / yapılan |
+| --- | --- | --- |
+| K1 Özgünlük iddiası Iqbal'a göre daraltılmalı | Kabul | Gating bölümünün giriş paragrafı yeniden yazıldı: ne gating ne de ramp-aware yönlendirme yeni; iddia yalnızca "gate'in gelecekteki rejim-değişimi etiketi üzerinde yardımcı kayıpla eğitilmesi". Aynı ifade öz paragrafa ve seçilen modeller tablosundaki TRG-Net satırına işlendi. |
+| K2 State Grid'in rolü belirsiz | Kabul (açıklama) | Yeni "Experiment protocol" bölümü: model, hiperparametre, λ ve gate tasarımı yalnızca DKASC'de seçilir; State Grid'de modeller kilitli ayarlarla o istasyonun eğitim bölümünde yeniden eğitilir, sonuç görüldükten sonra hiçbir şey değiştirilmez. Mutlak eşiklerin State Grid için bağımsız olmadığı, ana State Grid sonucunun yüzdelik eşik protokolü olduğu yazıldı. "Yalnızca doğrulama" kuralını, aynı algoritmanın başka veride kilitli ayarlarla tekrarı olarak yorumluyoruz; State Grid'de eğitim yapılması bu kuralı bozmaz, ayar yapılması bozar. |
+| K3 FCM-MoE konferans kaydı | Kabul | Kaynak tablosunda "Not for citation" olarak işaretlendi; makale kaynakçasına girmeyecek. Dokümanda yalnızca en yakın komşu notu olarak kalıyor. |
+| K4 Adil karşılaştırma ve gate çökmesi protokolü yok | Kabul | Protokol bölümüne eklendi: aynı tahmin kökenleri, aynı bölmeler, aynı girdiler, aynı ayar bütçesi (DKASC doğrulama nRMSE'si), gate tanıları (dal kullanımı, ağırlık entropisi, dal başına hata, serbest gate ablasyonu) ve çalışma tanımı olarak çökme ölçütü. |
+| Y1 Guarino: Chronos-2 R² 0,957, "RA²", yayın tarihi | Kısmen ret | Makale özeti açıkça "with covariates, all models exceed R² = 0.97" diyor (FastTrack/OpenAlex özeti, 21 Kasım 2026). 0,957 değeri muhtemelen kovaryatsız aşamaya ya da tam metindeki başka bir tabloya ait; tam metin okunmadan karar verilmedi. "RA²" bizim yazımız değil: Windows'ta dosya UTF-8 yerine farklı bir kodlamayla okunduğu için "R²" bozulmuş görünmüş (KURALLAR.md'ye UTF-8 notu eklendi). Tarih: makale çevrimiçi olarak önceden yayımlanmış olabilir, sayı tarihi 1 Aralık olsa da bu iddiayı geçersiz kılmaz. Yine de cümle özetin söylediğine birebir indirildi ve "tam metinde kontrol edilecek" notu eklendi. |
+| Y2 TimeXer yokluk iddiası | Kabul | "Taramamızda TimeXer kullanan PV dergi makalesi bulunamadı" biçimine çevrildi; "yeni" ifadesi "daha geniş aramada da doğrulanırsa" koşuluna bağlandı. |
+| Y3 Chronos-2 "en güçlü genel referans", CNN-BiLSTM-Attention "en yaygın hibrit" | Kabul | İki sıralama ifadesi kaldırıldı, kaynakların ölçtüğü kapsamla değiştirildi. Husein'in 14 modelli karşılaştırması özetle doğrulanıyor ("benchmarks fourteen forecasters", saatlik, 24 adım); bu alt madde ret, ama kapsamı (saatlik, 24 saat ileri, Edinburgh, hava girdili) tabloya eklendi. |
+| Y4 Sayılar bağlamından kopuk | Kabul | Zheng, Chu, HDCF-Mamba ve Asiri satırlarına "kendi deneyinde, kendi baseline'ına göre" ifadesi eklendi. Yalnızca başlıktan alınan bilgiler "(from the title)" diye işaretlendi. |
+| Y5 27 kaynağın doğrulama çizelgesi yok | Kabul | Kaynaklar bölümü tabloya çevrildi: her kaynak için dergi, SCImago 2025 en iyi çeyrek ve kategori (FastTrack dergi profilinden tek tek alındı), okunan kısım (özet ya da yalnızca başlık). Dört kaynakta yalnızca başlık okunabildi. |
+| E1 IFTMC karşılaştırması | Kabul (koşullu) | Zaten isteğe bağlı rakipti. ICEEMDAN adımının nedensel olup olmadığının tam metinden kontrol edilmesi şartı eklendi. |
+| E2 GPU bütçesi gerçekçi değil | Kabul | Protokola pilot ölçüm (DKASC, 1 saat, süre ve bellek), toplam yük (GPU modeli başına 36 koşu, beş GPU modeli) ve önceden tanımlı azaltma kuralı eklendi. |
+| E3 Dışlanan modellerin gerekçeleri | Kabul | KAN gerekçesi güçlendirildi; dekompozisyon yalnızca çevrimdışı tam-seri sürümü için dışlandı, nedensel sürümün maliyet nedeniyle dışarıda kaldığı yazıldı; olasılıksal tahmin kapsam sınırlaması olarak tanımlandı. |
+| Ö1–Ö4 | Kabul | Yukarıdaki düzeltmelerle karşılandı. |

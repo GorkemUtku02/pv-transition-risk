@@ -1,4 +1,4 @@
-## 1) Kritik hatalar
+﻿## 1) Kritik hatalar
 
 - **Eğitim ve doğrulama etiketleri sonraki veri bölümlerinden bilgi alabiliyor.** `transition_label` hedefi `t+h` anındaki rejimden üretiyor; deneylerde bu hedef, satırın `train` veya `val` olmasına göre kırpılmadan modele veriliyor. Böylece eğitim etiketleri doğrulama dönemindeki, doğrulama etiketleri de test dönemindeki rejim bilgisini kullanabiliyor. Bu, özellikle doğrulama ile erken durdurma kararlarını etkileyebilir. Her horizon için hedefi kendi bölümünde kalan başlangıç satırlarıyla sınırlandırın; sınırın son `h` adımını uygun biçimde dışlayın. İlgili yerler: [regimes.py](/C:/Users/gutku_zfmr6br/Desktop/pv-transition-risk/pvtr/regimes.py), [experiments.py](/C:/Users/gutku_zfmr6br/Desktop/pv-transition-risk/pvtr/experiments.py).
 
