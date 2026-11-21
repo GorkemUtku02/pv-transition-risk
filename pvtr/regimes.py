@@ -9,10 +9,14 @@ def variability(k: pd.Series, window: int = config.VAR_WINDOW) -> pd.Series:
     return k.rolling(window, min_periods=window).std()
 
 
-def thresholds(std_k: pd.Series, day: pd.Series, split: pd.Series, mode: str = "absolute"):
-    """(low, high). 'absolute' = common fixed values; 'percentile' = 50th/75th percentile of daytime TRAIN values."""
+def thresholds(std_k: pd.Series, day: pd.Series, split: pd.Series, mode: str = "absolute", values=None):
+    """(low, high). 'absolute' = common fixed values (default config.ABS_THRESHOLDS, or `values`);
+    'percentile' = 50th/75th percentile of daytime TRAIN values of this dataset only."""
     if mode == "absolute":
-        return config.ABS_THRESHOLDS
+        lo, hi = values if values is not None else config.ABS_THRESHOLDS
+        if not 0 <= lo < hi:
+            raise ValueError("need 0 <= low < high")
+        return float(lo), float(hi)
     if mode == "percentile":
         v = std_k[(split == "train") & day].dropna()
         if v.empty:

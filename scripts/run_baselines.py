@@ -13,7 +13,7 @@ a = ap.parse_args()
 res = []
 for n in a.datasets:
     d = load_prepared(n)
-    print(f"{n}: capacity {d.attrs['capacity']:.3f}", flush=True)
+    print(f"{n}: capacity {d.attrs['capacity']:.3f}, power values masked {d.attrs['n_power_masked']}", flush=True)
     res.append(run_baselines(d, n))
 out = pd.concat(res)
 out.round(4).to_csv(a.out, index=False)
