@@ -1,4 +1,4 @@
-# Research Proposal — Transition-Risk-Aware Hybrid Solar PV Forecasting
+﻿# Research Proposal — Transition-Risk-Aware Hybrid Solar PV Forecasting
 
 > Snapshot of the claude.ai doc (https://claude.ai/artifact/LDagzZdFzMwvZpRSsf2jSQ), revision 56, 22 November 2026, after GPT review 11 (last round for the proposal); compute plan updated with the GPU pilot. The doc is the working copy. The four-week timeline chart in the doc is not included here.
 

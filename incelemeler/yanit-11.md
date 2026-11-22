@@ -1,4 +1,4 @@
-# Yanıt 11 — İnceleme 11'e verilen kararlar
+﻿# Yanıt 11 — İnceleme 11'e verilen kararlar
 
 İncelenen: `docs/teklif.md`. İnceleme sonucu: ONAY: hayır. Bu, 10 numaralı paketin ikinci ve son turu; paket burada kapanır (en fazla 2 tur kuralı).
 Bütün maddeler kabul edildi. Teklif (claude.ai dokümanı, revizyon 53), model seçimi dokümanı (revizyon 24) ve repodaki kopyaları güncellendi. Hâlâ hiçbir derin model sonucu yok; aşağıdaki tanımlar sonuç görülmeden yapıldı.

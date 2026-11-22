@@ -1,4 +1,4 @@
-# İstek 12 — Kanıt düzeni, 2. aşama model kodu ve GPU hız testi
+﻿# İstek 12 — Kanıt düzeni, 2. aşama model kodu ve GPU hız testi
 
 Tarih: 22 Kasım 2026
 Bu, 12 numaralı paketin birinci turu. Kod paketidir: kodu oku, testleri ve sonuç dosyalarını kontrol et. Henüz hiçbir derin model sonucu yok; hız testi yalnızca süre ve bellek ölçüyor.

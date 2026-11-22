@@ -1,4 +1,4 @@
-# Paper trace
+﻿# Paper trace
 
 Every number, table and figure in the paper must come from a file in `results/` that a script in `scripts/` wrote.
 Each such file has a provenance record next to it (`<file>.meta.json`, written by `pvtr/provenance.py`) with the code

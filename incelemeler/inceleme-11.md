@@ -1,4 +1,4 @@
-## 1. Kritik hatalar
+﻿## 1. Kritik hatalar
 
 **K1 — Serbest kapı, gelecekteki etiket gözetiminin etkisini tam ayırmıyor.** `λ = 0` iken BCE kaybı kalkıyor; ancak `p̂(t,h)` kapı tarafından kullanıldığı için tahmin kaybından gelen gradyan risk başlığına da ulaşabilir. Bu durumda başlık bütünüyle “gözetimsiz” değildir; kapı için tahmin kaybına göre sinyal öğrenebilir. Bu, “yalnızca gelecek rejim etiketi gözetiminin etkisi” yorumunu zayıflatır. Karşılaştırmada risk başlığına giden kapı gradyanının durdurulup durdurulmadığını tanımlayın; amaç BCE’nin etkisini ölçmekse bunu açıkça **BCE’siz** kontrol diye adlandırın. Amaç etiket gözetimi olmadan kapı yolunu da sınamaksa, `p̂`’nin kapıya nasıl sağlandığını sabitleyin.
 

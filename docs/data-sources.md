@@ -1,4 +1,4 @@
-# Data sources
+﻿# Data sources
 
 Where every data file behind the results comes from, and how to check that a copy is the same file. The data are not
 in git (`data/` is ignored); a copy sits in `data/raw/` on the project machine. `python scripts/verify_data.py`
