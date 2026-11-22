@@ -8,7 +8,8 @@ check compares the code hashes in every record written on Kaggle with the commit
 
 1. After a commit, `python scripts/make_kaggle_package.py` writes `pvtr-kod.zip` (code) and `pvtr-veri.zip` (data)
    to `Desktop/kaggle_yukle`. It refuses if the code differs from the commit or a file to pack is not the committed
-   file.
+   file. The data files in `pvtr-veri.zip` end in `.pvtr`: Kaggle unpacks `.gz` files on upload (seen in the first
+   session, 22 Nov 2026), which would change their bytes; the session removes the ending when it copies them.
 2. On Kaggle: upload both zips as **private** datasets `pvtr-kod` and `pvtr-veri` (later sessions: a new version of
    `pvtr-kod` only if the code changed).
 3. Import `kaggle/pvtr_train.ipynb` as a notebook, add both datasets as inputs, set *GPU T4 x2* and *Internet on*,

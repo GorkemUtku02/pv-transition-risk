@@ -6,7 +6,9 @@ pvtr-kod.zip  - the committed files under pvtr/, scripts/, tests/ and kaggle/, r
                 PVTR_COMMIT.txt (the commit and that list, written at commit time). Every file is checked against the
                 commit (git blob id) before it is packed, and scripts/kaggle_session.py checks the unpacked package
                 the same way on Kaggle before anything runs.
-pvtr-veri.zip - the five data files from data/raw (DKASC cut files and State Grid stations 1, 2, 6).
+pvtr-veri.zip - the five data files from data/raw (DKASC cut files and State Grid stations 1, 2, 6), each with an
+                extra '.pvtr' ending: Kaggle unpacks .gz files when a dataset is uploaded, which would change their
+                bytes; scripts/kaggle_session.py removes the ending when it copies them.
 Refuses to build if the commit-time file list is missing or older than the commit, if a code file differs from the
 commit, or if a file to pack is not committed or differs from it: commit first (CALISTIR), then package."""
 import argparse
@@ -41,6 +43,6 @@ data = [config.data_dir() / f"dkasc_kesit_{y}.csv.gz" for y in (2019, 2020)]
 data += sorted(config.sg_dir().glob("Solar station site [126] (*.xlsx"))
 with zipfile.ZipFile(dest / "pvtr-veri.zip", "w", zipfile.ZIP_STORED) as z:
     for p in data:
-        z.write(p, f"raw/{p.relative_to(config.data_dir()).as_posix()}")
+        z.write(p, f"raw/{p.relative_to(config.data_dir()).as_posix()}.pvtr")
 print(f"commit {head[:7]}: {len(members)} committed files, each checked -> {dest / 'pvtr-kod.zip'}")
 print(f"{len(data)} data files -> {dest / 'pvtr-veri.zip'}")

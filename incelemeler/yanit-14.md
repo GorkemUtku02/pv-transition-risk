@@ -19,3 +19,5 @@
 Testler: 86 (önce 84). Faz 1 kayıtları bu turda değişmeyen kodla hâlâ `--strict` geçiyor; yalnızca hız testi bilerek kalıyor.
 
 **Kod dondurma:** bu commit'ten sonra Kaggle eğitimleri başlıyor. Koşuların kayıtlarında listelenen dosyalar (veri hazırlama, `provenance.py`, `runner.py`, `train.py`, modeller, `train_models.py`, `_common.py`) değişirse etkilenen koşular yeniden eğitilir. Puanlama, rakip seçimi ve TRG-Net yeni dosyalarda yazılacak.
+
+**Ek (22 Kasım 2026, 22:30), Kaggle'daki ilk deneme:** oturum eğitime başlamadan durdu. Paket ve notebook kontrolleri geçti, ama Kaggle yüklenen `.gz` dosyalarını açtığı için DKASC dosyaları bulunamadı. Bunu yakalayan, veri adımındaki kontrol oldu. Düzeltme: veri zip'indeki dosyaların adına `.pvtr` eki konuyor, oturum kopyalarken eki kaldırıyor; baytlar aynı kalıyor ve SHA-256 kontrolü geçiyor. Oturum eğitime başlamadan durursa Kaggle sürümü artık hata olarak görünüyor. Eğitim kodu değişmedi. Kontrolü bir sonraki paketin isteğine eklenecek.

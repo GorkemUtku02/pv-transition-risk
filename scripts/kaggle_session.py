@@ -14,7 +14,9 @@ Steps:
    Notebook: when the kernel keeps its input history (--cells), the cells as run are written into the session record
    and the launcher cell must be the committed one (kaggle/pvtr_train.ipynb); otherwise the session stops. Without a
    history this is recorded as "not available".
-2. Data: the pvtr-veri dataset is copied into data/raw and checked (scripts/verify_data.py --record).
+2. Data: the pvtr-veri dataset is copied into data/raw and checked (scripts/verify_data.py --record). Its files
+   carry an extra '.pvtr' ending (scripts/make_kaggle_package.py) because Kaggle unpacks .gz files when a dataset is
+   uploaded, which would change the bytes and break the SHA-256 check; the ending is removed when copying.
 3. Tests: scripts/record_tests.py (results/tests/linux-cuda.xml). If the data check or the tests fail, no training
    starts; the session goes straight to step 6.
 4. Earlier sessions: a run from an earlier session's output (added as an input) is carried over only if it passes
@@ -25,8 +27,10 @@ Steps:
    carried over, runs rejected, and which planned runs are finished and verified or still to do. Then results/,
    runs/tb, runs/weights and runs/rejected are packed into /kaggle/working/pvtr-sonuc.zip; the data copy is removed;
    PVTR_COMMIT.txt is renamed to PVTR_COMMIT.used.txt so that the next session finds only the uploaded package.
-Exit code 0 only if every step passed. Otherwise KANIT_KONTROLU_BASARISIZ.txt (with the failed steps) is written next
-to the zip, and nothing from that session may enter the paper until the records pass on the project computer."""
+Exit code 0 only if every step passed, 3 if no training was started (kaggle/launch.py then raises, so that Kaggle
+marks the version as failed), 1 if training ran but a step failed. Otherwise KANIT_KONTROLU_BASARISIZ.txt (with the
+failed steps) is written next to the zip, and nothing from that session may enter the paper until the records pass on
+the project computer."""
 import argparse
 import datetime
 import hashlib
@@ -49,6 +53,27 @@ def step(name: str, cmd: list, codes: dict) -> int:
     codes[name] = subprocess.call([sys.executable, *cmd], cwd=ROOT)
     print(f"==== {name}: exit code {codes[name]}", flush=True)
     return codes[name]
+
+
+DATA_SUFFIX = ".pvtr"  # added to every data file in pvtr-veri.zip; see step 2 above
+
+
+def copy_data(inp: Path, dst: Path) -> list:
+    """Copy the pvtr-veri dataset found under inp into dst, removing the '.pvtr' ending; returns the copied names.
+    Raises FileNotFoundError when the dataset is not found exactly once."""
+    marker = list(inp.rglob("dkasc_kesit_2019.csv.gz" + DATA_SUFFIX))
+    if len(marker) != 1:
+        seen = sorted({p.name for p in inp.rglob("dkasc_kesit_2019*")})
+        raise FileNotFoundError(f"expected the pvtr-veri dataset once, found {len(marker)}; "
+                                f"files named like it: {seen}")
+    src = marker[0].parent
+    copied = []
+    for p in sorted(src.rglob("*" + DATA_SUFFIX)):
+        rel = p.relative_to(src).as_posix()[:-len(DATA_SUFFIX)]
+        (dst / rel).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(p, dst / rel)
+        copied.append(rel)
+    return copied
 
 
 def notebook_check(cells_file) -> dict:
@@ -124,15 +149,13 @@ def main() -> int:
     else:
         print(f"notebook: {record['notebook'].get('note') or 'launcher cell is the committed one'}", flush=True)
 
-    dk = list(inp.rglob("dkasc_kesit_2019.csv.gz"))
-    if len(dk) != 1:
-        print(f"expected the pvtr-veri dataset once, found {dk}", flush=True)
+    try:
+        record["data files"] = copy_data(inp, ROOT / "data" / "raw")
+        print(f"data files copied: {len(record['data files'])}", flush=True)
+    except FileNotFoundError as e:
+        print(e, flush=True)
+        (work / "KANIT_KONTROLU_BASARISIZ.txt").write_text(f"{e}\n")
         return 3
-    for p in dk[0].parent.rglob("*"):
-        if p.is_file():
-            dst = ROOT / "data" / "raw" / p.relative_to(dk[0].parent)
-            dst.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(p, dst)
     step("data check", ["scripts/verify_data.py", "--record"], codes)
     step("tests", ["scripts/record_tests.py"], codes)
     record["carried over"], record["rejected"] = carry_over(inp)
@@ -176,6 +199,8 @@ def main() -> int:
     if failed:
         (work / "KANIT_KONTROLU_BASARISIZ.txt").write_text("failed steps: " + ", ".join(failed) + "\n")
     print(f"\n{out}: {out.stat().st_size / 2**20:.1f} MB; failed steps: {failed or 'none'}", flush=True)
+    if codes.get("training") == "not started":
+        return 3
     return 1 if failed else 0
 
 

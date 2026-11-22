@@ -27,5 +27,7 @@ except ImportError:
 ip.system(f"cd {REPO} && {sys.executable} scripts/kaggle_session.py --input {INP} --cells {cells} "
           f"--models {' '.join(g['MODELS'])} --datasets {' '.join(g['DATASETS'])} "
           f"--seeds {' '.join(map(str, g['SEEDS']))} --workers {g['WORKERS']} --hours {g['HOURS']}")
-print("session exit code", ip.user_ns.get("_exit_code", 0),
-      "(0: every step passed; otherwise see KANIT_KONTROLU_BASARISIZ.txt)")
+code = ip.user_ns.get("_exit_code", 0)
+print("session exit code", code, "(0: every step passed; otherwise see KANIT_KONTROLU_BASARISIZ.txt)")
+if code == 3:  # nothing was trained: fail the version so that Kaggle shows it (nothing is lost)
+    raise RuntimeError("the session stopped before training; see the log above and KANIT_KONTROLU_BASARISIZ.txt")

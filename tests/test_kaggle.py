@@ -36,3 +36,25 @@ def test_launcher_is_in_the_package():
     files = {p.relative_to(ROOT).as_posix(): "x" for p in (ROOT / "kaggle").iterdir() if p.is_file()}
     assert {"kaggle/launch.py", "kaggle/pvtr_train.ipynb"} <= set(package_members(files))
     assert '"kaggle" / "launch.py"' in _launcher_cell()
+
+
+def test_copy_data_restores_names_and_bytes(tmp_path):
+    import gzip
+
+    ks = _session()
+    raw = tmp_path / "input" / "pvtr-veri" / "raw"
+    (raw / "solar_stations").mkdir(parents=True)
+    gz = gzip.compress(b"a,b\n1,2\n")
+    (raw / ("dkasc_kesit_2019.csv.gz" + ks.DATA_SUFFIX)).write_bytes(gz)
+    (raw / "solar_stations" / ("Solar station site 1 (Nominal capacity-50MW).xlsx" + ks.DATA_SUFFIX)).write_bytes(b"x")
+    out = tmp_path / "data" / "raw"
+    assert ks.copy_data(tmp_path / "input", out) == ["dkasc_kesit_2019.csv.gz",
+                                                     "solar_stations/Solar station site 1 (Nominal capacity-50MW).xlsx"]
+    assert (out / "dkasc_kesit_2019.csv.gz").read_bytes() == gz
+    unpacked = tmp_path / "input2" / "pvtr-veri" / "raw"  # what Kaggle makes of a plain .gz upload
+    unpacked.mkdir(parents=True)
+    (unpacked / "dkasc_kesit_2019.csv").write_bytes(b"a,b\n1,2\n")
+    import pytest
+
+    with pytest.raises(FileNotFoundError, match="dkasc_kesit_2019.csv"):
+        ks.copy_data(tmp_path / "input2", out)
