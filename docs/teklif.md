@@ -1,6 +1,6 @@
-# Research Proposal — Transition-Risk-Aware Hybrid Solar PV Forecasting
+﻿# Research Proposal — Transition-Risk-Aware Hybrid Solar PV Forecasting
 
-> Snapshot of the claude.ai doc (https://claude.ai/artifact/LDagzZdFzMwvZpRSsf2jSQ), revision 57, 22 November 2026, after GPT review 11 (last round for the proposal); compute plan updated with the GPU pilot. The doc is the working copy. The four-week timeline chart in the doc is not included here.
+> Snapshot of the claude.ai doc (https://claude.ai/artifact/LDagzZdFzMwvZpRSsf2jSQ), revision 58, 22 November 2026, after GPT review 11 (last round for the proposal); compute plan updated with the GPU pilot. The doc is the working copy. The four-week timeline chart in the doc is not included here.
 
 2026-11-18 · Görkem Utku Kaymaz · Supervisor: Dr. Alireza Souri, Haliç University
 
@@ -108,7 +108,7 @@ Two experiments, one ablation and one pass/fail criterion.
 
 The comparison that isolates the contribution is TRG-Net against the no-BCE control: same architecture, same joint training and the same gradient paths; the only difference is the BCE term on the future label. The control is not an unsupervised gate, because its risk head still learns from the forecast loss. It therefore tests label supervision, not the risk pathway itself. Versions A to C-ramp compare against frozen experts. The full text of Iqbal et al. gives their ramp label and gate rules, so C-ramp, which depended on that, is now included. B1a, B1b and C-ramp keep Iqbal's definitions in steps, not minutes: at our 15-min resolution their windows are three times longer than in the 5-min original, and they are applied at our horizons (15 min, 1 h, 4 h) instead of 5–60 min.
 
-**Standalone models and baselines.** Persistence, smart persistence, LightGBM, DLinear, CNN-BiLSTM-Attention, TCN-BiLSTM, xLSTM, Mamba, TimeXer and Chronos-2 zero-shot. The literature and code source behind each choice are in the model selection doc.
+**Standalone models and baselines.** Persistence, smart persistence, LightGBM, DLinear, PatchTST, iTransformer, CNN-BiLSTM-Attention, TCN-BiLSTM, xLSTM, Mamba, TimeXer and Chronos-2 zero-shot. Every deep model uses the same input window, targets, training loop and form of output head, with fixed default sizes and no hyperparameter search; PatchTST and iTransformer were added on 22 November 2026, before any deep result. The literature and code source behind each choice are in the model selection doc.
 
 **Horizons.** 15 min, 1 h and 4 h.
 

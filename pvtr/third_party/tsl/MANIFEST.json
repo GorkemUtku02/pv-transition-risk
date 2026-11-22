@@ -2,6 +2,20 @@
   "repository": "https://github.com/thuml/Time-Series-Library",
   "commit": "4e938a1767106324dd753b2a44832bf870a0252e",
   "files": {
+    "Autoformer_EncDec.py": {
+      "source_path": "layers/Autoformer_EncDec.py",
+      "git_blob": "6fce4bcd6b3d3eb00e9bcf5931ed2ee301554f4a",
+      "original_sha256": "48745b4bb647355e9845792a855df9c59fd7df7fcc664c765351fec390c4073e",
+      "sha256": "48745b4bb647355e9845792a855df9c59fd7df7fcc664c765351fec390c4073e",
+      "modified": false
+    },
+    "DLinear.py": {
+      "source_path": "models/DLinear.py",
+      "git_blob": "3f4d666a9ffe7fb6f58627ba43f1a9d3d9804d78",
+      "original_sha256": "e03acaf97e70c85ea6bda6776b3a62550f84470afa7bc53dffccb6121626e7eb",
+      "sha256": "8d1a76f347f7c881e631d16ea88fd30c41adae25d954d286ccd587ce21631ce4",
+      "modified": true
+    },
     "Embed.py": {
       "source_path": "layers/Embed.py",
       "git_blob": "977e25568d37b9dd0efd442dcc5b33eab9843d71",
@@ -15,6 +29,13 @@
       "original_sha256": "8a6caa178ea3f33ebff5d7bb5558628cf5b423305dc30d3630f86564c7db94a2",
       "sha256": "8a6caa178ea3f33ebff5d7bb5558628cf5b423305dc30d3630f86564c7db94a2",
       "modified": false
+    },
+    "PatchTST.py": {
+      "source_path": "models/PatchTST.py",
+      "git_blob": "085efd89de3af3024cd993a2ef139f2c5d4c3eaf",
+      "original_sha256": "29835d4fedddd3cbee26cc60d6a54c04513f5a9ca32e4a0d08de2c9e059084e5",
+      "sha256": "583ae7feedfe284042ae496b07587b8a57d06263f7ced7b0dcdfd027ff6efd40",
+      "modified": true
     },
     "SelfAttention_Family.py": {
       "source_path": "layers/SelfAttention_Family.py",
@@ -30,9 +51,23 @@
       "sha256": "a5597a8d97f094e26f3a19a9b68f7b9d5269a07584348e6378164957f452bbc7",
       "modified": true
     },
+    "Transformer_EncDec.py": {
+      "source_path": "layers/Transformer_EncDec.py",
+      "git_blob": "dabf4c2a5e1e11a04eb4ed67785033dd259ee738",
+      "original_sha256": "7b26f4459735c341f161011f6bc24b9deb8ecc3bcf61e4f15431998272a44fb4",
+      "sha256": "7b26f4459735c341f161011f6bc24b9deb8ecc3bcf61e4f15431998272a44fb4",
+      "modified": false
+    },
     "__init__.py": {
       "origin": "ours (not copied)",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "iTransformer.py": {
+      "source_path": "models/iTransformer.py",
+      "git_blob": "4833a693bc230f1938fc5576b4601b49bf689c38",
+      "original_sha256": "7fdc721d041b0f8f63be8fa794ecd68422fd958c7c8d449026320fd9f368788e",
+      "sha256": "db445064c76e8540a268be456e9cb67f9ae5bb8813af7ee2067a4bcef3c8e859",
+      "modified": true
     },
     "masking.py": {
       "source_path": "utils/masking.py",

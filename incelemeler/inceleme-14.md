@@ -1,0 +1,37 @@
+## 1. Kritik hatalar
+
+**K1 — Kaggle’da çalıştırılan bütün kod commit’e bağlanmıyor.** `check_package()` paket dosyalarını `PVTR_COMMIT.txt` içindeki listeyle karşılaştırıyor; bu, listede beklenen paketin dosyalarını koruduğunu gösterir. Ancak `PVTR_COMMIT.txt` imzalı ya da başka bir güvenilir kayda sabitlenmiş değil. Dosya değiştirilip listedeki hash’ler de uyarlanırsa kontrol bunu yakalayamaz. Ayrıca elle yüklenen Kaggle notebook’u paket kontrolünün dışında; değiştirilen notebook başka bir komut veya kod çalıştırabilir. Bu nedenle K1/E5 ancak **paket içeriği** bakımından kapalı, Kaggle’da çalışan tüm kod bakımından değil. `PVTR_COMMIT.txt`’nin kendisi değişirse, değişiklik başka yerden sabitlenmediği sürece kontrol yeni listeyi doğru kabul edebilir. Her iki dosyanın da hash’ini güvenilir bir dış kayda bağlayın; notebook için de çalıştırılan sürümü kaydedip doğrulayın.
+
+**K2 — Test tahminleri etiketsiz, fakat kapı erişim kontrolü değil.** Bu, test etiketlerinin tahmin dosyasından çıkarılması yönündeki düzeltme; ancak `load_test_forecasts()` yalnızca `rival.json` ve yan kayıt dosyalarının varlığını arıyor, kayıtları doğrulamıyor. Boş ya da uydurma dosyalarla kapı aşılabilir; kod doğrudan `np.load()` ile de okunabilir. Belgeler bu sınırı dürüstçe belirtiyor, fakat “erken bakmayı önlüyor” ifadesi teknik güvence sayılmaz. Protokol, test tahminleri açılmadan rakip seçiminin kaydedilmesini ve sonradan denetlenmesini gerektiriyorsa, seçim kaydının hash/provenance kontrolünü ve test tahminlerine erişim denetimini puanlama betiğine koyun. Doğrulama tahminlerinde etiket bulunması, yalnızca doğrulama seçimi için kullanıldıkları sürece K2 sorunu değil.
+
+**K3 — Hatalı veri/test adımları oturumu durdurmuyor.** `kaggle_session.py`, veri doğrulama ve test komutlarının başarısız dönüş kodlarını kaydediyor ama sonraki adıma geçip eğitimi başlatıyor. Oturum sonunda hata işaretlenmesi ve sonuçların makaleye alınmaması iyi bir son kontrol; yine de doğrulanmamış girdiyle Kaggle’da eğitim yapılabilir. Veri kontrolü veya gerekli testler başarısızsa eğitim başlamadan oturumu durdurun.
+
+## 2. Yanlış veya doğrulanamayan iddialar
+
+**Y1 — “K1/E5 kapandı” iddiası kapsamı bakımından fazla geniş.** Kod, paket dosyalarını commit listesiyle kontrol ediyor; fakat listeyi ve elle yüklenen notebook’u bağımsız olarak doğrulamıyor. Makale ve çalışma kaydı, bunu “paket içeriğinin kendi manifestine göre kontrolü” diye sınırlamalı. DOI kaydı Zhang makalesinin *Applied Energy* 375’te 124085 olarak yayımlandığını ve derginin Q1 olduğunu destekliyor; **ancak makalenin Şekil 3’ündeki blok ayrıntılarını bu turda birincil tam metinden bağımsız doğrulayamadım**. [Makale kaydı ve DOI](https://ideas.repec.org/a/eee/appene/v375y2024ics0306261924014685.html), [SCImago dergi kaydı](https://www.scimagojr.com/journalsearch.php?q=28801&tip=sid).
+
+**Y2 — `run_status()` “bozuk koşu kabul edemez” güvencesi vermiyor.** Mevcut kod, provenance kaydını, özet dosyasındaki hash’leri ve `history.csv`, `val_predictions.npz`, `test_forecasts.npz` hash’lerini denetliyor. Bunlar **rastgele/tekil dosya bozulmasını** yakalar. Fakat kayıt, özet ve dosyalar birlikte tutarlı biçimde değiştirilirse doğrulama zinciri bunu tek başına kanıtlayamaz; kod açıklaması da kaydın düzenlenmediğini ispatlamadığını kabul ediyor. Bu yüzden sonuçları makaleye almadan önce güvenilir commit ve oturum kayıtlarıyla çapraz doğrulama hâlâ gerekli.
+
+**Y3 — TCN-BiLSTM için kaynak atfı var, şekil uyumu doğrulanmış değil.** DOI, yazar/yıl/dergi ve DKASC bağlantısı doğrulanabiliyor; *Applied Energy* Q1 bilgisi de SCImago kaydıyla uyuşuyor. Ancak DOI sayfasından tam metne erişemedim ve bu turda Şekil 3’ü karşılaştırmalı inceleyemedim. Bu nedenle `references.py` açıklamasındaki “Şekil 3’e göre” iddiası **doğrulanamadı**. Kod, tarif edilen iki nedensel konvolüsyonlu artık bloğu, 1×1 kestirme bağlantı ve ardından BiLSTM sırasını uyguluyor; fakat makaleyle birebir eşleşme için şekil ve metin kontrolü gerekir. [Makale kaydı ve DOI](https://ideas.repec.org/a/eee/appene/v375y2024ics0306261924014685.html), [SCImago](https://www.scimagojr.com/journalsearch.php?q=28801&tip=sid).
+
+**Y4 — Kaynak denetimi tamamlanmış değil.** `docs/kaynak-denetimi.md` kendi ifadesiyle yalnızca başlamış; ilgili çalışmalar tablosu daha sonra tamamlanacak. Nadour kaynağı için yalnızca özet okunduğu belirtiliyor; bu turda DOI, makale ayrıntıları ve Energy Reports çeyreğini bağımsız biçimde doğrulayamadım. Y4’ün “başlatıldı” durumu makul, ama “kapandı” denemez. Herhangi bir doğrulanmamış kaynağın ilgili çalışmalar bölümüne girmemesi kuralı korunmalı.
+
+## 3. Eksikler
+
+**E1 — Bu turdaki inceleme kaydı, önceki K/Y/E maddelerinin kanıtla kapanışını madde madde göstermiyor.** `yanit-13.md` yapılan değişiklikleri ve yerel simülasyonu anlatıyor; fakat bu turda denetlediğim kod, K1 ve K2’nin yukarıdaki sınırlamalarını gösteriyor. Sonuç: **K2 kısmen**, **K1/E5 kısmen**, **K3 kısmen** kapalı. Y1–Y3 kaynak/mimari düzeltmeleri uygulanmış görünüyor; Y2’nin çözümü kaynağa erişim açısından belgelendirilmiş, ancak bu turda tekrar doğrulanamadı. Y4 açık iş.
+
+**E3 — Bilgisayarda sonuçları depoya aldıktan sonra çalıştırma davranışı koşullu.** Kod ve girdi hash’leri aynıysa `run_status()` koşuyu atlar. Kaydedilmiş kod dosyalarından biri değişmişse, girdi bulunamazsa ya da hash’i uyuşmazsa koşuyu reddeder; `train_models.py` mevcut çıktı klasörünü `runs/rejected/` altına taşıyıp yeniden eğitir. Proje bilgisayarındaki veri yolları ve commit’teki kod Kaggle koşusuyla uyumlu değilse beklenmedik yeniden eğitim olur. Sonuçları aktardıktan sonra `--strict` kontrolünü ve her koşu için `run_status()` sonucunu görmeden `train_models.py` çalıştırmayın.
+
+**E5 — Sonuç kayıtları, paket dışındaki notebook sürümünü göstermiyor.** Oturum planı kaydediliyor; fakat çalıştırıcı notebook’un hangi sürümünün veya hangi komut satırının gerçekten kullanıldığını kanıtlayan bir hash görünmüyor. Bu, K1’deki kapsam açığının kayıt tarafı.
+
+**Öneri — Eğitim pencereleri ve ayarlar hakkında:** Kodda 96 adımlık geçmiş pencere, yalnızca geçmiş girişler, sabit ölçekler, eğitim/validasyon/test ayrımı ve validasyon kaybına göre erken durdurma açıkça tanımlanmış. Bu incelemede, verilen proje kurallarına aykırı bir NWP girdisi veya sonraki ölçümden türetilen eğitim özelliği saptamadım. Test tahminleri eğitim sırasında üretiliyor ama etiketleri dosyaya yazılmıyor; bu, test tahminlerini sonradan görmeye bağlı karar değişikliğini tek başına önlemiyor. Eğitim dondurulmadan önce oturumun başarısız doğrulamada durmasını, notebook/manifest için güvenilir dış hash’i ve seçim kaydının doğrulanmasını tamamlayın.
+
+## 4. Somut öneriler
+
+- `check_package()` için `PVTR_COMMIT.txt` hash’ini Kaggle yükleme öncesi güvenilir biçimde kaydedin; notebook’u da aynı denetim zincirine alın.
+- Kaggle oturumunda veri kontrolü veya test başarısızsa eğitimi başlatmayın.
+- Test tahminlerini puanlama betiği dışında açmayı engelleyin; `rival.json` kaydını içeriği ve hash’iyle doğrulayın. Doğrudan dosya erişimi teknik olarak engellenmiyorsa, bunu yalnızca prosedürel koruma olarak adlandırın.
+- Zhang makalesinin Şekil 3’ünü ve blok ayrıntılarını tam metinden teyit edin; teyit edilemiyorsa mimariyi “Şekil 3’ün doğrulanmış uygulaması” diye sunmayın.
+- Kaggle sonuçlarını proje bilgisayarında kabul etmeden önce kayıtları `--strict` ile doğrulayın; kod veya girdi değişikliği varsa koşuların yeniden eğitileceğini planlayın.
+
+ONAY: hayır

@@ -1,6 +1,6 @@
 ﻿# Model Selection — Recent Models and Hybrids for PV Forecasting
 
-> Snapshot of the claude.ai doc (https://claude.ai/artifact/41Yc6HTYGq6ACS3PhWNAmf), revision 32, 22 November 2026, after GPT reviews 4–7, with the proposal changes from reviews 10–11 (no-BCE control, Iqbal full text). The doc is the working copy.
+> Snapshot of the claude.ai doc (https://claude.ai/artifact/41Yc6HTYGq6ACS3PhWNAmf), revision 38, 22 November 2026, after GPT reviews 4–7, with the proposal changes from reviews 10–11 (no-BCE control, Iqbal full text). The doc is the working copy.
 
 2026-11-21 · @Görkem Utku Kaymaz
 
@@ -106,9 +106,11 @@ Each model has one job in the paper. Package versions were checked on PyPI on 21
 | --- | --- | --- | --- | --- | --- |
 | Persistence, smart persistence | Floor baselines | Physical / statistical | Every skill score is measured against them | Own code (pvtr, done) | CPU |
 | LightGBM | Strong tabular reference; also the risk classifier in the feasibility test | Gradient-boosted trees | Matches or beats most deep models in recent benchmarks (Dube 2026; Husein 2026) | lightgbm 4.7.0 (done) | CPU |
-| DLinear | Simple deep reference | Linear | Shows whether deep models beat a linear trend–remainder split | THUML Time-Series-Library | CPU |
-| CNN-BiLSTM-Attention | Classical hybrid reference | Convolution + recurrent + attention | A classical PV hybrid still published in Q1–Q2 journals in 2026 (Nadour 2026; Lei M. 2026) | Own PyTorch | CPU or GPU |
-| TCN-BiLSTM | Classical hybrid reference | Convolution + recurrent | TCN-LSTM was best of 14 forecasters in a controlled hourly, 24 h-ahead PV benchmark (Husein 2026) | Own PyTorch | CPU or GPU |
+| DLinear | Simple deep reference | Linear | Shows whether deep models beat a linear trend–remainder split. Power history only, as in its design; its 16-step forecast goes into the shared head | THUML Time-Series-Library | CPU |
+| PatchTST | Recent Transformer reference (added 22 Nov 2026, before any deep result) | Patch Transformer, channel-independent | Widely used strong baseline; checks whether other recent architectures beat the three experts. Encoder over the power series with the shared head | THUML Time-Series-Library | GPU |
+| iTransformer | Recent Transformer reference (added 22 Nov 2026, before any deep result) | Transformer over variate tokens | Attention across input variables, a different way to use the weather inputs. Encoder with the shared head; the power token is the representation | THUML Time-Series-Library | GPU |
+| CNN-BiLSTM-Attention | Classical hybrid reference | Convolution + recurrent + attention | A classical PV hybrid still published in Q1–Q2 journals in 2026. Our own reference implementation, not a reproduction: CNN–BiLSTM as in Nadour 2026 (Energy Reports, Q1), additive attention over time steps our choice (Lei M. 2026 uses squeeze-and-excitation attention instead) | Own PyTorch | CPU or GPU |
+| TCN-BiLSTM | Classical hybrid reference | Convolution + recurrent | TCN-LSTM was best of 14 forecasters in a controlled hourly, 24 h-ahead PV benchmark (Husein 2026). The network part of Zhang M. 2024 (Applied Energy, Q1, on DKASC): residual units of its Fig. 3 (dilated causal convolution, weight normalisation, ReLU, dropout; 1×1 shortcut), then BiLSTM. Its decomposition, similar-day clustering, output layers and sizes are not taken over | Own PyTorch | CPU or GPU |
 | xLSTM | TRG-Net branch; also run alone | Recurrent (new) | Several 2026 Q1 PV papers, including 1–4 h (Zheng 2026) and State Grid (Chu 2026) | xlstm 2.0.6 (NX-AI) | GPU |
 | Mamba | TRG-Net branch; also run alone | State-space | Linear-time long context; several 2026 Q1 PV papers, one on DKASC (Chen 2026) | mambapy 1.2.0 (pure PyTorch, no CUDA build step) | GPU |
 | TimeXer | TRG-Net branch; also run alone | Transformer with exogenous inputs | Built for one target series plus measured covariates, which is our setup; our search found no PV journal paper using it. Used as an encoder with the head shared by all experts, not as the original full model | THUML Time-Series-Library | GPU |
@@ -118,6 +120,8 @@ Each model has one job in the paper. Package versions were checked on PyPI on 21
 | B2 meta-learner | Combiner rival | Stacking | Sarmas 2023 meta-learner idea, rebuilt with our experts | Own code (LightGBM) | CPU |
 | **TRG-Net** | **Proposed model** | Shared encoder + transition-risk head + gate over xLSTM, Mamba and TimeXer | The gate is trained with an auxiliary loss on the future regime-change label (1 h and 4 h) | Own PyTorch | GPU |
 | No-BCE control (TRG-Net with λ = 0: risk head kept, the forecast-loss gradient still reaches it, no BCE), two-stage C, C-ramp (Iqbal's realized ramp label, now defined from the full text), Oracle | Ablation | — | The no-BCE control isolates the value of the label supervision; Oracle gives the upper bound | Own code | GPU / CPU |
+
+How the references are reported: every deep model is the encoder as adapted here (same window, targets and training loop, the shared head, no instance normalisation), not the original benchmark configuration. PatchTST and DLinear see only the power history, iTransformer and the others also the weather inputs, so the comparison is under the same window, not the same information; the paper says so wherever power-only and multivariate models are compared.
 
 Optional, if time allows: IFTMC (Chen 2026) or CL-TCN-xLSTM (Zheng 2026) as a recent-hybrid rival. Public code not yet checked; both rely on decomposition, which would have to be redone at every forecast origin to avoid leakage.
 

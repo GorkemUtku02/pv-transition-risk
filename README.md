@@ -13,22 +13,25 @@ only: percentiles fitted on each dataset's own training split, and the common ab
 after the State Grid percentiles had been seen and are therefore **not** independent.
 
 **Phase 1 (done):** leakage-safe data preparation, regime and transition labels, the transition feasibility test and
-the forecasting baselines. **Phase 2 (started):** input windows, the three expert forecasters (xLSTM, Mamba, TimeXer)
-and their training loop are in `pvtr/deep/`; only a timing pilot has been run, no deep-model result exists yet. Not
-included yet: the other standalone models, the transition-risk-aware combination and its ablation (A, B1a, B1b, B2, C,
-C-ramp, no-BCE control, Oracle), and cross-dataset transfer.
+the forecasting baselines. **Phase 2 (started):** input windows, the three expert forecasters (xLSTM, Mamba, TimeXer), five
+reference forecasters (PatchTST, iTransformer, DLinear, CNN-BiLSTM-Attention, TCN-BiLSTM), the training loop and a
+parallel, resumable training script are in `pvtr/deep/` and `scripts/train_models.py`; long runs go to Kaggle
+(`kaggle/`). Only a timing pilot has been run, no deep-model result exists yet. Not included yet: Chronos-2, the
+transition-risk-aware combination and its ablation (A, B1a, B1b, B2, C, C-ramp, no-BCE control, Oracle), and
+cross-dataset transfer.
 
 ## Repository map
 
 | Folder | What is in it | Who wrote it |
 |---|---|---|
 | `pvtr/` | The method: data loading, preparation, regimes, features, models, metrics, provenance records | Us |
-| `pvtr/deep/` | Phase 2: input windows, the three experts, the training loop | Us |
-| `pvtr/third_party/` | Code taken from other projects (xLSTM, Mamba, TimeXer), each folder with its licence and `SOURCE.md` | Others; our few changes are marked `# pvtr change:` |
+| `pvtr/deep/` | Phase 2: input windows, the three experts, five reference models, the training loop, one training run | Us |
+| `kaggle/` | Notebook (plan and a few lines that find the package), `launch.py` and steps for the long training runs on Kaggle; the session itself is `scripts/kaggle_session.py` | Us |
+| `pvtr/third_party/` | Code taken from other projects (xLSTM, Mamba, TimeXer, PatchTST, iTransformer, DLinear), each folder with its licence, `SOURCE.md` and `MANIFEST.json` | Others; our few changes are marked `# pvtr change:` |
 | `scripts/` | Entry points; every result file is written by one of them | Us |
 | `tests/` | Tests on synthetic data, most of them leakage tests | Us |
 | `results/` | Result files, each with a `.meta.json` provenance record, and `data_checksums.txt` | Written by `scripts/` only |
-| `docs/` | Proposal (`teklif.md`), model selection (`model-secimi.md`), pre-registered decisions (`kararlar.md`), data sources (`data-sources.md`), paper-to-result map (`paper-trace.md`) | Us |
+| `docs/` | Proposal (`teklif.md`), model selection (`model-secimi.md`), pre-registered decisions (`kararlar.md`), data sources (`data-sources.md`), paper-to-result map (`paper-trace.md`), source audit (`kaynak-denetimi.md`) | Us |
 | `incelemeler/` | Independent reviews by GPT (Codex) of every work package and our answer to each point | Review requests and answers: us; reviews: GPT |
 | `data/` | Data files, not in git; sources and checksums in `docs/data-sources.md` | DKASC; Chen & Xu (2022) |
 | `runs/` | Live training logs for TensorBoard, not in git | Written by the training scripts |
@@ -38,12 +41,14 @@ C-ramp, no-BCE control, Oracle), and cross-dataset transfer.
 
 - **Data:** `docs/data-sources.md` gives the download page or repository and commit, the date and the SHA-256 of
   every file; `python scripts/verify_data.py` checks the local copies.
-- **Results:** each file in `results/` has a `<file>.meta.json` record with the command, the SHA-256 of every file in
-  the code scope (`pvtr/` with third-party licences and sources, `scripts/*.py`, `requirements*.txt`), the git commit
-  and whether the working tree matched it, the path and SHA-256 of the result and of every input file, every
+- **Results:** each file in `results/` has a `<file>.meta.json` record with the command, the SHA-256 of every
+  repository file the producing process used (its script and imported modules, the licence, source and manifest of
+  each third-party package it imported, `requirements*.txt`; for a test report the whole code scope and `tests/`),
+  one hash over the whole code scope for reference, the git commit and whether the working tree matched it, the path and SHA-256 of the result and of every input file, every
   installed package with its version, and the hardware (`pvtr/provenance.py`). `python scripts/check_provenance.py
-  --strict` checks that result, code and data are consistent with the record; it cannot show that a record was not
-  edited, which rests on git history and the reviews. `results/data_verification.csv` and `results/tests/*.xml` keep
+  --strict` checks that result, code and data are consistent with the record. These checks, like the Kaggle package
+  check and the finished-run check, catch accidental changes, damage and drift; they cannot show that files and
+  records were not edited together on purpose, which rests on git history and the reviews. `results/data_verification.csv` and `results/tests/*.xml` keep
   the data check and the test run with their own records.
 - **Paper:** `docs/paper-trace.md` maps each table and figure to its result file. Numbers are copied from result
   files only.
@@ -58,7 +63,7 @@ pip install -r requirements.txt
 python -m pytest -q
 ```
 
-The 71 tests run on synthetic data and need no data files. Most of them are leakage tests (see below). The 7 tests of
+The 86 tests run on synthetic data and need no data files. Most of them are leakage tests (see below). The tests of
 the deep models need PyTorch and are skipped without it. GPU environment: `_calistir/KURULUM.bat` installs PyTorch
 2.11 (CUDA 12.8 build) into its own folder; then `pip install -r requirements-gpu.txt`.
 
@@ -124,7 +129,9 @@ python scripts/summarize_feasibility.py                   # win counts quoted in
 | Known future | Clear-sky envelope and time of day at each target time (known at the origin, see leakage rule 5). | `pvtr/deep/windows.py` |
 | Targets and rows | The same as the baselines (`power_target`); windows may reach into an earlier split, targets never cross a boundary. | `pvtr/deep/windows.py` |
 | Experts | xLSTM (official block stack, pure-PyTorch sLSTM), Mamba (mamba.py, pure PyTorch), TimeXer (Time-Series-Library). Each is used as an encoder of the window; one linear head of the same form maps the encoder output and the known-future vector to the three horizons, so the paper reports e.g. "the TimeXer encoder with the shared head", not the original full models. About 110–130 thousand parameters each. | `pvtr/deep/experts.py`, `pvtr/third_party/` |
-| Training | Loss: mean of the per-horizon MSE (equal weights), missing targets left out. AdamW, learning rate 1e-3, weight decay 1e-4, gradient clipping 1, batch 128 (Mamba in pure PyTorch needs about 2.7 GB at 128 and would come close to the 6 GB GPU at 256), early stopping on the validation loss with patience 8, at most 60 epochs, best validation weights kept. The seed fixes the initial weights and the batch order. | `pvtr/deep/train.py` |
+| References | PatchTST and DLinear over the power series (channel-independent, as designed), iTransformer over variate tokens (Time-Series-Library). CNN-BiLSTM-Attention: our own reference implementation (CNN-BiLSTM as in Nadour et al. 2026, additive attention over time our choice). TCN-BiLSTM: the network part of Zhang M. et al. 2024 (residual units of their Fig. 3, then BiLSTM; without their decomposition and clustering). Same window, targets, loop and form of head as the experts; fixed default sizes, no hyperparameter search for any deep model. Results are reported for these encoders as adapted here (shared head, no instance normalisation), not as the original benchmarks; power-only models are compared with multivariate ones under the same window, not the same information. | `pvtr/deep/references.py` |
+| Training | Loss: mean of the per-horizon MSE (equal weights), missing targets left out. AdamW, learning rate 1e-3, weight decay 1e-4, gradient clipping 1, batch 128 (Mamba in pure PyTorch needs about 2.7 GB at 128 and would come close to the 6 GB GPU at 256), early stopping on the validation loss with patience 8, at most 60 epochs, best validation weights kept. The seed fixes the initial weights and the batch order; on a GPU some kernels are not bit-exact, so a repeated run can differ in the last digits, and the spread over three seeds is reported. | `pvtr/deep/train.py` |
+| Runs | `scripts/train_models.py`: every (dataset, model, seed) run not yet finished, several at once, each with history, validation forecasts, test forecasts without labels and a summary with its provenance record in `results/deep/`. A run counts as finished only if its record passes the strict check and its files match their SHA-256; otherwise it is moved to `runs/rejected/` and done again. One trainer per repository (lock file); the number of runs sharing a GPU and the SHA-256 of the input windows are recorded with each run; a time budget ends a session cleanly. Test forecasts are opened through `load_test_forecasts()`, which refuses until the rival chosen on validation is on file with a record that passes the strict check (rule 2.2); a procedural guard against opening them too early by mistake, not access control. | `pvtr/deep/runner.py` |
 | Watching | One line per epoch in the terminal; TensorBoard charts of the losses, the validation nRMSE overall and in transition windows, and one fixed validation day (`runs/`). The test split is never shown during training. | `pvtr/deep/train.py` |
 | Hardware | RTX 4050 Laptop GPU (6 GB), Windows; versions go into every `.meta.json`. | — |
 
@@ -202,3 +209,10 @@ predicting "change" everywhere already gives a high F1, and plain accuracy moves
 - Beck, M., et al. (2024). xLSTM: Extended Long Short-Term Memory. *NeurIPS 2024*.
 - Gu, A., & Dao, T. (2023). Mamba: Linear-time sequence modeling with selective state spaces. arXiv:2312.00752.
 - Wang, Y., et al. (2024). TimeXer: Empowering Transformers for Time Series Forecasting with Exogenous Variables. *NeurIPS 2024*.
+- Nadour, M., et al. (2026). Deep hybrid CNN–biLSTM model for accurate solar photovoltaic power forecasting. *Energy Reports*. https://doi.org/10.1016/j.egyr.2026.109119
+- Zhang, M., et al. (2024). Ultra-short-term photovoltaic power prediction based on similar day clustering and temporal convolutional network with bidirectional long short-term memory model: A case study using DKASC data. *Applied Energy*, 375, 124085. https://doi.org/10.1016/j.apenergy.2024.124085
+- Nie, Y., et al. (2023). A Time Series is Worth 64 Words: Long-term Forecasting with Transformers. *ICLR 2023*.
+- Liu, Y., et al. (2024). iTransformer: Inverted Transformers Are Effective for Time Series Forecasting. *ICLR 2024*.
+- Zeng, A., et al. (2023). Are Transformers Effective for Time Series Forecasting? *AAAI 2023*.
+- Bai, S., Kolter, J. Z., & Koltun, V. (2018). An empirical evaluation of generic convolutional and recurrent networks for sequence modeling. arXiv:1803.01271.
+- Source checks (journal, quartile, what was read): `docs/kaynak-denetimi.md`.

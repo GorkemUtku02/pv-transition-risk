@@ -1,5 +1,6 @@
 import importlib.util
 import json
+import sys
 from pathlib import Path
 
 import pytest
@@ -71,8 +72,20 @@ def test_manifest_records_output_inputs_and_environment(tmp_path):
     assert rec["output"] == "result.csv" and rec["output_sha256"] == pv.sha256_file(out)
     assert rec["inputs"] == [{"role": "dkasc", "name": "input.csv", "path": "input.csv",
                               "sha256": pv.sha256_file(data)}]
-    assert rec["code_sha256"] == pv.code_fingerprint(root)["sha256"]
+    assert rec["code_scope_sha256"] == pv.code_fingerprint(root)["sha256"]
+    assert set(rec["code_files"]) == {"requirements.txt"}  # nothing under this test tree was imported
     assert rec["settings"] == {"seed": 0} and "pytest" in {k.lower() for k in rec["environment"]}
+
+
+def test_test_report_records_whole_code_scope_and_tests(tmp_path):
+    root = _tree(tmp_path)
+    (root / "tests").mkdir()
+    (root / "tests" / "test_x.py").write_text("def test_x(): pass\n")
+    assert pv.tested_code_files(root) == pv.code_files(root) + ["tests/test_x.py"]
+    out = root / "report.xml"
+    out.write_text("<testsuite/>\n")
+    rec = json.loads(pv.write_manifest(out, [], {}, root=root, files=pv.tested_code_files(root)).read_text())
+    assert set(rec["code_files"]) == set(pv.tested_code_files(root))
 
 
 def _checker():
@@ -100,7 +113,71 @@ def test_checker_flags_ambiguous_and_missing_inputs(tmp_path, monkeypatch):
 @pytest.mark.parametrize("strict,expected", [(False, 0), (True, 1)])
 def test_checker_counts_code_changes_only_in_strict_mode(strict, expected):
     chk = _checker()
-    code = {"sha256": "new", "files": {"pvtr/a.py": "2"}}
+    code = {"files": {"pvtr/a.py": "2", "pvtr/unrelated.py": "9"}}
     rec = {"output": "README.md", "output_sha256": pv.sha256_file(pv.ROOT / "README.md"), "inputs": [],
            "code_sha256": "old", "code_files": {"pvtr/a.py": "1"}}
     assert chk.check(rec, code, strict)[1] == expected
+    rec["code_files"] = {"pvtr/a.py": "2"}  # a file the result did not use may change freely
+    assert chk.check(rec, code, strict)[1] == 0
+
+
+def test_used_code_files_lists_imported_modules_and_licences(tmp_path, monkeypatch):
+    import types
+
+    import pvtr.deep.windows  # noqa: F401
+
+    used = pv.used_code_files()
+    assert "pvtr/deep/windows.py" in used and "pvtr/provenance.py" in used and "requirements.txt" in used
+    # a third-party package brings its licence and source records (a stand-in package: the real ones need torch)
+    pkg = tmp_path / "pvtr" / "third_party" / "fake"
+    pkg.mkdir(parents=True)
+    for n in ("mod.py", "LICENSE", "SOURCE.md", "MANIFEST.json"):
+        (pkg / n).write_text("x\n")
+    (tmp_path / "requirements.txt").write_text("numpy\n")
+    fake = types.ModuleType("pvtr_test_fake_third_party")
+    fake.__file__ = str(pkg / "mod.py")
+    monkeypatch.setitem(sys.modules, fake.__name__, fake)
+    assert pv.used_code_files(tmp_path) == ["pvtr/third_party/fake/LICENSE", "pvtr/third_party/fake/MANIFEST.json",
+                                            "pvtr/third_party/fake/SOURCE.md", "pvtr/third_party/fake/mod.py",
+                                            "requirements.txt"]
+
+
+def test_git_state_without_git_uses_package_commit_file(tmp_path):
+    root = _tree(tmp_path)
+    lines = [f"commit {'e' * 40}"] + [f"100644 {pv.git_blob_sha1(root / f)} 0\t{f}" for f in pv.code_files(root)]
+    (root / "PVTR_COMMIT.txt").write_text("\n".join(lines) + "\n")
+    assert pv.git_state(root) == {"git_head": "e" * 40, "worktree": "clean", "differing": []}
+    (root / "pvtr" / "a.py").write_text("x = 5\n")
+    assert pv.git_state(root)["differing"] == ["pvtr/a.py"]
+
+
+def test_package_check_against_the_commit(tmp_path):
+    import shutil
+
+    repo, pkg = tmp_path / "repo", tmp_path / "pkg"
+    files = {"pvtr/a.py": "a = 1\n", "scripts/b.py": "b = 2\n", "tests/t.py": "t = 3\n", "kaggle/k.ipynb": "{}\n",
+             "README.md": "r\n", "requirements.txt": "numpy\n", "results/data_checksums.txt": "x\n",
+             "docs/d.md": "not packaged\n"}
+    for f, text in files.items():
+        (repo / f).parent.mkdir(parents=True, exist_ok=True)
+        (repo / f).write_text(text)
+    committed = {f: pv.git_blob_sha1(repo / f) for f in files}
+    members = pv.package_members(committed)
+    assert "docs/d.md" not in members and len(members) == 7
+    assert pv.not_committed(members, repo, committed) == []
+    for f in members:
+        (pkg / f).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(repo / f, pkg / f)
+    lines = [f"commit {'f' * 40}"] + [f"100644 {b} 0\t{f}" for f, b in committed.items()]
+    (pkg / "PVTR_COMMIT.txt").write_text("\n".join(lines) + "\n")
+    assert pv.check_package(pkg) == []
+    (pkg / "kaggle" / "k.ipynb").write_text('{"edited": 1}\n')
+    (pkg / "scripts" / "extra.py").write_text("x = 1\n")
+    (pkg / "tests" / "t.py").unlink()
+    shutil.copy(repo / "docs" / "d.md", pkg / "README2.md")
+    (pkg / "docs").mkdir()
+    shutil.copy(repo / "docs" / "d.md", pkg / "docs" / "d.md")
+    assert sorted(pv.check_package(pkg)) == sorted([
+        "not the committed file: README2.md", "not the committed file: kaggle/k.ipynb",
+        "not the committed file: scripts/extra.py", "not a package file: docs/d.md", "missing: tests/t.py"])
+    assert pv.check_package(tmp_path / "nothing") == ["no usable PVTR_COMMIT.txt (commit and file list)"]

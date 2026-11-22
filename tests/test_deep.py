@@ -91,3 +91,106 @@ def test_fit_runs_and_is_reproducible(raw):
         runs.append(fit(make_expert("timexer", d.frame.shape[1], d.future.shape[1]), d, cfg, "cpu", log=lambda s: None))
     assert runs[0]["epochs run"] == 2 and runs[0]["state"] is not None
     assert runs[0]["history"][0]["train loss"] == pytest.approx(runs[1]["history"][0]["train loss"], rel=1e-6)
+
+
+def test_fit_stops_cleanly_at_the_deadline(raw):
+    import time
+
+    from pvtr.deep.experts import make_expert
+    from pvtr.deep.train import TrainConfig, fit, set_seed
+
+    d = _data(raw)
+    set_seed(0)
+    with pytest.raises(TimeoutError):
+        fit(make_expert("dlinear", d.frame.shape[1], d.future.shape[1]), d,
+            TrainConfig(max_epochs=3, patience=3, limit_batches=1, batch_size=16), "cpu", log=lambda s: None,
+            deadline=time.time() - 1)
+
+
+@pytest.mark.parametrize("name", ["patchtst", "itransformer", "dlinear", "cnn_bilstm_att", "tcn_bilstm"])
+def test_references_forward_backward(name):
+    from pvtr.deep.experts import make_expert
+
+    torch.manual_seed(0)
+    m = make_expert(name, n_inputs=12, n_future=9)
+    y = m(torch.randn(4, windows.INPUT_STEPS, 12), torch.randn(4, 9))
+    assert y.shape == (4, 3)
+    y.sum().backward()
+
+
+def test_tcn_is_causal():
+    from pvtr.deep.references import TCNBiLSTM
+
+    torch.manual_seed(0)
+    tcn = TCNBiLSTM(5, 0).tcn.eval()
+    x = torch.randn(1, 5, 40)
+    y = tcn(x)
+    x2 = x.clone()
+    x2[:, :, 30:] += 5.0  # change only the future part
+    assert torch.allclose(tcn(x2)[:, :, :30], y[:, :, :30])
+
+
+def test_run_files_verification_and_closed_test_forecasts(raw, tmp_path):
+    import json
+
+    from pvtr.deep import runner
+    from pvtr.provenance import manifest_path, write_manifest
+
+    d = _data(raw)
+    cache = tmp_path / "cache.npz"
+    runner.save_cache(d, cache)
+    assert runner.data_fingerprint(runner.load_cache(cache)) == runner.data_fingerprint(d)
+    out = tmp_path / "run"
+    task = dict(dataset="syn", model="dlinear", seed=0, cache=str(cache), out=str(out), weights=str(tmp_path / "w.pt"),
+                tb=str(tmp_path / "tb"), device="cpu", threads=1, inputs=[], runs_per_gpu=2,
+                train=dict(max_epochs=1, patience=1, limit_batches=2, batch_size=32))
+    summary = runner.run_one(task)
+    assert summary["data sha256"] == runner.data_fingerprint(d) and summary["runs sharing the GPU"] == 2
+    assert set(np.load(out / runner.TEST_FILE).files) == {"row", "time", "forecast", "horizons"}  # no labels
+    assert {"target", "transition"} <= set(np.load(out / "val_predictions.npz").files)
+    assert runner.run_status(out) == (True, "ok")
+    selection = tmp_path / "selection" / "rival.json"
+    with pytest.raises(PermissionError):
+        runner.load_test_forecasts(out, selection)
+    selection.parent.mkdir()
+    selection.write_text("{}")
+    manifest_path(selection).write_text("{}")  # empty files do not open the gate
+    with pytest.raises(PermissionError):
+        runner.load_test_forecasts(out, selection)
+    selection.write_text(json.dumps({"chosen on": "validation", "rival": {"1h": "xlstm"}}))
+    write_manifest(selection)
+    assert any("1h" in p for p in runner.check_selection(selection))  # 4 h rival missing
+    selection.write_text(json.dumps({"chosen on": "validation", "rival": {"1h": "xlstm", "4h": "mamba"}}))
+    write_manifest(selection)
+    assert runner.check_selection(selection) == []
+    assert runner.load_test_forecasts(out, selection)["forecast"].shape[1] == 3
+    selection.write_text(json.dumps({"chosen on": "validation", "rival": {"1h": "mamba", "4h": "mamba"}}))
+    assert runner.check_selection(selection)  # changed after its record was written
+    (out / "history.csv").write_text("changed\n")
+    assert runner.run_status(out) == (False, "history.csv missing or changed")
+    (out / "summary.json.meta.json").unlink()
+    assert runner.run_status(out)[0] is False
+    rec_dir = tmp_path / "run2"
+    rec_dir.mkdir()
+    (rec_dir / "summary.json").write_text(json.dumps({"files": {}}))
+    assert runner.run_status(rec_dir) == (False, "no provenance record (unfinished)")
+
+
+def test_only_one_trainer_at_a_time(tmp_path):
+    import importlib.util
+    import sys
+
+    scripts = config.ROOT / "scripts"
+    sys.path.insert(0, str(scripts))
+    try:
+        spec = importlib.util.spec_from_file_location("train_models_under_test", scripts / "train_models.py")
+        tm = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(tm)
+    finally:
+        sys.path.remove(str(scripts))
+    first = tm.hold_lock(tmp_path / "train.lock")
+    assert first is not None and tm.hold_lock(tmp_path / "train.lock") is None
+    first.close()
+    second = tm.hold_lock(tmp_path / "train.lock")
+    assert second is not None
+    second.close()

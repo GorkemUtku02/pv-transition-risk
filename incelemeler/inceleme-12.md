@@ -1,4 +1,4 @@
-## 1. Kritik hatalar
+﻿## 1. Kritik hatalar
 
 **K1 — TimeXer lisansı kaynağa göre kanıtlanmamış.** Kod, TimeXer dosyalarını `Time-Series-Library` deposundan aldığını söylüyor; bu depo için MIT lisansı bulunduğu doğrulanıyor. Ancak `SOURCE.md`, atıf yapılan `thuml/TimeXer` deposunun lisans dosyası olmadığını ve dosyanın oradan değil aynı grubun diğer deposundan alındığını belirtiyor. Bu, kopyalanan dosyanın lisansını tek başına kanıtlamaz. Dosyanın gerçekten MIT lisanslı depodaki sürümden geldiğini commit ve dosya düzeyinde doğrulayın; aksi halde hak sahibinden izin alın veya yeniden uygulayın. [Time-Series-Library](https://github.com/thuml/Time-Series-Library), [TimeXer deposu](https://github.com/thuml/TimeXer)
 

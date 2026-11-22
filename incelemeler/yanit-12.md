@@ -1,4 +1,4 @@
-# Yanıt 12 — İnceleme 12'ye verilen kararlar
+﻿# Yanıt 12 — İnceleme 12'ye verilen kararlar
 
 İncelenen: kanıt düzeni, 2. aşama model kodu (xLSTM, Mamba, TimeXer), GPU hız testi. İnceleme sonucu: ONAY: hayır. Bu, 12 numaralı paketin birinci turu.
 Codex limitini idareli kullanmak için ikinci tur ayrı yapılmayacak: bu düzeltmelerin kontrolü 13. paketin (kalan karşılaştırma modelleri ve tam eğitim betiği) isteğine eklenecek.

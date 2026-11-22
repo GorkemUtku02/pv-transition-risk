@@ -146,9 +146,12 @@ def _figure(data: WindowData, rows: np.ndarray, pred: np.ndarray, title: str):
     return fig
 
 
-def fit(model, data: WindowData, cfg: TrainConfig, device, name: str = "model", writer=None, log=print) -> dict:
+def fit(model, data: WindowData, cfg: TrainConfig, device, name: str = "model", writer=None, log=print,
+        deadline: float = None) -> dict:
     """Train with early stopping on validation. Returns the best weights, the history and timing.
-    Call set_seed(cfg.seed) before building the model, so that its initial weights depend on the seed only."""
+    Call set_seed(cfg.seed) before building the model, so that its initial weights depend on the seed only.
+    deadline: a time.time() value; if an epoch ends after it, TimeoutError is raised and nothing is kept, so the run
+    is repeated in full later (used to end a time-limited session cleanly)."""
     set_seed(cfg.seed)
     model = model.to(device)
     batches = Batches(data, device)
@@ -213,6 +216,8 @@ def fit(model, data: WindowData, cfg: TrainConfig, device, name: str = "model", 
                 pred = predict(model, batches, day_rows, cfg.eval_batch)
                 writer.add_figure("validation day", _figure(data, day_rows, pred, f"{name}, epoch {epoch}"), epoch)
             writer.flush()
+        if deadline is not None and time.time() > deadline:
+            raise TimeoutError(f"{name}: session time budget used up after epoch {epoch}; run discarded")
         if epoch - best["epoch"] >= cfg.patience:
             log(f"[{name} seed {cfg.seed}] early stop: no improvement for {cfg.patience} epochs; best epoch "
                 f"{best['epoch']}")

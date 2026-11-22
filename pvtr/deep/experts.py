@@ -107,10 +107,18 @@ class TimeXerExpert(Expert):
 EXPERTS = {"xlstm": XLSTMExpert, "mamba": MambaExpert, "timexer": TimeXerExpert}
 
 
+def all_models() -> dict:
+    """Every trainable deep model: the three experts and the references (pvtr/deep/references.py)."""
+    from .references import REFERENCES
+
+    return {**EXPERTS, **REFERENCES}
+
+
 def make_expert(name: str, n_inputs: int, n_future: int, n_out: int = 3) -> Expert:
-    if name not in EXPERTS:
-        raise ValueError(f"unknown expert {name!r}; choose from {list(EXPERTS)}")
-    return EXPERTS[name](n_inputs, n_future, n_out)
+    models = all_models()
+    if name not in models:
+        raise ValueError(f"unknown model {name!r}; choose from {list(models)}")
+    return models[name](n_inputs, n_future, n_out)
 
 
 def n_parameters(model: nn.Module) -> int:
