@@ -14,8 +14,36 @@ after the State Grid percentiles had been seen and are therefore **not** indepen
 
 This repository is **phase 1**: leakage-safe data preparation, regime and transition labels, the transition
 feasibility test and the forecasting baselines. Not included yet: the deep hybrid experts (to be trained on a GPU),
-the transition-risk-aware combination and its ablation (A, B1a, B1b, B2, C-ramp, C, Oracle), and cross-dataset
-transfer.
+the transition-risk-aware combination and its ablation (A, B1a, B1b, B2, C, C-ramp, no-BCE control, Oracle), and
+cross-dataset transfer.
+
+## Repository map
+
+| Folder | What is in it | Who wrote it |
+|---|---|---|
+| `pvtr/` | The method: data loading, preparation, regimes, features, models, metrics, provenance records | Us |
+| `pvtr/third_party/` | Code taken from other projects, each folder with its licence and `SOURCE.md` (empty in phase 1) | Others; rules in its README |
+| `scripts/` | Entry points; every result file is written by one of them | Us |
+| `tests/` | Tests on synthetic data, most of them leakage tests | Us |
+| `results/` | Result files, each with a `.meta.json` provenance record, and `data_checksums.txt` | Written by `scripts/` only |
+| `docs/` | Proposal (`teklif.md`), model selection (`model-secimi.md`), pre-registered decisions (`kararlar.md`), data sources (`data-sources.md`), paper-to-result map (`paper-trace.md`) | Us |
+| `incelemeler/` | Independent reviews by GPT (Codex) of every work package and our answer to each point | Review requests and answers: us; reviews: GPT |
+| `data/` | Data files, not in git; sources and checksums in `docs/data-sources.md` | DKASC; Chen & Xu (2022) |
+| `runs/` | Live training logs for TensorBoard, not in git | Written by the training scripts |
+| `pv-transition-risk.code-workspace` | VS Code workspace: Python environment and tasks (tests, data check, provenance check, TensorBoard). Open it with a double-click; run a task from Terminal → Run Task. No task runs by itself. | Us |
+
+## Provenance: where every number comes from
+
+- **Data:** `docs/data-sources.md` gives the download page or repository and commit, the date and the SHA-256 of
+  every file; `python scripts/verify_data.py` checks the local copies.
+- **Results:** each file in `results/` has a `<file>.meta.json` record with the command, the code hash (and the
+  hash of every `.py` file), the git commit, the SHA-256 of the result and of every input file, and the Python,
+  package and hardware versions (`pvtr/provenance.py`). `python scripts/check_provenance.py` checks them.
+- **Paper:** `docs/paper-trace.md` maps each table and figure to its result file. Numbers are copied from result
+  files only.
+- **Decisions:** `docs/kararlar.md` fixes the primary metric and pass criterion before any deep-model result;
+  `incelemeler/` keeps every review and answer.
+- **Code from others:** only under `pvtr/third_party/`, with its licence and source.
 
 ## Install and test
 
@@ -24,7 +52,7 @@ pip install -r requirements.txt
 python -m pytest -q
 ```
 
-The 51 tests run on synthetic data and need no data files. Most of them are leakage tests (see below).
+The 54 tests run on synthetic data and need no data files. Most of them are leakage tests (see below).
 
 ## Data (not in the repository)
 
@@ -33,7 +61,9 @@ The 51 tests run on synthetic data and need no data files. Most of them are leak
 | DKASC Alice Springs 2019–2020 (5 min) | Download the yearly CSVs from the DKASC website, then cut them: `python scripts/make_dkasc_cut.py Alice_Springs_2019.csv data/raw/dkasc_kesit_2019.csv.gz` (same for 2020). |
 | State Grid solar stations 1, 2, 6 (15 min) | Put the `Solar station site N (Nominal capacity-XMW).xlsx` files in `data/raw/solar_stations/`. The original files and the processed ones both load; the processed files have no humidity column, so humidity is then missing. |
 
-Paths can be changed with `PVTR_DATA_DIR` (DKASC cut files) and `PVTR_SG_DIR` (State Grid folder).
+The default folder is `data/raw/` in the repository (ignored by git). Paths can be changed with `PVTR_DATA_DIR`
+(DKASC cut files) and `PVTR_SG_DIR` (State Grid folder). Sources, versions and checksums: `docs/data-sources.md`;
+`python scripts/verify_data.py` checks the local files. The results use the **original** State Grid files.
 
 ```bash
 python scripts/run_feasibility.py                          # main: DKASC-locked -> results/feasibility_dkasc_locked.csv

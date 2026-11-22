@@ -2,6 +2,8 @@
 import os
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parents[1]  # repository root
+
 SLOTS_PER_DAY = 96  # 15-min resolution
 HORIZONS = {"15 min": 1, "1 h": 4, "4 h": 16}  # steps of 15 min
 RISK_HORIZONS = {"1 h": 4, "4 h": 16}  # at 15 min the regime label overlaps the inputs (see README)
@@ -18,8 +20,9 @@ DKASC_WEATHER = "101_DKA_WeatherStation_"
 
 
 def data_dir() -> Path:
-    """Folder with dkasc_kesit_2019.csv.gz and dkasc_kesit_2020.csv.gz (env PVTR_DATA_DIR)."""
-    return Path(os.environ.get("PVTR_DATA_DIR", "data/raw"))
+    """Folder with dkasc_kesit_2019.csv.gz and dkasc_kesit_2020.csv.gz (env PVTR_DATA_DIR; default data/raw in the
+    repository, which git ignores). Sources and checksums: docs/data-sources.md."""
+    return Path(os.environ.get("PVTR_DATA_DIR", str(ROOT / "data" / "raw")))
 
 
 def sg_dir() -> Path:

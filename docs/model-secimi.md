@@ -1,6 +1,6 @@
 ﻿# Model Selection — Recent Models and Hybrids for PV Forecasting
 
-> Snapshot of the claude.ai doc (https://claude.ai/artifact/41Yc6HTYGq6ACS3PhWNAmf), revision 24, 22 November 2026, after GPT reviews 4–7, with the proposal changes from reviews 10–11 (no-BCE control, Iqbal full text). The doc is the working copy.
+> Snapshot of the claude.ai doc (https://claude.ai/artifact/41Yc6HTYGq6ACS3PhWNAmf), revision 26, 22 November 2026, after GPT reviews 4–7, with the proposal changes from reviews 10–11 (no-BCE control, Iqbal full text). The doc is the working copy.
 
 2026-11-21 · @Görkem Utku Kaymaz
 
@@ -138,9 +138,9 @@ Fixed before any deep model is trained, so that the comparison is fair and State
 - **Regime thresholds (decided 21 November 2026):** the main protocol uses the 50th / 75th percentiles of the DKASC training split (0.014 / 0.073), applied unchanged to every dataset, so no State Grid value enters a threshold. Percentiles fitted on each station's own training split and the absolute 0.05 / 0.10 are sensitivity checks only. The DKASC capacity proxy also comes from the DKASC training split only.
 - **DKASC decides; State Grid is used two ways, with nothing chosen there.** Model choice, hyperparameters, the risk-loss weight λ (lambda) and the gate design are set on DKASC only. Replication: on State Grid stations 1, 2 and 6 the method is retrained on each station's training split with the settings and thresholds locked on DKASC, as the supervisor's rule asks (the same algorithm on 2–3 datasets). Transfer: models trained on DKASC are applied to State Grid without retraining, using only inputs both datasets share. Nothing is changed after seeing State Grid results.
 - **Known weak point:** under the main thresholds, LightGBM errors in transition windows are about 22% higher than outside them on DKASC, but between 7% lower and 14% higher on State Grid. The 60–69% DKASC gap seen earlier appears only with the 0.05 / 0.10 thresholds. A transition-aware gate may therefore gain little on State Grid.
-- **Gate diagnostics:** for TRG-Net and every gated rival, report branch usage, mean gate entropy, per-branch error inside and outside transition windows, and the free-gate ablation. Our working definition of collapse: one branch gets more than 90% of the weight for most samples.
+- **Gate diagnostics:** for TRG-Net and every gated rival, report branch usage, mean gate entropy, per-branch error inside and outside transition windows, and the no-BCE control. Our working definition of collapse: one branch gets more than 90% of the weight for most samples.
 - **Statistics:** three seeds; Diebold–Mariano tests on transition-window errors; results per horizon.
-- **Compute plan:** a pilot on DKASC at 1 h measures run time and memory for each GPU model. Training load: 3 horizons × 3 seeds × 4 data sets (DKASC and State Grid stations 1, 2 and 6) = 36 training runs per GPU model (xLSTM, Mamba, TimeXer, TRG-Net, free-gate ablation); transfer runs need inference only. If the pilot puts the total above the Kaggle quota for the weeks left, State Grid drops to one seed first, then deep models drop the 15-min horizon.
+- **Compute plan:** a pilot on DKASC at 1 h measures run time and memory for each GPU model. Training load: 3 horizons × 3 seeds × 4 data sets (DKASC and State Grid stations 1, 2 and 6) = 36 training runs per GPU model (xLSTM, Mamba, TimeXer, TRG-Net, no-BCE control); transfer runs need inference only. If the pilot puts the total above the Kaggle quota for the weeks left, State Grid drops to one seed first, then deep models drop the 15-min horizon.
 
 ## Sources
 

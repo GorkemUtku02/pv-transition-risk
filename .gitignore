@@ -15,3 +15,4 @@ venv/
 _calistir/
 inceleme_tmp.txt
 codex_log.txt
+runs/

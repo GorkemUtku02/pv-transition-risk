@@ -1,0 +1,78 @@
+{
+  "output": "results/feasibility_dkasc_locked.csv",
+  "output_sha256": "0324b81c4ffc605dbb8a5afbb8a4070b8e11408d459f017908320f6cea187c85",
+  "created_utc": "2026-11-22T15:22:05+00:00",
+  "command": [
+    "scripts/run_feasibility.py"
+  ],
+  "git_head": null,
+  "code_sha256": "fd4956cb36535b11229de81a7faa0b3570cf7b4f9e716063b1aecf583d84f317",
+  "code_files": {
+    "pvtr/__init__.py": "bd7d39ea0fe1745770fddef5096e15449ae85618b5ed15e3b80804ea3ef2e157",
+    "pvtr/clearsky.py": "a51af180614ddb5ad02a7fde23a72e45b151cf34b76d0c5fa5484cc00c9b184c",
+    "pvtr/config.py": "826432644a916fcc3cf09d4543b45d58a33dbdf1b26b70c387ec5fdd99f1a354",
+    "pvtr/data.py": "daf807c711d9cf2e355630ab7c6a546e0fa7349a2c00e94a207b3e8040e8f5d2",
+    "pvtr/experiments.py": "3587916a3d9bf73d7c70524e09317bddf998197a1ae4de7e7d84321073ca8c97",
+    "pvtr/features.py": "ccd92965205b98e8534c1ca155f0118fe5b2356f8daa549ba20be7a17496f3bc",
+    "pvtr/metrics.py": "ebd21be30afe17c915a0024a6852bee1654b82546585d8cd9e1aa0dfa0661af5",
+    "pvtr/models.py": "ddba1cae9f501a79d7fe568b6c0012c2a437501ff9016f53151befe65679c5f5",
+    "pvtr/prepare.py": "316dbec44941b753a58894642e8c3fea26ada2781d21e3b4e2dae2e370c60e69",
+    "pvtr/provenance.py": "fbd897cac6f05dfbd77ac26ef105968f6b4e967c7587580872e9fd82600a562b",
+    "pvtr/regimes.py": "a613dc0e24791f03899829a9e709df164d61de2487649d0f3524b0ae242eb950",
+    "pvtr/split.py": "d82e17c6f39f8b9054c8f944e37ea233fa31ef6e727093c5e16f03d4ea99912a",
+    "scripts/_common.py": "51804a2a5c6a37435259fcc7de3a4af05e40ad52bd0bcb2e7c8b2a1e7e444498",
+    "scripts/check_provenance.py": "fdfa5043e3b83b636e8a58345ad9f054172402c5d90d3c9081fe8144891a770d",
+    "scripts/make_dkasc_cut.py": "d803542ab08ebf87842f577b3b2a64dd603c3ff2068c12e28bc25fb1185ab35a",
+    "scripts/run_baselines.py": "8a2f08f73ac9dbb9aab1fad3af0c2bf4ebacd41a543e487336bffd9300ee8a64",
+    "scripts/run_feasibility.py": "e06eadbdf9369550e646c3d78a673369989be510df7a3604ec68fdc341201e3c",
+    "scripts/summarize_feasibility.py": "85b20554a98d0e57d82dcc3bd1b48b22a15e539851170e084814c6d1a42fb76c",
+    "scripts/verify_data.py": "e693d69e8e84e8e943ed86913e10dd84ada3e65d1d0b7e8e1700cb2d22799c25"
+  },
+  "inputs": [
+    {
+      "file": "dkasc_kesit_2019.csv.gz",
+      "sha256": "dbedcd4176352b247cb8f0e7be8d13f555628495101c4a75e9e86a55210de88e"
+    },
+    {
+      "file": "dkasc_kesit_2020.csv.gz",
+      "sha256": "bd479350c84cdccad6e723573c1a7f8a02dfc647f34eac2970cf83ee620802ff"
+    },
+    {
+      "file": "Solar station site 1 (Nominal capacity-50MW).xlsx",
+      "sha256": "09714eb3f3a1cde6ddb69d459f7a02dde8d3c21f37455deb3546924b51b128ee"
+    },
+    {
+      "file": "Solar station site 2 (Nominal capacity-130MW).xlsx",
+      "sha256": "1bdf865eb23f3ee98e739f7cc86721cf3d91a580cf2b94f82f1cd2d62b200c22"
+    },
+    {
+      "file": "Solar station site 6 (Nominal capacity-35MW).xlsx",
+      "sha256": "54fb85b49b3ebc3855e564a39595758653ce78019e48ac87e548f506b6b4c552"
+    }
+  ],
+  "python": "3.13.18",
+  "packages": {
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scikit-learn": "1.9.1",
+    "lightgbm": "4.7.0",
+    "openpyxl": "3.1.5",
+    "torch": null,
+    "tensorboard": null,
+    "matplotlib": "3.11.2"
+  },
+  "hardware": {
+    "platform": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "processor": "x86_64"
+  },
+  "settings": {
+    "thresholds": "dkasc-locked",
+    "datasets": [
+      "dkasc",
+      "sg1",
+      "sg2",
+      "sg6"
+    ]
+  }
+}

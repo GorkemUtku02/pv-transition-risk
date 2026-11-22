@@ -5,7 +5,7 @@ written to results/baselines_dkasc_locked.csv; 'absolute' writes results/baselin
 import argparse
 
 import pandas as pd
-from _common import DATASETS, PROTOCOLS, load_protocol
+from _common import DATASETS, PROTOCOLS, inputs_for, load_protocol, write_manifest
 
 from pvtr.experiments import run_baselines
 
@@ -26,6 +26,8 @@ for n in a.datasets:
     res.append(r)
 out = pd.concat(res)
 out.round(4).to_csv(out_path, index=False)
+print("provenance:", write_manifest(out_path, inputs_for(a.datasets, a.thresholds),
+                                    {"thresholds": a.thresholds, "datasets": a.datasets}))
 key = out[out["subset"].isin(["all daytime", "transition window", "no transition"]) & (out["model"] == "LightGBM")]
 pd.set_option("display.width", 250)
 print(key.pivot_table(index=["dataset", "subset"], columns="horizon", values="nRMSE %").round(2))

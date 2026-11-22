@@ -1,0 +1,40 @@
+# Paper trace
+
+Every number, table and figure in the paper must come from a file in `results/` that a script in `scripts/` wrote.
+Each such file has a provenance record next to it (`<file>.meta.json`, written by `pvtr/provenance.py`) with the code
+hash, the git commit, the SHA-256 of the input data and the software versions. This page maps paper items to those
+files. A number that is not on this page does not go into the paper.
+
+Rules:
+
+1. Numbers are copied from the result file, never retyped from the console or from an older draft.
+2. A result file is never edited by hand. `python scripts/check_provenance.py` reports any file whose SHA-256 no longer
+   matches its record.
+3. If the code changes after a result was written, the record shows which files changed; the result is then re-run
+   before it is used, or the paper states which version produced it.
+4. Test-split numbers of the deep models and TRG-Net are produced once, after every setting is fixed on validation
+   (`docs/kararlar.md`).
+
+## Current results (phase 1)
+
+Re-run on 22 November 2026: all seven files below came out byte-identical to the committed ones, from the code and
+the data files listed in `docs/data-sources.md`.
+
+| Paper item (planned) | Result file | Command |
+| --- | --- | --- |
+| Transition feasibility, main protocol (ROC-AUC, PR-AUC, Brier skill, MCC, ECE) | `results/feasibility_dkasc_locked.csv` | `python scripts/run_feasibility.py` |
+| LightGBM and persistence baselines, main protocol (nRMSE by subset and horizon) | `results/baselines_dkasc_locked.csv` | `python scripts/run_baselines.py` |
+| Sensitivity: thresholds fitted on each dataset | `results/feasibility_percentile.csv`, `results/baselines_percentile.csv` | `--thresholds percentile` |
+| Sensitivity: absolute 0.05 / 0.10 | `results/feasibility_absolute.csv`, `results/baselines.csv` | `--thresholds absolute` |
+| Sensitivity: absolute grid 0.04 / 0.08 to 0.06 / 0.12 | `results/feasibility_sensitivity.csv` | `--thresholds sensitivity` |
+| Win counts in the sensitivity paragraph | printed from the feasibility files | `python scripts/summarize_feasibility.py` |
+
+## Planned (not produced yet)
+
+| Paper item | Will come from |
+| --- | --- |
+| Pilot run time and memory per model (compute section) | pilot script, phase 2 |
+| RQ1 ranking of the standalone models, overall, per regime and in transition windows | phase 2 training and scoring scripts |
+| Primary metric and pass criterion (transition-window nRMSE at 1 h and 4 h, bootstrap) | scoring script following `docs/kararlar.md` |
+| Ablation table (A to Oracle) | phase 2 |
+| State Grid replication and transfer | phase 2 |

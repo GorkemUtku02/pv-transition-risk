@@ -1,0 +1,105 @@
+{
+  "folders": [
+    {
+      "path": "."
+    }
+  ],
+  "settings": {
+    "python.defaultInterpreterPath": "${env:LOCALAPPDATA}\\pvtr-gpu\\venv\\Scripts\\python.exe",
+    "python.testing.pytestEnabled": true,
+    "python.testing.unittestEnabled": false,
+    "python.testing.pytestArgs": [
+      "tests",
+      "-q"
+    ],
+    "files.eol": "\n",
+    "files.encoding": "utf8",
+    "files.exclude": {
+      "**/__pycache__": true,
+      ".pytest_cache": true
+    }
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "options": {
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "PYTHONIOENCODING": "utf-8"
+      }
+    },
+    "tasks": [
+      {
+        "label": "1 Tests",
+        "detail": "Run every test (synthetic data, no data files needed)",
+        "type": "process",
+        "command": "${env:LOCALAPPDATA}\\pvtr-gpu\\venv\\Scripts\\python.exe",
+        "args": [
+          "-m",
+          "pytest",
+          "-q"
+        ],
+        "group": "test",
+        "problemMatcher": []
+      },
+      {
+        "label": "2 Check data files",
+        "detail": "Compare data/raw with the SHA-256 values in results/data_checksums.txt",
+        "type": "process",
+        "command": "${env:LOCALAPPDATA}\\pvtr-gpu\\venv\\Scripts\\python.exe",
+        "args": [
+          "scripts/verify_data.py"
+        ],
+        "problemMatcher": []
+      },
+      {
+        "label": "3 Check provenance records",
+        "detail": "Check every results/*.meta.json against the result file, the code and the data",
+        "type": "process",
+        "command": "${env:LOCALAPPDATA}\\pvtr-gpu\\venv\\Scripts\\python.exe",
+        "args": [
+          "scripts/check_provenance.py"
+        ],
+        "problemMatcher": []
+      },
+      {
+        "label": "4 TensorBoard (live training charts)",
+        "detail": "Serves the charts in runs/ at http://localhost:6006",
+        "type": "process",
+        "command": "${env:LOCALAPPDATA}\\pvtr-gpu\\venv\\Scripts\\python.exe",
+        "args": [
+          "-m",
+          "tensorboard.main",
+          "--logdir",
+          "runs",
+          "--port",
+          "6006"
+        ],
+        "isBackground": true,
+        "problemMatcher": []
+      },
+      {
+        "label": "0 Update GPU environment packages",
+        "detail": "pip install -r requirements.txt -r requirements-gpu.txt into the GPU environment",
+        "type": "process",
+        "command": "${env:LOCALAPPDATA}\\pvtr-gpu\\venv\\Scripts\\python.exe",
+        "args": [
+          "-m",
+          "pip",
+          "install",
+          "-r",
+          "requirements.txt",
+          "-r",
+          "requirements-gpu.txt"
+        ],
+        "problemMatcher": []
+      }
+    ]
+  },
+  "extensions": {
+    "recommendations": [
+      "ms-python.python",
+      "ms-python.vscode-pylance",
+      "ms-toolsai.tensorboard"
+    ]
+  }
+}

@@ -6,7 +6,7 @@ dataset, so no threshold is fitted on, or chosen after looking at, State Grid.""
 import argparse
 
 import pandas as pd
-from _common import DATASETS, dkasc_locked_thresholds, load_prepared
+from _common import DATASETS, dkasc_locked_thresholds, inputs_for, load_prepared, write_manifest
 
 from pvtr import config
 from pvtr.experiments import run_feasibility
@@ -36,4 +36,7 @@ for mode, values in settings:
 out = pd.concat(res)
 pd.set_option("display.width", 250)
 print(out.round(3).to_string(index=False))
-out.round(4).to_csv(a.out or f"results/feasibility_{a.thresholds.replace('-', '_')}.csv", index=False)
+out_path = a.out or f"results/feasibility_{a.thresholds.replace('-', '_')}.csv"
+out.round(4).to_csv(out_path, index=False)
+print("provenance:", write_manifest(out_path, inputs_for(a.datasets, a.thresholds),
+                                    {"thresholds": a.thresholds, "datasets": a.datasets}))
