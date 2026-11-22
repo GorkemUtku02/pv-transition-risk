@@ -36,7 +36,7 @@ Bu karar, hiçbir derin modelin, TRG-Net'in ya da rakip birleştirme yöntemleri
 
 - **Ana yöntem: iki aşamalı blok bootstrap.** Blok, test bölümünün bir takvim günüdür ve o günün bütün satırlarını birlikte taşır. Her tekrarda test günü sayısı kadar gün yerine koyarak çekilir. Tohumlar eşleştirilir: her tekrarda üç tohum indeksinden biri çekilir ve bütün modellere aynı indeks uygulanır (her model 0, 1, 2 indeksli tohumlarla eğitilir). 10 000 tekrar; yüzdelik güven aralığı. İstatistik: nRMSE farkı (geçiş pencerelerinde) ve nRMSE oranı (tüm gündüzde).
 - **Sınırlar:** Güven aralıkları gözlenen üç tohuma ve test günlerine koşulludur; üç tohum, tohum dağılımını güvenilir biçimde tahmin etmeye yetmez ve tekrar sayısını artırmak bunu düzeltmez. Günlerin bağımsız çekilmesi ardışık günler arasındaki bağımlılığı korumaz.
-- **Duyarlılık:** (1) ardışık 3 günlük hareketli bloklarla aynı bootstrap; (2) Kaggle bütçesi yeterse TRG-Net ve seçilen rakip için 5 tohum; (3) tohum başına farklar ayrı ayrı.
+- **Duyarlılık:** (1) ardışık 3 günlük hareketli bloklarla aynı bootstrap; (2) GPU süresi yeterse TRG-Net ve seçilen rakip için 5 tohum (22 Kasım: eğitim Kaggle yerine projedeki dizüstünün GPU'sunda; kararın içeriği değişmedi); (3) tohum başına farklar ayrı ayrı.
 - **İkincil: Diebold–Mariano.** Kayıp farkı dₜ = (e²_TRG − e²_rakip) × 1[geçiş] tüm test serisi üzerinde, zaman sırası korunarak hesaplanır; HLN düzeltmesi ve HAC varyansı kullanılır. h − 1 gecikmesinin yeterli olduğu gösterilmediği için sonuç h − 1, 2h ve Newey–West otomatik bant genişliğiyle verilir. Tohum ortalaması tahminlere uygulanır; ana çıkarım değildir.
 
 ### 2.5 State Grid ve yorum sınırları

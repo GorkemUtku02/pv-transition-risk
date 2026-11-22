@@ -26,3 +26,4 @@ Claude'un yaptığı her iş paketi, makaleye girmeden önce GPT'ye (Codex) kont
 | 9 | Birincil ölçüt kararı, ikinci kontrol | ONAY: hayır → kalan 6 madde kabul ve işlendi; paket iki turla kapatıldı (`yanit-9.md`) |
 | 10 | Güncellenmiş araştırma önerisi (`docs/teklif.md`) | ONAY: hayır → bütün maddeler kabul (serbest kapı yeniden tanımlandı, TRG-Net ayrıntıları sabitlendi, kaynak kuralı karar 3) (`yanit-10.md`) |
 | 11 | Araştırma önerisi, ikinci kontrol | ONAY: hayır → K1 (no-BCE control, gradyan tanımı) ve Y1/Y4 (Iqbal ve ADrift tam metinden doğrulandı, Ding yalnızca özet) kabul; C-ramp eklendi. Paket iki turla kapatıldı (`yanit-11.md`) |
+| 12 | Kanıt düzeni, 2. aşama model kodu (xLSTM, Mamba, TimeXer), GPU hız testi | Bekliyor |

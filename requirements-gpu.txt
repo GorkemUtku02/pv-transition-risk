@@ -2,3 +2,4 @@
 # from https://download.pytorch.org/whl/cu128 (CUDA 12.8 build); its exact version goes into every .meta.json.
 tensorboard>=2.17
 matplotlib>=3.8
+einops>=0.8  # imported by the TimeXer attention module (pvtr/third_party/tsl)

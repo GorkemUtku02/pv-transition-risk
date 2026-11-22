@@ -12,17 +12,19 @@ trained on DKASC applied without retraining; phase 2). Two other threshold setti
 only: percentiles fitted on each dataset's own training split, and the common absolute 0.05 / 0.10, which were chosen
 after the State Grid percentiles had been seen and are therefore **not** independent.
 
-This repository is **phase 1**: leakage-safe data preparation, regime and transition labels, the transition
-feasibility test and the forecasting baselines. Not included yet: the deep hybrid experts (to be trained on a GPU),
-the transition-risk-aware combination and its ablation (A, B1a, B1b, B2, C, C-ramp, no-BCE control, Oracle), and
-cross-dataset transfer.
+**Phase 1 (done):** leakage-safe data preparation, regime and transition labels, the transition feasibility test and
+the forecasting baselines. **Phase 2 (started):** input windows, the three expert forecasters (xLSTM, Mamba, TimeXer)
+and their training loop are in `pvtr/deep/`; only a timing pilot has been run, no deep-model result exists yet. Not
+included yet: the other standalone models, the transition-risk-aware combination and its ablation (A, B1a, B1b, B2, C,
+C-ramp, no-BCE control, Oracle), and cross-dataset transfer.
 
 ## Repository map
 
 | Folder | What is in it | Who wrote it |
 |---|---|---|
 | `pvtr/` | The method: data loading, preparation, regimes, features, models, metrics, provenance records | Us |
-| `pvtr/third_party/` | Code taken from other projects, each folder with its licence and `SOURCE.md` (empty in phase 1) | Others; rules in its README |
+| `pvtr/deep/` | Phase 2: input windows, the three experts, the training loop | Us |
+| `pvtr/third_party/` | Code taken from other projects (xLSTM, Mamba, TimeXer), each folder with its licence and `SOURCE.md` | Others; our few changes are marked `# pvtr change:` |
 | `scripts/` | Entry points; every result file is written by one of them | Us |
 | `tests/` | Tests on synthetic data, most of them leakage tests | Us |
 | `results/` | Result files, each with a `.meta.json` provenance record, and `data_checksums.txt` | Written by `scripts/` only |
@@ -52,7 +54,9 @@ pip install -r requirements.txt
 python -m pytest -q
 ```
 
-The 54 tests run on synthetic data and need no data files. Most of them are leakage tests (see below).
+The 61 tests run on synthetic data and need no data files. Most of them are leakage tests (see below). The 7 tests of
+the deep models need PyTorch and are skipped without it. GPU environment: `_calistir/KURULUM.bat` installs PyTorch
+2.11 (CUDA 12.8 build) into its own folder; then `pip install -r requirements-gpu.txt`.
 
 ## Data (not in the repository)
 
@@ -107,6 +111,18 @@ python scripts/summarize_feasibility.py                   # win counts quoted in
 
 `tests/test_no_leakage.py` changes every value after a time t0 and checks that no input row at or before t0 changes.
 `tests/test_boundaries.py` checks that no target crosses a split boundary and that gaps in the data do not break scoring.
+
+## Phase 2: deep forecasters (in progress)
+
+| Item | Choice | Where |
+|---|---|---|
+| Input window | 24 h (96 steps) ending at the origin, the same for every model. Per step: GHI, diffuse irradiance (DKASC only), temperature, humidity, clear-sky index, clear-sky envelope, daytime flag, time of day and day of year (sin/cos), missing-power flag, power. Fixed physical scaling (no fitted statistic); missing values become 0. | `pvtr/deep/windows.py` |
+| Known future | Clear-sky envelope and time of day at each target time (known at the origin, see leakage rule 5). | `pvtr/deep/windows.py` |
+| Targets and rows | The same as the baselines (`power_target`); windows may reach into an earlier split, targets never cross a boundary. | `pvtr/deep/windows.py` |
+| Experts | xLSTM (official block stack, pure-PyTorch sLSTM), Mamba (mamba.py, pure PyTorch), TimeXer (Time-Series-Library). Each is used as an encoder of the window; one linear head of the same form maps the encoder output and the known-future vector to the three horizons. About 110–130 thousand parameters each. | `pvtr/deep/experts.py`, `pvtr/third_party/` |
+| Training | Loss: mean of the per-horizon MSE (equal weights), missing targets left out. AdamW, learning rate 1e-3, weight decay 1e-4, gradient clipping 1, batch 128 (Mamba in pure PyTorch needs about 2.7 GB at 128 and would come close to the 6 GB GPU at 256), early stopping on the validation loss with patience 8, at most 60 epochs, best validation weights kept. The seed fixes the initial weights and the batch order. | `pvtr/deep/train.py` |
+| Watching | One line per epoch in the terminal; TensorBoard charts of the losses, the validation nRMSE overall and in transition windows, and one fixed validation day (`runs/`). The test split is never shown during training. | `pvtr/deep/train.py` |
+| Hardware | RTX 4050 Laptop GPU (6 GB), Windows; versions go into every `.meta.json`. | — |
 
 ## Results (test split, last 20 % of 2019–2020)
 
@@ -174,17 +190,11 @@ predicting "change" everywhere already gives a high F1, and plain accuracy moves
 - One LightGBM seed; no hyperparameter search.
 - At 15 min the transition label overlaps the 60-min variability window, so 15-min transition subsets are partly mechanical.
 
-## Layout
-
-```
-pvtr/        config, data loading, split, clear-sky envelope, regimes, features, models, metrics, experiments
-scripts/     make_dkasc_cut.py, run_feasibility.py, run_baselines.py
-tests/       synthetic-data tests (leakage, split boundaries, preparation, regimes, envelope, split, metrics, smoke)
-results/     CSV outputs of the scripts on the real data
-```
-
 ## References
 
 - Chen, Y., & Xu, J. (2022). Solar and wind power data from the Chinese State Grid Renewable Energy Generation Forecasting Competition. *Scientific Data*. https://doi.org/10.1038/s41597-022-01696-6
 - Hathat, A., et al. (2026). Weather-regime-conditioned evaluation of photovoltaic power forecasts across two independent datasets. *Energies*, 19(22), 5404. https://doi.org/10.3390/en19225404
 - Desert Knowledge Australia Solar Centre (DKASC), Alice Springs data. https://dkasolarcentre.com.au/
+- Beck, M., et al. (2024). xLSTM: Extended Long Short-Term Memory. *NeurIPS 2024*.
+- Gu, A., & Dao, T. (2023). Mamba: Linear-time sequence modeling with selective state spaces. arXiv:2312.00752.
+- Wang, Y., et al. (2024). TimeXer: Empowering Transformers for Time Series Forecasting with Exogenous Variables. *NeurIPS 2024*.

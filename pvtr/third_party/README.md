@@ -1,7 +1,16 @@
 # Third-party code
 
 Code written by others lives here, never mixed into our own modules, so it is always clear what we wrote and what we
-took. Nothing is here yet; the deep forecasters (TimeXer, xLSTM, Mamba) will be added in phase 2.
+took. How we use it is in `pvtr/deep/experts.py`.
+
+| Folder | What | Source | Licence |
+| --- | --- | --- | --- |
+| `xlstm/` | xLSTM block stack (official code) | NX-AI/xlstm, commit `ab22ead` | Apache 2.0 |
+| `mambapy/` | Mamba in pure PyTorch | alxndrTL/mamba.py, commit `5c4136c` | MIT |
+| `tsl/` | TimeXer | thuml/Time-Series-Library, commit `4e938a1` | MIT |
+
+Each folder's `SOURCE.md` lists the files copied and every change; `grep -rn "pvtr change" pvtr/third_party` shows them
+in the code.
 
 Rules for every folder added here:
 

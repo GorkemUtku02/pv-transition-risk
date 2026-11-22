@@ -92,6 +92,26 @@
           "requirements-gpu.txt"
         ],
         "problemMatcher": []
+      },
+      {
+        "label": "5 Pilot speed test (xLSTM, Mamba, TimeXer)",
+        "detail": "3 epochs per expert on DKASC; writes results/pilot_timing.csv; charts in runs/pilot",
+        "type": "process",
+        "command": "${env:LOCALAPPDATA}\\pvtr-gpu\\venv\\Scripts\\python.exe",
+        "args": [
+          "scripts/pilot_timing.py"
+        ],
+        "problemMatcher": []
+      },
+      {
+        "label": "6 Speed test with live charts",
+        "detail": "Starts TensorBoard (open http://localhost:6006) and the pilot side by side",
+        "dependsOrder": "parallel",
+        "dependsOn": [
+          "4 TensorBoard (live training charts)",
+          "5 Pilot speed test (xLSTM, Mamba, TimeXer)"
+        ],
+        "problemMatcher": []
       }
     ]
   },

@@ -30,9 +30,14 @@ def main() -> int:
         if rec["code_sha256"] == code["sha256"]:
             lines.append("code: same as now")
         else:
-            changed = sorted(f for f in set(rec["code_files"]) | set(code["files"])
-                             if rec["code_files"].get(f) != code["files"].get(f))
-            lines.append("code: changed since (" + ", ".join(changed) + ")")
+            before, now = rec["code_files"], code["files"]
+            changed = sorted(f for f in before.keys() & now.keys() if before[f] != now[f])
+            added, removed = sorted(now.keys() - before.keys()), sorted(before.keys() - now.keys())
+            lines.append("code: " + ("; ".join(part for part in (
+                f"{len(changed)} file(s) changed: " + ", ".join(changed) if changed else "",
+                f"{len(added)} file(s) added since" if added else "",
+                f"{len(removed)} file(s) removed: " + ", ".join(removed) if removed else "") if part)
+                                     or "same files, same content"))
         for inp in rec["inputs"]:
             hits = [d / inp["file"] for d in (config.data_dir(), config.sg_dir()) if (d / inp["file"]).is_file()]
             if not hits:

@@ -1,0 +1,4 @@
+dataset,model,device,parameters,training origins,validation origins,batch size,epochs timed,seconds per epoch,peak GPU GB,hours for 12 runs at 30 epochs,hours for 12 runs at 60 epochs (cap),wall seconds
+dkasc,xlstm,NVIDIA GeForce RTX 4050 Laptop GPU,125174,21906,2986,128,3,72.62,0.979,7.26,14.52,223.3
+dkasc,mamba,NVIDIA GeForce RTX 4050 Laptop GPU,132062,21906,2986,128,3,50.17,2.602,5.02,10.03,151.3
+dkasc,timexer,NVIDIA GeForce RTX 4050 Laptop GPU,109278,21906,2986,128,3,2.5,0.089,0.25,0.5,7.8

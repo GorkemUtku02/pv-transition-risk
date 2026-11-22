@@ -33,7 +33,7 @@ the data files listed in `docs/data-sources.md`.
 
 | Paper item | Will come from |
 | --- | --- |
-| Pilot run time and memory per model (compute section) | pilot script, phase 2 |
+| Pilot run time and memory per model (compute section) | `results/pilot_timing.csv` from `python scripts/pilot_timing.py` (RTX 4050, 22 Nov 2026; only the TensorBoard tags in `pvtr/deep/train.py` changed after it) |
 | RQ1 ranking of the standalone models, overall, per regime and in transition windows | phase 2 training and scoring scripts |
 | Primary metric and pass criterion (transition-window nRMSE at 1 h and 4 h, bootstrap) | scoring script following `docs/kararlar.md` |
 | Ablation table (A to Oracle) | phase 2 |

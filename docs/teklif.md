@@ -1,6 +1,6 @@
 # Research Proposal — Transition-Risk-Aware Hybrid Solar PV Forecasting
 
-> Snapshot of the claude.ai doc (https://claude.ai/artifact/LDagzZdFzMwvZpRSsf2jSQ), revision 53, 22 November 2026, after GPT review 11 (last round for the proposal). The doc is the working copy. The four-week timeline chart in the doc is not included here.
+> Snapshot of the claude.ai doc (https://claude.ai/artifact/LDagzZdFzMwvZpRSsf2jSQ), revision 56, 22 November 2026, after GPT review 11 (last round for the proposal); compute plan updated with the GPU pilot. The doc is the working copy. The four-week timeline chart in the doc is not included here.
 
 2026-11-18 · Görkem Utku Kaymaz · Supervisor: Dr. Alireza Souri, Haliç University
 
@@ -144,7 +144,7 @@ The largest risk is the size of the effect. For the LightGBM baseline, transitio
 | Transition windows only modestly harder (LightGBM: +22% on DKASC, −7% to +14% on State Grid) | Little room for gain; no gain on State Grid | Claim tested on DKASC only; State Grid reported as it comes; Plan B |
 | TRG-Net fails the pass criterion | Main claim fails | Plan B (previous section) |
 | Gate collapses onto one branch | No real combination | Report branch usage and gate entropy; free-gate ablation; load-balancing term if needed |
-| Training load: 36 runs per GPU model (3 horizons × 3 seeds × 4 datasets), five GPU models | Kaggle quota overrun | Pilot timing first; State Grid drops to one seed, then deep models drop the 15-min horizon |
+| Training load: 12 runs per GPU model (3 seeds × 4 datasets; one run covers all three horizons). Pilot on the project laptop's RTX 4050 (22 Nov 2026): 72.6 / 50.2 / 2.5 s per epoch for xLSTM / Mamba / TimeXer | About 12.5 GPU hours for the experts at 30 epochs (25 at the 60-epoch cap), about as much again for TRG-Net, plus ablation runs, all on one laptop at night | State Grid drops to one seed first; then the no-BCE control and the Oracle run on DKASC only |
 | State Grid data quality | Biased validation | Stations 1, 2 and 6; station 3 excluded |
 | Different capacity and climate | Errors not comparable | Capacity-normalised power, nRMSE, skill scores, per-season results |
 | Leakage through thresholds or scalers | Inflated results | Fit on training data only; automated leakage tests; GPT review of every work package |
