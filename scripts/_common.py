@@ -33,7 +33,7 @@ def load_protocol(name: str, protocol: str):
 
 
 def input_files(name: str) -> list:
-    """Data files a dataset is read from; their SHA-256 goes into each result's .meta.json."""
+    """Data files a dataset is read from; their path and SHA-256 go into each result's .meta.json."""
     if name == "dkasc":
         return [config.data_dir() / f"dkasc_kesit_{y}.csv.gz" for y in (2019, 2020)]
     if name.startswith("sg"):
@@ -42,11 +42,13 @@ def input_files(name: str) -> list:
 
 
 def inputs_for(names, protocol: str) -> list:
-    """Input files behind a run. dkasc-locked thresholds come from DKASC, so DKASC is always an input then."""
+    """(role, path) of the input files behind a run. dkasc-locked thresholds come from DKASC, so DKASC is an input
+    then even when it is not one of the datasets."""
     names = list(names)
+    pairs = [(n, p) for n in names for p in input_files(n)]
     if protocol == "dkasc-locked" and "dkasc" not in names:
-        names = ["dkasc", *names]
-    return [p for n in names for p in input_files(n)]
+        pairs = [("dkasc (thresholds)", p) for p in input_files("dkasc")] + pairs
+    return pairs
 
 
 def load_prepared(name: str, threshold_mode: str = "absolute", threshold_values=None):

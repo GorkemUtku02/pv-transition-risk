@@ -3,7 +3,8 @@ Usage: python scripts/pilot_timing.py [--dataset dkasc] [--models xlstm mamba ti
 
 Trains each expert for a few epochs on the training split (main protocol, DKASC-locked thresholds), scores only the
 validation split, and writes results/pilot_timing.csv with seconds per epoch, peak GPU memory and parameters, plus
-an estimate of the full training load. Live charts go to runs/pilot/ (TensorBoard). A pilot is not a result: its
+a linear estimate of the full training load (seconds per epoch x epochs x runs; a few epochs of one
+run give no warm-up correction, spread or early-stopping effect, so the full runs report their own times). Live charts go to runs/pilot/ (TensorBoard). A pilot is not a result: its
 validation numbers after a few epochs are shown for monitoring only and are not written to the CSV.
 The test split is not used."""
 import argparse
@@ -59,8 +60,9 @@ for name in a.models:
                  "epochs timed": res["epochs run"], "seconds per epoch": round(sec, 2),
                  "peak GPU GB": round(res["peak GPU GB"], 3) if res["peak GPU GB"] is not None else None,
                  # 12 runs per model = 4 datasets x 3 seeds (one run covers all three horizons)
-                 "hours for 12 runs at 30 epochs": round(12 * 30 * sec / 3600, 2),
-                 "hours for 12 runs at 60 epochs (cap)": round(12 * 60 * sec / 3600, 2),
+                 # linear estimate from a few epochs of one run: no warm-up, spread or early stopping
+                 "linear estimate: hours for 12 runs at 30 epochs": round(12 * 30 * sec / 3600, 2),
+                 "linear estimate: hours for 12 runs at 60 epochs (cap)": round(12 * 60 * sec / 3600, 2),
                  "wall seconds": round(time.perf_counter() - t0, 1)})
     del model
     if device == "cuda":

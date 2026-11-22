@@ -1,4 +1,4 @@
-﻿# Paper trace
+# Paper trace
 
 Every number, table and figure in the paper must come from a file in `results/` that a script in `scripts/` wrote.
 Each such file has a provenance record next to it (`<file>.meta.json`, written by `pvtr/provenance.py`) with the code
@@ -10,8 +10,9 @@ Rules:
 1. Numbers are copied from the result file, never retyped from the console or from an older draft.
 2. A result file is never edited by hand. `python scripts/check_provenance.py` reports any file whose SHA-256 no longer
    matches its record.
-3. If the code changes after a result was written, the record shows which files changed; the result is then re-run
-   before it is used, or the paper states which version produced it.
+3. A number enters the paper only if `python scripts/check_provenance.py --strict` passes for its result file at the
+   commit used for the paper: same result file, same code, and the input data present with the recorded SHA-256.
+   If the code changed after a result was written, the result is re-run first.
 4. Test-split numbers of the deep models and TRG-Net are produced once, after every setting is fixed on validation
    (`docs/kararlar.md`).
 
@@ -33,7 +34,7 @@ the data files listed in `docs/data-sources.md`.
 
 | Paper item | Will come from |
 | --- | --- |
-| Pilot run time and memory per model (compute section) | `results/pilot_timing.csv` from `python scripts/pilot_timing.py` (RTX 4050, 22 Nov 2026; only the TensorBoard tags in `pvtr/deep/train.py` changed after it) |
+| Pilot run time and memory per model (compute section) | `results/pilot_timing.csv` from `python scripts/pilot_timing.py` (RTX 4050, 22 Nov 2026; 3 epochs of one run, so its hour figures are linear estimates only; the paper will report times measured in the full runs) |
 | RQ1 ranking of the standalone models, overall, per regime and in transition windows | phase 2 training and scoring scripts |
 | Primary metric and pass criterion (transition-window nRMSE at 1 h and 4 h, bootstrap) | scoring script following `docs/kararlar.md` |
 | Ablation table (A to Oracle) | phase 2 |

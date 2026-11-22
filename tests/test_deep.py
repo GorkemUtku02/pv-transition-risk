@@ -42,6 +42,17 @@ def test_inputs_do_not_see_the_future():
         np.testing.assert_array_equal(a.future[known, 3 * j:3 * j + 3], b.future[known, 3 * j:3 * j + 3])
 
 
+def test_usable_targets_stay_in_the_split_and_on_the_same_day(raw):
+    """Regression guard for leakage rule 5: the known-future clear-sky value is only known when t and t+h are on
+    the same day, and no target may cross a split boundary (test start included)."""
+    d = _data(raw)
+    for j, h in enumerate(config.HORIZONS.values()):
+        t = np.flatnonzero(np.isfinite(d.target[:, j]))
+        assert len(t) > 0
+        assert (d.split[t + h] == d.split[t]).all()
+        assert (d.index[t + h].normalize() == d.index[t].normalize()).all()
+
+
 torch = pytest.importorskip("torch")
 
 

@@ -1,8 +1,9 @@
-﻿# Data sources
+# Data sources
 
 Where every data file behind the results comes from, and how to check that a copy is the same file. The data are not
 in git (`data/` is ignored); a copy sits in `data/raw/` on the project machine. `python scripts/verify_data.py`
-compares the files there with the SHA-256 values in `results/data_checksums.txt`.
+compares the files there with the SHA-256 values in `results/data_checksums.txt`; with `--record` it keeps the outcome
+in `results/data_verification.csv`, with a provenance record of the machine it ran on.
 
 ## DKASC Alice Springs (main dataset)
 

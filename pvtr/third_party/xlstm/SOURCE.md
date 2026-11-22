@@ -20,3 +20,7 @@ Changes (marked `# pvtr change:`):
   copied).
 - `blocks/slstm/src/cuda_init.py`: the CUDA include-path lookup that runs at import time is wrapped in try/except. On a
   machine with a GPU but no CUDA toolkit it raises, although only the CUDA backend uses it.
+
+File-level record: `MANIFEST.json` gives, for every file here, the source path, the git blob id at the commit above,
+the SHA-256 of the original and of our copy, and whether we changed it. `tests/test_third_party.py` fails if a copied
+file changes without being recorded, or if a change is not marked `# pvtr change`.

@@ -1,0 +1,38 @@
+{
+  "repository": "https://github.com/alxndrTL/mamba.py",
+  "commit": "5c4136c2c28bc10d5d6655aa81b7a60051b50f00",
+  "files": {
+    "LICENSE": {
+      "source_path": "LICENSE",
+      "git_blob": "4a9fca7132c515f92ac24c724c39b1d8c521b74c",
+      "original_sha256": "011235acc8c9b140ed6013f9b855e82d24c855dbe7f26c4632ab9c9b969add37",
+      "sha256": "011235acc8c9b140ed6013f9b855e82d24c855dbe7f26c4632ab9c9b969add37",
+      "modified": false
+    },
+    "__init__.py": {
+      "origin": "ours (not copied)",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "checkpointing.py": {
+      "source_path": "mambapy/checkpointing.py",
+      "git_blob": "573bf43e2c08234a5f83802d4f421993d2589049",
+      "original_sha256": "c98876d0764c6c818c66e99f2f1a8cb03fb78023f87c1b2714cf035df82d67c8",
+      "sha256": "c98876d0764c6c818c66e99f2f1a8cb03fb78023f87c1b2714cf035df82d67c8",
+      "modified": false
+    },
+    "mamba.py": {
+      "source_path": "mambapy/mamba.py",
+      "git_blob": "31391059f861e0611016ad7429efca2492f28496",
+      "original_sha256": "fa85546a6847e4b033872ace2fd7e9330c848652a2bc32439c68f0f491866530",
+      "sha256": "d092a96fba76a9baea6a3b92913f316d1ab2a59e7a6bae3f428667edeace09f6",
+      "modified": true
+    },
+    "pscan.py": {
+      "source_path": "mambapy/pscan.py",
+      "git_blob": "442cdef97dfc78fd954df7402f6cc2a0c8f67b8f",
+      "original_sha256": "51cd34493a95aa08cdfa5d25465edda7df3e6fa5cec98eb32d22448da2427ebe",
+      "sha256": "51cd34493a95aa08cdfa5d25465edda7df3e6fa5cec98eb32d22448da2427ebe",
+      "modified": false
+    }
+  }
+}

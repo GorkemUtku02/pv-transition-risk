@@ -1,0 +1,6 @@
+file,path,expected sha256,sha256,status
+dkasc_kesit_2019.csv.gz,data/raw/dkasc_kesit_2019.csv.gz,dbedcd4176352b247cb8f0e7be8d13f555628495101c4a75e9e86a55210de88e,dbedcd4176352b247cb8f0e7be8d13f555628495101c4a75e9e86a55210de88e,ok
+dkasc_kesit_2020.csv.gz,data/raw/dkasc_kesit_2020.csv.gz,bd479350c84cdccad6e723573c1a7f8a02dfc647f34eac2970cf83ee620802ff,bd479350c84cdccad6e723573c1a7f8a02dfc647f34eac2970cf83ee620802ff,ok
+Solar station site 1 (Nominal capacity-50MW).xlsx,data/raw/solar_stations/Solar station site 1 (Nominal capacity-50MW).xlsx,09714eb3f3a1cde6ddb69d459f7a02dde8d3c21f37455deb3546924b51b128ee,09714eb3f3a1cde6ddb69d459f7a02dde8d3c21f37455deb3546924b51b128ee,ok
+Solar station site 2 (Nominal capacity-130MW).xlsx,data/raw/solar_stations/Solar station site 2 (Nominal capacity-130MW).xlsx,1bdf865eb23f3ee98e739f7cc86721cf3d91a580cf2b94f82f1cd2d62b200c22,1bdf865eb23f3ee98e739f7cc86721cf3d91a580cf2b94f82f1cd2d62b200c22,ok
+Solar station site 6 (Nominal capacity-35MW).xlsx,data/raw/solar_stations/Solar station site 6 (Nominal capacity-35MW).xlsx,54fb85b49b3ebc3855e564a39595758653ce78019e48ac87e548f506b6b4c552,54fb85b49b3ebc3855e564a39595758653ce78019e48ac87e548f506b6b4c552,ok

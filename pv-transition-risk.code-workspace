@@ -29,35 +29,35 @@
     },
     "tasks": [
       {
-        "label": "1 Tests",
-        "detail": "Run every test (synthetic data, no data files needed)",
+        "label": "1 Tests (recorded)",
+        "detail": "Run every test and keep the report in results/tests with its provenance record",
         "type": "process",
         "command": "${env:LOCALAPPDATA}\\pvtr-gpu\\venv\\Scripts\\python.exe",
         "args": [
-          "-m",
-          "pytest",
-          "-q"
+          "scripts/record_tests.py"
         ],
         "group": "test",
         "problemMatcher": []
       },
       {
-        "label": "2 Check data files",
-        "detail": "Compare data/raw with the SHA-256 values in results/data_checksums.txt",
+        "label": "2 Check data files (recorded)",
+        "detail": "Compare data/raw with results/data_checksums.txt; keep the outcome in results/data_verification.csv",
         "type": "process",
         "command": "${env:LOCALAPPDATA}\\pvtr-gpu\\venv\\Scripts\\python.exe",
         "args": [
-          "scripts/verify_data.py"
+          "scripts/verify_data.py",
+          "--record"
         ],
         "problemMatcher": []
       },
       {
         "label": "3 Check provenance records",
-        "detail": "Check every results/*.meta.json against the result file, the code and the data",
+        "detail": "Check every results/**/*.meta.json against the result file, the code and the data (strict)",
         "type": "process",
         "command": "${env:LOCALAPPDATA}\\pvtr-gpu\\venv\\Scripts\\python.exe",
         "args": [
-          "scripts/check_provenance.py"
+          "scripts/check_provenance.py",
+          "--strict"
         ],
         "problemMatcher": []
       },

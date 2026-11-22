@@ -38,9 +38,13 @@ C-ramp, no-BCE control, Oracle), and cross-dataset transfer.
 
 - **Data:** `docs/data-sources.md` gives the download page or repository and commit, the date and the SHA-256 of
   every file; `python scripts/verify_data.py` checks the local copies.
-- **Results:** each file in `results/` has a `<file>.meta.json` record with the command, the code hash (and the
-  hash of every `.py` file), the git commit, the SHA-256 of the result and of every input file, and the Python,
-  package and hardware versions (`pvtr/provenance.py`). `python scripts/check_provenance.py` checks them.
+- **Results:** each file in `results/` has a `<file>.meta.json` record with the command, the SHA-256 of every file in
+  the code scope (`pvtr/` with third-party licences and sources, `scripts/*.py`, `requirements*.txt`), the git commit
+  and whether the working tree matched it, the path and SHA-256 of the result and of every input file, every
+  installed package with its version, and the hardware (`pvtr/provenance.py`). `python scripts/check_provenance.py
+  --strict` checks that result, code and data are consistent with the record; it cannot show that a record was not
+  edited, which rests on git history and the reviews. `results/data_verification.csv` and `results/tests/*.xml` keep
+  the data check and the test run with their own records.
 - **Paper:** `docs/paper-trace.md` maps each table and figure to its result file. Numbers are copied from result
   files only.
 - **Decisions:** `docs/kararlar.md` fixes the primary metric and pass criterion before any deep-model result;
@@ -54,7 +58,7 @@ pip install -r requirements.txt
 python -m pytest -q
 ```
 
-The 61 tests run on synthetic data and need no data files. Most of them are leakage tests (see below). The 7 tests of
+The 71 tests run on synthetic data and need no data files. Most of them are leakage tests (see below). The 7 tests of
 the deep models need PyTorch and are skipped without it. GPU environment: `_calistir/KURULUM.bat` installs PyTorch
 2.11 (CUDA 12.8 build) into its own folder; then `pip install -r requirements-gpu.txt`.
 
@@ -119,7 +123,7 @@ python scripts/summarize_feasibility.py                   # win counts quoted in
 | Input window | 24 h (96 steps) ending at the origin, the same for every model. Per step: GHI, diffuse irradiance (DKASC only), temperature, humidity, clear-sky index, clear-sky envelope, daytime flag, time of day and day of year (sin/cos), missing-power flag, power. Fixed physical scaling (no fitted statistic); missing values become 0. | `pvtr/deep/windows.py` |
 | Known future | Clear-sky envelope and time of day at each target time (known at the origin, see leakage rule 5). | `pvtr/deep/windows.py` |
 | Targets and rows | The same as the baselines (`power_target`); windows may reach into an earlier split, targets never cross a boundary. | `pvtr/deep/windows.py` |
-| Experts | xLSTM (official block stack, pure-PyTorch sLSTM), Mamba (mamba.py, pure PyTorch), TimeXer (Time-Series-Library). Each is used as an encoder of the window; one linear head of the same form maps the encoder output and the known-future vector to the three horizons. About 110–130 thousand parameters each. | `pvtr/deep/experts.py`, `pvtr/third_party/` |
+| Experts | xLSTM (official block stack, pure-PyTorch sLSTM), Mamba (mamba.py, pure PyTorch), TimeXer (Time-Series-Library). Each is used as an encoder of the window; one linear head of the same form maps the encoder output and the known-future vector to the three horizons, so the paper reports e.g. "the TimeXer encoder with the shared head", not the original full models. About 110–130 thousand parameters each. | `pvtr/deep/experts.py`, `pvtr/third_party/` |
 | Training | Loss: mean of the per-horizon MSE (equal weights), missing targets left out. AdamW, learning rate 1e-3, weight decay 1e-4, gradient clipping 1, batch 128 (Mamba in pure PyTorch needs about 2.7 GB at 128 and would come close to the 6 GB GPU at 256), early stopping on the validation loss with patience 8, at most 60 epochs, best validation weights kept. The seed fixes the initial weights and the batch order. | `pvtr/deep/train.py` |
 | Watching | One line per epoch in the terminal; TensorBoard charts of the losses, the validation nRMSE overall and in transition windows, and one fixed validation day (`runs/`). The test split is never shown during training. | `pvtr/deep/train.py` |
 | Hardware | RTX 4050 Laptop GPU (6 GB), Windows; versions go into every `.meta.json`. | — |

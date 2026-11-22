@@ -1,6 +1,6 @@
 ﻿# Model Selection — Recent Models and Hybrids for PV Forecasting
 
-> Snapshot of the claude.ai doc (https://claude.ai/artifact/41Yc6HTYGq6ACS3PhWNAmf), revision 29, 22 November 2026, after GPT reviews 4–7, with the proposal changes from reviews 10–11 (no-BCE control, Iqbal full text). The doc is the working copy.
+> Snapshot of the claude.ai doc (https://claude.ai/artifact/41Yc6HTYGq6ACS3PhWNAmf), revision 32, 22 November 2026, after GPT reviews 4–7, with the proposal changes from reviews 10–11 (no-BCE control, Iqbal full text). The doc is the working copy.
 
 2026-11-21 · @Görkem Utku Kaymaz
 
@@ -17,7 +17,7 @@ The task is short-term forecasting of one time series with measured exogenous in
 | Data size | About 2 years per dataset, about 35,000 daytime training rows | Compact deep models and gradient boosting; large models overfit. |
 | Signal | Deterministic daily cycle (removed by clear-sky normalisation) plus cloud-driven ramps and regime changes | Models that react to abrupt change and behave differently by regime. |
 | Research question | Predict a transition, then weight forecasters by that risk | A tabular classifier for the risk; forecasters from different families so their errors differ; a gate. |
-| Constraints | No NWP, own laptop GPU (RTX 4050, 6 GB), four weeks | Small models with maintained open-source code. |
+| Constraints | No NWP, free Kaggle GPUs (about 30 hours a week) and the laptop's RTX 4050 (6 GB, daytime only), four weeks | Small models with maintained open-source code. |
 
 | Family | Used? | Why |
 | --- | --- | --- |
@@ -100,7 +100,7 @@ Verdict: the AESR 2026 paper does not overlap with TRG-Net. The distinguishing e
 
 ## Selected models for this study
 
-Each model has one job in the paper. Package versions were checked on PyPI on 21 November 2026. GPU means the laptop's RTX 4050 (6 GB); CPU means it runs on the laptop's processor.
+Each model has one job in the paper. Package versions were checked on PyPI on 21 November 2026. GPU means a Kaggle GPU (T4 or P100) or the laptop's RTX 4050 (6 GB); CPU means it runs on a processor.
 
 | Model | Role | Family | Why it is in | Code source | Compute |
 | --- | --- | --- | --- | --- | --- |
@@ -111,7 +111,7 @@ Each model has one job in the paper. Package versions were checked on PyPI on 21
 | TCN-BiLSTM | Classical hybrid reference | Convolution + recurrent | TCN-LSTM was best of 14 forecasters in a controlled hourly, 24 h-ahead PV benchmark (Husein 2026) | Own PyTorch | CPU or GPU |
 | xLSTM | TRG-Net branch; also run alone | Recurrent (new) | Several 2026 Q1 PV papers, including 1–4 h (Zheng 2026) and State Grid (Chu 2026) | xlstm 2.0.6 (NX-AI) | GPU |
 | Mamba | TRG-Net branch; also run alone | State-space | Linear-time long context; several 2026 Q1 PV papers, one on DKASC (Chen 2026) | mambapy 1.2.0 (pure PyTorch, no CUDA build step) | GPU |
-| TimeXer | TRG-Net branch; also run alone | Transformer with exogenous inputs | Built for one target series plus measured covariates, which is our setup; our search found no PV journal paper using it | THUML Time-Series-Library | GPU |
+| TimeXer | TRG-Net branch; also run alone | Transformer with exogenous inputs | Built for one target series plus measured covariates, which is our setup; our search found no PV journal paper using it. Used as an encoder with the head shared by all experts, not as the original full model | THUML Time-Series-Library | GPU |
 | Chronos-2 | Zero-shot reference | Pretrained foundation model | Tests whether a model with no training on our data already does as well (Guarino 2026) | chronos-forecasting 2.3.2 | GPU for speed; inference only |
 | Static ensemble | Combiner reference | Validation-weighted average of the three branches | The bar every gate must clear | Own code | CPU |
 | B1a hard gate, B1b learnable logistic gate | Combiner rivals | Gating | Iqbal 2026 rules from the full text, rebuilt with our three experts; step counts kept, so windows are three times longer at 15 min | Own code | CPU |
@@ -140,7 +140,7 @@ Fixed before any deep model is trained, so that the comparison is fair and State
 - **Known weak point:** under the main thresholds, LightGBM errors in transition windows are about 22% higher than outside them on DKASC, but between 7% lower and 14% higher on State Grid. The 60–69% DKASC gap seen earlier appears only with the 0.05 / 0.10 thresholds. A transition-aware gate may therefore gain little on State Grid.
 - **Gate diagnostics:** for TRG-Net and every gated rival, report branch usage, mean gate entropy, per-branch error inside and outside transition windows, and the no-BCE control. Our working definition of collapse: one branch gets more than 90% of the weight for most samples.
 - **Statistics:** three seeds; Diebold–Mariano tests on transition-window errors; results per horizon.
-- **Compute plan:** training runs on the project laptop's RTX 4050 (6 GB). One run covers all three horizons, so the load is 3 seeds × 4 data sets (DKASC and State Grid stations 1, 2 and 6) = 12 runs per GPU model (xLSTM, Mamba, TimeXer, TRG-Net, no-BCE control); transfer runs need inference only. Pilot on DKASC, 22 November 2026 (results/pilot_timing.csv; batch 128, validation pass included): 72.6, 50.2 and 2.5 seconds per epoch and 1.0, 2.6 and 0.1 GB peak GPU memory for xLSTM, Mamba and TimeXer. At 30 epochs the three experts need about 12.5 GPU hours for all their runs, at most 25 at the 60-epoch cap; TRG-Net runs all three branches, so it costs about their sum per epoch. If time runs short, State Grid drops to one seed first, then the no-BCE control and the Oracle run on DKASC only.
+- **Compute plan:** long training runs go to Kaggle's free GPUs, several at once, because the project laptop (RTX 4050, 6 GB) cannot run overnight; the laptop runs the pilot and short jobs. One run covers all three horizons, so the load is 3 seeds × 4 data sets (DKASC and State Grid stations 1, 2 and 6) = 12 runs per GPU model (xLSTM, Mamba, TimeXer, TRG-Net, no-BCE control); transfer runs need inference only. Pilot on DKASC, 22 November 2026 (results/pilot_timing.csv; batch 128, validation pass included): 72.6, 50.2 and 2.5 seconds per epoch and 1.0, 2.6 and 0.1 GB peak GPU memory for xLSTM, Mamba and TimeXer. A linear estimate from these three epochs of one run puts the three experts at about 12.5 GPU hours for all their runs at 30 epochs, at most 25 at the 60-epoch cap (no warm-up, spread or early-stopping effect; the full runs will report measured times); TRG-Net runs all three branches, so it costs about their sum per epoch. If time runs short, State Grid drops to one seed first, then the no-BCE control and the Oracle run on DKASC only.
 
 ## Sources
 

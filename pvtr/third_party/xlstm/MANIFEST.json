@@ -1,0 +1,196 @@
+{
+  "repository": "https://github.com/NX-AI/xlstm",
+  "commit": "ab22eadbd245f293dd8dec38ed29963d73758a12",
+  "files": {
+    "LICENSE": {
+      "source_path": "LICENSE",
+      "git_blob": "271d7409708e5f4f822d9e10afcbea66675dcda8",
+      "original_sha256": "4d3f0b6a8f229903270a1dcf7d8b0e59a50eed535140c4d5e3d07f469f9bdc0f",
+      "sha256": "4d3f0b6a8f229903270a1dcf7d8b0e59a50eed535140c4d5e3d07f469f9bdc0f",
+      "modified": false
+    },
+    "__init__.py": {
+      "source_path": "xlstm/__init__.py",
+      "git_blob": "d49489cbdd91ef33fc3b5d42911ae168a0c1cf66",
+      "original_sha256": "32ce9beac27da38dae9e65e7b3dfde8dc1e5725cfc9b8b08d7b4e47b81bd6472",
+      "sha256": "88ce7dd9337977bb1df0c3927ed87ed05a7351aabb340abc9b1e0be9f520b361",
+      "modified": true,
+      "note": "replaces the package's own __init__.py"
+    },
+    "blocks/__init__.py": {
+      "source_path": "xlstm/blocks/__init__.py",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "modified": false
+    },
+    "blocks/mlstm/__init__.py": {
+      "source_path": "xlstm/blocks/mlstm/__init__.py",
+      "git_blob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "original_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "modified": false
+    },
+    "blocks/mlstm/backends.py": {
+      "source_path": "xlstm/blocks/mlstm/backends.py",
+      "git_blob": "96b8567474cd2d61a5ae2f39e8f4212dee75b655",
+      "original_sha256": "6fff15777a4c703db7657ed1a8220e5bb35de03cd179ad15c4154abcfa06521e",
+      "sha256": "6fff15777a4c703db7657ed1a8220e5bb35de03cd179ad15c4154abcfa06521e",
+      "modified": false
+    },
+    "blocks/mlstm/block.py": {
+      "source_path": "xlstm/blocks/mlstm/block.py",
+      "git_blob": "aafb3bf3efc8da66c72c85e2d5b258140e6999f5",
+      "original_sha256": "e3ea407e5444accf288326b3ebcf93b6aea23ac00ccd9dc84e6ec97e10d0d6ea",
+      "sha256": "e3ea407e5444accf288326b3ebcf93b6aea23ac00ccd9dc84e6ec97e10d0d6ea",
+      "modified": false
+    },
+    "blocks/mlstm/cell.py": {
+      "source_path": "xlstm/blocks/mlstm/cell.py",
+      "git_blob": "b7dfc7d8b5a5e756545b85307d80f613859a5f26",
+      "original_sha256": "552df10fa5349d5b56771edfcf2931561d5e734f57d2c46463eb74ce8fa40526",
+      "sha256": "552df10fa5349d5b56771edfcf2931561d5e734f57d2c46463eb74ce8fa40526",
+      "modified": false
+    },
+    "blocks/mlstm/layer.py": {
+      "source_path": "xlstm/blocks/mlstm/layer.py",
+      "git_blob": "0f828ec8d30beeb719ed9881986437e0d2898ed2",
+      "original_sha256": "c17901e25664f03100d231022e517399a324ce478a818c4b6781bba627ad6625",
+      "sha256": "c17901e25664f03100d231022e517399a324ce478a818c4b6781bba627ad6625",
+      "modified": false
+    },
+    "blocks/slstm/__init__.py": {
+      "source_path": "xlstm/blocks/slstm/__init__.py",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "modified": false
+    },
+    "blocks/slstm/block.py": {
+      "source_path": "xlstm/blocks/slstm/block.py",
+      "git_blob": "2fb72bec41532d3caca5bf0a6171f0991e3372be",
+      "original_sha256": "1b9a4f154f7e5daa4153151ba75bd62d2503bf8a19854cbe0f29da09778952fb",
+      "sha256": "1b9a4f154f7e5daa4153151ba75bd62d2503bf8a19854cbe0f29da09778952fb",
+      "modified": false
+    },
+    "blocks/slstm/cell.py": {
+      "source_path": "xlstm/blocks/slstm/cell.py",
+      "git_blob": "9ce4120b05ec6f700cf4c916b432729b5637d924",
+      "original_sha256": "6f3064540046f3784ce63b810d4f678ae0b16d7ab3f86d1dec1e399f115c4325",
+      "sha256": "6f3064540046f3784ce63b810d4f678ae0b16d7ab3f86d1dec1e399f115c4325",
+      "modified": false
+    },
+    "blocks/slstm/layer.py": {
+      "source_path": "xlstm/blocks/slstm/layer.py",
+      "git_blob": "2f3eb7dcb5d4fa6c4bb839349959edc586051259",
+      "original_sha256": "a63ae229ba5d961599cc9ac35ff88550b34a1c4ee7732c1b1d609c43a750ddf6",
+      "sha256": "a63ae229ba5d961599cc9ac35ff88550b34a1c4ee7732c1b1d609c43a750ddf6",
+      "modified": false
+    },
+    "blocks/slstm/src/__init__.py": {
+      "source_path": "xlstm/blocks/slstm/src/__init__.py",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "modified": false
+    },
+    "blocks/slstm/src/cuda_init.py": {
+      "source_path": "xlstm/blocks/slstm/src/cuda_init.py",
+      "git_blob": "b62e0e6d902c93002ecbe569a0816349c8b96e96",
+      "original_sha256": "05fbd50e026260bd4c47a0ed3dbbc7d40c3fb856168365a7272a4bcc7ceaad21",
+      "sha256": "50f0061787305baeced32b60aa322e8b2b0cda2ca523fe78c6255756ea90c594",
+      "modified": true
+    },
+    "blocks/slstm/src/vanilla/__init__.py": {
+      "source_path": "xlstm/blocks/slstm/src/vanilla/__init__.py",
+      "git_blob": "4fdb10e2db0e60e3bcde7cce86026a8d6ce4cdbd",
+      "original_sha256": "3aead96de1ea14830eea288f56e4570035d99ad91320d559deb33a7843cd50d2",
+      "sha256": "3aead96de1ea14830eea288f56e4570035d99ad91320d559deb33a7843cd50d2",
+      "modified": false
+    },
+    "blocks/slstm/src/vanilla/lstm.py": {
+      "source_path": "xlstm/blocks/slstm/src/vanilla/lstm.py",
+      "git_blob": "33dc095a6dc713966b8d9d1a009e947f46364050",
+      "original_sha256": "73c92a25d0afdab7243fa860beecdb44d066aacc1189a5b787726db57e5ebe09",
+      "sha256": "73c92a25d0afdab7243fa860beecdb44d066aacc1189a5b787726db57e5ebe09",
+      "modified": false
+    },
+    "blocks/slstm/src/vanilla/slstm.py": {
+      "source_path": "xlstm/blocks/slstm/src/vanilla/slstm.py",
+      "git_blob": "7fea284b6794c549d14ea34c2ed757ac9d09e737",
+      "original_sha256": "3bcd6660239fe391f35a8b70cd7a2dd90214ddbf64f85868e6dd8a4098c4a560",
+      "sha256": "3bcd6660239fe391f35a8b70cd7a2dd90214ddbf64f85868e6dd8a4098c4a560",
+      "modified": false
+    },
+    "blocks/xlstm_block.py": {
+      "source_path": "xlstm/blocks/xlstm_block.py",
+      "git_blob": "0c69738b2d7ed67852047f879251458b1ce1a913",
+      "original_sha256": "2864f5cff00306b30f47f02d452d2d283e030270ebe5b6154a6f0910305f004a",
+      "sha256": "2864f5cff00306b30f47f02d452d2d283e030270ebe5b6154a6f0910305f004a",
+      "modified": false
+    },
+    "components/__init__.py": {
+      "source_path": "xlstm/components/__init__.py",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "modified": false
+    },
+    "components/conv.py": {
+      "source_path": "xlstm/components/conv.py",
+      "git_blob": "5144fd21b71a32015d1b9088d936870d38f172f7",
+      "original_sha256": "3f70852e0dede2fb17adfb9e168f05e971d6fc30b44dbc058387d6f5c07a1b34",
+      "sha256": "3f70852e0dede2fb17adfb9e168f05e971d6fc30b44dbc058387d6f5c07a1b34",
+      "modified": false
+    },
+    "components/feedforward.py": {
+      "source_path": "xlstm/components/feedforward.py",
+      "git_blob": "5995893c9c3506598c5741d9dd5865562b79bc82",
+      "original_sha256": "810df701d4f5b01ee906f9e09ee2970895940e46aeeb312feeeb4c8680c83f3e",
+      "sha256": "810df701d4f5b01ee906f9e09ee2970895940e46aeeb312feeeb4c8680c83f3e",
+      "modified": false
+    },
+    "components/init.py": {
+      "source_path": "xlstm/components/init.py",
+      "git_blob": "e7a205aa5522e3b5641f4db3c9bff3083563ede6",
+      "original_sha256": "ae06b2344be99cb1674f86105fa9b13c301c2f92f34ccaa4abb4fe2f8c599c75",
+      "sha256": "ae06b2344be99cb1674f86105fa9b13c301c2f92f34ccaa4abb4fe2f8c599c75",
+      "modified": false
+    },
+    "components/linear_headwise.py": {
+      "source_path": "xlstm/components/linear_headwise.py",
+      "git_blob": "4531265e4560b9b489aa03d05a8e3fd3c7595c1f",
+      "original_sha256": "b3c47a124cbc1c4a32d853ccce3bb5c905e0d0636832bdd44a58e5d4fae3d37a",
+      "sha256": "b3c47a124cbc1c4a32d853ccce3bb5c905e0d0636832bdd44a58e5d4fae3d37a",
+      "modified": false
+    },
+    "components/ln.py": {
+      "source_path": "xlstm/components/ln.py",
+      "git_blob": "8e9d2f25f18a827018aa7d62e09cd4a17118890c",
+      "original_sha256": "9e14304221e3e877c504a268458f38057632a316c3a2bf2e11c60f3a3507c748",
+      "sha256": "9e14304221e3e877c504a268458f38057632a316c3a2bf2e11c60f3a3507c748",
+      "modified": false
+    },
+    "components/util.py": {
+      "source_path": "xlstm/components/util.py",
+      "git_blob": "2c6bc61911d9b81cd7b3b28c798a1168694585a5",
+      "original_sha256": "0974dc1b6f63bee59c7118e4f1bd7b0bcf620b24a88759654717c5ec1d446699",
+      "sha256": "0974dc1b6f63bee59c7118e4f1bd7b0bcf620b24a88759654717c5ec1d446699",
+      "modified": false
+    },
+    "utils.py": {
+      "source_path": "xlstm/utils.py",
+      "git_blob": "f43fa18a524072fe76163ac46397e77a200133a7",
+      "original_sha256": "fbc8beb277d6236a62c165d515d3d590fe32e1397509d3336b1f079ba94f0171",
+      "sha256": "fbc8beb277d6236a62c165d515d3d590fe32e1397509d3336b1f079ba94f0171",
+      "modified": false
+    },
+    "xlstm_block_stack.py": {
+      "source_path": "xlstm/xlstm_block_stack.py",
+      "git_blob": "ef01972f3333210a1d13aab18f26cde23b85df92",
+      "original_sha256": "29437bd3ad072db144ff979331445deebe54098de2b9a6a111c6d7d76ad4c0c0",
+      "sha256": "29437bd3ad072db144ff979331445deebe54098de2b9a6a111c6d7d76ad4c0c0",
+      "modified": false
+    }
+  }
+}

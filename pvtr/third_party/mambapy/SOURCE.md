@@ -15,3 +15,7 @@ Changes (marked `# pvtr change:`):
 
 - `mamba.py`: the two imports `from mambapy.pscan …` and `from mambapy.checkpointing …` became relative imports.
 - `__init__.py` is ours and empty (the package `__init__` was not copied).
+
+File-level record: `MANIFEST.json` gives, for every file here, the source path, the git blob id at the commit above,
+the SHA-256 of the original and of our copy, and whether we changed it. `tests/test_third_party.py` fails if a copied
+file changes without being recorded, or if a change is not marked `# pvtr change`.

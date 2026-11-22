@@ -11,9 +11,12 @@ Architecture code is third-party and unchanged apart from marked import fixes (p
 * Mamba  - mamba.py (pure PyTorch, parallel scan); same computation as the official CUDA kernel.
 * TimeXer - Time-Series-Library: power is the endogenous series (patched, with a global token); every other input
             column is an exogenous variate token. Its instance normalisation is off, because the inputs already have
-            fixed physical scales and the replaced head could not undo it.
+            fixed physical scales and the replaced head could not undo it. In the paper this is 'the TimeXer encoder
+            with the shared head', not the original full TimeXer model.
 
-Sizes are set so that the three encoders have a similar number of parameters (about 115-130 thousand).
+Sizes are set so that the three models have a similar number of parameters (about 110-130 thousand). The heads differ in
+size because the encoder outputs do (TimeXer flattens 7 tokens of 64 values: 1,374 head parameters against 222 for the
+others), which is under 1.5 % of any model.
 """
 from types import SimpleNamespace
 

@@ -1,0 +1,45 @@
+{
+  "repository": "https://github.com/thuml/Time-Series-Library",
+  "commit": "4e938a1767106324dd753b2a44832bf870a0252e",
+  "files": {
+    "Embed.py": {
+      "source_path": "layers/Embed.py",
+      "git_blob": "977e25568d37b9dd0efd442dcc5b33eab9843d71",
+      "original_sha256": "17e7c3577324c41a0da427a199c955b782fde905aabb1f7cbc3c4e15ebd4ae35",
+      "sha256": "17e7c3577324c41a0da427a199c955b782fde905aabb1f7cbc3c4e15ebd4ae35",
+      "modified": false
+    },
+    "LICENSE": {
+      "source_path": "LICENSE",
+      "git_blob": "278c2678a6167d7c110b4451c7fd1f2e51f4b532",
+      "original_sha256": "8a6caa178ea3f33ebff5d7bb5558628cf5b423305dc30d3630f86564c7db94a2",
+      "sha256": "8a6caa178ea3f33ebff5d7bb5558628cf5b423305dc30d3630f86564c7db94a2",
+      "modified": false
+    },
+    "SelfAttention_Family.py": {
+      "source_path": "layers/SelfAttention_Family.py",
+      "git_blob": "b151bffc9dddab59a09abe0e8109a1658850bcda",
+      "original_sha256": "6f6592aed0753e342fc04c01db70528c2eb191eeb067cd5fd4c8d348fddcb794",
+      "sha256": "bf3848d0ff0dd55e3d86357158bff11f3efffae4441e472a77d06b5a10fc4505",
+      "modified": true
+    },
+    "TimeXer.py": {
+      "source_path": "models/TimeXer.py",
+      "git_blob": "c8026b74e45af938c2e234e06eef8126a6117caa",
+      "original_sha256": "b334d7869544d0a5de7a35501d0342d7bd0be4ebda06ccc045855a42819728c0",
+      "sha256": "a5597a8d97f094e26f3a19a9b68f7b9d5269a07584348e6378164957f452bbc7",
+      "modified": true
+    },
+    "__init__.py": {
+      "origin": "ours (not copied)",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "masking.py": {
+      "source_path": "utils/masking.py",
+      "git_blob": "a19cbf63b8d1d1927eceabcbe4a1b5313238b75b",
+      "original_sha256": "02f453e52cfaec65e34132923add80e7132f188706680fa86d7bd884976e09ef",
+      "sha256": "02f453e52cfaec65e34132923add80e7132f188706680fa86d7bd884976e09ef",
+      "modified": false
+    }
+  }
+}
