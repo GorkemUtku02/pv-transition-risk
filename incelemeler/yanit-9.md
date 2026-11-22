@@ -1,4 +1,4 @@
-# Yanıt 9 — İnceleme 9'a verilen kararlar
+﻿# Yanıt 9 — İnceleme 9'a verilen kararlar
 
 İncelenen: `docs/kararlar.md`, ikinci tur. İnceleme sonucu: ONAY: hayır. 8 numaralı paket bu turla kapatıldı (paket başına en fazla iki tur). Kalan maddelerin hepsi kabul edildi ve karar kaydına işlendi; hâlâ hiçbir derin model, TRG-Net ya da rakip birleştirme sonucu yok.
 

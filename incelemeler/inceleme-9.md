@@ -1,4 +1,4 @@
-## 1. Kritik hatalar
+﻿## 1. Kritik hatalar
 
 - **K2 — Kısmen karşılandı.** Günleri yerine koyarak örneklemek günler arası, model başına tohum çekmek de tohum kaynaklı değişkenliği bootstrap’a dahil etmeyi amaçlıyor. Ancak yalnızca üç tohum, tohum dağılımını güvenilir biçimde tahmin etmeye yetmeyebilir; bootstrap tekrarını 10.000’e çıkarmak bu sınırlı bilgi miktarını artırmaz. Ayrıca modeller için tohumlar ayrı çekilirse, modeller arasındaki tohum eşleşmesi korunmuyor. Ana aralıkları “üç gözlenen tohum ve test günlerine koşullu” diye niteleyin; mümkünse ortak tohumları eşleştirerek çekin ve daha fazla tohumla duyarlılık kontrolü yapın.
 

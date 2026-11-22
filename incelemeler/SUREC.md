@@ -24,3 +24,5 @@ Claude'un yaptığı her iş paketi, makaleye girmeden önce GPT'ye (Codex) kont
 | 7 | Yeni metrikler, ikinci kontrol | ONAY: hayır → K1 ret (hata yok, testle gösterildi); K2 Görkem'in kararıyla çözüldü: ana protokol DKASC'de kilitli eşikler. Paket iki turla kapatıldı (`yanit-7.md`) |
 | 8 | Birincil ölçüt kararı (`docs/kararlar.md`) | ONAY: hayır → 10 maddenin hepsi kabul, karar netleştirildi (`yanit-8.md`) |
 | 9 | Birincil ölçüt kararı, ikinci kontrol | ONAY: hayır → kalan 6 madde kabul ve işlendi; paket iki turla kapatıldı (`yanit-9.md`) |
+| 10 | Güncellenmiş araştırma önerisi (`docs/teklif.md`) | ONAY: hayır → bütün maddeler kabul (serbest kapı yeniden tanımlandı, TRG-Net ayrıntıları sabitlendi, kaynak kuralı karar 3) (`yanit-10.md`) |
+| 11 | Araştırma önerisi, ikinci kontrol | ONAY: hayır → K1 (no-BCE control, gradyan tanımı) ve Y1/Y4 (Iqbal ve ADrift tam metinden doğrulandı, Ding yalnızca özet) kabul; C-ramp eklendi. Paket iki turla kapatıldı (`yanit-11.md`) |

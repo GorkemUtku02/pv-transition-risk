@@ -43,3 +43,11 @@ Bu karar, hiçbir derin modelin, TRG-Net'in ya da rakip birleştirme yöntemleri
 
 - State Grid'de aynı ölçütler hesaplanır ve her istasyon ve ufuk için olduğu gibi raporlanır; State Grid bir başarı şartı değildir.
 - Baseline sonuçları (LightGBM) geçişlerin DKASC'de yaklaşık %22 daha zor, State Grid'de ise belirgin biçimde zor olmadığını gösteriyor. Bu yalnızca LightGBM için geçerli bir betimlemedir; ana iddianın gerekçesi ya da beklenen kazancın kanıtı olarak sunulmaz.
+
+## 3. Kaynak kuralı ve mimari makaleleri — 21 Kasım 2026
+
+- "Bütün kaynaklar Q1–Q2 dergi olmalı; derleme ve arXiv yok" kuralı, ilgili çalışmalar bölümüne ve literatüre dayanan iddialara uygulanır.
+- İstisna (proje sahibinin kararı): kullanılan bir modelin orijinal makalesi, nerede yayımlandıysa ona atıf yapılır. Bu, xLSTM (NeurIPS 2024), TimeXer (NeurIPS 2024) ve Mamba (arXiv 2023; hakemli yayın yeri doğrulanamadı) için geçerlidir; ileride kullanılan başka bir mimari için de aynı kural uygulanır.
+- Her mimarinin yanına, mümkünse onu PV tahmininde kullanan bir Q1–Q2 dergi makalesi de eklenir.
+- Çeyrek, SCImago 2025'te derginin en iyi kategorisine göre değerlendirilir; makaledeki kaynak denetim tablosunda yıl, kategori ve çeyrek yazılır.
+- Veri kaynakları (örneğin DKASC web portalı) kaynakçada değil, veri erişim notunda verilir.
