@@ -1,4 +1,4 @@
-# Paper trace
+﻿# Paper trace
 
 Every number, table and figure in the paper must come from a file in `results/` that a script in `scripts/` wrote.
 Each such file has a provenance record next to it (`<file>.meta.json`, written by `pvtr/provenance.py`) with the code
@@ -39,6 +39,7 @@ the data files listed in `docs/data-sources.md`.
 | --- | --- |
 | Training time and GPU memory per model (compute section) | `epoch seconds` (median, 10th and 90th percentile), `peak GPU GB` and `runs sharing the GPU` in each `results/deep/.../summary.json`, because epoch times depend on how many runs share a GPU. Not from the pilot: |
 | Pilot run time and memory per model (planning only) | `results/pilot_timing.csv` from `python scripts/pilot_timing.py` (RTX 4050, 22 Nov 2026; 3 epochs of one run, so its hour figures are linear estimates only; the paper will report times measured in the full runs). Its record fails `--strict` on purpose: the code changed after it was measured, so it is a planning number and never a paper number |
+| RQ1 on validation, and the numbers the strongest rival is chosen from (rule 2.2) | `results/validation_scores.csv` from `python scripts/score_validation.py`: every model on the common rows of `pvtr/scoring.py` (rule 2.1), seed-mean forecast and seed by seed; the rival is chosen by `pvtr.scoring.select_rival` once B1a, B1b, B2, the static ensemble and Chronos-2 are scored too |
 | RQ1 ranking of the standalone models, overall, per regime and in transition windows | `results/deep/<dataset>/<model>/seed<k>/` from `scripts/train_models.py` (validation forecasts with labels; test forecasts without labels, opened only through `load_test_forecasts()` once `results/selection/rival.json` is on file with a record that passes the strict check), scored by the phase 2 scoring script, which rebuilds the labels from the raw data and checks the windows against each run's `data sha256`. Only runs that pass `run_status` (strict record check and file SHA-256s) and sessions whose `results/kaggle/session-*.json` lists no failed step |
 | Primary metric and pass criterion (transition-window nRMSE at 1 h and 4 h, bootstrap) | scoring script following `docs/kararlar.md` |
 | Ablation table (A to Oracle) | phase 2 |

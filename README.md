@@ -17,8 +17,10 @@ the forecasting baselines. **Phase 2 (started):** input windows, the three exper
 reference forecasters (PatchTST, iTransformer, DLinear, CNN-BiLSTM-Attention, TCN-BiLSTM), the training loop and a
 parallel, resumable training script are in `pvtr/deep/` and `scripts/train_models.py`; long runs go to Kaggle
 (`kaggle/`). The 96 standalone runs (8 models × 4 datasets × 3 seeds) were trained on Kaggle on 24 Nov 2026 and are
-in `results/deep/` (validation forecasts; test forecasts without labels, not scored). Not scored yet; not included
-yet: Chronos-2, the
+in `results/deep/` (validation forecasts; test forecasts without labels, not scored). Their validation scores, with
+LightGBM, persistence and smart persistence on the same rows, are in `results/validation_scores.csv`
+(`scripts/score_validation.py`, `pvtr/scoring.py`). Not included yet: the choice of the strongest rival (it needs the
+whole pool), Chronos-2, the
 transition-risk-aware combination and its ablation (A, B1a, B1b, B2, C, C-ramp, no-BCE control, Oracle), and
 cross-dataset transfer.
 
@@ -65,7 +67,7 @@ pip install -r requirements.txt
 python -m pytest -q
 ```
 
-The 91 tests run on synthetic data and need no data files. Most of them are leakage tests (see below). The tests of
+The 95 tests run on synthetic data and need no data files. Most of them are leakage tests (see below). The tests of
 the deep models need PyTorch and are skipped without it. GPU environment: `_calistir/KURULUM.bat` installs PyTorch
 2.11 (CUDA 12.8 build) into its own folder; then `pip install -r requirements-gpu.txt`.
 

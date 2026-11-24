@@ -1,4 +1,4 @@
-## 1. Kritik hatalar
+﻿## 1. Kritik hatalar
 
 **K1 — Kaggle’da çalıştırılan bütün kod commit’e bağlanmıyor.** `check_package()` paket dosyalarını `PVTR_COMMIT.txt` içindeki listeyle karşılaştırıyor; bu, listede beklenen paketin dosyalarını koruduğunu gösterir. Ancak `PVTR_COMMIT.txt` imzalı ya da başka bir güvenilir kayda sabitlenmiş değil. Dosya değiştirilip listedeki hash’ler de uyarlanırsa kontrol bunu yakalayamaz. Ayrıca elle yüklenen Kaggle notebook’u paket kontrolünün dışında; değiştirilen notebook başka bir komut veya kod çalıştırabilir. Bu nedenle K1/E5 ancak **paket içeriği** bakımından kapalı, Kaggle’da çalışan tüm kod bakımından değil. `PVTR_COMMIT.txt`’nin kendisi değişirse, değişiklik başka yerden sabitlenmediği sürece kontrol yeni listeyi doğru kabul edebilir. Her iki dosyanın da hash’ini güvenilir bir dış kayda bağlayın; notebook için de çalıştırılan sürümü kaydedip doğrulayın.
 

@@ -1,4 +1,4 @@
-# Source audit
+﻿# Source audit
 
 Rule (decision 3, `docs/kararlar.md`): every source in the related-work section comes from a Q1 or Q2 journal
 (SCImago), and no review or arXiv paper is used there. Original architecture papers are exempt, but are cited only as
