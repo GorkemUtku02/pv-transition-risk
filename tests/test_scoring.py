@@ -73,3 +73,13 @@ def test_rival_choice_rule():
     with pytest.raises(ValueError, match="pool not complete"):
         scoring.select_rival(s, pool + ["Chronos-2"], "1 h")
     assert scoring.RIVAL_POOL[:4] == ["B1a", "B1b", "B2", "static ensemble"]
+
+
+def test_pair_average_and_component_pool():
+    a = {"seed mean": np.full((4, 3), 1.0), "seed 0": np.full((4, 3), 2.0)}
+    b = {"seed mean": np.full((4, 3), 3.0), "seed 0": np.full((4, 3), np.nan)}
+    avg = scoring.pair_average({"xlstm": a, "timexer": b}, ("xlstm", "timexer"))
+    assert (avg["seed mean"] == 2.0).all() and np.isnan(avg["seed 0"]).all()  # a gap stays a gap
+    assert scoring.COMPONENT_POOL == ["xlstm", "mamba", "timexer", "xlstm+mamba", "xlstm+timexer", "mamba+timexer",
+                                      "static ensemble", "B1a", "B1b", "B2"]
+    assert not set(scoring.COMPONENT_POOL) & {"cnn_bilstm_att", "tcn_bilstm", "LightGBM", "Chronos-2"}

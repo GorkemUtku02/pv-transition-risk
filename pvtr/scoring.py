@@ -20,9 +20,20 @@ from .deep.windows import HORIZON_NAMES, HORIZON_STEPS, INPUT_STEPS, WindowData
 
 MEASURED = ("P_pu", "TSI", "DHI", "T", "RH")  # DHI only where the dataset has it
 SUBSETS = ("all daytime", "transition window", "no transition")
-# rule 2.2, in the order of docs/kararlar.md (the order breaks exact ties); names as in results/validation_scores.csv
+# Pools in the order of docs/kararlar.md (the order breaks exact ties); names as in results/validation_scores.csv.
+# Decision 4 (25 Nov 2026): the main claim compares TRG-Net with the strongest of its components and their simple
+# combinations (COMPONENT_POOL); the strongest of all models (RIVAL_POOL, rule 2.2) is reported alongside.
+EXPERTS = ("xlstm", "mamba", "timexer")
+PAIRS = (("xlstm", "mamba"), ("xlstm", "timexer"), ("mamba", "timexer"))
+COMPONENT_POOL = [*EXPERTS, *("+".join(p) for p in PAIRS), "static ensemble", "B1a", "B1b", "B2"]
 RIVAL_POOL = ["B1a", "B1b", "B2", "static ensemble", "xlstm", "mamba", "timexer", "patchtst", "itransformer",
               "cnn_bilstm_att", "tcn_bilstm", "LightGBM", "dlinear", "Chronos-2", "smart persistence"]
+
+
+def pair_average(forecasts: dict, pair: tuple) -> dict:
+    """Equal-weight average of two models' forecasts, tag by tag ('seed mean', 'seed k'): {tag: (T, H)}."""
+    a, b = (forecasts[m] for m in pair)
+    return {tag: (a[tag] + b[tag]) / 2 for tag in a if tag in b}
 
 
 def window_observed(df: pd.DataFrame) -> np.ndarray:
@@ -84,8 +95,9 @@ def score_rows(data: WindowData, rows: np.ndarray, j: int, yhat: np.ndarray, yre
 
 
 def select_rival(scores: pd.DataFrame, pool: list, horizon: str, dataset: str = "dkasc") -> dict:
-    """Rule 2.2: the pool member with the lowest transition-window nRMSE of its seed-mean forecast on the validation
-    split of DKASC, for one horizon. No tolerance; only an exact tie goes to the lower all-daytime nRMSE, then to the
+    """Rule 2.2, for any pool (COMPONENT_POOL for the comparator of decision 4, RIVAL_POOL for the strongest rival):
+    the pool member with the lowest transition-window nRMSE of its seed-mean forecast on the validation split of
+    DKASC, for one horizon. No tolerance; only an exact tie goes to the lower all-daytime nRMSE, then to the
     earlier place in the pool list. scores: rows of results/validation_scores.csv, which holds the scores at full
     precision (rounded scores could make ties that are not there). Raises if a pool member has no score: the choice
     is made only when the whole pool is scored."""

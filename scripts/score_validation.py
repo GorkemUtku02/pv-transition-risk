@@ -7,9 +7,10 @@ Usage: python scripts/score_validation.py [--datasets dkasc sg1 sg2 sg6]
 Writes results/validation_scores.csv (+ .meta.json): dataset, horizon, subset, n, model, forecast ('seed mean',
 'seed k' or 'single'), nRMSE %, nMAE %, nMBE %, MSE (pu^2), R2, skill vs SP %, at full precision (the rival choice
 sorts on them; round only for presentation).
-Models: the eight deep models (results/deep, seeds 0-2), LightGBM (seeds 0-2, refitted here exactly as in phase 1 with
-random_state = seed), persistence and smart persistence. Chronos-2 and the combination rivals (B1a, B1b, B2, static
-ensemble) are scored when they exist.
+Models: the eight deep models (results/deep, seeds 0-2); the equal-weight averages of each pair of the three experts
+(decision 4: xlstm+mamba, xlstm+timexer, mamba+timexer; seed by seed, and of the two seed-mean forecasts); LightGBM
+(seeds 0-2, refitted here exactly as in phase 1 with random_state = seed), persistence and smart persistence.
+Chronos-2 and the trained combinations (B1a, B1b, B2, static ensemble) are scored when they exist.
 Checks before scoring: every deep run passes pvtr.deep.runner.run_status, and the windows rebuilt here from the raw
 data have the 'data sha256' of every run, so the runs and the scoring saw the same windows (this shows the windows
 are identical, not that the data or the code are right). The fingerprint is taken with
@@ -86,6 +87,8 @@ def main() -> int:
         common = scoring.common_rows(data, scoring.window_observed(df), "val")
         inputs += [(role, p) for role, p in inputs_for([ds], "dkasc-locked") if (role, p) not in inputs]
         fc = {m: deep_forecasts(ds, m, fingerprint, inputs, len(df)) for m in all_models()}
+        for pair in scoring.PAIRS:
+            fc["+".join(pair)] = scoring.pair_average(fc, pair)
         fc["LightGBM"] = lightgbm_forecasts(df)
         base = scoring.baseline_forecasts(df)
         fc["persistence"] = {"single": base["persistence"]}

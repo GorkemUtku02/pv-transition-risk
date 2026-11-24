@@ -1,14 +1,14 @@
 {
   "output": "results/tests/linux-cpu.xml",
-  "output_sha256": "f5c8279bc108d71d89e5ace881bf09355b54faef908626521ecd47c1e5e35889",
-  "created_utc": "2026-11-24T16:15:05+00:00",
+  "output_sha256": "f7c65a46a6ad1ff6143364a95dcf5accb82f970bf4be47b3f546ae1e6ba19edf",
+  "created_utc": "2026-11-24T21:18:02+00:00",
   "command": [
     "scripts/record_tests.py"
   ],
-  "git_head": null,
-  "worktree": "unknown",
+  "git_head": "668dc7d19d14d1766be17eb0d6d418a8e8b39839",
+  "worktree": "clean",
   "differing": [],
-  "code_sha256": "ff9a51ba6afc7e2b615b25ec084a5cfbdf966a398dec3b50d5bf906f35127190",
+  "code_sha256": "a5cc5341b02184f7f72487af6108f78ffca3f0d7cdc3d8bca61d7b0643182882",
   "code_files": {
     "pvtr/__init__.py": "bd7d39ea0fe1745770fddef5096e15449ae85618b5ed15e3b80804ea3ef2e157",
     "pvtr/clearsky.py": "a51af180614ddb5ad02a7fde23a72e45b151cf34b76d0c5fa5484cc00c9b184c",
@@ -27,7 +27,7 @@
     "pvtr/prepare.py": "316dbec44941b753a58894642e8c3fea26ada2781d21e3b4e2dae2e370c60e69",
     "pvtr/provenance.py": "62eee31f8b6653e6e82fe0080779f5225ebd66800d10664e764de044b22bc847",
     "pvtr/regimes.py": "a613dc0e24791f03899829a9e709df164d61de2487649d0f3524b0ae242eb950",
-    "pvtr/scoring.py": "0f22d441e2c4447cf07c7e884d157f973ce41b110d22ca105e1c881ed2c4d64d",
+    "pvtr/scoring.py": "4ed55e913ab7a334572e0d9caa26a7565609c5c1c66c8f2d5a75a039d36b7254",
     "pvtr/split.py": "d82e17c6f39f8b9054c8f944e37ea233fa31ef6e727093c5e16f03d4ea99912a",
     "pvtr/third_party/README.md": "1af685bd1dc75bc9adca38513125ecf44db8f915c0f7266f4b4da23a3b640f86",
     "pvtr/third_party/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -92,7 +92,7 @@
     "scripts/record_tests.py": "a119f65a41960d7e0db8703d56635d45c4f7b3e3d802f5dd75e9baed0439f509",
     "scripts/run_baselines.py": "8a2f08f73ac9dbb9aab1fad3af0c2bf4ebacd41a543e487336bffd9300ee8a64",
     "scripts/run_feasibility.py": "e06eadbdf9369550e646c3d78a673369989be510df7a3604ec68fdc341201e3c",
-    "scripts/score_validation.py": "21f1ec69477c10961f6f9d567aaf9dfae9f0d9cc22962a7d365ff383dcee4ec5",
+    "scripts/score_validation.py": "14c641bb3cb7c5f9e94fddacc2b8009b6158ad9c5caf62d8639e87d449987edd",
     "scripts/summarize_feasibility.py": "85b20554a98d0e57d82dcc3bd1b48b22a15e539851170e084814c6d1a42fb76c",
     "scripts/train_models.py": "c3e96163466874d8ced2f38c5cca24c8cd84d1a2950b44e6ac4f8da2e2af5555",
     "scripts/verify_data.py": "e9d8b4034449aa3752a591b61dca891898ed049035333e8a6cf33041043f00f9",
@@ -108,11 +108,11 @@
     "tests/test_prepare.py": "57aa60e4b57b9d0fd52cc80915b7d4f8542973fed6b7e395680bae17c345d287",
     "tests/test_provenance.py": "c3e9a8458b9b0f2000a6c684aaf178df3dea65e8b082e2665ab5b123c6c09e87",
     "tests/test_regimes.py": "b1428ab9ade8c0770c69c8f85ac10d005b99f441e5fda5875919b6300c95fff1",
-    "tests/test_scoring.py": "9a915d39ae637c94f39f1b005bf63b5423d294506a558f5e0226e4dc5c38ce24",
+    "tests/test_scoring.py": "52188c5a06938d37d3a7a75a16d9152dc1cc0eac8d48d1a997fed37b068bc033",
     "tests/test_split.py": "5e618352250f7c6031e6cc4926ce82362097c8793fa5b4d44c32304ae028802b",
     "tests/test_third_party.py": "ede0827683a8104c0f155e65d74839c7ee586ec7681055eda0068ce83c709bf2"
   },
-  "code_scope_sha256": "7279e3254e1cb68ee24fc932e840850287534275e858642d847b9b23a06604ca",
+  "code_scope_sha256": "cf45adf7891ad1bd9e91d5c792321518d1d91b59b4f3c37da69821c0c6592a6a",
   "inputs": [],
   "python": "3.13.18",
   "packages": {

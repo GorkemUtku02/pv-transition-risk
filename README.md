@@ -18,9 +18,11 @@ reference forecasters (PatchTST, iTransformer, DLinear, CNN-BiLSTM-Attention, TC
 parallel, resumable training script are in `pvtr/deep/` and `scripts/train_models.py`; long runs go to Kaggle
 (`kaggle/`). The 96 standalone runs (8 models × 4 datasets × 3 seeds) were trained on Kaggle on 24 Nov 2026 and are
 in `results/deep/` (validation forecasts; test forecasts without labels, not scored). Their validation scores, with
-LightGBM, persistence and smart persistence on the same rows, are in `results/validation_scores.csv`
-(`scripts/score_validation.py`, `pvtr/scoring.py`). Not included yet: the choice of the strongest rival (it needs the
-whole pool), Chronos-2, the
+the equal-weight averages of each pair of experts, LightGBM, persistence and smart persistence on the same rows, are in
+`results/validation_scores.csv` (`scripts/score_validation.py`, `pvtr/scoring.py`). Main claim since 25 Nov 2026
+(`docs/kararlar.md`, decision 4): TRG-Net against the strongest of its own components and their simple combinations;
+the strongest of all models is reported alongside. Not included yet: the choice of those two comparators (it needs
+the trained combinations), Chronos-2, the
 transition-risk-aware combination and its ablation (A, B1a, B1b, B2, C, C-ramp, no-BCE control, Oracle), and
 cross-dataset transfer.
 
@@ -67,7 +69,7 @@ pip install -r requirements.txt
 python -m pytest -q
 ```
 
-The 95 tests run on synthetic data and need no data files. Most of them are leakage tests (see below). The tests of
+The 96 tests run on synthetic data and need no data files. Most of them are leakage tests (see below). The tests of
 the deep models need PyTorch and are skipped without it. GPU environment: `_calistir/KURULUM.bat` installs PyTorch
 2.11 (CUDA 12.8 build) into its own folder; then `pip install -r requirements-gpu.txt`.
 
@@ -181,7 +183,7 @@ protocol, never below the naive model). Whether transition windows are clearly h
 for the LightGBM baseline under the main protocol they are about 22 % harder on DKASC and between 7 % easier and 14 %
 harder on State Grid; the large DKASC gaps (60–69 %) appear only with the 0.05 / 0.10 thresholds, which were not
 chosen independently. This describes one baseline only; deep models may differ. The primary metric and the test of the
-main claim are fixed in `docs/kararlar.md`.
+main claim are fixed in `docs/kararlar.md` (decisions 2 and 4).
 
 Threshold sensitivity (`results/feasibility_percentile.csv`, `results/feasibility_sensitivity.csv`,
 `results/feasibility_absolute.csv`; the counts are printed by `python scripts/summarize_feasibility.py`):

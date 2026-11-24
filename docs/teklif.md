@@ -1,6 +1,6 @@
 ﻿# Research Proposal — Transition-Risk-Aware Hybrid Solar PV Forecasting
 
-> Snapshot of the claude.ai doc (https://claude.ai/artifact/LDagzZdFzMwvZpRSsf2jSQ), revision 60, 22 November 2026, after GPT review 11 (last round for the proposal); compute plan updated with the GPU pilot. The doc is the working copy. The four-week timeline chart in the doc is not included here.
+> Snapshot of the claude.ai doc (https://claude.ai/artifact/LDagzZdFzMwvZpRSsf2jSQ), revision 71, 25 November 2026, after GPT review 11 (last round for the proposal); compute plan updated with the GPU pilot. The doc is the working copy. The four-week timeline chart in the doc is not included here.
 
 2026-11-18 · Görkem Utku Kaymaz · Supervisor: Dr. Alireza Souri, Haliç University
 
@@ -8,7 +8,7 @@
 
 We propose TRG-Net, a hybrid PV power forecaster that predicts, from past measurements only, how likely a weather-regime transition is within the forecast horizon, and uses that risk to weight three recent deep forecasters. DKASC Alice Springs is the main dataset. Three State Grid stations (Chen & Xu, 2022) are used only to check that the results repeat in a second climate; nothing is chosen there.
 
-Forecasts are made at 15-minute resolution for 15 min, 1 h and 4 h ahead, without numerical weather prediction (NWP). The main claim is tested on DKASC and must hold at both 1 h and 4 h: inside transition windows TRG-Net has lower nRMSE than the strongest rival (one-sided test, α = 0.05, on a bootstrap over test days and paired seeds), and over all daytime steps the upper one-sided 95% bound of the nRMSE ratio TRG-Net / rival stays below 1.02. State Grid results are reported as they come. These rules were recorded on 21 November 2026, before any deep model was trained ([docs/kararlar.md](https://github.com/GorkemUtku02/pv-transition-risk/blob/main/docs/kararlar.md) in the repository).
+Forecasts are made at 15-minute resolution for 15 min, 1 h and 4 h ahead, without numerical weather prediction (NWP). The main claim is about the combination itself and is tested on DKASC at both 1 h and 4 h: inside transition windows TRG-Net has lower nRMSE than the strongest of its own components and their simple combinations (each expert alone, the three pairwise averages, the static ensemble, B1a, B1b and B2; one-sided test, α = 0.05, on a bootstrap over test days and paired seeds), and over all daytime steps the upper one-sided 95% bound of the nRMSE ratio TRG-Net / that comparator stays below 1.02. How TRG-Net stands against every other model, the main claim until 25 November 2026, is reported alongside. State Grid results are reported as they come. The original rules were recorded on 21 November 2026, before any deep model was trained; the main claim was changed on 25 November 2026, after the standalone models' validation scores were seen and before any test score was computed (decision 4, [docs/kararlar.md](https://github.com/GorkemUtku02/pv-transition-risk/blob/main/docs/kararlar.md) in the repository).
 
 ## Background and problem
 
@@ -43,7 +43,7 @@ Four pieces are missing:
 ## Research questions
 
 1. **RQ1 — Which forecaster?** Among recent architectures (xLSTM, Mamba, TimeXer) and established references (CNN-BiLSTM-Attention, TCN-BiLSTM, LightGBM, DLinear, Chronos-2 zero-shot), which gives the lowest error on DKASC at 15 min, 1 h and 4 h: overall, per weather regime and inside transition windows? Does the ranking change by regime?
-2. **RQ2 — Does anticipating transitions help?** Does TRG-Net, whose gate is trained with an auxiliary loss on the future regime-change label, reduce error inside transition windows compared with the strongest rival (static, gated and stacking combinations and every standalone model) without losing overall accuracy?
+2. **RQ2 — Does anticipating transitions help?** Does TRG-Net, whose gate is trained with an auxiliary loss on the future regime-change label, reduce error inside transition windows compared with the experts it combines, alone and in simple combinations (pairwise and static averages, gated and stacking combinations), without losing overall accuracy? Where does it then stand against every other model?
 3. **RQ3 — Does it repeat?** Do the RQ1 ranking and the RQ2 result hold on State Grid stations 1, 2 and 6 when the method is retrained there with settings locked on DKASC? How much is kept when models trained on DKASC are applied without retraining?
 
 ## Proposed method
@@ -57,7 +57,7 @@ TRG-Net (Transition-Risk-Gated Network) has four parts, trained together, and ev
 
 Leakage rules:
 
-- Scalers, regime thresholds, the DKASC capacity proxy and every model are fit on training data; early stopping, λ and the choice of the strongest rival use validation data; the test period is used once.
+- Scalers, regime thresholds, the DKASC capacity proxy and every model are fit on training data; early stopping, λ, the comparator and the strongest rival are chosen on validation data; the test period is used once.
 - The future label y(t, h) enters only the training loss of the risk head. It is never a model input, and the gate never sees it.
 - The clear-sky envelope of a day uses previous days only, and every rolling window looks back. Future measurements appear only as targets, never as inputs.
 - Targets that would cross a train, validation or test boundary are dropped. Automated leakage tests in the repository run on every change.
@@ -96,7 +96,7 @@ Two experiments, one ablation and one pass/fail criterion.
 
 | Version | Combination | Experts | What it isolates |
 | --- | --- | --- | --- |
-| A | Best single model; static ensemble (validation-weighted average of the three branches) | Trained separately, then frozen | Value of combining at all |
+| A | Best single model; static ensemble (validation-weighted average of the three branches); equal-weight average of each pair of branches (added 25 Nov 2026) | Trained separately, then frozen | Value of combining at all |
 | B1a | Iqbal's deployed rule with our experts: smart persistence by default; when the 15-min ramp ending at the forecast origin is at least max(80th percentile of training ramps, 0.02 of capacity) and the target is in daylight, the expert with the lowest validation error on gate-on samples takes over, if it beats smart persistence there | Trained separately, then frozen | Reacting to the latest observed ramp |
 | B1b | Iqbal's logistic gate: past power ramps (1 and 3 steps), clear-sky index, diffuse fraction, 6-step rolling standard deviations of power and GHI, target-time solar elevation and clear-sky irradiance; fitted on the realized ramp label (C-ramp row); threshold by validation F1; same hard switch as B1a | Trained separately, then frozen | Learned, hard routing to one specialist |
 | B2 | Sarmas-style stacking: expert forecasts + lagged features + current regime | Trained separately, then frozen | Value of knowing the current regime |
@@ -116,18 +116,18 @@ The comparison that isolates the contribution is TRG-Net against the no-BCE cont
 
 **Statistics.** Three seeds per deep model. The main inference is a day-block bootstrap that also resamples seeds, paired across models; Diebold–Mariano with the Harvey–Leybourne–Newbold correction is a secondary check. Spearman rank correlation compares the DKASC and State Grid model rankings.
 
-**Primary metric and pass criterion** (fixed 21 November 2026, before any deep-model result). The primary metric is nRMSE inside transition windows at 1 h and 4 h on the DKASC test split. The strongest rival is chosen per horizon on DKASC validation from B1a, B1b, B2, the static ensemble and every standalone model; C, C-ramp, the no-BCE control and the Oracle are not rivals. TRG-Net passes only if both conditions hold at both horizons: (1) its transition-window nRMSE is lower than the rival's, one-sided test at α = 0.05 on a bootstrap that resamples test days and draws one seed index per replicate for all models; (2) over all daytime steps, the upper one-sided 95% bound of the nRMSE ratio TRG-Net / rival is below 1.02. State Grid is reported as it comes and is not part of the criterion. Full rules: docs/kararlar.md.
+**Primary metric and pass criterion** (fixed 21 November 2026, before any deep-model result; the comparator changed on 25 November 2026, decision 4). The primary metric is nRMSE inside transition windows at 1 h and 4 h on the DKASC test split. The comparator is chosen per horizon on DKASC validation, with the same rule, from TRG-Net's components and their simple combinations: xLSTM, Mamba and TimeXer alone, the three pairwise averages, the static ensemble, B1a, B1b and B2. C, C-ramp, the no-BCE control and the Oracle are ablations, not comparators. TRG-Net passes only if both conditions hold at both horizons: (1) its transition-window nRMSE is lower than the comparator's, one-sided test at α = 0.05 on a bootstrap that resamples test days and draws one seed index per replicate for all models; (2) over all daytime steps, the upper one-sided 95% bound of the nRMSE ratio TRG-Net / comparator is below 1.02. The comparison with the strongest rival among all models (every standalone model added to the pool above), the main claim until 25 November, uses the same method and is reported alongside without a pass or fail reading; so is TRG-Net against each component separately (Holm-adjusted). State Grid is reported as it comes and is not part of the criterion. Full rules: docs/kararlar.md.
 
 ## Expected contributions and fallback
 
 If the pass criterion holds, the paper contributes:
 
 1. An NWP-free transition-risk estimator at 15-min resolution, evaluated as a classifier (ROC-AUC, PR-AUC, Brier skill, calibration).
-2. TRG-Net: a gate over recent forecasters trained with an auxiliary loss on the future regime-change label, tested against static, gated and stacking combinations with identical inputs and against the same network trained without the BCE term.
+2. TRG-Net: a gate over recent forecasters trained with an auxiliary loss on the future regime-change label, tested against its own experts, alone and in pairwise, static, gated and stacking combinations with identical inputs, and against the same network trained without the BCE term.
 3. An evaluation of recent forecasters (xLSTM, Mamba, TimeXer) inside transition windows on DKASC; our searches up to 21 November 2026 found no such study.
 4. A replication and transfer test in a second climate, with every threshold and setting locked on DKASC.
 
-**Plan B.** If TRG-Net fails the pass criterion, we report that as a finding: a learned transition-risk signal adds nothing beyond what the strongest rival already uses. The paper then becomes a benchmark of recent forecasters inside transition windows, with a replication in a second climate. It extends Hathat et al. (2026) with newer models and locked thresholds, and the best-performing model remains new to DKASC.
+**Plan B.** If TRG-Net fails the pass criterion, we report that as a finding: combining the experts with a learned transition-risk signal does not lower the error of the experts it combines beyond what simple combinations already do. The paper then becomes a benchmark of recent forecasters inside transition windows, with a replication in a second climate. It extends Hathat et al. (2026) with newer models and locked thresholds, and the best-performing model remains new to DKASC.
 
 ## Timeline
 
