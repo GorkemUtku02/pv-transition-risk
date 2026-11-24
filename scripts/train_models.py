@@ -12,14 +12,21 @@ scored. A run is skipped only if it is finished and verified (runner.run_status:
 SHA-256s); a folder that fails the check is moved to runs/rejected/ with the reason and the run is done again, so the
 script can be started again after an interruption. Data are prepared once per dataset with the main protocol
 (DKASC-locked thresholds). Only one copy of this script runs at a time per repository (lock file runs/train.lock).
-Runs are dealt to the GPUs in turn, so with W workers and G GPUs up to ceil(W/G) runs share a GPU; that number is
-recorded with each run, because it affects the epoch times."""
+
+GPUs: with W workers and G GPUs, each GPU takes at most ceil(W/G) runs at a time (pick_device: the least busy GPU
+with a free place); that limit is recorded with each run, because it affects the epoch times. Every run gets a fresh
+process (max_tasks_per_child=1), so the GPU memory of a finished run is given back before the next run starts. (Until
+22 Nov 2026 runs were dealt to GPUs by their place in the queue and the worker processes lived on, keeping the GPU
+memory of earlier runs: a GPU could get more runs than the limit, and 11 of 96 runs in the first Kaggle session
+stopped at their start; see kaggle/OTURUMLAR.md.) A failed run's traceback is written to runs/failed/."""
 import argparse
 import math
 import os
 import shutil
 import sys
 import time
+import traceback
+from collections import Counter
 from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait
 from multiprocessing import get_context
 
@@ -29,6 +36,21 @@ from pvtr.deep import windows
 from pvtr.deep.experts import all_models
 from pvtr.deep.runner import run_one, run_status, save_cache
 from pvtr.provenance import ROOT
+
+
+def pick_device(busy: Counter, devices: list, limit: int):
+    """The least busy device that has a free place (fewer than limit runs), or None."""
+    free = [d for d in devices if busy[d] < limit]
+    return min(free, key=lambda d: (busy[d], devices.index(d))) if free else None
+
+
+def record_failure(t: dict, exc: BaseException, root=ROOT):
+    """Write the traceback of a failed run to runs/failed/<dataset>_<model>_seed<k>.txt and return the path."""
+    path = root / "runs" / "failed" / f"{t['dataset']}_{t['model']}_seed{t['seed']}.txt"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(f"{t['dataset']}/{t['model']}/seed{t['seed']} on {t.get('device')}\n"
+                    + "".join(traceback.format_exception(exc)), encoding="utf-8")
+    return path
 
 
 def hold_lock(path):
@@ -120,15 +142,23 @@ def main() -> int:
     print(f"{len(tasks)} runs queued", flush=True)
 
     done, failed, i = 0, 0, 0
-    with ProcessPoolExecutor(max_workers=a.workers, mp_context=get_context("spawn")) as pool:
-        running = {}
+    ctx = get_context("spawn")
+    pools = {d: ProcessPoolExecutor(max_workers=runs_per_gpu, mp_context=ctx, max_tasks_per_child=1)
+             for d in devices}
+    running = {}
+    try:
         while i < len(tasks) or running:
             left = None if a.hours is None else a.hours - (time.time() - start) / 3600
+            busy = Counter(t["device"] for t in running.values())
             while i < len(tasks) and len(running) < a.workers and (left is None or left > a.min_hours_left):
-                t = dict(tasks[i], device=devices[i % len(devices)],
-                         deadline=None if a.hours is None else start + a.hours * 3600)
-                running[pool.submit(run_one, t)] = t
-                print(f"start {t['dataset']}/{t['model']}/seed{t['seed']} on {t['device']}", flush=True)
+                device = pick_device(busy, devices, runs_per_gpu)
+                if device is None:
+                    break
+                t = dict(tasks[i], device=device, deadline=None if a.hours is None else start + a.hours * 3600)
+                running[pools[device].submit(run_one, t)] = t
+                busy[device] += 1
+                print(f"start {t['dataset']}/{t['model']}/seed{t['seed']} on {device} "
+                      f"({busy[device]} running there)", flush=True)
                 i += 1
             if not running:
                 print(f"stopping: {left:.2f} h left of the budget, {len(tasks) - i} runs not started", flush=True)
@@ -141,7 +171,12 @@ def main() -> int:
                     done += 1
                 except Exception as e:  # keep the other runs going; the failed run is retried next time
                     failed += 1
-                    print(f"FAILED {t['dataset']}/{t['model']}/seed{t['seed']}: {type(e).__name__}: {e}", flush=True)
+                    path = record_failure(t, e)
+                    print(f"FAILED {t['dataset']}/{t['model']}/seed{t['seed']} on {t['device']}: "
+                          f"{type(e).__name__}: {e} (traceback: {path.relative_to(ROOT)})", flush=True)
+    finally:
+        for pool in pools.values():
+            pool.shutdown(wait=True, cancel_futures=True)
     print(f"finished {done}, failed {failed}, not started {len(tasks) - i}, "
           f"{(time.time() - start) / 3600:.2f} h", flush=True)
     return 1 if failed else 0

@@ -176,7 +176,7 @@ def test_run_files_verification_and_closed_test_forecasts(raw, tmp_path):
     assert runner.run_status(rec_dir) == (False, "no provenance record (unfinished)")
 
 
-def test_only_one_trainer_at_a_time(tmp_path):
+def _train_models():
     import importlib.util
     import sys
 
@@ -188,6 +188,39 @@ def test_only_one_trainer_at_a_time(tmp_path):
         spec.loader.exec_module(tm)
     finally:
         sys.path.remove(str(scripts))
+    return tm
+
+
+def test_gpu_places_never_exceed_the_limit():
+    from collections import Counter
+
+    tm = _train_models()
+    devices, busy = ["cuda:0", "cuda:1"], Counter()
+    picked = []
+    for _ in range(5):
+        d = tm.pick_device(busy, devices, 2)
+        if d is None:
+            break
+        busy[d] += 1
+        picked.append(d)
+    assert picked == ["cuda:0", "cuda:1", "cuda:0", "cuda:1"] and max(busy.values()) == 2
+    busy["cuda:1"] -= 1  # a run on cuda:1 ends: the next run goes there, not to the full cuda:0
+    assert tm.pick_device(busy, devices, 2) == "cuda:1"
+
+
+def test_failed_run_keeps_its_traceback(tmp_path):
+    tm = _train_models()
+    try:
+        raise RuntimeError("CUDA out of memory (test)")
+    except RuntimeError as e:
+        path = tm.record_failure(dict(dataset="dkasc", model="timexer", seed=0, device="cuda:0"), e, tmp_path)
+    text = path.read_text(encoding="utf-8")
+    assert path.name == "dkasc_timexer_seed0.txt" and "dkasc/timexer/seed0 on cuda:0" in text
+    assert text.strip().splitlines()[-1] == "RuntimeError: CUDA out of memory (test)"
+
+
+def test_only_one_trainer_at_a_time(tmp_path):
+    tm = _train_models()
     first = tm.hold_lock(tmp_path / "train.lock")
     assert first is not None and tm.hold_lock(tmp_path / "train.lock") is None
     first.close()

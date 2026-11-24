@@ -24,8 +24,9 @@ Steps:
 5. Training: scripts/train_models.py with the plan; its time budget is what is left of --hours.
 6. Strict check of every record (scripts/check_provenance.py --strict).
 7. Session record results/kaggle/session-<UTC time>.json (+ .meta.json): plan, commit, exit code of each step, runs
-   carried over, runs rejected, and which planned runs are finished and verified or still to do. Then results/,
-   runs/tb, runs/weights and runs/rejected are packed into /kaggle/working/pvtr-sonuc.zip; the data copy is removed;
+   carried over, runs rejected, failed runs with the last line of their traceback, and which planned runs are finished
+   and verified or still to do. Then results/, runs/tb, runs/weights, runs/rejected and runs/failed (tracebacks) are
+   packed into /kaggle/working/pvtr-sonuc.zip; the data copy is removed;
    PVTR_COMMIT.txt is renamed to PVTR_COMMIT.used.txt so that the next session finds only the uploaded package.
 Exit code 0 only if every step passed, 3 if no training was started (kaggle/launch.py then raises, so that Kaggle
 marks the version as failed), 1 if training ran but a step failed. Otherwise KANIT_KONTROLU_BASARISIZ.txt (with the
@@ -175,6 +176,8 @@ def main() -> int:
     planned = [f"{ds}/{m}/seed{k}" for ds in a.datasets for m in a.models for k in a.seeds]
     finished = [r for r in planned if run_status(ROOT / "results" / "deep" / r)[0]]
     record["runs planned"], record["runs finished"] = len(planned), len(finished)
+    record["failed runs"] = {f.stem: f.read_text(encoding="utf-8").strip().splitlines()[-1]
+                             for f in sorted((ROOT / "runs" / "failed").glob("*.txt"))}
     record["runs still to do"] = [r for r in planned if r not in finished]
     print(f"\nplanned runs finished and verified: {len(finished)} of {len(planned)}"
           + (f"; still to do (next session): {len(record['runs still to do'])}" if record["runs still to do"] else ""),
@@ -190,7 +193,7 @@ def main() -> int:
 
     out = work / "pvtr-sonuc.zip"
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
-        for base in ("results", "runs/tb", "runs/weights", "runs/rejected"):
+        for base in ("results", "runs/tb", "runs/weights", "runs/rejected", "runs/failed"):
             for p in sorted((ROOT / base).rglob("*")):
                 if p.is_file():
                     z.write(p, p.relative_to(ROOT).as_posix())

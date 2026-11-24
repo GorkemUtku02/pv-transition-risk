@@ -15,7 +15,8 @@ check compares the code hashes in every record written on Kaggle with the commit
 3. Import `kaggle/pvtr_train.ipynb` as a notebook, add both datasets as inputs, set *GPU T4 x2* and *Internet on*,
    then *Save Version → Save & Run All*. The session runs in the background; the browser can be closed.
 4. When it finishes, download `pvtr-sonuc.zip` from the version's Output tab into `Desktop/kaggle_yukle`. If
-   `KANIT_KONTROLU_BASARISIZ.txt` is next to it, a step failed (listed in that file and in the session record).
+   `KANIT_KONTROLU_BASARISIZ.txt` is next to it, a step failed (listed in that file and in the session record; a
+   failed run's traceback is in `runs/failed/` inside the zip). Add a line to `kaggle/OTURUMLAR.md` for every session.
    On the project computer the results go into the repository only after `scripts/check_provenance.py --strict`
    passes for them; `runs/` stays local. Do not run `scripts/train_models.py` there before that check: it would set
    aside every run that does not pass on that computer and train it again.
