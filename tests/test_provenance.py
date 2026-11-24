@@ -181,3 +181,22 @@ def test_package_check_against_the_commit(tmp_path):
         "not the committed file: README2.md", "not the committed file: kaggle/k.ipynb",
         "not the committed file: scripts/extra.py", "not a package file: docs/d.md", "missing: tests/t.py"])
     assert pv.check_package(tmp_path / "nothing") == ["no usable PVTR_COMMIT.txt (commit and file list)"]
+
+
+def test_stale_test_report_is_a_note_not_a_failure(tmp_path, monkeypatch):
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("chk_under_test", pv.ROOT / "scripts" / "check_provenance.py")
+    chk = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(chk)
+    out = tmp_path / "linux-cuda.xml"
+    out.write_text("<testsuite/>\n")
+    base = {"output": str(out), "output_sha256": pv.sha256_file(out), "inputs": [], "git_head": "a" * 40,
+            "code_files": {"pvtr/x.py": "old"}}
+    report = dict(base, settings={"pytest exit code": 0})
+    lines, fails = chk.check(report, {"files": {"pvtr/x.py": "new"}}, strict=True)
+    assert fails == 0 and any("record the tests again" in x for x in lines)
+    result = dict(base, settings={"seed": 0})
+    assert chk.check(result, {"files": {"pvtr/x.py": "new"}}, strict=True)[1] == 1
+    out.write_text("changed\n")
+    assert chk.check(report, {"files": {"pvtr/x.py": "new"}}, strict=True)[1] == 1

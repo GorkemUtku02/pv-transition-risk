@@ -1,0 +1,23 @@
+[14:33:05] [sg6/tcn_bilstm/seed1 seed 1] epoch   1/60  train 0.02361  val 0.01224 * best@1  val nRMSE % 15m/1h/4h 7.71 / 10.21 / 14.26  4.9s/epoch  at most 4.8 min left  GPU 0.17 GB
+[14:33:08] [sg6/tcn_bilstm/seed1 seed 1] epoch   2/60  train 0.01118  val 0.01198 * best@2  val nRMSE % 15m/1h/4h 7.31 / 10.47 / 14.01  3.0s/epoch  at most 3.8 min left  GPU 0.17 GB
+[14:33:12] [sg6/tcn_bilstm/seed1 seed 1] epoch   3/60  train 0.01064  val 0.01084 * best@3  val nRMSE % 15m/1h/4h 6.73 / 9.86 / 13.52  3.6s/epoch  at most 3.6 min left  GPU 0.17 GB
+[14:33:15] [sg6/tcn_bilstm/seed1 seed 1] epoch   4/60  train 0.01045  val 0.01121   best@3  val nRMSE % 15m/1h/4h 6.77 / 9.97 / 13.83  3.2s/epoch  at most 3.4 min left  GPU 0.17 GB
+[14:33:18] [sg6/tcn_bilstm/seed1 seed 1] epoch   5/60  train 0.01025  val 0.01119   best@3  val nRMSE % 15m/1h/4h 6.90 / 10.03 / 13.69  3.0s/epoch  at most 3.2 min left  GPU 0.17 GB
+[14:33:22] [sg6/tcn_bilstm/seed1 seed 1] epoch   6/60  train 0.01005  val 0.01100   best@3  val nRMSE % 15m/1h/4h 6.49 / 9.93 / 13.75  2.9s/epoch  at most 3.1 min left  GPU 0.17 GB
+[14:33:24] [sg6/tcn_bilstm/seed1 seed 1] epoch   7/60  train 0.01009  val 0.01082 * best@7  val nRMSE % 15m/1h/4h 6.51 / 9.77 / 13.67  2.9s/epoch  at most 3.0 min left  GPU 0.17 GB
+[14:33:28] [sg6/tcn_bilstm/seed1 seed 1] epoch   8/60  train 0.00996  val 0.01147   best@7  val nRMSE % 15m/1h/4h 6.69 / 10.09 / 14.05  3.0s/epoch  at most 2.9 min left  GPU 0.17 GB
+[14:33:31] [sg6/tcn_bilstm/seed1 seed 1] epoch   9/60  train 0.00979  val 0.01104   best@7  val nRMSE % 15m/1h/4h 6.40 / 9.76 / 13.96  3.0s/epoch  at most 2.8 min left  GPU 0.17 GB
+[14:33:34] [sg6/tcn_bilstm/seed1 seed 1] epoch  10/60  train 0.00982  val 0.01119   best@7  val nRMSE % 15m/1h/4h 6.53 / 9.89 / 13.98  3.1s/epoch  at most 2.7 min left  GPU 0.17 GB
+[14:33:37] [sg6/tcn_bilstm/seed1 seed 1] epoch  11/60  train 0.00972  val 0.01088   best@7  val nRMSE % 15m/1h/4h 6.38 / 9.71 / 13.84  3.0s/epoch  at most 2.6 min left  GPU 0.17 GB
+[14:33:40] [sg6/tcn_bilstm/seed1 seed 1] epoch  12/60  train 0.00973  val 0.01087   best@7  val nRMSE % 15m/1h/4h 6.42 / 9.81 / 13.73  3.1s/epoch  at most 2.6 min left  GPU 0.17 GB
+[14:33:43] [sg6/tcn_bilstm/seed1 seed 1] epoch  13/60  train 0.00999  val 0.01078 * best@13  val nRMSE % 15m/1h/4h 6.36 / 9.67 / 13.76  3.0s/epoch  at most 2.5 min left  GPU 0.17 GB
+[14:33:46] [sg6/tcn_bilstm/seed1 seed 1] epoch  14/60  train 0.00974  val 0.01098   best@13  val nRMSE % 15m/1h/4h 6.38 / 9.82 / 13.87  2.9s/epoch  at most 2.4 min left  GPU 0.17 GB
+[14:33:49] [sg6/tcn_bilstm/seed1 seed 1] epoch  15/60  train 0.00963  val 0.01125   best@13  val nRMSE % 15m/1h/4h 6.91 / 9.86 / 13.88  3.0s/epoch  at most 2.4 min left  GPU 0.17 GB
+[14:33:53] [sg6/tcn_bilstm/seed1 seed 1] epoch  16/60  train 0.00994  val 0.01134   best@13  val nRMSE % 15m/1h/4h 6.38 / 9.90 / 14.19  3.0s/epoch  at most 2.3 min left  GPU 0.17 GB
+[14:33:56] [sg6/tcn_bilstm/seed1 seed 1] epoch  17/60  train 0.00967  val 0.01152   best@13  val nRMSE % 15m/1h/4h 6.40 / 10.12 / 14.22  2.9s/epoch  at most 2.3 min left  GPU 0.17 GB
+[14:33:59] [sg6/tcn_bilstm/seed1 seed 1] epoch  18/60  train 0.00948  val 0.01111   best@13  val nRMSE % 15m/1h/4h 6.54 / 9.96 / 13.83  3.5s/epoch  at most 2.2 min left  GPU 0.17 GB
+[14:34:02] [sg6/tcn_bilstm/seed1 seed 1] epoch  19/60  train 0.00930  val 0.01270   best@13  val nRMSE % 15m/1h/4h 6.96 / 10.46 / 14.94  2.9s/epoch  at most 2.2 min left  GPU 0.17 GB
+[14:34:05] [sg6/tcn_bilstm/seed1 seed 1] epoch  20/60  train 0.00931  val 0.01119   best@13  val nRMSE % 15m/1h/4h 6.46 / 9.87 / 14.02  2.9s/epoch  at most 2.1 min left  GPU 0.17 GB
+[14:34:08] [sg6/tcn_bilstm/seed1 seed 1] epoch  21/60  train 0.00927  val 0.01192   best@13  val nRMSE % 15m/1h/4h 6.61 / 10.32 / 14.41  2.9s/epoch  at most 2.0 min left  GPU 0.17 GB
+[14:34:08] [sg6/tcn_bilstm/seed1 seed 1] early stop: no improvement for 8 epochs; best epoch 13
+[14:34:11] done: best epoch 13, validation nRMSE 15 min 6.36, nRMSE transition 15 min 5.80, nRMSE 1 h 9.67, nRMSE transition 1 h 9.83, nRMSE 4 h 13.76, nRMSE transition 4 h 13.47

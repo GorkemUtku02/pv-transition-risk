@@ -1,0 +1,13 @@
+[11:46:55] [dkasc/xlstm/seed0 seed 0] epoch   1/60  train 0.01123  val 0.00380 * best@1  val nRMSE % 15m/1h/4h 4.25 / 6.39 / 7.42  85.9s/epoch  at most 84.5 min left  GPU 0.98 GB
+[11:48:20] [dkasc/xlstm/seed0 seed 0] epoch   2/60  train 0.00609  val 0.00390   best@1  val nRMSE % 15m/1h/4h 4.39 / 6.41 / 7.52  84.2s/epoch  at most 82.2 min left  GPU 0.98 GB
+[11:49:43] [dkasc/xlstm/seed0 seed 0] epoch   3/60  train 0.00565  val 0.00365 * best@3  val nRMSE % 15m/1h/4h 3.89 / 5.74 / 7.84  82.9s/epoch  at most 80.1 min left  GPU 0.98 GB
+[11:51:05] [dkasc/xlstm/seed0 seed 0] epoch   4/60  train 0.00541  val 0.00423   best@3  val nRMSE % 15m/1h/4h 4.15 / 6.61 / 8.13  82.3s/epoch  at most 78.2 min left  GPU 0.98 GB
+[11:52:27] [dkasc/xlstm/seed0 seed 0] epoch   5/60  train 0.00547  val 0.00528   best@3  val nRMSE % 15m/1h/4h 5.76 / 7.39 / 8.40  81.9s/epoch  at most 76.5 min left  GPU 0.98 GB
+[11:53:49] [dkasc/xlstm/seed0 seed 0] epoch   6/60  train 0.00513  val 0.00403   best@3  val nRMSE % 15m/1h/4h 4.15 / 6.27 / 8.03  81.8s/epoch  at most 74.8 min left  GPU 0.98 GB
+[11:55:11] [dkasc/xlstm/seed0 seed 0] epoch   7/60  train 0.00505  val 0.00476   best@3  val nRMSE % 15m/1h/4h 4.31 / 7.59 / 8.16  81.8s/epoch  at most 73.3 min left  GPU 0.98 GB
+[11:56:33] [dkasc/xlstm/seed0 seed 0] epoch   8/60  train 0.00492  val 0.00411   best@3  val nRMSE % 15m/1h/4h 4.07 / 6.17 / 8.28  81.6s/epoch  at most 71.8 min left  GPU 0.98 GB
+[11:57:54] [dkasc/xlstm/seed0 seed 0] epoch   9/60  train 0.00466  val 0.00401   best@3  val nRMSE % 15m/1h/4h 3.94 / 6.00 / 8.30  81.3s/epoch  at most 70.2 min left  GPU 0.98 GB
+[11:59:17] [dkasc/xlstm/seed0 seed 0] epoch  10/60  train 0.00467  val 0.00554   best@3  val nRMSE % 15m/1h/4h 4.50 / 7.11 / 9.76  82.4s/epoch  at most 68.8 min left  GPU 0.98 GB
+[12:00:39] [dkasc/xlstm/seed0 seed 0] epoch  11/60  train 0.00470  val 0.00448   best@3  val nRMSE % 15m/1h/4h 4.01 / 6.37 / 8.83  81.6s/epoch  at most 67.4 min left  GPU 0.98 GB
+[12:00:39] [dkasc/xlstm/seed0 seed 0] early stop: no improvement for 8 epochs; best epoch 3
+[12:00:49] done: best epoch 3, validation nRMSE 15 min 3.89, nRMSE transition 15 min 4.79, nRMSE 1 h 5.74, nRMSE transition 1 h 6.45, nRMSE 4 h 7.84, nRMSE transition 4 h 7.81

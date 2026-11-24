@@ -1,0 +1,47 @@
+{
+  "dataset": "sg2",
+  "model": "tcn_bilstm",
+  "seed": 2,
+  "parameters": 43870,
+  "best epoch": 15,
+  "epochs run": 23,
+  "best validation loss": 0.008873099771638712,
+  "validation": {
+    "nRMSE 15 min": 5.3207,
+    "nRMSE transition 15 min": 5.0353,
+    "nRMSE 1 h": 8.7904,
+    "nRMSE transition 1 h": 9.0521,
+    "nRMSE 4 h": 12.6733,
+    "nRMSE transition 4 h": 12.5448,
+    "loss": 0.0089
+  },
+  "epoch seconds": {
+    "median": 3.1129842669997743,
+    "p10": 2.9744609820001644,
+    "p90": 3.489880064399404,
+    "first": 4.238636231999408
+  },
+  "wall seconds": 76.5,
+  "device": "cuda:0",
+  "gpu": "Tesla T4",
+  "runs sharing the GPU": 2,
+  "peak GPU GB": 0.1686410903930664,
+  "train config": {
+    "max_epochs": 60,
+    "patience": 8,
+    "batch_size": 128,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "grad_clip": 1.0,
+    "seed": 2,
+    "eval_batch": 256,
+    "plot_every": 5,
+    "limit_batches": 0
+  },
+  "data sha256": "c3b9c8b4fb9e4ffa5a4f69e70cfc8389e6f6ba4e5a8cc6e5521805f8c5510075",
+  "files": {
+    "history.csv": "2b4933eed8347baaa93ddaf7f726bff20c1d622939c8a935bdeceab2f58b1346",
+    "val_predictions.npz": "97d3c35148eaf4b9f2c753e3b31740205b13c4995d614aa115887c37b06cabbc",
+    "test_forecasts.npz": "bc668463c3291f06234a64dc43c9cc251e1167790fa4aaa3e93368e7a4e79d69"
+  }
+}

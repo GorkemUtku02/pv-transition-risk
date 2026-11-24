@@ -15,6 +15,9 @@ Rules:
    If the code changed after a result was written, the result is re-run first.
 4. Test-split numbers of the deep models and TRG-Net are produced once, after every setting is fixed on validation
    (`docs/kararlar.md`).
+5. Test reports (`results/tests/*.xml`) carry no paper number. Once the code changes after a report was recorded,
+   the check shows it as a note ("record the tests again") rather than a failure; the cloud report is recorded again
+   with every package and the Kaggle GPU report with every Kaggle session.
 
 ## Current results (phase 1)
 

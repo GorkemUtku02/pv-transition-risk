@@ -1,0 +1,62 @@
+{
+  "plan": {
+    "input": "/kaggle/input",
+    "cells": "/kaggle/working/notebook_cells.json",
+    "models": [
+      "xlstm",
+      "mamba",
+      "timexer",
+      "patchtst",
+      "itransformer",
+      "dlinear",
+      "cnn_bilstm_att",
+      "tcn_bilstm"
+    ],
+    "datasets": [
+      "dkasc",
+      "sg1",
+      "sg2",
+      "sg6"
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "workers": 4,
+    "hours": 11.0,
+    "max_epochs": 60,
+    "patience": 8
+  },
+  "commit": "79139fb137a3a2c1618504df1dfc13a4cd604e8e",
+  "PVTR_COMMIT.txt sha256": "cecd90b521dce67b09b3d88142e9b2acf167dcd4ef097c9a5e8adb4d4f3e5d1b",
+  "steps": {
+    "data check": 0,
+    "tests": 0,
+    "training": 0,
+    "strict provenance check": 0
+  },
+  "carried over": [],
+  "rejected": [],
+  "notebook": {
+    "cells": [
+      "# ---- plan for this session: the only cell to edit ----\nMODELS = [\"xlstm\", \"mamba\", \"timexer\", \"patchtst\", \"itransformer\", \"dlinear\", \"cnn_bilstm_att\", \"tcn_bilstm\"]\nDATASETS = [\"dkasc\", \"sg1\", \"sg2\", \"sg6\"]\nSEEDS = [0, 1, 2]\nWORKERS = 4      # runs at the same time, dealt to the two GPUs in turn (two per GPU)\nHOURS = 11.0     # Kaggle stops a session at 12 h. No new run starts in the last 1.5 h of this budget;\n                 # a run still going at the end is discarded and repeated next session.",
+      "import runpy\nfrom pathlib import Path\n\n# the uploaded code package: PVTR_COMMIT.txt with no results of a session next to it\nPACKAGE = [p.parent for p in Path(\"/kaggle/input\").rglob(\"PVTR_COMMIT.txt\")\n           if not (p.parent / \"results\" / \"tests\").exists() and not (p.parent / \"results\" / \"deep\").exists()]\nif len(PACKAGE) > 1:\n    PACKAGE = [d for d in PACKAGE if \"pvtr-kod\" in d.as_posix()]\nassert len(PACKAGE) == 1, f\"expected the pvtr-kod code package once, found {PACKAGE}\"\nrunpy.run_path(str(PACKAGE[0] / \"kaggle\" / \"launch.py\"),\n               init_globals=dict(PACKAGE=PACKAGE[0], MODELS=MODELS, DATASETS=DATASETS, SEEDS=SEEDS, WORKERS=WORKERS,\n                                 HOURS=HOURS, CELLS=list(globals().get(\"In\", []))))"
+    ],
+    "launcher cell is the committed one": true,
+    "launcher sha256": "fc07194634b596c07ae73eba0056cccbb8b0c5ac7dd6d463742b200611873867"
+  },
+  "data files": [
+    "dkasc_kesit_2019.csv.gz",
+    "dkasc_kesit_2020.csv.gz",
+    "solar_stations/Solar station site 1 (Nominal capacity-50MW).xlsx",
+    "solar_stations/Solar station site 2 (Nominal capacity-130MW).xlsx",
+    "solar_stations/Solar station site 6 (Nominal capacity-35MW).xlsx"
+  ],
+  "runs planned": 96,
+  "runs finished": 96,
+  "failed runs": {},
+  "runs still to do": [],
+  "failed steps": [],
+  "hours": 2.894
+}

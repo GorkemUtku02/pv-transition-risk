@@ -58,3 +58,20 @@ def test_copy_data_restores_names_and_bytes(tmp_path):
 
     with pytest.raises(FileNotFoundError, match="dkasc_kesit_2019.csv"):
         ks.copy_data(tmp_path / "input2", out)
+
+
+def test_zip_layout_of_a_session_zip():
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("import_under_test", ROOT / "scripts" / "import_kaggle_results.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    names = ["results/deep/dkasc/xlstm/seed0/summary.json", "results/deep/dkasc/xlstm/seed0/summary.json.meta.json",
+             "results/deep/sg1/mamba/seed2/history.csv", "results/kaggle/session-X.json",
+             "results/kaggle/session-X.json.meta.json", "results/tests/linux-cuda.xml",
+             "results/tests/linux-cuda.xml.meta.json", "results/data_verification.csv",
+             "results/data_verification.csv.meta.json", "runs/tb/dkasc/xlstm/seed0/events", "runs/weights/x.pt"]
+    parts = mod.zip_layout(names)
+    assert parts["runs"] == ["results/deep/dkasc/xlstm/seed0", "results/deep/sg1/mamba/seed2"]
+    assert parts["records"] == ["results/kaggle/session-X.json", "results/tests/linux-cuda.xml"]
+    assert parts["local"] == ["runs/tb/dkasc/xlstm/seed0/events", "runs/weights/x.pt"]

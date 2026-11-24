@@ -1,0 +1,32 @@
+[14:08:44] [dkasc/itransformer/seed2 seed 2] epoch   1/60  train 0.02592  val 0.00960 * best@1  val nRMSE % 15m/1h/4h 7.21 / 9.67 / 11.94  5.8s/epoch  at most 5.7 min left  GPU 0.09 GB
+[14:08:49] [dkasc/itransformer/seed2 seed 2] epoch   2/60  train 0.01038  val 0.00548 * best@2  val nRMSE % 15m/1h/4h 5.52 / 6.40 / 9.65  4.9s/epoch  at most 5.2 min left  GPU 0.09 GB
+[14:08:54] [dkasc/itransformer/seed2 seed 2] epoch   3/60  train 0.00893  val 0.00483 * best@3  val nRMSE % 15m/1h/4h 5.15 / 6.10 / 9.01  4.4s/epoch  at most 4.8 min left  GPU 0.09 GB
+[14:08:58] [dkasc/itransformer/seed2 seed 2] epoch   4/60  train 0.00826  val 0.00479 * best@4  val nRMSE % 15m/1h/4h 4.93 / 6.22 / 8.99  4.1s/epoch  at most 4.5 min left  GPU 0.09 GB
+[14:09:03] [dkasc/itransformer/seed2 seed 2] epoch   5/60  train 0.00786  val 0.00437 * best@5  val nRMSE % 15m/1h/4h 4.74 / 5.97 / 8.53  4.2s/epoch  at most 4.3 min left  GPU 0.09 GB
+[14:09:07] [dkasc/itransformer/seed2 seed 2] epoch   6/60  train 0.00777  val 0.00513   best@5  val nRMSE % 15m/1h/4h 5.04 / 6.62 / 9.20  4.0s/epoch  at most 4.1 min left  GPU 0.09 GB
+[14:09:11] [dkasc/itransformer/seed2 seed 2] epoch   7/60  train 0.00730  val 0.00452   best@5  val nRMSE % 15m/1h/4h 4.90 / 6.36 / 8.44  4.0s/epoch  at most 4.0 min left  GPU 0.09 GB
+[14:09:15] [dkasc/itransformer/seed2 seed 2] epoch   8/60  train 0.00712  val 0.00455   best@5  val nRMSE % 15m/1h/4h 4.88 / 6.51 / 8.39  4.1s/epoch  at most 3.9 min left  GPU 0.09 GB
+[14:09:19] [dkasc/itransformer/seed2 seed 2] epoch   9/60  train 0.00686  val 0.00424 * best@9  val nRMSE % 15m/1h/4h 4.40 / 6.05 / 8.43  4.1s/epoch  at most 3.8 min left  GPU 0.09 GB
+[14:09:23] [dkasc/itransformer/seed2 seed 2] epoch  10/60  train 0.00679  val 0.00459   best@9  val nRMSE % 15m/1h/4h 4.89 / 6.40 / 8.53  4.1s/epoch  at most 3.7 min left  GPU 0.09 GB
+[14:09:28] [dkasc/itransformer/seed2 seed 2] epoch  11/60  train 0.00673  val 0.00452   best@9  val nRMSE % 15m/1h/4h 5.32 / 6.57 / 8.00  4.2s/epoch  at most 3.6 min left  GPU 0.09 GB
+[14:09:32] [dkasc/itransformer/seed2 seed 2] epoch  12/60  train 0.00651  val 0.00460   best@9  val nRMSE % 15m/1h/4h 4.58 / 6.35 / 8.76  4.2s/epoch  at most 3.5 min left  GPU 0.09 GB
+[14:09:37] [dkasc/itransformer/seed2 seed 2] epoch  13/60  train 0.00639  val 0.00487   best@9  val nRMSE % 15m/1h/4h 4.60 / 7.13 / 8.61  4.5s/epoch  at most 3.4 min left  GPU 0.09 GB
+[14:09:41] [dkasc/itransformer/seed2 seed 2] epoch  14/60  train 0.00637  val 0.00394 * best@14  val nRMSE % 15m/1h/4h 4.29 / 5.98 / 8.00  4.6s/epoch  at most 3.4 min left  GPU 0.09 GB
+[14:09:47] [dkasc/itransformer/seed2 seed 2] epoch  15/60  train 0.00637  val 0.00612   best@14  val nRMSE % 15m/1h/4h 5.19 / 6.94 / 10.42  5.7s/epoch  at most 3.3 min left  GPU 0.09 GB
+[14:09:52] [dkasc/itransformer/seed2 seed 2] epoch  16/60  train 0.00648  val 0.00487   best@14  val nRMSE % 15m/1h/4h 4.68 / 6.29 / 9.20  4.6s/epoch  at most 3.3 min left  GPU 0.09 GB
+[14:09:56] [dkasc/itransformer/seed2 seed 2] epoch  17/60  train 0.00609  val 0.00406   best@14  val nRMSE % 15m/1h/4h 4.29 / 5.96 / 8.23  4.2s/epoch  at most 3.2 min left  GPU 0.09 GB
+[14:10:01] [dkasc/itransformer/seed2 seed 2] epoch  18/60  train 0.00609  val 0.00427   best@14  val nRMSE % 15m/1h/4h 4.32 / 6.40 / 8.27  4.3s/epoch  at most 3.1 min left  GPU 0.09 GB
+[14:10:05] [dkasc/itransformer/seed2 seed 2] epoch  19/60  train 0.00593  val 0.00468   best@14  val nRMSE % 15m/1h/4h 4.78 / 6.79 / 8.45  4.2s/epoch  at most 3.0 min left  GPU 0.09 GB
+[14:10:09] [dkasc/itransformer/seed2 seed 2] epoch  20/60  train 0.00602  val 0.00583   best@14  val nRMSE % 15m/1h/4h 5.49 / 7.82 / 9.15  4.1s/epoch  at most 2.9 min left  GPU 0.09 GB
+[14:10:13] [dkasc/itransformer/seed2 seed 2] epoch  21/60  train 0.00598  val 0.00500   best@14  val nRMSE % 15m/1h/4h 4.77 / 6.53 / 9.20  4.1s/epoch  at most 2.9 min left  GPU 0.09 GB
+[14:10:17] [dkasc/itransformer/seed2 seed 2] epoch  22/60  train 0.00585  val 0.00382 * best@22  val nRMSE % 15m/1h/4h 4.01 / 5.74 / 8.10  4.0s/epoch  at most 2.8 min left  GPU 0.09 GB
+[14:10:22] [dkasc/itransformer/seed2 seed 2] epoch  23/60  train 0.00575  val 0.00392   best@22  val nRMSE % 15m/1h/4h 4.41 / 6.02 / 7.88  4.3s/epoch  at most 2.7 min left  GPU 0.09 GB
+[14:10:26] [dkasc/itransformer/seed2 seed 2] epoch  24/60  train 0.00576  val 0.00444   best@22  val nRMSE % 15m/1h/4h 4.34 / 6.29 / 8.64  4.3s/epoch  at most 2.6 min left  GPU 0.09 GB
+[14:10:30] [dkasc/itransformer/seed2 seed 2] epoch  25/60  train 0.00566  val 0.00542   best@22  val nRMSE % 15m/1h/4h 4.52 / 6.84 / 9.77  4.0s/epoch  at most 2.5 min left  GPU 0.09 GB
+[14:10:35] [dkasc/itransformer/seed2 seed 2] epoch  26/60  train 0.00559  val 0.00482   best@22  val nRMSE % 15m/1h/4h 4.19 / 6.43 / 9.26  4.0s/epoch  at most 2.5 min left  GPU 0.09 GB
+[14:10:39] [dkasc/itransformer/seed2 seed 2] epoch  27/60  train 0.00562  val 0.00440   best@22  val nRMSE % 15m/1h/4h 4.19 / 6.36 / 8.60  4.3s/epoch  at most 2.4 min left  GPU 0.09 GB
+[14:10:44] [dkasc/itransformer/seed2 seed 2] epoch  28/60  train 0.00548  val 0.00462   best@22  val nRMSE % 15m/1h/4h 4.51 / 6.35 / 8.82  5.4s/epoch  at most 2.3 min left  GPU 0.09 GB
+[14:10:48] [dkasc/itransformer/seed2 seed 2] epoch  29/60  train 0.00551  val 0.00548   best@22  val nRMSE % 15m/1h/4h 5.35 / 6.73 / 9.51  3.9s/epoch  at most 2.3 min left  GPU 0.09 GB
+[14:10:52] [dkasc/itransformer/seed2 seed 2] epoch  30/60  train 0.00553  val 0.00435   best@22  val nRMSE % 15m/1h/4h 4.41 / 6.01 / 8.66  4.1s/epoch  at most 2.2 min left  GPU 0.09 GB
+[14:10:53] [dkasc/itransformer/seed2 seed 2] early stop: no improvement for 8 epochs; best epoch 22
+[14:10:56] done: best epoch 22, validation nRMSE 15 min 4.01, nRMSE transition 15 min 4.73, nRMSE 1 h 5.74, nRMSE transition 1 h 6.63, nRMSE 4 h 8.10, nRMSE transition 4 h 8.30

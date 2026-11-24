@@ -17,8 +17,8 @@ check compares the code hashes in every record written on Kaggle with the commit
 4. When it finishes, download `pvtr-sonuc.zip` from the version's Output tab into `Desktop/kaggle_yukle`. If
    `KANIT_KONTROLU_BASARISIZ.txt` is next to it, a step failed (listed in that file and in the session record; a
    failed run's traceback is in `runs/failed/` inside the zip). Add a line to `kaggle/OTURUMLAR.md` for every session.
-   On the project computer the results go into the repository only after `scripts/check_provenance.py --strict`
-   passes for them; `runs/` stays local. Do not run `scripts/train_models.py` there before that check: it would set
+   On the project computer `python scripts/import_kaggle_results.py <zip>` brings them into the repository: every
+   run must pass the strict check here, otherwise it is set aside in `runs/rejected/`; `runs/` stays local. Do not run `scripts/train_models.py` there before that check: it would set
    aside every run that does not pass on that computer and train it again.
 5. If runs remain (the session record lists them under "runs still to do"), add the finished version's output as an
    input of the next version and run again: verified finished runs are carried over, the rest are trained again.

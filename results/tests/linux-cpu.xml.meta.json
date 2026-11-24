@@ -1,14 +1,14 @@
 {
   "output": "results/tests/linux-cpu.xml",
-  "output_sha256": "5deec178531375c8668a8f938f64ddfa573e8bcf69e8a507bcdfef0707307ad2",
-  "created_utc": "2026-11-24T10:43:02+00:00",
+  "output_sha256": "bc4a2b5b23f5dcf8aab6f3dc24990174b4d9fc6e9969d87b939edb48fb6500b8",
+  "created_utc": "2026-11-24T15:34:35+00:00",
   "command": [
     "scripts/record_tests.py"
   ],
   "git_head": null,
   "worktree": "unknown",
   "differing": [],
-  "code_sha256": "c928ef23c67cb6ad485e2d55cfd16d689f26e95acf7815003fd67f70ee661139",
+  "code_sha256": "f9383ce04ca3379aec2faa90212829ad34b743c67b6b5e51d25542f22be3b75a",
   "code_files": {
     "pvtr/__init__.py": "bd7d39ea0fe1745770fddef5096e15449ae85618b5ed15e3b80804ea3ef2e157",
     "pvtr/clearsky.py": "a51af180614ddb5ad02a7fde23a72e45b151cf34b76d0c5fa5484cc00c9b184c",
@@ -82,7 +82,8 @@
     "requirements-gpu.txt": "dd94dabf503e64dcd0638a6e165a80555b602a52800b4068d02675969792ce8b",
     "requirements.txt": "50a8c744e557264b13933a87e0e64797ffc71961c8e45ffa2309777aa9d64ffa",
     "scripts/_common.py": "979611dc3d03f9e464633c4444c0bc3dc6cc8dcb2ab3c3038b44fa30c7667fa6",
-    "scripts/check_provenance.py": "c657972a63d6beba99d2924dc13719e0668d7e6375fcd6f1bbb9c91e0958a906",
+    "scripts/check_provenance.py": "a53d050b21268a939f90e763df6688edd1b524ba6392df133a856966922472aa",
+    "scripts/import_kaggle_results.py": "814b389859a185972bfdf50f73115478ee10cac88eacdcbbcd0e5217874e77ac",
     "scripts/kaggle_session.py": "500b2004f004620e625315155a5b6bd3dc1232d0c1902c34235fb515f1aca689",
     "scripts/make_dkasc_cut.py": "d803542ab08ebf87842f577b3b2a64dd603c3ff2068c12e28bc25fb1185ab35a",
     "scripts/make_kaggle_package.py": "543e7ebbb89176f228907b11e44c268a9fd858b3e36fc91b392e62d00f90763f",
@@ -99,16 +100,16 @@
     "tests/test_clearsky.py": "93647b9ca25d02ab1dd5d5a80e1b80a541aa5edf7b1d2d2505f6b0514a0e3ecc",
     "tests/test_deep.py": "c1abe841e4dda783cda8c00889e1dc93fe1f685e23fcedd84890528ad39892e5",
     "tests/test_experiments_smoke.py": "fe05120c694ec652ff571ae6973f9ad77113aa1deec5206a7fac3a1540135c6b",
-    "tests/test_kaggle.py": "9f188f7e18651d122286724edd58e29754a739ffe04f7e52289f162832a15533",
+    "tests/test_kaggle.py": "4109be94f55da1a527817e4ea32a5545cf7d99d984853f1fbfe9208577ec96c9",
     "tests/test_metrics.py": "9ceea033f6ea0aa4a74544b34fd3996d6bb30cd8c01a6559fd29740e7271a952",
     "tests/test_no_leakage.py": "1c32de906420ac1beecbd0a99805ed765a272d1b285c1cd768faa07a63898a13",
     "tests/test_prepare.py": "57aa60e4b57b9d0fd52cc80915b7d4f8542973fed6b7e395680bae17c345d287",
-    "tests/test_provenance.py": "b56cb9e7a5bd6eade4e557a09045d3297a95a2c06a9b76e9497db50e9f376ebc",
+    "tests/test_provenance.py": "c3e9a8458b9b0f2000a6c684aaf178df3dea65e8b082e2665ab5b123c6c09e87",
     "tests/test_regimes.py": "b1428ab9ade8c0770c69c8f85ac10d005b99f441e5fda5875919b6300c95fff1",
     "tests/test_split.py": "5e618352250f7c6031e6cc4926ce82362097c8793fa5b4d44c32304ae028802b",
     "tests/test_third_party.py": "ede0827683a8104c0f155e65d74839c7ee586ec7681055eda0068ce83c709bf2"
   },
-  "code_scope_sha256": "d41cecf31aaf906f37b9d3a0a837f14aff42ddf90432f467ee7ae901c44d14fb",
+  "code_scope_sha256": "32feb67124f07c8d4f9d5b116e78c57e59ca6c85dce42c5d4c15d95786e735c5",
   "inputs": [],
   "python": "3.13.18",
   "packages": {
@@ -351,7 +352,7 @@
   },
   "settings": {
     "pytest exit code": 0,
-    "tests": 89,
+    "tests": 91,
     "failures": 0,
     "errors": 0,
     "skipped": 0

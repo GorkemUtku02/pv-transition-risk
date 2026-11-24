@@ -1,0 +1,47 @@
+{
+  "dataset": "sg6",
+  "model": "patchtst",
+  "seed": 0,
+  "parameters": 70430,
+  "best epoch": 18,
+  "epochs run": 26,
+  "best validation loss": 0.011857742133239904,
+  "validation": {
+    "nRMSE 15 min": 6.2504,
+    "nRMSE transition 15 min": 5.7404,
+    "nRMSE 1 h": 10.585,
+    "nRMSE transition 1 h": 10.5477,
+    "nRMSE 4 h": 14.3046,
+    "nRMSE transition 4 h": 13.4016,
+    "loss": 0.0119
+  },
+  "epoch seconds": {
+    "median": 4.296228970500124,
+    "p10": 4.138423467999928,
+    "p90": 4.487583814499885,
+    "first": 5.5219702960002905
+  },
+  "wall seconds": 116.9,
+  "device": "cuda:1",
+  "gpu": "Tesla T4",
+  "runs sharing the GPU": 2,
+  "peak GPU GB": 0.09022712707519531,
+  "train config": {
+    "max_epochs": 60,
+    "patience": 8,
+    "batch_size": 128,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "grad_clip": 1.0,
+    "seed": 0,
+    "eval_batch": 256,
+    "plot_every": 5,
+    "limit_batches": 0
+  },
+  "data sha256": "3ac75367739384b5241d344d33299a1368febea0423bd6cc88264022d5df5751",
+  "files": {
+    "history.csv": "11c11dca7bcfe561ec8a035f4030fec51eb3da64575c54ddc1c6b1df425a61d8",
+    "val_predictions.npz": "237907c026abe3a1fb69a8846d4f339242d193df204289e240ee83ddd261a2c1",
+    "test_forecasts.npz": "7ab214d551c3e7e1686621447c585eb42ebe685b97c363e5aa60f5599c3bd39f"
+  }
+}
