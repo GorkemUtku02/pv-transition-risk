@@ -1,4 +1,4 @@
-## Kritik hatalar
+﻿## Kritik hatalar
 
 **K1.** Karar 6, “λ’nın kuralıyla aynı” diyor; ancak sürüm seçiminin eşitlik kuralı farklı: λ’da küçük λ, sürümde üç dallı model seçiliyor. Ölçüt aynı, bağlayıcı kural değil. Bu belirsizlik seçimden önce giderilmeli ve seçim kaydına aynen yazılmalı.
 

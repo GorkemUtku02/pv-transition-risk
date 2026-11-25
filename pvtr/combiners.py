@@ -6,7 +6,8 @@ would be in-sample). Validation forecasts are out-of-fold: the validation days a
 blocks and each block is forecast by a combination learned on the other blocks (`cross_fit`). Test forecasts come
 from a combination learned on the whole validation split (`fit` then `predict`), and only after the rival choice is
 on file. What uses no expert forecast (B1a's threshold, B1b's logistic gate, the classifiers of C and C-ramp) is
-learned on the training split.
+learned on the training split alone; no validation label enters it (the classifiers stop early on the last 10% of the
+training days).
 
 Arrays below are per horizon on the learning rows: E (n, 3) expert forecasts of one seed in the order of EXPERTS,
 y (n,) target, sp (n,) smart persistence, and side information per combination (see SIDE)."""
@@ -25,6 +26,7 @@ COMBINERS = ("static ensemble", "B1a", "B1b", "B2", "C", "C-ramp")
 N_FOLDS = 5
 B1A_QUANTILE, B1A_MIN = 0.80, 0.02  # threshold of the 3-step ramp at the origin: max(training quantile, min)
 RAMP_QUANTILE, RAMP_MIN, RAMP_P_MIN = 0.90, 0.05, 0.02  # C-ramp label (Iqbal et al. 2026)
+ES_SHARE = 0.10  # last share of the training days: early stopping of the C / C-ramp classifiers
 B2_PARAMS = dict(n_estimators=300, learning_rate=0.03, num_leaves=15, min_child_samples=50, subsample=0.8,
                  subsample_freq=1, colsample_bytree=0.8, verbose=-1, n_jobs=1, deterministic=True,
                  force_row_wise=True)
@@ -41,7 +43,8 @@ def folds(index: pd.DatetimeIndex, rows: np.ndarray, n: int = N_FOLDS) -> np.nda
 
 
 def origin_ramp(df: pd.DataFrame) -> pd.Series:
-    """|P(t) - P(t-3)|: the ramp over the 3 steps ending at the origin (Iqbal's 15-min ramp at 5-min steps)."""
+    """|P(t) - P(t-3)|: the ramp over the 3 steps (45 min) ending at the origin. Iqbal et al. use 3 steps of 5 min
+    (15 min); the step count is kept, not the duration (decision 7)."""
     return (df["P_pu"] - df["P_pu"].shift(3)).abs()
 
 
@@ -91,11 +94,22 @@ def b1b_probability(df: pd.DataFrame, h: int) -> pd.Series:
     return out
 
 
+def training_parts(df: pd.DataFrame, share: float = ES_SHARE):
+    """(fit, early stop): the training split's days in time order, the last `share` of them held out for early
+    stopping, so that no validation label is used (inspection 18, K1)."""
+    tr = df["split"] == "train"
+    days = np.unique(df.index[tr].normalize())
+    cut = days[int(np.floor(len(days) * (1 - share)))]
+    late = df.index.normalize() >= cut
+    return tr & ~late, tr & late
+
+
 def classifier_probability(df: pd.DataFrame, y: pd.Series) -> pd.Series:
-    """Phase 1 LightGBM classifier (pvtr.models defaults, early stopping on validation) on features.risk_features,
-    learned on the training split; probability on every row."""
+    """Phase 1 LightGBM classifier (pvtr.models defaults) on features.risk_features, learned on the training split
+    only: the first 90% of its days for the trees, the last 10% for early stopping. Probability on every row."""
     X = features.risk_features(df)
-    m = models._fit(lgb.LGBMClassifier(**models.DEFAULT), X, y, df["split"] == "train", df["split"] == "val")
+    fit_rows, es_rows = training_parts(df)
+    m = models._fit(lgb.LGBMClassifier(**models.DEFAULT), X, y, fit_rows, es_rows)
     return pd.Series(m.predict_proba(X)[:, 1], index=df.index)
 
 

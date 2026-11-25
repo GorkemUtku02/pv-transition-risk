@@ -85,3 +85,21 @@ def test_b1b_gate_is_learned_on_the_training_split_only(raw):
     tr = (df["split"] == "train") & p1.notna()
     assert tr.sum() > 0 and np.allclose(p1[tr], p2[tr])  # same gate: nothing after the training split was used
     assert not np.allclose(p1[later & p1.notna() & p2.notna()], p2[later & p1.notna() & p2.notna()])
+
+
+def test_c_classifiers_use_no_validation_label(raw):
+    """Inspection 18, K1: changing every validation and test label leaves the classifier's probabilities unchanged."""
+    from pvtr.experiments import transition_target
+
+    df = prepare(raw, CAP)
+    fit_rows, es_rows = cb.training_parts(df)
+    assert fit_rows.any() and es_rows.any() and not (fit_rows & es_rows).any()
+    assert (df["split"][fit_rows | es_rows] == "train").all()
+    assert df.index[es_rows].min() > df.index[fit_rows].max()  # early stopping on the latest training days
+    y = transition_target(df, 4)
+    p1 = cb.classifier_probability(df, y)
+    y2 = y.copy()
+    later = (df["split"] != "train") & y2.notna()
+    y2[later] = 1 - y2[later]
+    p2 = cb.classifier_probability(df, y2)
+    assert np.allclose(p1, p2)
