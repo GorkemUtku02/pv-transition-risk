@@ -1,0 +1,40 @@
+{
+  "chosen on": "validation",
+  "dataset": "dkasc",
+  "rule": "decision 5 (docs/kararlar.md)",
+  "lambda": 0.1,
+  "model": "trgnet-l0.1",
+  "criterion": "mean of the 1 h and 4 h transition-window nRMSE % (seed-mean forecast, DKASC validation)",
+  "ranking": [
+    [
+      0.1,
+      6.9539603584221155
+    ],
+    [
+      0.01,
+      7.01583458448769
+    ],
+    [
+      0.001,
+      7.087481404014432
+    ]
+  ],
+  "transition nRMSE % by lambda": {
+    "0.001": {
+      "1 h": 6.426479780265952,
+      "4 h": 7.748483027762912
+    },
+    "0.01": {
+      "1 h": 6.396643456324277,
+      "4 h": 7.635025712651104
+    },
+    "0.1": {
+      "1 h": 6.3658391577974065,
+      "4 h": 7.5420815590468235
+    }
+  },
+  "rows": {
+    "1 h": 670,
+    "4 h": 708
+  }
+}
