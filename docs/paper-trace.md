@@ -1,4 +1,4 @@
-# Paper trace
+﻿# Paper trace
 
 Every number, table and figure in the paper must come from a file in `results/` that a script in `scripts/` wrote.
 Each such file has a provenance record next to it (`<file>.meta.json`, written by `pvtr/provenance.py`) with the code
@@ -17,7 +17,9 @@ Rules:
    (`docs/kararlar.md`).
 5. Test reports (`results/tests/*.xml`) carry no paper number. Once the code changes after a report was recorded,
    the check shows it as a note ("record the tests again") rather than a failure; the cloud report is recorded again
-   with every package and the Kaggle GPU report with every Kaggle session.
+   with every package and the Kaggle GPU report with every Kaggle session. Kaggle session records
+   (`results/kaggle/session-*.json`) carry no paper number either and are treated the same way (25 Nov 2026); the
+   runs of a session have records of their own, checked in full.
 
 ## Current results (phase 1)
 
@@ -41,6 +43,8 @@ the data files listed in `docs/data-sources.md`.
 | Pilot run time and memory per model (planning only) | `results/pilot_timing.csv` from `python scripts/pilot_timing.py` (RTX 4050, 22 Nov 2026; 3 epochs of one run, so its hour figures are linear estimates only; the paper will report times measured in the full runs). Its record fails `--strict` on purpose: the code changed after it was measured, so it is a planning number and never a paper number |
 | RQ1 on validation, and the numbers the comparator of the main claim (decision 4: strongest of TRG-Net's components and their simple combinations, `pvtr.scoring.COMPONENT_POOL`) and the strongest rival of all models (rule 2.2, `RIVAL_POOL`) are chosen from | `results/validation_scores.csv` from `python scripts/score_validation.py`: every model on the common rows of `pvtr/scoring.py` (rule 2.1), seed-mean forecast and seed by seed; the rival is chosen by `pvtr.scoring.select_rival` once B1a, B1b, B2, the static ensemble and Chronos-2 are scored too |
 | RQ1 ranking of the standalone models, overall, per regime and in transition windows | `results/deep/<dataset>/<model>/seed<k>/` from `scripts/train_models.py` (validation forecasts with labels; test forecasts without labels, opened only through `load_test_forecasts()` once `results/selection/rival.json` is on file with a record that passes the strict check), scored by the phase 2 scoring script, which rebuilds the labels from the raw data and checks the windows against each run's `data sha256`. Only runs that pass `run_status` (strict record check and file SHA-256s) and sessions whose `results/kaggle/session-*.json` lists no failed step |
+| TRG-Net's lambda (decision 5) and the lambda sensitivity | `results/selection/lambda.json` from `python scripts/select_lambda.py` (DKASC validation, runs `results/deep/dkasc/trgnet-l<lambda>/`, trained with `scripts/train_trgnet.py`) |
+| Gate diagnostics (branch usage, gate entropy, collapse) and the risk head's classifier scores | TRG-Net, no-BCE and Oracle runs in `results/deep/` (validation and test npz files hold p(t, h), gate weights and branch forecasts); the paper's numbers from the scoring step, not from the summaries |
 | Primary metric and pass criterion (transition-window nRMSE at 1 h and 4 h, bootstrap) | scoring script following `docs/kararlar.md` |
 | Ablation table (A to Oracle) | phase 2 |
 | State Grid replication and transfer | phase 2 |

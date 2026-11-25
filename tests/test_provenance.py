@@ -200,3 +200,27 @@ def test_stale_test_report_is_a_note_not_a_failure(tmp_path, monkeypatch):
     assert chk.check(result, {"files": {"pvtr/x.py": "new"}}, strict=True)[1] == 1
     out.write_text("changed\n")
     assert chk.check(report, {"files": {"pvtr/x.py": "new"}}, strict=True)[1] == 1
+
+
+def test_stale_kaggle_session_record_is_a_note_not_a_failure(tmp_path):
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("chk_under_test2", pv.ROOT / "scripts" / "check_provenance.py")
+    chk = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(chk)
+    out = tmp_path / "session.json"
+    out.write_text("{}\n")
+    rec = {"output": "results/kaggle/session-x.json", "output_sha256": pv.sha256_file(out), "inputs": [],
+           "git_head": "b" * 40, "code_files": {"scripts/kaggle_session.py": "old"}, "settings": {"session": "x"}}
+    chk_root = chk.ROOT
+    try:
+        chk.ROOT = tmp_path  # check_record resolves the output path against the root
+        rec["output"] = "session.json"
+        assert chk.is_session_record(rec) is False  # only records under results/kaggle/ count
+        rec["output"] = "results/kaggle/session.json"
+        (tmp_path / "results" / "kaggle").mkdir(parents=True)
+        (tmp_path / "results" / "kaggle" / "session.json").write_text("{}\n")
+        lines, fails = chk.check(rec, {"files": {"scripts/kaggle_session.py": "new"}}, strict=True)
+    finally:
+        chk.ROOT = chk_root
+    assert fails == 0 and any("Kaggle session" in x for x in lines)

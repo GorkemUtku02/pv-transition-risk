@@ -15,7 +15,9 @@ Default mode fails (exit 1) on: a changed result file, an input with a different
 Test reports (results/tests/*.xml) record that the tests passed on the code of their commit; they carry no number for
 the paper. When the code has changed since, the report is shown as a note ("record the tests again"), not a failure,
 also with --strict; a changed report file is still a failure. The test report from a Kaggle session can only be
-recorded again in the next session.
+recorded again in the next session. Kaggle session records (results/kaggle/session-*.json) are treated the same way
+(since 25 Nov 2026): each logs what one session ran with the code of its commit and carries no number for the paper;
+the runs it produced have records of their own, which are checked in full.
 What passing means: the result file, the code and the data here are consistent with the record. It does not prove the
 record itself was not edited; that rests on git history and the review log."""
 import argparse
@@ -32,15 +34,22 @@ def is_test_report(rec: dict) -> bool:
     return "pytest exit code" in (rec.get("settings") or {})
 
 
+def is_session_record(rec: dict) -> bool:
+    return "session" in (rec.get("settings") or {}) and str(rec.get("output", "")).startswith("results/kaggle/")
+
+
 def check(rec: dict, code: dict, strict: bool):
-    """Lines to print and the number of failures for one record (pvtr.provenance.check_record); a test report is
-    checked without --strict (see above)."""
-    if not is_test_report(rec):
+    """Lines to print and the number of failures for one record (pvtr.provenance.check_record); a test report or a
+    Kaggle session record is checked without --strict (see above)."""
+    if not (is_test_report(rec) or is_session_record(rec)):
         return check_record(rec, code, strict, ROOT)
     lines, fails = check_record(rec, code, False, ROOT)
     if any(x.startswith("note code differs") for x in lines):
-        lines.append(f"note test report for commit {str(rec.get('git_head'))[:7]}; record the tests again for the "
-                     f"current code")
+        commit = str(rec.get("git_head"))[:7]
+        lines.append(f"note test report for commit {commit}; record the tests again for the current code"
+                     if is_test_report(rec) else
+                     f"note record of a Kaggle session at commit {commit}; it logs what ran then and carries no "
+                     f"number for the paper")
     return lines, fails
 
 

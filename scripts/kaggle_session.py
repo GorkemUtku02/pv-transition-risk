@@ -21,7 +21,8 @@ Steps:
    starts; the session goes straight to step 6.
 4. Earlier sessions: a run from an earlier session's output (added as an input) is carried over only if it passes
    pvtr.deep.runner.run_status (strict provenance check and file SHA-256s); the others are listed and trained again.
-5. Training: scripts/train_models.py with the plan; its time budget is what is left of --hours.
+5. Training: the standalone models with scripts/train_models.py, then the TRG-Net runs (names starting with
+   'trgnet', pvtr/deep/trg_rules.py) with scripts/train_trgnet.py; each gets what is left of --hours.
 6. Strict check of every record (scripts/check_provenance.py --strict).
 7. Session record results/kaggle/session-<UTC time>.json (+ .meta.json): plan, commit, exit code of each step, runs
    carried over, runs rejected, failed runs with the last line of their traceback, and which planned runs are finished
@@ -46,6 +47,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from pvtr.deep.runner import run_status  # noqa: E402
+from pvtr.deep.trg_rules import is_trg  # noqa: E402
 from pvtr.provenance import PACKAGE_INDEX, ROOT, check_package, committed_files, write_manifest  # noqa: E402
 
 
@@ -75,6 +77,13 @@ def copy_data(inp: Path, dst: Path) -> list:
         shutil.copy2(p, dst / rel)
         copied.append(rel)
     return copied
+
+
+def training_plan(models: list) -> list:
+    """[(training step name, script, models)]: standalone models first, then TRG-Net runs; empty groups left out."""
+    plan = [("training", "scripts/train_models.py", [m for m in models if not is_trg(m)]),
+            ("training TRG-Net", "scripts/train_trgnet.py", [m for m in models if is_trg(m)])]
+    return [p for p in plan if p[2]]
 
 
 def notebook_check(cells_file) -> dict:
@@ -167,10 +176,11 @@ def main() -> int:
         codes["training"] = "not started"
         print(f"no training: {', '.join(blocking)} failed", flush=True)
     else:
-        hours_left = a.hours - (time.time() - start) / 3600
-        step("training", ["scripts/train_models.py", "--models", *a.models, "--datasets", *a.datasets, "--seeds",
-                          *map(str, a.seeds), "--workers", str(a.workers), "--hours", f"{hours_left:.3f}",
-                          "--max-epochs", str(a.max_epochs), "--patience", str(a.patience)], codes)
+        for name, script, models in training_plan(a.models):
+            hours_left = a.hours - (time.time() - start) / 3600
+            step(name, [script, "--models", *models, "--datasets", *a.datasets, "--seeds", *map(str, a.seeds),
+                        "--workers", str(a.workers), "--hours", f"{hours_left:.3f}", "--max-epochs",
+                        str(a.max_epochs), "--patience", str(a.patience)], codes)
     step("strict provenance check", ["scripts/check_provenance.py", "--strict"], codes)
 
     planned = [f"{ds}/{m}/seed{k}" for ds in a.datasets for m in a.models for k in a.seeds]

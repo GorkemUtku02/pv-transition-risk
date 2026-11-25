@@ -75,3 +75,11 @@ def test_zip_layout_of_a_session_zip():
     assert parts["runs"] == ["results/deep/dkasc/xlstm/seed0", "results/deep/sg1/mamba/seed2"]
     assert parts["records"] == ["results/kaggle/session-X.json", "results/tests/linux-cuda.xml"]
     assert parts["local"] == ["runs/tb/dkasc/xlstm/seed0/events", "runs/weights/x.pt"]
+
+
+def test_training_plan_sends_trgnet_runs_to_their_own_script():
+    ks = _session()
+    plan = ks.training_plan(["xlstm", "trgnet-l0.01", "dlinear", "trgnet-l0"])
+    assert plan == [("training", "scripts/train_models.py", ["xlstm", "dlinear"]),
+                    ("training TRG-Net", "scripts/train_trgnet.py", ["trgnet-l0.01", "trgnet-l0"])]
+    assert ks.training_plan(["trgnet-l0"]) == [("training TRG-Net", "scripts/train_trgnet.py", ["trgnet-l0"])]

@@ -21,9 +21,10 @@ in `results/deep/` (validation forecasts; test forecasts without labels, not sco
 the equal-weight averages of each pair of experts, LightGBM, persistence and smart persistence on the same rows, are in
 `results/validation_scores.csv` (`scripts/score_validation.py`, `pvtr/scoring.py`). Main claim since 25 Nov 2026
 (`docs/kararlar.md`, decision 4): TRG-Net against the strongest of its own components and their simple combinations;
-the strongest of all models is reported alongside. Not included yet: the choice of those two comparators (it needs
-the trained combinations), Chronos-2, the
-transition-risk-aware combination and its ablation (A, B1a, B1b, B2, C, C-ramp, no-BCE control, Oracle), and
+the strongest of all models is reported alongside. TRG-Net, its no-BCE control and its Oracle are in
+`pvtr/deep/trgnet.py` and `scripts/train_trgnet.py`, with the details and the lambda choice fixed before any result
+(decision 5); not trained yet. Not included yet: the choice of the two comparators (it needs the trained
+combinations), Chronos-2, the frozen-expert combinations of the ablation (A, B1a, B1b, B2, C, C-ramp), and
 cross-dataset transfer.
 
 ## Repository map
@@ -69,7 +70,7 @@ pip install -r requirements.txt
 python -m pytest -q
 ```
 
-The 96 tests run on synthetic data and need no data files. Most of them are leakage tests (see below). The tests of
+The 107 tests run on synthetic data and need no data files. Most of them are leakage tests (see below). The tests of
 the deep models need PyTorch and are skipped without it. GPU environment: `_calistir/KURULUM.bat` installs PyTorch
 2.11 (CUDA 12.8 build) into its own folder; then `pip install -r requirements-gpu.txt`.
 
@@ -138,6 +139,7 @@ python scripts/summarize_feasibility.py                   # win counts quoted in
 | References | PatchTST and DLinear over the power series (channel-independent, as designed), iTransformer over variate tokens (Time-Series-Library). CNN-BiLSTM-Attention: our own reference implementation (CNN-BiLSTM as in Nadour et al. 2026, additive attention over time our choice). TCN-BiLSTM: the network part of Zhang M. et al. 2024 (residual units of their Fig. 3, then BiLSTM; without their decomposition and clustering). Same window, targets, loop and form of head as the experts; fixed default sizes, no hyperparameter search for any deep model. Results are reported for these encoders as adapted here (shared head, no instance normalisation), not as the original benchmarks; power-only models are compared with multivariate ones under the same window, not the same information. | `pvtr/deep/references.py` |
 | Training | Loss: mean of the per-horizon MSE (equal weights), missing targets left out. AdamW, learning rate 1e-3, weight decay 1e-4, gradient clipping 1, batch 128 (Mamba in pure PyTorch needs about 2.7 GB at 128 and would come close to the 6 GB GPU at 256), early stopping on the validation loss with patience 8, at most 60 epochs, best validation weights kept. The seed fixes the initial weights and the batch order; on a GPU some kernels are not bit-exact, so a repeated run can differ in the last digits, and the spread over three seeds is reported. | `pvtr/deep/train.py` |
 | Runs | `scripts/train_models.py`: every (dataset, model, seed) run not yet finished, several at once, each with history, validation forecasts, test forecasts without labels and a summary with its provenance record in `results/deep/`. A run counts as finished only if its record passes the strict check and its files match their SHA-256; otherwise it is moved to `runs/rejected/` and done again. One trainer per repository (lock file); each GPU takes at most ceil(workers/GPUs) runs at a time and every run gets a fresh process, so GPU memory is given back between runs; that limit and the SHA-256 of the input windows are recorded with each run; a failed run's traceback goes to `runs/failed/`; a time budget ends a session cleanly. Test forecasts are opened through `load_test_forecasts()`, which refuses until the rival chosen on validation is on file with a record that passes the strict check (rule 2.2); a procedural guard against opening them too early by mistake, not access control. Results trained on Kaggle come in through `scripts/import_kaggle_results.py`, which checks every run again on the project computer. | `pvtr/deep/runner.py` |
+| TRG-Net (decision 5) | Branches: the three experts at their standalone sizes, each with its own head, trained jointly from random weights. Shared encoder of the risk head and the gate: a one-layer GRU (64 units) over the same window, joined with the known-future vector. Risk head: two logits (1 h, 4 h). Gate per horizon: encoder state (15 min) or encoder state and p(t, h) (1 h, 4 h) → softmax over the branches. Loss: the experts' MSE + lambda × BCE on y(t, h); no gradient stopped; early stopping on the validation forecast loss only. lambda from {0.001, 0.01, 0.1}, chosen on DKASC validation (`scripts/select_lambda.py`); no-BCE control = lambda 0; Oracle = the gate gets the realized y(t, h). Run names `trgnet-l<lambda>`, `trgnet-oracle-l<lambda>`, and `trgnet-<a>+<b>-...` for a two-branch version over one pair of experts, which may be tried after the three-branch runs are scored on validation (`pvtr/deep/trg_rules.py`; only lambdas of the grid, or 0, can be trained); same run files and checks as every run, plus p(t, h), gate weights and branch forecasts in the npz files. Trained with `scripts/train_trgnet.py` (the scheduler of `train_models.py`). | `pvtr/deep/trgnet.py` |
 | Watching | One line per epoch in the terminal; TensorBoard charts of the losses, the validation nRMSE overall and in transition windows, and one fixed validation day (`runs/`). The test split is never shown during training. | `pvtr/deep/train.py` |
 | Hardware | RTX 4050 Laptop GPU (6 GB), Windows; versions go into every `.meta.json`. | — |
 

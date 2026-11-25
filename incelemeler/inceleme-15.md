@@ -1,4 +1,4 @@
-## Kritik hatalar
+﻿## Kritik hatalar
 
 **K1 — Rakip seçimi, karar 2.2’deki “birebir eşitlik” kuralını uygulayamıyor.** `score_validation.py`, CSV’yi `float_format="%.4f"` ile yazıyor; `select_rival` da bu kaydedilmiş değerleri sıralıyor. Gerçek nRMSE değerleri 4 ondalık basamakta aynı görünebilir veya yuvarlama sıralamayı değiştirebilir. Böylece yapay eşitlik oluşup tüm gündüz skoru ve havuz sırası yanlış rakibi belirleyebilir. **Düzeltme:** seçimi yuvarlanmamış metriklerle yapın; tam hassasiyetli sonuçları ayrı bir makine-okur biçimde saklayın ve makalede gösterilen yuvarlak değerleri yalnızca sunum için kullanın.
 

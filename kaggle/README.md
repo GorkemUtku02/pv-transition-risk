@@ -27,7 +27,7 @@ What runs: the notebook holds only the plan (models, datasets, seeds, workers, h
 code package and run its `kaggle/launch.py`, which copies the package and starts `scripts/kaggle_session.py`. That
 script checks the package against `PVTR_COMMIT.txt` and the launcher cell against the committed notebook (from the
 kernel's input history; the cells as run go into the session record), copies and checks the data, records a test run (`results/tests/linux-cuda.xml`), carries over verified runs from earlier
-sessions, trains with `scripts/train_models.py` (four runs at a time, two per GPU), runs `check_provenance.py
---strict`, writes the session record `results/kaggle/session-<time>.json` with the plan and every step's exit code,
+sessions, trains with `scripts/train_models.py` and, for run names starting with `trgnet`, `scripts/train_trgnet.py`
+(four runs at a time, two per GPU), runs `check_provenance.py --strict`, writes the session record `results/kaggle/session-<time>.json` with the plan and every step's exit code,
 and packs `pvtr-sonuc.zip`. If the notebook check, the data check or the tests fail, no training starts. Test-split
 forecasts are stored without labels and are not scored.
