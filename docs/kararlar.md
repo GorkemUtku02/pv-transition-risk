@@ -101,3 +101,36 @@ Proje sahibinin kararı: iki dallı ve üç dallı sürümlerin hepsi eğitilip 
 - **λ ızgarası:** genişletilmiyor. 0,1'in yalnızca üç aday arasında en iyisi olduğu ve daha büyük değerlerin denenmediği sınırlılık olarak yazılır. Genişletme ileride gündeme gelirse, test açılmadan, tarihli yeni bir kararla ve dört sürüme birden uygulanarak yapılır (inceleme 17, E4, Ö4).
 - **Sınırlılık** (inceleme 17, E3): seçimler üç tohumun ortalamasıyla yapılıyor; testteki belirsizlik de bu üç tohum ve test günleri koşuluyla veriliyor. Üç tohum, model değişkenliğinin tamamını temsil etmez.
 - **Kapsam:** hiçbir şey ertelenmiyor. C ve C-ramp ablasyonları, Chronos-2 ve transfer (deney 2) yapılacak. Bu yüzden ilk taslak için hedeflenen 1 Aralık yerine gerçekçi tarih 2–3 Aralık.
+
+## 7. Donmuş uzmanlarla birleştirmelerin ayrıntıları (A, B1a, B1b, B2, C, C-ramp) — 25 Kasım 2026, 18:50
+
+**Ne zaman, neyi görmüşken:** karar 6'dan sonra. Henüz bu birleştirmelerin hiçbir sonucu yok, iki dallı TRG-Net'lerin de. Görülenler karar 6'dakiler. Teklifteki tanımlar (ablasyon tablosu) değişmedi. Bu karar, teklifin açık bıraktığı uygulama ayrıntılarını sabitler (`pvtr/combiners.py`, `scripts/score_combiners.py`).
+
+- **Uzmanlar:** xLSTM, Mamba ve TimeXer'in tek başına eğitimleri, donmuş. Her birleştirme tohum başına kurulur: k. tohumun birleştirmesi uzmanların k. tohum tahminlerini kullanır (testteki eşleştirilmiş tohum bootstrap'ı için). Tohum ortalaması, üç birleştirmenin ortalamasıdır.
+- **Nerede öğrenilir:** uzman tahminleri yalnızca doğrulama ve test için var. Uzmanların eğitim bölümündeki tahminleri örneklem içi olacağı için kullanılmaz. Bu yüzden uzman tahmini kullanan her şey doğrulama bölümünde öğrenilir: statik ağırlıklar, B1a ve B1b'nin uzman seçimi ve B1b'nin eşiği, B2, C ve C-ramp'in regresyonu. Uzman tahmini kullanmayanlar eğitim bölümünde öğrenilir: B1a'nın eşiği, B1b'nin lojistik kapısı, C ve C-ramp'in sınıflandırıcıları.
+- **Doğrulama tahminleri katlar dışından:** doğrulama günleri sırayla 5 eşit bloğa bölünür. Her bloğun tahmini, diğer 4 blokta öğrenilmiş birleştirmeden gelir. Böylece doğrulamada öğrenilen birleştirmeler, karşılaştırılan modelin seçiminde örneklem içi skorla öne geçmez. Test tahminleri bütün doğrulama bölümünde öğrenilmiş birleştirmeden gelir ve ancak `results/selection/rival.json` yazıldıktan sonra üretilir.
+- **Satırlar:** her ufuk ayrı. Öğrenme ve puanlama, 2.1'in ortak satırlarında (tüm gündüz alt kümesi) yapılır.
+- **A, statik topluluk:** üç uzmanın ağırlıklı ortalaması; ağırlıklar uzmanların öğrenme satırlarındaki MSE'sinin tersiyle orantılı.
+- **B1a:** r(t) = |P(t) − P(t−3)|, yani başlangıçta biten 3 adımlık rampa. Iqbal'in 5 dakikalık çözünürlükteki 15 dakikalık rampası, adım sayısı korunarak (teklif). Eşik: max(eğitim bölümündeki gündüz başlangıçlarının r dağılımının 80. yüzdeliği, kapasitenin 0,02'si). Kapı kapalıyken smart persistence kullanılır. Kapı açıkken, kapının açık olduğu öğrenme satırlarında MSE'si en düşük uzman kullanılır; o satırlarda smart persistence'tan iyi değilse yine smart persistence.
+- **C-ramp etiketi (B1b ve C-ramp için):** y = 1, eğer |P(t+h) − P(t)| ≥ max(eğitimdeki gündüz ufuk rampalarının 90. yüzdeliği, 0,05); yalnızca hedef gündüzse ve P(t+h) > 0,02 ise tanımlı. Ufuk başına ayrı.
+- **B1b:** lojistik regresyon (standartlaştırılmış girdiler, scikit-learn varsayılanları). Eğitim bölümünde, C-ramp etiketine öğrenilir. Girdiler başlangıç anında:
+  - 1 ve 3 adımlık güç değişimi;
+  - açık gök indeksi k;
+  - difüz oranı (DHI / GHI, GHI > 10 W/m² iken; yalnızca DKASC'de, State Grid'de DHI ölçülmüyor);
+  - gücün ve GHI'nin 6 adımlık hareketli standart sapması;
+  - hedef anın açık gök zarfı (Pcs(t+h) / kapasite) ve günün saati (sin, cos).
+
+  Son madde Iqbal'in hedef anındaki güneş yüksekliği ve açık gök ışınımının yerine geçiyor: verimizde güneş geometrisi modeli yok, bu çalışmanın açık gök tanımı zarf.
+
+  Eşik, öğrenme satırlarında F1'i en büyük yapan değer. Kapı açıkken B1a'nın uzman kuralı uygulanır, B1b'nin kendi kapı-açık satırlarında. Girdisi eksik bir satırda kapı kapalı sayılır.
+- **B2 (Sarmas tarzı istifleme):** LightGBM regresyonu, ufuk ve tohum başına. Girdiler:
+  - üç uzmanın tahmini;
+  - 1. fazdaki LightGBM'in girdileri (`features.forecast_features`: geçmiş güç ve ışınım, sıcaklık, nem, hedef saat, hedef anın açık gök zarfı);
+  - o anki rejim.
+
+  Ayarlar sabit, erken durma yok: 300 ağaç, öğrenme hızı 0,03, 15 yaprak, yaprakta en az 50 örnek, satır ve sütun örneklemesi 0,8, `random_state` = tohum. Tahmin 0'ın altına inmez.
+- **C:** B2 + 1. fazın LightGBM geçiş sınıflandırıcısının olasılığı p̂(t, h). Sınıflandırıcı `features.risk_features` ile eğitim bölümünde, doğrulama erken durmasıyla öğrenilir. Yalnızca 1 saat ve 4 saatte; 15 dakikada C = B2 (TRG-Net'teki gibi).
+- **C-ramp:** B2 + aynı türde bir LightGBM sınıflandırıcısının C-ramp etiketi için olasılığı. 1 saat ve 4 saatte; 15 dakikada C-ramp = B2.
+- **Zamanlama:** bu karar `scripts/score_combiners.py` ilk kez çalıştırılmadan önce yazıldı; sonuçlarla aynı commit'e giriyor. İlk çalıştırmadan sonra yalnızca bir şey değişti: State Grid'de DHI olmadığı için B1b'nin difüz oranı girdisi yalnızca DKASC'de kullanılıyor (DKASC sonuçları bundan etkilenmiyor). Başka hiçbir ayar sonuçlar görüldükten sonra değiştirilmedi.
+- **Kayıt:** doğrulama tahminleri, öğrenilen ağırlıklar, eşikler ve uzman seçimleri dosyaya yazılır. Skorlar `results/validation_scores_combiners.csv`'ye, `results/validation_scores.csv` ile aynı sütunlarla yazılır.
+- **Karşılaştırılan model** (karar 4): bileşen havuzu bu skorlar ve `validation_scores.csv` birlikte okunarak 2.2'nin kuralıyla seçilir ve `results/selection/rival.json`'a yazılır. İkincil "en güçlü rakip" (bütün modeller, Chronos-2 dahil) da aynı dosyaya yazılır. Test bundan sonra açılır.

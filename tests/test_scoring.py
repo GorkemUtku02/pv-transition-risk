@@ -83,3 +83,20 @@ def test_pair_average_and_component_pool():
     assert scoring.COMPONENT_POOL == ["xlstm", "mamba", "timexer", "xlstm+mamba", "xlstm+timexer", "mamba+timexer",
                                       "static ensemble", "B1a", "B1b", "B2"]
     assert not set(scoring.COMPONENT_POOL) & {"cnn_bilstm_att", "tcn_bilstm", "LightGBM", "Chronos-2"}
+
+
+def test_version_rule_lowest_mean_and_tie_to_three_branches():
+    from pvtr.selection import choose_version, version_candidates
+
+    c = version_candidates(0.1)
+    assert c == ["trgnet-l0.1", "trgnet-xlstm+mamba-l0.1", "trgnet-xlstm+timexer-l0.1", "trgnet-mamba+timexer-l0.1"]
+    s = {n: {"1 h": 7.0, "4 h": 8.0} for n in c}
+    s["trgnet-mamba+timexer-l0.1"] = {"1 h": 6.0, "4 h": 8.5}  # mean 7.25 < 7.5
+    got = choose_version(s, 0.1)
+    assert got["model"] == "trgnet-mamba+timexer-l0.1" and got["branches"] == ["mamba", "timexer"]
+    s["trgnet-l0.1"] = {"1 h": 6.5, "4 h": 8.0}  # exact tie with the pair: three branches win
+    assert choose_version(s, 0.1)["model"] == "trgnet-l0.1"
+    with pytest.raises(ValueError):
+        choose_version({n: s[n] for n in c[:3]}, 0.1)  # a candidate missing
+    with pytest.raises(ValueError):
+        choose_version({**s, "trgnet-l0": {"1 h": 1.0, "4 h": 1.0}}, 0.1)  # the no-BCE control is not a candidate

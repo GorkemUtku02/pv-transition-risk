@@ -22,9 +22,14 @@ the equal-weight averages of each pair of experts, LightGBM, persistence and sma
 `results/validation_scores.csv` (`scripts/score_validation.py`, `pvtr/scoring.py`). Main claim since 25 Nov 2026
 (`docs/kararlar.md`, decision 4): TRG-Net against the strongest of its own components and their simple combinations;
 the strongest of all models is reported alongside. TRG-Net, its no-BCE control and its Oracle are in
-`pvtr/deep/trgnet.py` and `scripts/train_trgnet.py`, with the details and the lambda choice fixed before any result
-(decision 5); not trained yet. Not included yet: the choice of the two comparators (it needs the trained
-combinations), Chronos-2, the frozen-expert combinations of the ablation (A, B1a, B1b, B2, C, C-ramp), and
+`pvtr/deep/trgnet.py` and `scripts/train_trgnet.py`, with the details and the lambda rule fixed before any result
+(decision 5). Trained on DKASC so far (Kaggle session 3): lambda = 0.1 chosen on validation
+(`results/selection/lambda.json`). Decision 6: the three-branch network and the three two-branch networks are
+compared on DKASC validation and one is chosen before State Grid and before the test split
+(`scripts/select_version.py` → `results/selection/version.json`). The frozen-expert combinations (static ensemble,
+B1a, B1b, B2, C, C-ramp; decision 7) are scored out-of-fold on validation (`scripts/score_combiners.py` →
+`results/validation_scores_combiners.csv`). The comparator and the strongest rival are chosen with
+`scripts/select_rivals.py` once Chronos-2 is scored. Not included yet: Chronos-2, the test scoring, and
 cross-dataset transfer.
 
 ## Repository map
