@@ -1,0 +1,107 @@
+{
+  "dataset": "dkasc",
+  "model": "trgnet-xlstm+timexer-l0.1",
+  "seed": 1,
+  "lambda": 0.1,
+  "oracle": false,
+  "branches": [
+    "xlstm",
+    "timexer"
+  ],
+  "parameters": 261852,
+  "best epoch": 3,
+  "epochs run": 11,
+  "best validation loss": 0.0035103888949379325,
+  "validation": {
+    "nRMSE 15 min": 4.1204,
+    "nRMSE transition 15 min": 4.9647,
+    "nRMSE 1 h": 5.8031,
+    "nRMSE transition 1 h": 6.3101,
+    "nRMSE 4 h": 7.3932,
+    "nRMSE transition 4 h": 8.0937,
+    "loss": 0.0035
+  },
+  "gate (validation)": {
+    "15 min": {
+      "mean weight": {
+        "xlstm": 0.8439769673810577,
+        "timexer": 0.1560230333575129
+      },
+      "mean entropy": 0.41595200746514754,
+      "share above 0.9": {
+        "xlstm": 0.19926322839919625,
+        "timexer": 0.0
+      },
+      "collapsed": false
+    },
+    "1 h": {
+      "mean weight": {
+        "xlstm": 0.9477562732490532,
+        "timexer": 0.05224372639975149
+      },
+      "mean entropy": 0.19065993330711653,
+      "share above 0.9": {
+        "xlstm": 0.8734092431346283,
+        "timexer": 0.0
+      },
+      "collapsed": true
+    },
+    "4 h": {
+      "mean weight": {
+        "xlstm": 0.8511608609678916,
+        "timexer": 0.14883914129647607
+      },
+      "mean entropy": 0.41126308010597296,
+      "share above 0.9": {
+        "xlstm": 0.15304755525787006,
+        "timexer": 0.0
+      },
+      "collapsed": false
+    }
+  },
+  "risk head (validation)": {
+    "1 h": {
+      "ROC-AUC": 0.8325534355754136,
+      "PR-AUC": 0.636384157946418,
+      "Brier": 0.142355052462833,
+      "positive rate": 0.26635146141052246,
+      "n": 2538
+    },
+    "4 h": {
+      "ROC-AUC": 0.8519141428991472,
+      "PR-AUC": 0.801331404193318,
+      "Brier": 0.1582715258281107,
+      "positive rate": 0.42977190017700195,
+      "n": 1666
+    }
+  },
+  "epoch seconds": {
+    "median": 99.98792049699978,
+    "p10": 96.4230730600002,
+    "p90": 101.05600843000002,
+    "first": 103.4866125819999
+  },
+  "wall seconds": 1107.1,
+  "device": "cuda:0",
+  "gpu": "Tesla T4",
+  "runs sharing the GPU": 2,
+  "peak GPU GB": 0.9851827621459961,
+  "train config": {
+    "max_epochs": 60,
+    "patience": 8,
+    "batch_size": 128,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "grad_clip": 1.0,
+    "seed": 1,
+    "eval_batch": 256,
+    "plot_every": 5,
+    "limit_batches": 0
+  },
+  "data sha256": "319ee47eb61541a7a18fb6501f859a8cf3dce1ed191a8a4d0b91dbd0a15bf22c",
+  "files": {
+    "history.csv": "2f2d2c78dcb67503e6c0846261a937a937941db40191a45df02da8f273bfe228",
+    "val_predictions.npz": "67a4f6392fbe3349cb42d5ff22e31f91eb79517361ca70c1f4a02da00bd08f5b",
+    "test_forecasts.npz": "cec97c426f836f45b00b8494d29fd048bfa0f290a05339c32e0fd7995899b2ef"
+  }
+}

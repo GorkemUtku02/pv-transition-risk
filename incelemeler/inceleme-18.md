@@ -1,4 +1,4 @@
-## 1. Kritik hatalar
+﻿## 1. Kritik hatalar
 
 **K1 — C ve C-ramp’in doğrulama girdileri OOF değil.** `classifier_probability()` içindeki `models._fit()` LightGBM sınıflandırıcısını eğitim bölümünde eğitiyor, ama ağaç sayısını **bütün doğrulama etiketleriyle erken durdurma** yoluyla seçiyor. Sonra bu olasılıklar aynı doğrulama satırlarında C/C-ramp birleştirmelerine girdi oluyor. Birleştiricinin kendisi beş katlı olsa da, girdideki sınıflandırıcı doğrulama hedeflerini zaten kullanmış durumda. Bu, C/C-ramp’in OOF skorlarını ve rakip seçimini iyimserleştirebilir; karar 7’deki kat dışı doğrulama güvencesini bozar. Düzeltme: doğrulama katı dışarıda tutularak sınıflandırıcı/erken durdurma da kat içinde yeniden kurulmalı; ya da eğitim içinde belirlenen sabit ağaç sayısı kullanılmalı. Test için tüm doğrulama ile ayarlama yapılabilir, fakat doğrulama OOF puanlaması için yapılamaz. İlgili kod: [combiners.py](C:/Users/gutku_zfmr6br/Desktop/pv-transition-risk/pvtr/combiners.py), [models.py](C:/Users/gutku_zfmr6br/Desktop/pv-transition-risk/pvtr/models.py).
 

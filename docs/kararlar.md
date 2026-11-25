@@ -134,3 +134,49 @@ Proje sahibinin kararı: iki dallı ve üç dallı sürümlerin hepsi eğitilip 
 - **Zamanlama:** bu karar `scripts/score_combiners.py` ilk kez çalıştırılmadan önce yazıldı; sonuçlarla aynı commit'e giriyor. İlk çalıştırmadan sonra iki şey değişti: (1) State Grid'de DHI olmadığı için B1b'nin difüz oranı girdisi yalnızca DKASC'de kullanılıyor (DKASC sonuçları bundan etkilenmiyor); (2) inceleme 18'in K1 bulgusuyla C ve C-ramp'in sınıflandırıcıları erken durmayı doğrulama yerine eğitim bölümünün son %10'unda yapıyor. İkincisi bir sızıntı düzeltmesi, ayar değil. Başka hiçbir ayar ön sonuçlar görüldükten sonra değiştirilmedi. Uyarlamalar (adım sayısı, açık gök zarfı, difüz oranı) makalede "aynen uygulandı" diye değil, "veri çözünürlüğüne ve mevcut ölçümlere göre uyarlandı" diye anlatılır; B1b ve C, Iqbal'in yönteminin aynısı değil, fikrinin uyarlamasıdır (inceleme 18, Y2, Y4).
 - **Kayıt:** doğrulama tahminleri, öğrenilen ağırlıklar, eşikler ve uzman seçimleri dosyaya yazılır. Skorlar `results/validation_scores_combiners.csv`'ye, `results/validation_scores.csv` ile aynı sütunlarla yazılır.
 - **Karşılaştırılan model** (karar 4): bileşen havuzu bu skorlar ve `validation_scores.csv` birlikte okunarak 2.2'nin kuralıyla seçilir ve `results/selection/rival.json`'a yazılır. İkincil "en güçlü rakip" (bütün modeller, Chronos-2 dahil) da aynı dosyaya yazılır. Test bundan sonra açılır.
+
+## 8. Chronos-2'nin ayrıntıları — 25 Kasım 2026, 19:35
+
+**Ne zaman, neyi görmüşken:** Chronos-2'nin hiçbir sonucu yokken. Teklifte "Chronos-2 zero-shot" diye geçiyor; model seçimi belgesinde chronos-forecasting 2.3.2. Bu karar ayrıntıları sabitler (`scripts/run_chronos.py`, `scripts/score_chronos.py`).
+
+- **Model:** `amazon/chronos-2`, chronos-forecasting 2.3.2. Hugging Face'ten gerçekten indirilen sürümün (snapshot) adı özetle birlikte yazılır. Eğitim ve ince ayar yok.
+- **Girdiler:** diğer modellerle aynı 96 adımlık pencere.
+  - Hedef: P_pu.
+  - Geçmiş eş değişkenler: penceredeki ölçülen seriler (GHI, sıcaklık, nem; DKASC'de DHI de) ve açık gök zarfı (Pcs / kapasite).
+  - Gelecek eş değişken: t+1 … t+16'daki açık gök zarfı. Bu, t anında bilinir ve derin modellerin "bilinen gelecek" girdisine karşılık gelir.
+  - Zaman özniteliği verilmez; Chronos-2'nin kendi zaman kodlaması var.
+  - Bilgi farkı (inceleme 19, Y2): derin modellerin girdilerinde ayrıca k, gündüz bayrağı, takvim kodlamaları ve eksik güç bayrağı var. Chronos-2 makalede "ortak pencere ve ölçümler üzerinde, kendine özgü girdi gösterimiyle zero-shot kıyas" olarak tanımlanır; bu fark gizlenmez.
+- **Tahmin:** 16 adımlık tahmin yapılır, bunun 1., 4. ve 16. adımları kullanılır. Nokta tahmini 0,5 kantildir ve 0'ın altına inmez.
+- **Başlangıçlar:** derin modellerle aynı başlangıçlar, doğrulama ve test için. Dosyalar bir eğitimin dosyalarıyla aynı biçimde (`results/deep/<veri seti>/chronos2/seed0/`); test dosyasında etiket yok.
+- **Tek tahmin:** tohum yok. Skor dosyasında "single" olarak geçer; rakip seçiminde bu tahminle yarışır (smart persistence gibi).
+- **Nerede:** Kaggle'da (GPU ve internet), oturumun ayrı bir adımı olarak. Bulut ortamımız Hugging Face'e erişemediği için kod küçük, rastgele ağırlıklı bir Chronos-2 ağıyla test edildi; gerçek ağırlıklarla ilk çalıştırma Kaggle'da olacak.
+
+## 9. Test puanlamasının ayrıntıları — 25 Kasım 2026, 20:00
+
+**Ne zaman, neyi görmüşken:** test bölümü hiçbir model için açılmadan. Karşılaştırılan model, en güçlü rakip ve TRG-Net'in sürümü henüz dosyaya yazılmadı. Bu karar 2.2–2.4'ün uygulamasını sabitler (`pvtr/stats.py`, test puanlama betiği).
+
+- **Satırlar:** 2.1'in kuralı, değiştirilmeden test bölümünde: tüm gündüz ve geçiş penceresi alt kümeleri, ufuk başına.
+- **Modeller:**
+  - TRG-Net: `results/selection/version.json`'daki sürüm.
+  - Karşılaştırılan model ve en güçlü rakip: `results/selection/rival.json`'dan.
+  - Puanlama betiği bu seçimleri skor dosyalarından kuralla yeniden hesaplar; dosyadakiyle aynı değilse durur (inceleme 18, K2 ve E3).
+  - Tohumsuz modeller (smart persistence, Chronos-2) her tohum indeksi için aynı tahmini kullanır.
+- **Nokta tahmini:** tohum başına test nRMSE'si ve onların üç tohum üzerinden ortalaması. Bootstrap da bu dünyada çalışır. Tablolardaki betimsel skorlar, doğrulamadaki gibi tohum ortalaması tahminden.
+- **Ana test (2.2, karar 4):** geçiş penceresinde nRMSE farkı TRG-Net − karşılaştırılan model.
+  - İki aşamalı bootstrap: test günleri yerine koyarak çekilir, tohum indeksi eşleştirilir.
+  - 10 000 tekrar, rastgele sayı tohumu 20261121.
+  - H0, farkın tek yönlü %95 yüzdelik üst sınırı 0'ın altındaysa reddedilir (2.4'teki yüzdelik aralık). Ana karar bu kurala göredir.
+  - p değeri (inceleme 19, K1, test açılmadan): sıfıra kaydırılmış bootstrap, p = (1 + #{d* − d̂ ≤ d̂}) / (B + 1); burada d̂ farkın nokta tahmini, d* bootstrap tekrarları. Holm adımı bu p'yi kullanır. Farkın 0 ya da büyük olduğu tekrarların oranı da verilir, ama yalnızca betimseldir, p değeri değildir.
+  - Göreli azalmanın %95 aralığı da verilir.
+  - Gün, başlangıç anının takvim günüdür.
+- **Koruma şartı (2.3):** tüm gündüzde nRMSE oranının tek yönlü %95 üst sınırı 1,02'nin altında olmalı. %1 ve %3 sonuçları da verilir.
+- **Karar:** ana iddia, 1 saat ve 4 saatin ikisinde de H0 reddedilir ve ikisinde de koruma şartı sağlanırsa desteklenir (kesişim-birleşim).
+- **Duyarlılık:** 3 günlük hareketli bloklarla aynı bootstrap (başlangıç günü düzgün dağılımlı, son blok kesilir); tohum başına sonuçlar ayrı ayrı.
+- **İkincil:**
+  - **Diebold–Mariano:** dₜ = (e²_TRG − e²_karşılaştırılan) × 1[geçiş], tüm gündüz ortak satırlarında zaman sırasıyla. Tohum ortalaması tahminlerle. HAC varyansı (Bartlett) h − 1, 2h ve Newey–West kuralı ⌊4(n/100)^(2/9)⌋ gecikmeyle; HLN düzeltmesi. Tek yönlü p.
+  - **Bileşenlere karşı:** TRG-Net'e karşı her bileşen (havuzun her üyesi) aynı üstünlük testiyle. Sıfıra kaydırılmış p'ler ufuk başına Holm ile düzeltilir; betimsel.
+  - **Etiket gözetimi:** TRG-Net'e karşı no-BCE kontrolü (aynı sürümün), aynı test ve koruma şartıyla, iki ufukta. Karar 6'daki ikinci soru bu.
+  - **Eski ana iddia:** TRG-Net'e karşı en güçlü rakip, aynı test ve koruma şartıyla.
+  - **Oracle ve seçilmeyen sürümler:** yalnızca betimsel.
+  - **Etiket gözetiminin sürümler arasında tutarlılığı** (inceleme 19, Y3, Ö2): doğrulamada iki dallı sürümlerde no-BCE kontrolü BCE'li sürümden her zaman kötü değildi. Makalede dört sürüm × iki ufuk, BCE'li ve BCE'siz sonuçların hepsi bir tabloda, keşifsel olarak verilir. "BCE yalnızca üç dallı sürümde yararlı" gibi genelleyici bir iddia kurulmaz. Testte etiket gözetimine dair çıkarım yalnızca seçilen sürümle onun no-BCE kontrolünün karşılaştırmasından yapılır ve diğer mimarilere genellenmez.
+- **State Grid:** aynı istatistikler istasyon ve ufuk başına, betimsel (2.5). Karşılaştırılan model ve rakip DKASC'de seçilenlerdir.

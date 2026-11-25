@@ -6,7 +6,8 @@ Usage: python scripts/select_rivals.py
 
 Reads every validation score file of the pool: results/validation_scores.csv (standalone models, pairwise averages,
 LightGBM, baselines), results/validation_scores_combiners.csv (static ensemble, B1a, B1b, B2, C, C-ramp) and
-results/validation_scores_chronos.csv (Chronos-2); each must pass the strict check. Refuses unless
+results/validation_scores_chronos.csv (Chronos-2); each must pass the strict check. A model with one forecast
+(smart persistence, Chronos-2) competes with it (with_single_as_mean). Refuses unless
 results/selection/version.json (decision 6) is on file and passes the strict check too, so the TRG-Net version is
 fixed before the comparator is known. A pool member without a score stops the choice."""
 import json
@@ -34,10 +35,21 @@ def checked(path: Path) -> Path:
     return path
 
 
+def with_single_as_mean(scores: pd.DataFrame) -> pd.DataFrame:
+    """A model with one forecast and no seeds (persistence, smart persistence, Chronos-2; tag 'single') takes part in
+    the choice with that forecast: its rows are added once more under the tag 'seed mean', which
+    pvtr.scoring.select_rival reads. A model that has both tags is refused."""
+    single = scores[scores["forecast"] == "single"]
+    both = set(single["model"]) & set(scores.loc[scores["forecast"] == "seed mean", "model"])
+    if both:
+        raise SystemExit(f"both 'single' and 'seed mean' forecasts for {sorted(both)}")
+    return pd.concat([scores, single.assign(forecast="seed mean")], ignore_index=True)
+
+
 def main() -> int:
     version = json.loads(checked(VERSION).read_text(encoding="utf-8"))
     files = [checked(ROOT / "results" / f) for f in SCORE_FILES]
-    scores = pd.concat([pd.read_csv(f) for f in files], ignore_index=True)
+    scores = with_single_as_mean(pd.concat([pd.read_csv(f) for f in files], ignore_index=True))
     dup = scores.duplicated(["dataset", "horizon", "subset", "model", "forecast"])
     if dup.any():
         raise SystemExit(f"a model is scored in two files: {sorted(set(scores.loc[dup, 'model']))}")

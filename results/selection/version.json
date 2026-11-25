@@ -1,0 +1,54 @@
+{
+  "chosen on": "validation",
+  "dataset": "dkasc",
+  "rule": "decision 6 (docs/kararlar.md)",
+  "model": "trgnet-l0.1",
+  "lambda": 0.1,
+  "branches": [
+    "xlstm",
+    "mamba",
+    "timexer"
+  ],
+  "criterion": "mean of the 1 h and 4 h transition-window nRMSE % (seed-mean forecast, DKASC validation)",
+  "tie rule": "exact tie: the three-branch version, then the order of the pairs",
+  "ranking": [
+    [
+      "trgnet-l0.1",
+      6.9539603584221155
+    ],
+    [
+      "trgnet-xlstm+timexer-l0.1",
+      7.018272559925262
+    ],
+    [
+      "trgnet-xlstm+mamba-l0.1",
+      7.185769801525343
+    ],
+    [
+      "trgnet-mamba+timexer-l0.1",
+      7.196827315137866
+    ]
+  ],
+  "transition nRMSE % by version": {
+    "trgnet-l0.1": {
+      "1 h": 6.3658391577974065,
+      "4 h": 7.5420815590468235
+    },
+    "trgnet-xlstm+mamba-l0.1": {
+      "1 h": 6.341318088915283,
+      "4 h": 8.030221514135402
+    },
+    "trgnet-xlstm+timexer-l0.1": {
+      "1 h": 6.332085861708713,
+      "4 h": 7.704459258141812
+    },
+    "trgnet-mamba+timexer-l0.1": {
+      "1 h": 6.467053392659572,
+      "4 h": 7.926601237616159
+    }
+  },
+  "rows": {
+    "1 h": 670,
+    "4 h": 708
+  }
+}

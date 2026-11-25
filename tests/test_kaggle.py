@@ -83,3 +83,7 @@ def test_training_plan_sends_trgnet_runs_to_their_own_script():
     assert plan == [("training", "scripts/train_models.py", ["xlstm", "dlinear"]),
                     ("training TRG-Net", "scripts/train_trgnet.py", ["trgnet-l0.01", "trgnet-l0"])]
     assert ks.training_plan(["trgnet-l0"]) == [("training TRG-Net", "scripts/train_trgnet.py", ["trgnet-l0"])]
+    plan = ks.training_plan(["chronos2", "xlstm", "trgnet-l0.1"])
+    assert [p[0] for p in plan] == ["training", "training TRG-Net", "Chronos-2"] and plan[0][2] == ["xlstm"]
+    assert ks.planned_runs(["chronos2", "xlstm"], ["dkasc"], [0, 1]) == ["dkasc/chronos2/seed0", "dkasc/xlstm/seed0",
+                                                                       "dkasc/xlstm/seed1"]

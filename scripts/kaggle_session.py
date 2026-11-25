@@ -22,7 +22,8 @@ Steps:
 4. Earlier sessions: a run from an earlier session's output (added as an input) is carried over only if it passes
    pvtr.deep.runner.run_status (strict provenance check and file SHA-256s); the others are listed and trained again.
 5. Training: the standalone models with scripts/train_models.py, then the TRG-Net runs (names starting with
-   'trgnet', pvtr/deep/trg_rules.py) with scripts/train_trgnet.py; each gets what is left of --hours.
+   'trgnet', pvtr/deep/trg_rules.py) with scripts/train_trgnet.py, then Chronos-2 ('chronos2', zero-shot, seed 0
+   only) with scripts/run_chronos.py; each gets what is left of --hours.
 6. Strict check of every record (scripts/check_provenance.py --strict).
 7. Session record results/kaggle/session-<UTC time>.json (+ .meta.json): plan, commit, exit code of each step, runs
    carried over, runs rejected, failed runs with the last line of their traceback, and which planned runs are finished
@@ -79,11 +80,21 @@ def copy_data(inp: Path, dst: Path) -> list:
     return copied
 
 
+CHRONOS = "chronos2"  # zero-shot, one forecast: only seed 0 (scripts/run_chronos.py)
+
+
 def training_plan(models: list) -> list:
-    """[(training step name, script, models)]: standalone models first, then TRG-Net runs; empty groups left out."""
-    plan = [("training", "scripts/train_models.py", [m for m in models if not is_trg(m)]),
-            ("training TRG-Net", "scripts/train_trgnet.py", [m for m in models if is_trg(m)])]
+    """[(step name, script, models)]: standalone models first, then TRG-Net runs, then Chronos-2 (no training, one
+    forecast); empty groups left out."""
+    plan = [("training", "scripts/train_models.py", [m for m in models if not is_trg(m) and m != CHRONOS]),
+            ("training TRG-Net", "scripts/train_trgnet.py", [m for m in models if is_trg(m)]),
+            ("Chronos-2", "scripts/run_chronos.py", [m for m in models if m == CHRONOS])]
     return [p for p in plan if p[2]]
+
+
+def planned_runs(models: list, datasets: list, seeds: list) -> list:
+    """Run folders the plan asks for; Chronos-2 has seed 0 only."""
+    return [f"{ds}/{m}/seed{k}" for ds in datasets for m in models for k in ([0] if m == CHRONOS else seeds)]
 
 
 def notebook_check(cells_file) -> dict:
@@ -183,7 +194,7 @@ def main() -> int:
                         str(a.max_epochs), "--patience", str(a.patience)], codes)
     step("strict provenance check", ["scripts/check_provenance.py", "--strict"], codes)
 
-    planned = [f"{ds}/{m}/seed{k}" for ds in a.datasets for m in a.models for k in a.seeds]
+    planned = planned_runs(a.models, a.datasets, a.seeds)
     finished = [r for r in planned if run_status(ROOT / "results" / "deep" / r)[0]]
     record["runs planned"], record["runs finished"] = len(planned), len(finished)
     record["failed runs"] = {f.stem: f.read_text(encoding="utf-8").strip().splitlines()[-1]

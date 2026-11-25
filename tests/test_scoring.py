@@ -100,3 +100,21 @@ def test_version_rule_lowest_mean_and_tie_to_three_branches():
         choose_version({n: s[n] for n in c[:3]}, 0.1)  # a candidate missing
     with pytest.raises(ValueError):
         choose_version({**s, "trgnet-l0": {"1 h": 1.0, "4 h": 1.0}}, 0.1)  # the no-BCE control is not a candidate
+
+
+def test_single_forecast_models_take_part_in_the_rival_choice():
+    import importlib.util
+
+    from pvtr.provenance import ROOT
+
+    spec = importlib.util.spec_from_file_location("select_rivals_under_test", ROOT / "scripts" / "select_rivals.py")
+    sr = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(sr)
+    rows = [{"dataset": "dkasc", "horizon": "1 h", "subset": sub, "model": m, "forecast": tag, "nRMSE %": v}
+            for m, tag, v in (("a", "seed mean", 5.0), ("smart persistence", "single", 4.0))
+            for sub in ("transition window", "all daytime")]
+    s = sr.with_single_as_mean(pd.DataFrame(rows))
+    assert scoring.select_rival(s, ["a", "smart persistence"], "1 h")["rival"] == "smart persistence"
+    bad = pd.DataFrame(rows + [{**rows[2], "forecast": "seed mean"}])
+    with pytest.raises(SystemExit):
+        sr.with_single_as_mean(bad)

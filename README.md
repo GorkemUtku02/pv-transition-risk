@@ -29,8 +29,9 @@ compared on DKASC validation and one is chosen before State Grid and before the 
 (`scripts/select_version.py` → `results/selection/version.json`). The frozen-expert combinations (static ensemble,
 B1a, B1b, B2, C, C-ramp; decision 7) are scored out-of-fold on validation (`scripts/score_combiners.py` →
 `results/validation_scores_combiners.csv`). The comparator and the strongest rival are chosen with
-`scripts/select_rivals.py` once Chronos-2 is scored. Not included yet: Chronos-2, the test scoring, and
-cross-dataset transfer.
+`scripts/select_rivals.py` once Chronos-2 is scored. Chronos-2 zero-shot (decision 8) runs on Kaggle
+(`scripts/run_chronos.py`, run name `chronos2`) and is scored with `scripts/score_chronos.py`. Not included yet: the
+test scoring and cross-dataset transfer.
 
 ## Repository map
 
@@ -75,7 +76,7 @@ pip install -r requirements.txt
 python -m pytest -q
 ```
 
-The 107 tests run on synthetic data and need no data files. Most of them are leakage tests (see below). The tests of
+The 123 tests run on synthetic data and need no data files. Most of them are leakage tests (see below). The tests of
 the deep models need PyTorch and are skipped without it. GPU environment: `_calistir/KURULUM.bat` installs PyTorch
 2.11 (CUDA 12.8 build) into its own folder; then `pip install -r requirements-gpu.txt`.
 
