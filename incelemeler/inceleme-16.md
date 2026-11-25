@@ -1,4 +1,4 @@
-## 1. Kritik hatalar
+﻿## 1. Kritik hatalar
 
 **K1 — Karar 4’ün yeni ana iddiası doğrulama sonuçları görüldükten sonra seçilmiş.** Karar bunu saklamıyor: tekil uzmanların doğrulama skorları ve sohbet içinde hesaplanan “her satırda en iyi uzman” skoru görülmüş; yeni bileşen havuzu ve ana iddia bundan sonra belirlenmiş. Test skorlarının açılmamış olması test sızıntısını önlüyor, ancak yeni iddiayı önceden belirlenmiş doğrulayıcı hipotez yapmıyor. Makalede bunu açıkça **sonuçlar görüldükten sonra yeniden tanımlanmış, keşifsel ana analiz** olarak sunun; “önceden belirlenmiş” veya bağımsız doğrulayıcı kanıt gibi göstermeyin. Eski iddiayı da planlandığı gibi sonuç ne olursa olsun raporlayın.
 
