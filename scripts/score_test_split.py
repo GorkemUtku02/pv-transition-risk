@@ -258,9 +258,8 @@ def main() -> int:
                  model_name(lam, oracle=True)}:
         fc[name] = with_seed_mean(test_forecasts_of(DEEP, name, n, fp))
     fc["Chronos-2"] = {"single": test_forecasts_of(DEEP, "chronos2", n, fp, seeds=(0,))["seed 0"]}
-    for p in scoring.PAIRS:
-        fc["+".join(p)] = with_seed_mean({f"seed {s}": scoring.pair_average(
-            {m: fc[m][f"seed {s}"] for m in p}, p) for s in SEEDS})
+    for p in scoring.PAIRS:  # as scripts/score_validation.py: tag by tag, seed mean included
+        fc["+".join(p)] = scoring.pair_average(fc, p)
     fc["smart persistence"] = {"single": base["smart persistence"]}
     fc["persistence"] = {"single": base["persistence"]}
     fc["LightGBM"] = with_seed_mean(lightgbm_test(df))

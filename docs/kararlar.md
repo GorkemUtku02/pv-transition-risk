@@ -180,6 +180,12 @@ Proje sahibinin kararı: iki dallı ve üç dallı sürümlerin hepsi eğitilip 
   - **Oracle ve seçilmeyen sürümler:** yalnızca betimsel.
   - **Etiket gözetiminin sürümler arasında tutarlılığı** (inceleme 19, Y3, Ö2): doğrulamada iki dallı sürümlerde no-BCE kontrolü BCE'li sürümden her zaman kötü değildi. Makalede dört sürüm × iki ufuk, BCE'li ve BCE'siz sonuçların hepsi bir tabloda, keşifsel olarak verilir. "BCE yalnızca üç dallı sürümde yararlı" gibi genelleyici bir iddia kurulmaz. Testte etiket gözetimine dair çıkarım yalnızca seçilen sürümle onun no-BCE kontrolünün karşılaştırmasından yapılır ve diğer mimarilere genellenmez.
 - **State Grid:** aynı istatistikler istasyon ve ufuk başına, betimsel (2.5). Karşılaştırılan model ve rakip DKASC'de seçilenlerdir.
+- **Uygulama notu (26 Kasım 2026, 13:30):**
+  - `scripts/score_test_split.py`'nin ilk resmi çalışması (temiz commit 31e540a) bir programlama hatasıyla durdu: ikili ortalamalar `scoring.pair_average`'a yanlış biçimde veriliyordu.
+  - Durduğu yer test tahminlerinin okunmasından sonra, ama hiçbir skor hesaplanmadan ve hiçbir sonuç yazılmadan önce. Hiçbir test sayısı görülmedi.
+  - Düzeltme: ikili ortalamalar `scripts/score_validation.py`'deki biçimle kuruluyor (etiket etiket, tohum ortalaması dahil). Yöntemde değişiklik yok.
+  - Başka bir programlama hatası kalmadığını görmek için betik doğrulama bölümünde baştan sona prova edildi (`scripts/rehearse_score_test_split.py`): testi okuyan her yer doğrulama karşılığıyla değiştirildi, hiçbir test dosyası açılmadı, prova bitti (çıkış 0). Provanın sayıları doğrulama sayılarıdır, kullanılmaz.
+  - Resmi çalışma düzeltmenin commit'inde, bir kez yapılır.
 
 ## 10. State Grid yalnızca test verisi; transfer modelleri DHI'sız — 25 Kasım 2026, 23:00
 

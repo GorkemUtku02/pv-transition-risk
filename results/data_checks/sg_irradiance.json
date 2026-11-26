@@ -1,0 +1,169 @@
+{
+  "source of the definitions": "Chen & Xu (2022), Scientific Data 9:577, Tables 2 and 5",
+  "power read": false,
+  "State Grid": {
+    "sg1": {
+      "file": "Solar station site 1 (Nominal capacity-50MW).xlsx",
+      "columns": {
+        "TSI": "Total solar irradiance (W/m2)",
+        "DNI": "Direct normal irradiance (W/m2)",
+        "GHI-labelled": "Global horizontal irradiance (W/m2)"
+      },
+      "mean, max": {
+        "TSI": [
+          266.4,
+          1359.0
+        ],
+        "DNI": [
+          93.3,
+          980.0
+        ],
+        "GHI-labelled": [
+          67.7,
+          989.0
+        ]
+      },
+      "hour of highest mean": 13,
+      "mean in that hour": {
+        "TSI": 906.0,
+        "DNI": 253.8,
+        "GHI-labelled": 216.0
+      },
+      "median GHI-labelled / TSI, daytime rows": {
+        "brightest quarter of days": 0.13,
+        "dullest quarter of days": 0.583
+      },
+      "share of daytime rows with GHI-labelled > TSI + 5": 0.0043,
+      "descriptor mean, max": {
+        "TSI": [
+          266.4,
+          1359.0
+        ],
+        "DNI": [
+          93.3,
+          980.0
+        ],
+        "GHI-labelled": [
+          67.7,
+          989.0
+        ]
+      }
+    },
+    "sg2": {
+      "file": "Solar station site 2 (Nominal capacity-130MW).xlsx",
+      "columns": {
+        "TSI": "Total solar irradiance (W/m2)",
+        "DNI": "Direct normal irradiance (W/m2)",
+        "GHI-labelled": "Global horicontal irradiance (W/m2)"
+      },
+      "mean, max": {
+        "TSI": [
+          169.6,
+          1041.9
+        ],
+        "DNI": [
+          122.4,
+          751.8
+        ],
+        "GHI-labelled": [
+          78.3,
+          561.8
+        ]
+      },
+      "hour of highest mean": 14,
+      "mean in that hour": {
+        "TSI": 575.3,
+        "DNI": 415.1,
+        "GHI-labelled": 263.9
+      },
+      "median GHI-labelled / TSI, daytime rows": {
+        "brightest quarter of days": 0.583,
+        "dullest quarter of days": 0.543
+      },
+      "share of daytime rows with GHI-labelled > TSI + 5": 0.0019,
+      "descriptor mean, max": {
+        "TSI": [
+          169.6,
+          1041.9
+        ],
+        "DNI": [
+          122.4,
+          751.8
+        ],
+        "GHI-labelled": [
+          78.3,
+          561.8
+        ]
+      }
+    },
+    "sg6": {
+      "file": "Solar station site 6 (Nominal capacity-35MW).xlsx",
+      "columns": {
+        "TSI": "Total solar irradiance (W/m2)",
+        "DNI": "Direct normal irradiance (W/m2)",
+        "GHI-labelled": "Global horizontal irradiance (W/m2)"
+      },
+      "mean, max": {
+        "TSI": [
+          244.1,
+          1365.4
+        ],
+        "DNI": [
+          216.0,
+          1179.8
+        ],
+        "GHI-labelled": [
+          54.1,
+          296.2
+        ]
+      },
+      "hour of highest mean": 13,
+      "mean in that hour": {
+        "TSI": 837.7,
+        "DNI": 683.2,
+        "GHI-labelled": 136.2
+      },
+      "median GHI-labelled / TSI, daytime rows": {
+        "brightest quarter of days": 0.134,
+        "dullest quarter of days": 0.788
+      },
+      "share of daytime rows with GHI-labelled > TSI + 5": 0.0121,
+      "descriptor mean, max": {
+        "TSI": [
+          244.1,
+          1365.4
+        ],
+        "DNI": [
+          216.0,
+          1179.8
+        ],
+        "GHI-labelled": [
+          54.1,
+          296.2
+        ]
+      }
+    }
+  },
+  "DKASC (training split)": {
+    "mean, max": {
+      "GHI": [
+        282.1,
+        1332.0
+      ],
+      "DHI": [
+        52.6,
+        652.4
+      ]
+    },
+    "hour of highest mean": 12,
+    "mean in that hour": {
+      "GHI": 940.0,
+      "DHI": 146.1
+    },
+    "median DHI / GHI, daytime rows": {
+      "brightest quarter of days": 0.105,
+      "dullest quarter of days": 0.461
+    },
+    "share of daytime rows with DHI > GHI + 5": 0.0
+  }
+}
