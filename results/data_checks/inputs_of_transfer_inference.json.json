@@ -1,0 +1,405 @@
+{
+  "result": "results/transfer_inference.json",
+  "result matches its record": true,
+  "record passes the strict check": true,
+  "record problems": [],
+  "expected runs": 78,
+  "runs in the record": 78,
+  "missing from the record": [],
+  "not expected": [],
+  "all pass run_status": true,
+  "all sha256 as in the summaries": true,
+  "per run": {
+    "results/deep/dkasc-nodhi/mamba/seed0": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc-nodhi/mamba/seed1": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc-nodhi/mamba/seed2": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc-nodhi/timexer/seed0": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc-nodhi/timexer/seed1": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc-nodhi/timexer/seed2": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc-nodhi/trgnet-l0.1/seed0": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc-nodhi/trgnet-l0.1/seed1": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc-nodhi/trgnet-l0.1/seed2": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc-nodhi/trgnet-l0/seed0": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc-nodhi/trgnet-l0/seed1": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc-nodhi/trgnet-l0/seed2": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc-nodhi/xlstm/seed0": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc-nodhi/xlstm/seed1": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc-nodhi/xlstm/seed2": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/mamba/seed0": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/mamba/seed1": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/mamba/seed2": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/timexer/seed0": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/timexer/seed1": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/timexer/seed2": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/trgnet-l0.1/seed0": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/trgnet-l0.1/seed1": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/trgnet-l0.1/seed2": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/trgnet-l0/seed0": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/trgnet-l0/seed1": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/trgnet-l0/seed2": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/xlstm/seed0": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/xlstm/seed1": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/xlstm/seed2": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/sg1-transfer/chronos2/seed0": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/sg1-transfer/mamba/seed0": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/sg1-transfer/mamba/seed1": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/sg1-transfer/mamba/seed2": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/sg1-transfer/timexer/seed0": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/sg1-transfer/timexer/seed1": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/sg1-transfer/timexer/seed2": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/sg1-transfer/trgnet-l0.1/seed0": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/sg1-transfer/trgnet-l0.1/seed1": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/sg1-transfer/trgnet-l0.1/seed2": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/sg1-transfer/trgnet-l0/seed0": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/sg1-transfer/trgnet-l0/seed1": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/sg1-transfer/trgnet-l0/seed2": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/sg1-transfer/xlstm/seed0": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/sg1-transfer/xlstm/seed1": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/sg1-transfer/xlstm/seed2": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/sg2-transfer/chronos2/seed0": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/sg2-transfer/mamba/seed0": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/sg2-transfer/mamba/seed1": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/sg2-transfer/mamba/seed2": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/sg2-transfer/timexer/seed0": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/sg2-transfer/timexer/seed1": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/sg2-transfer/timexer/seed2": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/sg2-transfer/trgnet-l0.1/seed0": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/sg2-transfer/trgnet-l0.1/seed1": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/sg2-transfer/trgnet-l0.1/seed2": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/sg2-transfer/trgnet-l0/seed0": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/sg2-transfer/trgnet-l0/seed1": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/sg2-transfer/trgnet-l0/seed2": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/sg2-transfer/xlstm/seed0": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/sg2-transfer/xlstm/seed1": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/sg2-transfer/xlstm/seed2": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/sg6-transfer/chronos2/seed0": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/sg6-transfer/mamba/seed0": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/sg6-transfer/mamba/seed1": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/sg6-transfer/mamba/seed2": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/sg6-transfer/timexer/seed0": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/sg6-transfer/timexer/seed1": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/sg6-transfer/timexer/seed2": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/sg6-transfer/trgnet-l0.1/seed0": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/sg6-transfer/trgnet-l0.1/seed1": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/sg6-transfer/trgnet-l0.1/seed2": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/sg6-transfer/trgnet-l0/seed0": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/sg6-transfer/trgnet-l0/seed1": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/sg6-transfer/trgnet-l0/seed2": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/sg6-transfer/xlstm/seed0": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/sg6-transfer/xlstm/seed1": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/sg6-transfer/xlstm/seed2": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    }
+  },
+  "ok": true
+}

@@ -1,0 +1,275 @@
+{
+  "result": "results/test_inference.json",
+  "result matches its record": true,
+  "record passes the strict check": true,
+  "record problems": [],
+  "expected runs": 52,
+  "runs in the record": 52,
+  "missing from the record": [],
+  "not expected": [],
+  "all pass run_status": true,
+  "all sha256 as in the summaries": true,
+  "per run": {
+    "results/deep/dkasc/chronos2/seed0": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/cnn_bilstm_att/seed0": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/cnn_bilstm_att/seed1": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/cnn_bilstm_att/seed2": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/dlinear/seed0": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/dlinear/seed1": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/dlinear/seed2": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/itransformer/seed0": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/itransformer/seed1": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/itransformer/seed2": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/mamba/seed0": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/mamba/seed1": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/mamba/seed2": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/patchtst/seed0": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/patchtst/seed1": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/patchtst/seed2": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/tcn_bilstm/seed0": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/tcn_bilstm/seed1": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/tcn_bilstm/seed2": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/timexer/seed0": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/timexer/seed1": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/timexer/seed2": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/trgnet-l0.1/seed0": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/trgnet-l0.1/seed1": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/trgnet-l0.1/seed2": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/trgnet-l0/seed0": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/trgnet-l0/seed1": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/trgnet-l0/seed2": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/trgnet-mamba+timexer-l0.1/seed0": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/trgnet-mamba+timexer-l0.1/seed1": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/trgnet-mamba+timexer-l0.1/seed2": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/trgnet-mamba+timexer-l0/seed0": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/trgnet-mamba+timexer-l0/seed1": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/trgnet-mamba+timexer-l0/seed2": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/trgnet-oracle-l0.1/seed0": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/trgnet-oracle-l0.1/seed1": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/trgnet-oracle-l0.1/seed2": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/trgnet-xlstm+mamba-l0.1/seed0": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/trgnet-xlstm+mamba-l0.1/seed1": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/trgnet-xlstm+mamba-l0.1/seed2": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/trgnet-xlstm+mamba-l0/seed0": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/trgnet-xlstm+mamba-l0/seed1": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/trgnet-xlstm+mamba-l0/seed2": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/trgnet-xlstm+timexer-l0.1/seed0": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/trgnet-xlstm+timexer-l0.1/seed1": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/trgnet-xlstm+timexer-l0.1/seed2": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/trgnet-xlstm+timexer-l0/seed0": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/trgnet-xlstm+timexer-l0/seed1": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/trgnet-xlstm+timexer-l0/seed2": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/xlstm/seed0": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/xlstm/seed1": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    },
+    "results/deep/dkasc/xlstm/seed2": {
+      "run_status": true,
+      "reason": null,
+      "sha256 as in the run's summary": true
+    }
+  },
+  "ok": true
+}
