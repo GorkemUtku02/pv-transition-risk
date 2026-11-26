@@ -1,4 +1,4 @@
-## 1. Kritik hatalar
+﻿## 1. Kritik hatalar
 
 - **K1 — Keşifsel p-değeri ve Holm düzeltmesi yanlış hesaplanıyor.** [stats.py](C:/Users/gutku_zfmr6br/Desktop/pv-transition-risk/pvtr/stats.py) içindeki `superiority()` p-değeri sayımında `d - d_hat <= d_hat` koşulu kullanılmış. Sıfır fark hipotezinde merkezlenmiş bootstrap farkı `d - d_hat` olduğuna göre doğru karşılaştırma `d - d_hat <= 0` olmalı. Mevcut koşul, fark tahmini negatifken eşiği gereğinden aşağı kaydırıyor; örneğin 1 saatlik hibrit–tek model karşılaştırmasında raporlanan p=0,0805, pozitif farklı bootstrap örneklerinin payı ise %2,59. Bu nedenle p-değerleri ve bunlardan türetilen Holm değerleri güvenilir değil. **Makaleye geçmeden önce formülü düzeltin, keşifsel istatistikleri yeniden üretin ve T7’yi güncelleyin.** Test p-değerlerinin hesaplanması da aynı fonksiyonu kullandığından, karar 9 sonuçlarını etkileyip etkilemediği ayrıca kontrol edilmeli; test bölümü yeniden puanlanmamalı.
 

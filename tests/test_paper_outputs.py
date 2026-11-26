@@ -48,4 +48,4 @@ def test_t7_needs_both_criteria_and_marks_the_oracle():
     tab = t.t7(ex)
     got = dict(zip(tab["comparison"][:3], tab["superior (both)"][:3]))
     assert got == {"x vs y": False, "x vs z": True, "Oracle vs TRG-Net": False}
-    assert tab["note"].iloc[2].startswith("diagnostic only") and tab["note"].iloc[0] == ""
+    assert tab["note"].iloc[2].startswith("diagnostic, retrospective") and tab["note"].iloc[0] == ""

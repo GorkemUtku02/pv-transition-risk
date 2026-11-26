@@ -103,13 +103,14 @@ def t6(tinf):
     return pd.DataFrame([sup_row(f"{m}: with DHI vs without", hn, r) for hn in HZ for m, r in dhi[hn].items()])
 
 
-ORACLE_NOTE = ("diagnostic only: the Oracle gate is given the true transition labels, so it is not a forecaster "
-               "usable at forecast time; it bounds what routing on the labels could gain")
+ORACLE_NOTE = ("diagnostic, retrospective comparison: the Oracle gate is given the true transition labels, so it "
+               "is not a forecaster usable at forecast time")
 
 
 def t7(ex):
-    """Exploratory comparisons. 'superior (both)': the percentile bound is below 0 AND the Holm-adjusted p is below
-    0.05 (decision 11's reporting rule for exploratory results; inspection 24)."""
+    """Exploratory comparisons. 'superior (both)': the percentile bound is below 0 AND the Holm-adjusted basic
+    bootstrap p is below 0.05 (decision 11's reporting rule for exploratory results, set after the results were seen;
+    inspections 24 and 25)."""
     rows = []
     for hn in HZ:
         for k, r in ex["horizons"][hn]["comparisons"].items():
