@@ -1,0 +1,52 @@
+% Main file for Overleaf. Class: elsarticle (available on Overleaf). Target journal not chosen yet.
+% Every number in the text comes from generated/numbers.tex and every results table from generated/*.tex,
+% written by scripts/make_latex.py from the result files. Do not type numbers by hand.
+\documentclass[preprint,12pt,authoryear]{elsarticle}
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{adjustbox}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{lineno}
+\graphicspath{{figures/}}
+
+\input{generated/numbers}
+
+\journal{(target journal to be decided)}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Does anticipating weather-regime transitions improve hybrid PV power forecasts?
+A locked-protocol evaluation of a transition-risk-gated network on DKASC with transfer to three Chinese plants}
+
+\author[hu]{G{\"o}rkem Utku Kaymaz}
+\author[hu]{Alireza Souri\corref{cor}}
+\cortext[cor]{Corresponding author.}
+\affiliation[hu]{organization={Hali{\c c} University, Department of Computer Engineering},
+            city={Istanbul}, country={T{\"u}rkiye}}
+% TODO (authors): confirm author list, order, affiliations and corresponding author.
+
+\input{sections/abstract}
+
+\end{frontmatter}
+
+\linenumbers
+
+\input{sections/introduction}
+\input{sections/related}
+\input{sections/data}
+\input{sections/methods}
+\input{sections/protocol}
+\input{sections/results}
+\input{sections/discussion}
+\input{sections/conclusion}
+\input{sections/declarations}
+
+\bibliographystyle{elsarticle-harv}
+\bibliography{references}
+
+\end{document}

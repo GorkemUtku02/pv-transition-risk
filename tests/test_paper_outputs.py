@@ -49,3 +49,23 @@ def test_t7_needs_both_criteria_and_marks_the_oracle():
     got = dict(zip(tab["comparison"][:3], tab["superior (both)"][:3]))
     assert got == {"x vs y": False, "x vs z": True, "Oracle vs TRG-Net": False}
     assert tab["note"].iloc[2].startswith("diagnostic, retrospective") and tab["note"].iloc[0] == ""
+
+
+def _latex():
+    import sys
+
+    from pvtr.provenance import ROOT
+
+    spec = importlib.util.spec_from_file_location("latex_under_test", ROOT / "scripts" / "make_latex.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def test_latex_number_formats():
+    lt = _latex()
+    assert lt.f(0.375) == "0.38" and lt.f(-0.284) == "$-$0.28" and lt.f(float("nan")) == "--"
+    assert lt.fp(0.0004) == r"$<$0.001" and lt.fp(0.0415) == "0.042"
+    assert lt.name("trgnet-mamba+timexer-l0") == "TRG-Net 2-branch Mamba+TimeXer, no BCE"
+    assert lt.name("best single model (xlstm)") == "best single model (xLSTM)"
+    assert lt.tex("50% & a_b") == r"50\% \& a\_b"

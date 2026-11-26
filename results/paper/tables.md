@@ -147,22 +147,22 @@
 
 ## T7_exploratory: EXPLORATORY, made after the test split was opened
 
-| horizon | comparison | A | B | difference | relative reduction % | upper bound of difference | 95% interval low | 95% interval high | p | superior (bound < 0) | guard: upper bound of ratio | guard passes | p (Holm, within this horizon) | exploratory |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 h | best hybrid (xlstm+mamba) vs best single model (xlstm) | 11.28 | 11.56 | -0.282 | 2.44 | -0.0327 | -0.701 | 0.00127 | 0.0805 | True | 0.994 | True | 0.402 | True |
-| 1 h | best hybrid (xlstm+mamba) vs smart persistence | 11.28 | 12.13 | -0.85 | 7.00 | -0.358 | -1.49 | -0.277 | 0.0038 | True | 0.928 | True | 0.0266 | True |
-| 1 h | best hybrid (xlstm+mamba) vs Chronos-2 | 11.28 | 12.40 | -1.12 | 9.01 | -0.628 | -1.75 | -0.533 | 0.0005 | True | 0.941 | True | 0.004 | True |
-| 1 h | TRG-Net vs best single model (xlstm) | 11.66 | 11.56 | 0.0927 | -0.809 | 0.851 | -0.487 | 0.939 | 0.675 | False | 1.05 | False | 1.00 | True |
-| 1 h | TRG-Net vs smart persistence | 11.66 | 12.13 | -0.474 | 3.91 | 0.341 | -1.31 | 0.464 | 0.168 | False | 0.983 | True | 0.674 | True |
-| 1 h | TRG-Net vs Chronos-2 | 11.66 | 12.40 | -0.742 | 5.99 | 0.072 | -1.58 | 0.191 | 0.0484 | False | 0.994 | True | 0.29 | True |
-| 1 h | TRG-Net vs LightGBM | 11.66 | 11.47 | 0.185 | -1.64 | 1.06 | -0.608 | 1.19 | 0.665 | False | 1.09 | False | 1.00 | True |
-| 1 h | Oracle vs TRG-Net | 11.70 | 11.66 | 0.0451 | -0.404 | 0.281 | -0.0633 | 0.345 | 0.772 | False | 1.01 | True | 1.00 | True |
-| 4 h | best hybrid (xlstm+mamba) vs best single model (cnn_bilstm_att) | 14.35 | 15.18 | -0.829 | 5.10 | 0.572 | -3.09 | 0.741 | 0.247 | False | 1.03 | False | 0.989 | True |
-| 4 h | best hybrid (xlstm+mamba) vs smart persistence | 14.35 | 17.02 | -2.67 | 15.68 | -1.47 | -4.08 | -1.23 | 0.0004 | True | 0.843 | True | 0.0024 | True |
-| 4 h | best hybrid (xlstm+mamba) vs Chronos-2 | 14.35 | 19.28 | -4.93 | 25.58 | -3.70 | -6.39 | -3.44 | 0.0001 | True | 0.815 | True | 0.0008 | True |
-| 4 h | TRG-Net vs best single model (cnn_bilstm_att) | 14.90 | 15.18 | -0.284 | 1.42 | 1.79 | -2.80 | 2.05 | 0.385 | False | 1.09 | False | 0.989 | True |
-| 4 h | TRG-Net vs smart persistence | 14.90 | 17.02 | -2.12 | 12.47 | -0.4 | -3.84 | 0.0308 | 0.0083 | True | 0.893 | True | 0.0415 | True |
-| 4 h | TRG-Net vs Chronos-2 | 14.90 | 19.28 | -4.39 | 22.75 | -2.75 | -6.02 | -2.41 | 0.0001 | True | 0.853 | True | 0.0008 | True |
-| 4 h | TRG-Net vs LightGBM | 14.90 | 15.15 | -0.251 | 1.66 | 0.796 | -1.27 | 0.959 | 0.401 | False | 1.05 | False | 0.989 | True |
-| 4 h | Oracle vs TRG-Net | 14.87 | 14.90 | -0.0257 | 0.16 | 0.323 | -0.782 | 0.463 | 0.252 | False | 1.06 | False | 0.989 | True |
+| horizon | comparison | A | B | difference | relative reduction % | upper bound of difference | 95% interval low | 95% interval high | p | superior (bound < 0) | guard: upper bound of ratio | guard passes | p (Holm, within this horizon) | share of replicates with difference >= 0 | superior (both) | exploratory | note |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 h | best hybrid (xlstm+mamba) vs best single model (xlstm) | 11.28 | 11.56 | -0.282 | 2.44 | -0.0327 | -0.701 | 0.00127 | 0.0805 | True | 0.994 | True | 0.402 | 0.0259 | False | True |  |
+| 1 h | best hybrid (xlstm+mamba) vs smart persistence | 11.28 | 12.13 | -0.85 | 7.00 | -0.358 | -1.49 | -0.277 | 0.0038 | True | 0.928 | True | 0.0266 | 0.0022 | True | True |  |
+| 1 h | best hybrid (xlstm+mamba) vs Chronos-2 | 11.28 | 12.40 | -1.12 | 9.01 | -0.628 | -1.75 | -0.533 | 0.0005 | True | 0.941 | True | 0.004 | 0.0002 | True | True |  |
+| 1 h | TRG-Net vs best single model (xlstm) | 11.66 | 11.56 | 0.0927 | -0.809 | 0.851 | -0.487 | 0.939 | 0.675 | False | 1.05 | False | 1.00 | 0.408 | False | True |  |
+| 1 h | TRG-Net vs smart persistence | 11.66 | 12.13 | -0.474 | 3.91 | 0.341 | -1.31 | 0.464 | 0.168 | False | 0.983 | True | 0.674 | 0.186 | False | True |  |
+| 1 h | TRG-Net vs Chronos-2 | 11.66 | 12.40 | -0.742 | 5.99 | 0.072 | -1.58 | 0.191 | 0.0484 | False | 0.994 | True | 0.29 | 0.0721 | False | True |  |
+| 1 h | TRG-Net vs LightGBM | 11.66 | 11.47 | 0.185 | -1.64 | 1.06 | -0.608 | 1.19 | 0.665 | False | 1.09 | False | 1.00 | 0.563 | False | True |  |
+| 1 h | Oracle vs TRG-Net | 11.70 | 11.66 | 0.0451 | -0.404 | 0.281 | -0.0633 | 0.345 | 0.772 | False | 1.01 | True | 1.00 | 0.522 | False | True | diagnostic, retrospective comparison: the Oracle gate is given the true transition labels, so it is not a forecaster usable at forecast time |
+| 4 h | best hybrid (xlstm+mamba) vs best single model (cnn_bilstm_att) | 14.35 | 15.18 | -0.829 | 5.10 | 0.572 | -3.09 | 0.741 | 0.247 | False | 1.03 | False | 0.989 | 0.234 | False | True |  |
+| 4 h | best hybrid (xlstm+mamba) vs smart persistence | 14.35 | 17.02 | -2.67 | 15.68 | -1.47 | -4.08 | -1.23 | 0.0004 | True | 0.843 | True | 0.0024 | 0.0003 | True | True |  |
+| 4 h | best hybrid (xlstm+mamba) vs Chronos-2 | 14.35 | 19.28 | -4.93 | 25.58 | -3.70 | -6.39 | -3.44 | 0.0001 | True | 0.815 | True | 0.0008 | 0 | True | True |  |
+| 4 h | TRG-Net vs best single model (cnn_bilstm_att) | 14.90 | 15.18 | -0.284 | 1.42 | 1.79 | -2.80 | 2.05 | 0.385 | False | 1.09 | False | 0.989 | 0.374 | False | True |  |
+| 4 h | TRG-Net vs smart persistence | 14.90 | 17.02 | -2.12 | 12.47 | -0.4 | -3.84 | 0.0308 | 0.0083 | True | 0.893 | True | 0.0415 | 0.0266 | True | True |  |
+| 4 h | TRG-Net vs Chronos-2 | 14.90 | 19.28 | -4.39 | 22.75 | -2.75 | -6.02 | -2.41 | 0.0001 | True | 0.853 | True | 0.0008 | 0 | True | True |  |
+| 4 h | TRG-Net vs LightGBM | 14.90 | 15.15 | -0.251 | 1.66 | 0.796 | -1.27 | 0.959 | 0.401 | False | 1.05 | False | 0.989 | 0.35 | False | True |  |
+| 4 h | Oracle vs TRG-Net | 14.87 | 14.90 | -0.0257 | 0.16 | 0.323 | -0.782 | 0.463 | 0.252 | False | 1.06 | False | 0.989 | 0.627 | False | True | diagnostic, retrospective comparison: the Oracle gate is given the true transition labels, so it is not a forecaster usable at forecast time |
 

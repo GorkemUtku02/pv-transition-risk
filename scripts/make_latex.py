@@ -1,0 +1,302 @@
+"""LaTeX tables and number macros for the paper, read from the result files only (nothing is computed again, nothing
+is chosen). Usage: python scripts/make_latex.py   ->  paper/generated/*.tex (+ records)
+
+Every number the paper prints comes from here: the tables are written from results/paper/tables/*.csv (themselves
+written from the result files by scripts/make_paper_tables.py) and the macros in paper/generated/numbers.tex from
+results/test_inference.json, results/exploratory_test.json and results/transfer_inference.json. The text uses the
+macros, so no number is typed by hand."""
+import json
+import math
+import sys
+from pathlib import Path
+
+import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from pvtr.provenance import ROOT, write_manifest  # noqa: E402
+
+RES = ROOT / "results"
+TAB = RES / "paper" / "tables"
+OUT = ROOT / "paper" / "generated"
+HZ = ("1 h", "4 h")
+NAMES = {"trgnet-l0.1": "TRG-Net", "trgnet-l0": "TRG-Net, no BCE", "trgnet-oracle-l0.1": "TRG-Net, Oracle gate",
+         "xlstm": "xLSTM", "mamba": "Mamba", "timexer": "TimeXer", "patchtst": "PatchTST",
+         "itransformer": "iTransformer", "cnn_bilstm_att": "CNN-BiLSTM-Att", "tcn_bilstm": "TCN-BiLSTM",
+         "dlinear": "DLinear", "xlstm+mamba": "xLSTM+Mamba (avg.)", "xlstm+timexer": "xLSTM+TimeXer (avg.)",
+         "mamba+timexer": "Mamba+TimeXer (avg.)", "static ensemble": "Static ensemble (A)",
+         "smart persistence": "Smart persistence", "persistence": "Persistence", "LightGBM": "LightGBM",
+         "Chronos-2": "Chronos-2 (zero-shot)", "B1a": "B1a", "B1b": "B1b", "B2": "B2", "C": "C", "C-ramp": "C-ramp"}
+ROLE = {"trgnet-l0.1": "proposed", "trgnet-l0": "ablation", "trgnet-oracle-l0.1": "diagnostic"}
+
+
+def name(m: str) -> str:
+    if m in NAMES:
+        return NAMES[m]
+    if m.startswith("trgnet-"):  # two-branch versions, e.g. trgnet-mamba+timexer-l0.1
+        pair, lam = m.removeprefix("trgnet-").rsplit("-l", 1)
+        pretty = "+".join(NAMES.get(p, p) for p in pair.split("+"))
+        return f"TRG-Net 2-branch {pretty}{', no BCE' if lam == '0' else ''}"
+    for k, v in NAMES.items():  # names inside a comparison label, e.g. 'best single model (xlstm)'
+        m = m.replace(f"({k})", f"({v})")
+    return m
+
+
+def tex(s) -> str:
+    return str(s).replace("&", r"\&").replace("%", r"\%").replace("_", r"\_").replace("#", r"\#")
+
+
+def f(v, d=2) -> str:
+    """A number with d decimals; a negative one with a proper minus sign ($-$)."""
+    if v is None or (isinstance(v, float) and math.isnan(v)):
+        return "--"
+    s = f"{v:.{d}f}"
+    return "$-$" + s[1:] if s.startswith("-") else s
+
+
+def fp(p) -> str:
+    """p-values: 3 decimals, '<0.001' below that."""
+    if p is None or (isinstance(p, float) and math.isnan(p)):
+        return "--"
+    return r"$<$0.001" if p < 0.001 else f"{p:.3f}"
+
+
+def yn(b) -> str:
+    if b is None or (isinstance(b, float) and math.isnan(b)):
+        return "--"
+    return "yes" if bool(b) else "no"
+
+
+def table(path: Path, caption: str, label: str, cols: str, header: list, rows: list, note: str = "",
+          small: bool = True) -> None:
+    lines = [r"\begin{table}[!htbp]", r"\centering", r"\caption{" + caption + "}", r"\label{" + label + "}"]
+    if small:
+        lines.append(r"\footnotesize")
+    lines += [r"\begin{adjustbox}{max width=\linewidth}",
+              r"\begin{tabular}{" + cols + "}", r"\toprule", " & ".join(header) + r" \\", r"\midrule"]
+    for r in rows:
+        lines.append(r"\midrule" if r == "MID" else " & ".join(r) + r" \\")
+    lines += [r"\bottomrule", r"\end{tabular}", r"\end{adjustbox}"]
+    if note:
+        lines += [r"\par\smallskip\parbox{\linewidth}{\scriptsize " + note + "}"]
+    lines += [r"\end{table}", ""]
+    path.write_text("\n".join(lines), encoding="utf-8")
+
+
+def t_scores():
+    t = pd.read_csv(TAB / "T1_dkasc_test_scores.csv")
+    rows = []
+    for _, r in t.iterrows():
+        nm = tex(name(r["model"]))
+        if r["model"] == "trgnet-l0.1":
+            nm = r"\textbf{" + nm + "}"
+        rows.append([nm] + [f(r[c]) for c in ("transition window, 1 h", "transition window, 4 h",
+                                               "all daytime, 1 h", "all daytime, 4 h")])
+    table(OUT / "tab_dkasc_scores.tex",
+          "DKASC test split: nRMSE (\\% of capacity) of each model's seed-mean forecast on the common rows, sorted by "
+          "the 1-h transition-window value. Descriptive; the tests are in Table~\\ref{tab:planned}.",
+          "tab:dkasc-scores", "lrrrr",
+          [r"Model", r"\multicolumn{2}{c}{Transition windows}", r"\multicolumn{2}{c}{All daytime}"], [], "")
+    # header with horizons: rebuild with two header lines
+    lines = (OUT / "tab_dkasc_scores.tex").read_text(encoding="utf-8").splitlines()
+    i = lines.index(r"\midrule")
+    lines[i:i] = [r"\cmidrule(lr){2-3}\cmidrule(lr){4-5}", r" & 1 h & 4 h & 1 h & 4 h \\"]
+    j = len(lines) - 1 - lines[::-1].index(r"\bottomrule")
+    lines[j:j] = [" & ".join(r) + r" \\" for r in rows]
+    (OUT / "tab_dkasc_scores.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def t_planned():
+    t = pd.read_csv(TAB / "T2_dkasc_test_planned_tests.csv")
+    keep = ("TRG-Net vs comparator", "TRG-Net vs no-BCE control", "TRG-Net vs strongest rival")
+    rows = []
+    for hn in HZ:
+        if rows:
+            rows.append("MID")
+        for _, r in t[(t["horizon"] == hn) & t["comparison"].str.startswith(keep)].iterrows():
+            rows.append([hn, tex(name(r["comparison"].removeprefix("TRG-Net "))), f(r["A"]), f(r["B"]),
+                         f(r["difference"]), f(r["upper bound of difference"]), fp(r["p"]),
+                         yn(r["superior (bound < 0)"]), f(r["guard: upper bound of ratio"], 3), yn(r["guard passes"])])
+    table(OUT / "tab_planned.tex",
+          "DKASC test split, planned tests (decisions 2, 4 and 9). A = TRG-Net, B = the other model; nRMSE (\\% of "
+          "capacity) on the transition windows, mean of the per-seed values; $\\Delta$ = A $-$ B (negative favours "
+          "TRG-Net); upper bound: one-sided 95\\% day-bootstrap bound of $\\Delta$ (paired seeds, 10\\,000 "
+          "replicates); p: one-sided basic bootstrap p-value; guard: one-sided 95\\% upper bound of the all-daytime "
+          "nRMSE ratio A/B, which must stay below 1.02.",
+          "tab:planned", "llrrrrrcrc",
+          ["", "Comparison", "A", "B", r"$\Delta$", "Upper", "p", r"$\Delta<0$", "Guard", "Pass"], rows)
+
+
+def t_components():
+    t = pd.read_csv(TAB / "T2_dkasc_test_planned_tests.csv")
+    rows = []
+    for hn in HZ:
+        if rows:
+            rows.append("MID")
+        for _, r in t[(t["horizon"] == hn) & t["comparison"].str.startswith("TRG-Net vs component")].iterrows():
+            rows.append([hn, tex(name(r["comparison"].removeprefix("TRG-Net vs component "))), f(r["B"]),
+                         f(r["difference"]), f(r["upper bound of difference"]), fp(r["p (Holm)"])])
+    table(OUT / "tab_components.tex",
+          "DKASC test split: TRG-Net against each member of the component pool (secondary, decision 4). nRMSE of "
+          "the member on the transition windows (mean of per-seed values), $\\Delta$ = TRG-Net $-$ member, its "
+          "one-sided 95\\% upper bound and the Holm-adjusted p-value within each horizon.",
+          "tab:components", "llrrrr", ["", "Member", "Member nRMSE", r"$\Delta$", "Upper", "p (Holm)"], rows)
+
+
+def t_exploratory():
+    t = pd.read_csv(TAB / "T7_exploratory.csv")
+    rows = []
+    for hn in HZ:
+        if rows:
+            rows.append("MID")
+        for _, r in t[t["horizon"] == hn].iterrows():
+            rows.append([hn, tex(name(r["comparison"])), f(r["A"]), f(r["B"]), f(r["difference"]),
+                         f(r["upper bound of difference"]), fp(r["p (Holm, within this horizon)"]),
+                         yn(r["superior (both)"])])
+    table(OUT / "tab_exploratory.tex",
+          "\\textbf{Exploratory}, made after the test split was opened (decision 11). DKASC test split, transition "
+          "windows. The best hybrid and the best single model are chosen on the validation split from fixed pools. "
+          "$\\Delta$ = A $-$ B; upper: one-sided 95\\% bound; p (Holm): basic bootstrap p, Holm-adjusted over the "
+          "eight comparisons of a horizon; `both': upper bound $<0$ and p (Holm) $<0.05$. The Oracle row is a "
+          "retrospective diagnostic that uses the true labels.",
+          "tab:exploratory", "llrrrrrc", ["", "Comparison (A vs B)", "A", "B", r"$\Delta$", "Upper", "p (Holm)",
+                                          "Both"], rows)
+
+
+def t_risk():
+    t = pd.read_csv(TAB / "T3_risk_head_classification.csv")
+    rows = []
+    for _, r in t.iterrows():
+        nm = "TRG-Net risk head" if r["classifier"].startswith("TRG-Net") else "LightGBM classifier"
+        rows.append([r["horizon"], nm, f(r["ROC-AUC"], 3), f(r["PR-AUC"], 3), f(r["Brier"], 3),
+                     f(r["positive rate"], 3), str(int(r["n"]))])
+    table(OUT / "tab_risk.tex",
+          "DKASC test split: the transition-risk outputs as classifiers of the future regime-change label. "
+          "TRG-Net: probability of its seed-mean risk head; LightGBM: the stand-alone transition classifier "
+          "trained on the training split.",
+          "tab:risk", "llrrrrr", ["", "Classifier", "ROC-AUC", "PR-AUC", "Brier", "Positive rate", "n"], rows)
+
+
+def t_transfer():
+    t = pd.read_csv(TAB / "T4_transfer_scores.csv").set_index("model")
+    models = ["trgnet-l0.1", "trgnet-l0", "xlstm", "mamba", "timexer", "xlstm+mamba", "xlstm+timexer",
+              "mamba+timexer", "Chronos-2", "smart persistence", "persistence"]
+    cols = [f"{d}, {h}" for d in ("dkasc", "sg1-transfer", "sg2-transfer", "sg6-transfer") for h in HZ]
+    rows = []
+    for m in models:
+        nm = tex(name(m))
+        if m == "trgnet-l0.1":
+            nm = r"\textbf{" + nm + "}"
+        rows.append([nm] + [f(t.loc[m, c]) if (m in t.index and c in t.columns) else "--" for c in cols])
+    path = OUT / "tab_transfer.tex"
+    table(path, "Transfer (decision 10): transition-window nRMSE (\\% of capacity) of the seed-mean forecast. "
+          "Deep models trained once on DKASC without DHI and applied unchanged to State Grid stations 1, 2 and 6; "
+          "DKASC column: the same DHI-free models on the DKASC test split (Chronos-2 is in "
+          "Table~\\ref{tab:dkasc-scores}). Descriptive.", "tab:transfer", "l" + "r" * len(cols),
+          ["Model", r"\multicolumn{2}{c}{DKASC}", r"\multicolumn{2}{c}{State Grid 1}",
+           r"\multicolumn{2}{c}{State Grid 2}", r"\multicolumn{2}{c}{State Grid 6}"], [], "")
+    lines = path.read_text(encoding="utf-8").splitlines()
+    i = lines.index(r"\midrule")
+    lines[i:i] = [r"\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}",
+                  " & " + " & ".join(["1 h", "4 h"] * 4) + r" \\"]
+    j = len(lines) - 1 - lines[::-1].index(r"\bottomrule")
+    lines[j:j] = [" & ".join(r) + r" \\" for r in rows]
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def t_transfer_tests():
+    t = pd.read_csv(TAB / "T5_transfer_tests.csv")
+    rows = []
+    for _, r in t.iterrows():
+        site, comp = r["comparison"].split(": ", 1)
+        site = {"DKASC (DHI-free models)": "DKASC", "sg1-transfer": "SG 1", "sg2-transfer": "SG 2",
+                "sg6-transfer": "SG 6"}.get(site, site)
+        rows.append([site, r["horizon"], tex(name(comp.removeprefix("TRG-Net "))), f(r["A"]), f(r["B"]),
+                     f(r["difference"]), f(r["upper bound of difference"]), fp(r["p"]),
+                     f(r["guard: upper bound of ratio"], 3)])
+    table(OUT / "tab_transfer_tests.tex",
+          "Transfer, descriptive (decision 10): DHI-free TRG-Net (A) against the DHI-free comparator and its no-BCE "
+          "control (B), with the statistics of Table~\\ref{tab:planned}. No success criterion applies to State Grid.",
+          "tab:transfer-tests", "lllrrrrrr",
+          ["Site", "", "Comparison", "A", "B", r"$\Delta$", "Upper", "p", "Guard"], rows)
+
+
+def t_dhi():
+    t = pd.read_csv(TAB / "T6_dhi_contribution.csv")
+    rows = [[r["horizon"], tex(name(r["comparison"].split(":")[0])), f(r["A"]), f(r["B"]), f(r["difference"]),
+             f(r["upper bound of difference"])] for _, r in t.iterrows()]
+    table(OUT / "tab_dhi.tex",
+          "DKASC test split, descriptive: each model trained with DHI (A) against the same model trained without "
+          "DHI (B); transition windows, mean of per-seed values.", "tab:dhi", "llrrrr",
+          ["", "Model", "With DHI", "Without", r"$\Delta$", "Upper"], rows)
+
+
+def macro(k, v) -> str:
+    return "\\newcommand{\\" + k + "}{" + v + "}"
+
+
+def numbers():
+    inf = json.loads((RES / "test_inference.json").read_text(encoding="utf-8"))
+    ex = json.loads((RES / "exploratory_test.json").read_text(encoding="utf-8"))
+    tr = json.loads((RES / "transfer_inference.json").read_text(encoding="utf-8"))
+    out = ["% generated by scripts/make_latex.py from results/*.json; do not edit"]
+    for hn, H in (("1 h", "One"), ("4 h", "Four")):
+        h = inf["horizons"][hn]
+        m, g = h["main"]["superiority"], h["main"]["guard"]
+        out += [macro(f"Main{H}A", f(m["A"])), macro(f"Main{H}B", f(m["B"])),
+                macro(f"Main{H}Diff", f(m["difference"])), macro(f"Main{H}Upper", f(m["upper bound of difference"])),
+                macro(f"Main{H}P", fp(m["p"])), macro(f"Main{H}RelRed", f(m["relative reduction %"], 1)),
+                macro(f"Main{H}Guard", f(g["upper bound of ratio"], 3)),
+                macro(f"Main{H}Days", str(m["days"])), macro(f"Main{H}Rows", str(m["rows"])),
+                macro(f"Main{H}Comparator", tex(name(h["comparator"]))), macro(f"Main{H}Rival", tex(name(h["rival"])))]
+        nb = h["against the no-BCE control"]["superiority"]
+        out += [macro(f"NoBce{H}Diff", f(nb["difference"])),
+                macro(f"NoBce{H}Upper", f(nb["upper bound of difference"]))]
+        dm = h["Diebold-Mariano"]["h - 1"]
+        out += [macro(f"Dm{H}Stat", f(dm["statistic"])), macro(f"Dm{H}P", fp(dm["p (A better)"]))]
+        rk = h["risk head (test)"]
+        out += [macro(f"Risk{H}TrgAuc", f(rk["TRG-Net p (seed mean)"]["ROC-AUC"], 2)),
+                macro(f"Risk{H}LgbAuc", f(rk["LightGBM classifier"]["ROC-AUC"], 2))]
+        e = ex["horizons"][hn]["comparisons"]
+        key = {k.split(" vs ")[1].split(" (")[0]: k for k in e if k.startswith("best hybrid")}
+        for short, lab in (("smart persistence", "Sp"), ("Chronos-2", "Chronos"), ("best single model", "Single")):
+            s = e[key[short]]["superiority"]
+            out += [macro(f"ExHyb{lab}{H}Diff", f(s["difference"])),
+                    macro(f"ExHyb{lab}{H}Holm", fp(s["p (Holm, within this horizon)"]))]
+        o = e["Oracle vs TRG-Net"]["superiority"]
+        out += [macro(f"ExOracle{H}Diff", f(o["difference"])),
+                macro(f"ExOracle{H}Upper", f(o["upper bound of difference"]))]
+        for site in ("sg1-transfer", "sg2-transfer", "sg6-transfer"):
+            s = tr[site]["comparisons"][hn]["against the comparator"]["superiority"]
+            S = {"sg1-transfer": "SgOne", "sg2-transfer": "SgTwo", "sg6-transfer": "SgSix"}[site]
+            out += [macro(f"Tr{S}{H}Diff", f(s["difference"])),
+                    macro(f"Tr{S}{H}Upper", f(s["upper bound of difference"])), macro(f"Tr{S}{H}P", fp(s["p"]))]
+    t1 = pd.read_csv(TAB / "T1_dkasc_test_scores.csv").set_index("model")
+    for hn, H in (("1 h", "One"), ("4 h", "Four")):
+        out.append(macro(f"TestTrgSm{H}", f(t1.loc["trgnet-l0.1", f"transition window, {hn}"])))
+    sel = RES / "selection"
+    lam = json.loads((sel / "lambda.json").read_text(encoding="utf-8"))
+    riv = json.loads((sel / "rival.json").read_text(encoding="utf-8"))
+    out.append(macro("ValLambda", f"{lam['lambda']:g}"))
+    for hn, H in (("1 h", "One"), ("4 h", "Four")):
+        by = lam["transition nRMSE % by lambda"]
+        out += [macro(f"ValTrg{H}", f(by[f"{lam['lambda']:g}"][hn])),
+                macro(f"ValComp{H}", f(riv["details"][hn.replace(" ", "")]["comparator"]["transition nRMSE %"]))]
+    (OUT / "numbers.tex").write_text("\n".join(out) + "\n", encoding="utf-8")
+
+
+def main() -> int:
+    OUT.mkdir(parents=True, exist_ok=True)
+    for fn in (t_scores, t_planned, t_components, t_exploratory, t_risk, t_transfer, t_transfer_tests, t_dhi, numbers):
+        fn()
+    inputs = [(p.name, p) for p in sorted(TAB.glob("*.csv"))]
+    inputs += [(n, RES / n) for n in ("test_inference.json", "exploratory_test.json", "transfer_inference.json")]
+    inputs += [(f"selection {n}", RES / "selection" / n) for n in ("lambda.json", "rival.json")]
+    for p in sorted(OUT.glob("*.tex")):
+        write_manifest(p, inputs, {"latex": p.name})
+    print(f"{len(list(OUT.glob('*.tex')))} files written to {OUT}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

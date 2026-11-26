@@ -1,0 +1,93 @@
+\section{Results}\label{sec:results}
+
+\subsection{Planned test on DKASC}\label{sec:planned}
+TRG-Net did not pass (Table~\ref{tab:planned}, Fig.~\ref{fig:differences}). On the transition windows its nRMSE
+was \MainOneA{} against \MainOneB{} for the comparator (\MainOneComparator{}) at 1~h and \MainFourA{} against
+\MainFourB{} (\MainFourComparator{}) at 4~h: differences of \MainOneDiff{} and \MainFourDiff{} percentage points in
+favour of the comparator, with one-sided 95\% upper bounds of \MainOneUpper{} and \MainFourUpper{} (p =
+\MainOneP{} and \MainFourP{}). The three-day block bootstrap gives the same result. The guard failed at both
+horizons (upper bounds of the all-daytime ratio \MainOneGuard{} and \MainFourGuard{}, against 1.02). The
+Diebold--Mariano statistic at $h-1$ lags was \DmOneStat{} at 1~h and \DmFourStat{} at 4~h; positive values favour
+the comparator. Against the strongest rival among all models, the original claim, TRG-Net was not better either.
+
+TRG-Net was not better than its no-BCE control: the differences were \NoBceOneDiff{} and \NoBceFourDiff{}
+percentage points (upper bounds \NoBceOneUpper{} and \NoBceFourUpper{}). Supervising the risk head with the future
+label therefore made no measurable difference to the forecast. Against each member of the component pool
+separately (Table~\ref{tab:components}), TRG-Net was significantly better than B2 at 1~h after Holm's correction
+and not significantly better than any other member.
+
+Table~\ref{tab:dkasc-scores} and Fig.~\ref{fig:dkasc-scores} show all models. The deep models and their averages
+form a tight group: at 1~h the seed-mean transition-window nRMSE of the best sixteen models, TRG-Net included,
+lies within about 0.3 percentage points, and TRG-Net is sixteenth. The learned combinations B1a, B1b, B2, C and
+C-ramp are clearly worse than the simple averages, and smart persistence and Chronos-2 are worse than every deep
+model at 4~h. The two-branch versions of TRG-Net, which were not chosen on validation, scored slightly better than
+the chosen three-branch version on the test split; this is reported only descriptively.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{F1_dkasc_test_nrmse.pdf}
+\caption{DKASC test split: transition-window nRMSE of each model's seed-mean forecast at 1~h and 4~h. TRG-Net in
+blue, the comparator of each horizon in orange.}
+\label{fig:dkasc-scores}
+\end{figure}
+
+\input{generated/tab_planned}
+\input{generated/tab_dkasc_scores}
+\input{generated/tab_components}
+
+\subsection{The risk head}\label{sec:risk}
+As a classifier of the future regime change, TRG-Net's risk head reached a ROC-AUC of \RiskOneTrgAuc{} at 1~h and
+\RiskFourTrgAuc{} at 4~h on the test split, below the stand-alone LightGBM transition classifier
+(\RiskOneLgbAuc{} and \RiskFourLgbAuc{}; Table~\ref{tab:risk}). The risk signal that reached the gate was thus
+weaker than what a separate classifier extracts from the same history.
+
+\input{generated/tab_risk}
+
+\subsection{Exploratory comparisons}\label{sec:exploratory}
+Table~\ref{tab:exploratory} lists the exploratory comparisons. The best hybrid on validation was the equal-weight
+xLSTM+Mamba average at both horizons. It was significantly better than smart persistence (by
+\ExHybSpOneDiff{} percentage points at 1~h and \ExHybSpFourDiff{} at 4~h; Holm-adjusted p = \ExHybSpOneHolm{} and
+\ExHybSpFourHolm{}) and than Chronos-2 (\ExHybChronosOneDiff{} and \ExHybChronosFourDiff{}; p = \ExHybChronosOneHolm{}
+and \ExHybChronosFourHolm{}), but not significantly better than the best single model chosen on validation
+(\ExHybSingleOneDiff{} and \ExHybSingleFourDiff{}; p = \ExHybSingleOneHolm{} and \ExHybSingleFourHolm{}). TRG-Net was
+significantly better than smart persistence and Chronos-2 at 4~h only. The Oracle, whose gate saw the true labels,
+differed from TRG-Net by \ExOracleOneDiff{} and \ExOracleFourDiff{} percentage points (upper bounds
+\ExOracleOneUpper{} and \ExOracleFourUpper{}).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{F2_dkasc_test_differences.pdf}
+\caption{DKASC test split: TRG-Net minus each compared model on the transition windows, with 95\% day-bootstrap
+intervals. Circles: planned comparisons; diamonds: exploratory comparisons. Negative values favour TRG-Net.}
+\label{fig:differences}
+\end{figure}
+
+\input{generated/tab_exploratory}
+
+\subsection{Transfer to State Grid}\label{sec:transfer}
+Applied without retraining, the DKASC-trained models lost much of their accuracy (Table~\ref{tab:transfer},
+Fig.~\ref{fig:transfer}). At 1~h, none of them beat smart persistence at any station. Chronos-2, which was not trained
+on either dataset, had the lowest transition-window nRMSE in four of the six station--horizon cases. Among the
+DKASC-trained models, TimeXer and the averages that contain it transferred best, and xLSTM was the worst in five
+of the six cases. The seed-to-seed
+spread was large: the same model could differ by several percentage points between seeds at one station.
+
+TRG-Net was better than its comparator at stations 1 and 2 and worse at station 6 (Table~\ref{tab:transfer-tests}).
+The point differences at stations 1 and 2 were large (\TrSgOneOneDiff{} and \TrSgOneFourDiff{} percentage points at
+station 1), but the statistical support was mixed: at station 1 and 4~h the upper bound was below zero
+(\TrSgOneFourUpper{}) while the basic p-value was \TrSgOneFourP{}; at station 2 and 1~h both criteria held (upper
+bound \TrSgTwoOneUpper{}, p = \TrSgTwoOneP{}). These results are descriptive. On the DKASC test split, the DHI-free
+models scored close to the models trained with DHI (Table~\ref{tab:dhi}): the differences were at most about
+0.2 percentage points in either direction, and only for TimeXer at 1~h was the upper bound (just) below zero.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{F3_transfer_nrmse.pdf}
+\caption{Transfer: transition-window nRMSE of the seed-mean forecast of the DKASC-trained models applied unchanged to
+State Grid stations 1, 2 and 6, with Chronos-2 (zero-shot) and smart persistence for reference.}
+\label{fig:transfer}
+\end{figure}
+
+\input{generated/tab_transfer}
+\input{generated/tab_transfer_tests}
+\input{generated/tab_dhi}

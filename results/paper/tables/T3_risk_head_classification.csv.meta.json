@@ -1,22 +1,22 @@
 {
   "output": "results/paper/tables/T3_risk_head_classification.csv",
   "output_sha256": "407ac7327041bff4e73ca4c229baeb082533f9ed122c8a70fc2004a797d8bc87",
-  "created_utc": "2026-11-26T17:41:08+00:00",
+  "created_utc": "2026-11-26T18:05:15+00:00",
   "command": [
     "scripts/make_paper_tables.py"
   ],
-  "git_head": "beb0e7cb681af0a972a678c7032e555d343aebef",
+  "git_head": "01ddd26f311400895417de64081acf0722a971aa",
   "worktree": "clean",
   "differing": [],
-  "code_sha256": "2b959bbd1eb80a8442a77c24025e37942170ef69af20246878e114489c010b6c",
+  "code_sha256": "bc74fab65e650496a95162a15e441ada5988de9e1c21358fec5d1584ebea2bbe",
   "code_files": {
     "pvtr/__init__.py": "bd7d39ea0fe1745770fddef5096e15449ae85618b5ed15e3b80804ea3ef2e157",
     "pvtr/provenance.py": "62eee31f8b6653e6e82fe0080779f5225ebd66800d10664e764de044b22bc847",
     "requirements-gpu.txt": "dd94dabf503e64dcd0638a6e165a80555b602a52800b4068d02675969792ce8b",
     "requirements.txt": "50a8c744e557264b13933a87e0e64797ffc71961c8e45ffa2309777aa9d64ffa",
-    "scripts/make_paper_tables.py": "07cdc437b901ba6b248f1bd434a874501ce9a352fe373b02b592b5f6f33bc19a"
+    "scripts/make_paper_tables.py": "4b40e9b79eab972baa13e56bd4d36be3955725a4babdb81bbb701822410aadf1"
   },
-  "code_scope_sha256": "df616cba38bf1c3fa705ff30cb7bd51c0bb1d647c55f83059f7daada659ef180",
+  "code_scope_sha256": "af5574aa770468d4a6b05d4f3f4a964371d7ba0b81432f389311eaabecfb5798",
   "inputs": [
     {
       "role": "test scores",

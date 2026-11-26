@@ -1,0 +1,86 @@
+\section{Evaluation protocol}\label{sec:protocol}
+
+\subsection{Decision record}
+Every rule was written down with its date and with what had been seen at the time, in a decision log kept in the
+code repository; each change of code or rule was reviewed by a second model (ChatGPT/Codex) before it was used. The
+primary metric, the pass criterion and the statistics were fixed on 21 November 2026, when only persistence, smart
+persistence and LightGBM had been run. On 25 November 2026, after the validation scores of the stand-alone deep
+models had been seen and before any combination or TRG-Net existed and before any test score was computed, the main
+claim was changed from ``TRG-Net beats the strongest of all models'' to ``TRG-Net beats the strongest of its own
+components and their simple combinations''. The main analysis is therefore not a pre-registered confirmatory test
+in the strict sense; it is a test whose rules were fixed on validation data before the test split was opened. The
+original claim is reported with the same method (Table~\ref{tab:planned}, strongest rival).
+
+\subsection{Metric, comparator and pass criterion}
+The error measure is $\text{nRMSE} = 100 \cdot \text{RMSE}$ of per-unit power, i.e.\ in percent of capacity. The
+primary metric is the nRMSE on the transition windows at 1~h and 4~h on the DKASC test split. The comparator is
+chosen per horizon on the DKASC validation split from the \emph{component pool}: xLSTM, Mamba and TimeXer alone,
+their three pairwise averages, the static ensemble, B1a, B1b and B2. The member with the lowest transition-window
+nRMSE of its seed-mean forecast on validation is chosen, without tolerance (rule 2.2). C, C-ramp, the no-BCE
+control and the Oracle are ablations, not comparators. The comparator was \MainOneComparator{} at 1~h
+(validation nRMSE \ValCompOne{} against \ValTrgOne{} for TRG-Net) and \MainFourComparator{} at 4~h (\ValCompFour{}
+against \ValTrgFour{}). The strongest rival among all models, the original claim, was \MainOneRival{} and
+\MainFourRival{}.
+
+TRG-Net passes only if, at both horizons: (1) its transition-window nRMSE is lower than the comparator's in a
+one-sided test at $\alpha = 0.05$; and (2) the one-sided 95\% upper bound of the all-daytime nRMSE ratio
+TRG-Net/comparator is below 1.02 (a non-inferiority guard). Requiring both horizons is an intersection--union test,
+which needs no multiplicity correction.
+
+\subsection{Statistics}
+\paragraph{Day-level paired-seed bootstrap}
+Errors within a day are strongly dependent, so the resampling unit is the calendar day. In each of 10\,000
+replicates, the test days are drawn with replacement, and one seed index (0, 1 or 2) is drawn and applied to both
+models, so that the seeds are paired. A model with a single forecast (smart persistence, Chronos-2) uses it for every
+seed index. The statistic is the difference $d = \text{nRMSE}_A - \text{nRMSE}_B$ on the transition windows; the
+point estimate $\hat d$ is the mean of the per-seed differences on the whole test subset. $H_0$: $d \ge 0$ is
+rejected when the 95th percentile of the bootstrap differences $d^*$ is below zero. We also report the one-sided
+basic bootstrap p-value $p = (1 + \#\{d^* - \hat d \le \hat d\}) / (B+1)$, i.e.\ the share of replicates with
+$d^* \le 2\hat d$ \citep{davison1997bootstrap}; it is used for Holm's correction. The percentile bound and the basic
+p-value can disagree when the bootstrap distribution is skewed. The guard uses the 95th percentile of the bootstrap
+ratio on all daytime rows. The random generator seed was fixed before the test split was opened.
+
+\paragraph{Sensitivity and secondary tests}
+The same bootstrap with moving blocks of three consecutive days \citep{kunsch1989jackknife} checks the dependence
+between days. A Diebold--Mariano test \citep{diebold1995comparing} with the small-sample correction of
+\citet{harvey1997testing} is applied to the loss differential $(e_A^2 - e_B^2)\,\mathbf{1}[\text{transition}]$ over
+the time-ordered test series of seed-mean forecasts, with a heteroscedasticity- and autocorrelation-consistent
+variance at $h-1$ and $2h$ lags and at the automatic bandwidth of \citet{newey1994automatic}. TRG-Net is also
+compared with every member of the component pool separately, with Holm's correction \citep{holm1979simple} within
+each horizon (secondary, no pass criterion).
+
+\paragraph{What the confidence statements cover}
+They are conditional on the three observed seeds and the test days; three seeds cannot describe the seed
+distribution well. Drawing whole days ignores dependence between consecutive days, which the three-day blocks
+address only partly.
+
+\subsection{Opening the test split}
+Test forecasts were stored without labels during training. Before reading any of them, the scoring script checked
+that each choice file had a valid provenance record and recomputed every choice from its inputs -- $\lambda$, the
+network version and the comparator and rival from the validation forecasts -- and stopped if any differed. The
+first official run of the scoring script stopped on a programming error after loading the test forecasts and
+before computing any score; the error was fixed without a change of method, the whole script was rehearsed on the
+validation split with every test input replaced by its validation counterpart, and the official run was then made
+once at a clean commit. All runs used in the test results pass an independent check of their files against their
+records.
+
+\subsection{Transfer}\label{sec:transfer-protocol}
+For the transfer, TRG-Net (the chosen version and $\lambda$), its no-BCE control, xLSTM, Mamba and TimeXer were
+trained once more on DKASC without the diffuse irradiance input, with the same code, settings and seeds, and
+applied unchanged to the validation and test periods of State Grid stations 1, 2 and 6. Nothing is learned on the
+targets: no scaler, threshold or weight. The link between each applied run and the weights of its source run was
+checked independently: the weights file has the hash recorded by every run made from it, and, reloaded on a CPU,
+it reproduces the source run's and each applied run's validation forecasts to within $10^{-4}$~pu (largest
+observed difference $4\times10^{-6}$). On DKASC the DHI-free models are scored on the common rows of the main test;
+on each station, on that station's common rows with its own smart persistence as reference. The comparisons use the
+statistics above but are descriptive: no success criterion applies to State Grid. Chronos-2 is run zero-shot on the
+same stations.
+
+\subsection{Exploratory analyses}
+The analyses in Section~\ref{sec:exploratory} were defined after the test split had been opened and are labelled
+exploratory. To keep the test result from choosing what is compared, the ``best hybrid'' (from the three pairwise
+averages and the six combinations of Section~\ref{sec:combiners}) and the ``best single model'' (from the eight deep
+models and LightGBM) are chosen on the validation split with the rule above. Holm's correction is applied over the
+eight comparisons of each horizon, and an exploratory difference is called significant only if both the percentile
+bound is below zero and the Holm-adjusted basic p-value is below 0.05; this reporting rule was also set after the
+results were seen.

@@ -1,0 +1,61 @@
+\section{Introduction}\label{sec:intro}
+
+Short-term forecasts of photovoltaic (PV) power are needed for scheduling, reserve planning and the operation of
+storage, and their errors are not spread evenly over time. On clear days, persistence of the clear-sky index is
+already hard to beat; the large errors come when clouds form, break up or pass. \citet{zhang2024tcn} report a mean
+absolute percentage error of 3.219\% on sunny test days against 10.589\% on intermittent days for the same model on
+the DKASC data, and \citet{hathat2026regime} find higher errors during regime transitions in 43 of 50
+model--condition cells across two datasets. If the error is concentrated around changes of the weather regime, a
+forecaster that knows when such a change is likely should be able to direct its capacity there.
+
+Combining several forecasters is the usual way to do that. Gated and mixture-of-experts models are spreading in
+PV forecasting \citep{chen2026decompose,ding2026moe,wang2026adrift}, and regime-aware stacking has been proposed
+for hourly data \citep{sarmas2023meta,abdellatif2026tagmm}. These models route their inputs by what the weather is
+now, or by weather prototypes learned from the input window. Only one study we found anticipates a future event
+from measured history alone: \citet{iqbal2026ramp} fit a logistic gate on realised future ramps, but use it as a
+secondary, hard-switching diagnostic and not in their deployed forecaster. The authors of ADrift name the lack of
+anticipatory signals for approaching transitions as a limitation of their weather-pattern experts
+\citep{wang2026adrift}. Whether a learned estimate of the risk of a regime change, used inside the combination,
+actually lowers the error where it matters has, to our knowledge, not been tested.
+
+We test it with TRG-Net, a transition-risk-gated network. Three recent sequence models, xLSTM \citep{beck2024xlstm},
+Mamba \citep{gu2023mamba} and TimeXer \citep{wang2024timexer}, are branches of one network; a shared encoder feeds a
+risk head that predicts the probability of a weather-regime change within the forecast horizon, and a gate that
+weights the branches from the encoder state and that probability. The risk head is supervised with an auxiliary
+binary cross-entropy (BCE) loss on the future regime label, which is never an input. No numerical weather
+prediction (NWP) is used.
+
+The second aim of this study is the way the claim is tested. Comparisons of new hybrid forecasters are easy to
+bias: the comparator, the metric, the horizon and the network version can each be chosen after the test results are
+known. We fixed the rules on the validation split, recorded every decision with its date and with what had been
+seen at that time, and opened the test split once, with a scoring script that recomputed every choice from its
+inputs before reading any test forecast. Every result file carries a provenance record that ties it to the code
+commit and to the hashes of its inputs. One change to the main claim was made after the validation scores of the
+stand-alone models had been seen and before any test score existed; we report it as such
+(Section~\ref{sec:protocol}).
+
+The study asks three questions:
+\begin{itemize}
+\item[RQ1] Does TRG-Net lower the transition-window nRMSE of the strongest of its own components and their simple
+combinations at 1~h and 4~h on the DKASC test split, without a loss of more than 2\% over all daytime steps? Does
+the auxiliary BCE loss contribute, compared with the same network trained without it?
+\item[RQ2] How do recent deep forecasters, simple and learned combinations, gradient boosting and a time-series
+foundation model rank inside transition windows?
+\item[RQ3] What is kept when the DKASC-trained models are applied, without any retraining, to three plants in a
+different climate?
+\end{itemize}
+
+The answer to RQ1 is negative. TRG-Net did not beat its comparator at either horizon, its auxiliary loss gave no
+measurable gain, and a retrospective diagnostic whose gate received the true future labels did not improve
+either. We report this result in full, together with the exploratory and transfer analyses that help to explain
+it. The contributions are: (i) a transition-risk-gated hybrid with a jointly trained, label-supervised risk head,
+evaluated against its own experts, their pairwise and static averages, and gated and stacking combinations with
+identical inputs; (ii) a locked, fully recorded evaluation protocol with a day-level paired-seed bootstrap; (iii)
+an evaluation of xLSTM, Mamba and TimeXer inside transition windows on DKASC; and (iv) a transfer test to three
+State Grid plants \citep{chen2022stategrid} with every setting fixed on DKASC, including a zero-shot foundation
+model \citep{ansari2025chronos2}.
+
+Section~\ref{sec:related} reviews related work. Section~\ref{sec:data} describes the data, the regime labels and
+the transition windows; Section~\ref{sec:methods} the models; Section~\ref{sec:protocol} the protocol and the
+statistics. Section~\ref{sec:results} gives the results, Section~\ref{sec:discussion} discusses them and
+Section~\ref{sec:conclusion} concludes.

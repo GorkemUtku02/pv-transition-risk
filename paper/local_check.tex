@@ -1,0 +1,31 @@
+% Local compile check only (elsarticle is not installed in the build container). Overleaf uses main.tex.
+\documentclass[11pt]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{adjustbox}
+\usepackage{xcolor}
+\usepackage[authoryear,round]{natbib}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+\newenvironment{abstract*}{}{}
+\newenvironment{keyword}{\par\noindent\textbf{Keywords:} }{\par}
+\newcommand{\sep}{; }
+\newenvironment{highlights}{\par\noindent\textbf{Highlights}\begin{itemize}}{\end{itemize}}
+\input{generated/numbers}
+\begin{document}
+\title{Local check}\maketitle
+\input{sections/abstract}
+\input{sections/introduction}
+\input{sections/related}
+\input{sections/data}
+\input{sections/methods}
+\input{sections/protocol}
+\input{sections/results}
+\input{sections/discussion}
+\input{sections/conclusion}
+\input{sections/declarations}
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}
