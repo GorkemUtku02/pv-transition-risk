@@ -1,0 +1,31 @@
+{
+  "dataset": "sg1-transfer",
+  "model": "chronos2",
+  "seed": 0,
+  "zero-shot": true,
+  "model id": "amazon/chronos-2",
+  "snapshot": "29ec3766d36d6f73f0696f85560a422f50e8498c",
+  "device": "cuda:0",
+  "chronos-forecasting": "2.3.2",
+  "inputs": {
+    "target": "P_pu",
+    "past covariates": [
+      "TSI",
+      "T",
+      "RH",
+      "pcs"
+    ],
+    "future covariates": [
+      "pcs"
+    ],
+    "window": 96,
+    "prediction length": 16,
+    "point forecast": "0.5 quantile, clipped at 0"
+  },
+  "data sha256": "9c5aa3e1e331cdd855ad1a066cb797babfea923cf0b897ec9a1a63af157754bd",
+  "files": {
+    "history.csv": "4a742f3b2bc81529c818c92c68cd7e7bea46b523d4265f5037d8903ae6cc73e4",
+    "val_predictions.npz": "f4f7b06d23dc519c8c6713ba39d69ac3d4e9a732c0437b0938e344c60bb84f9b",
+    "test_forecasts.npz": "ab2f34497cebf79b8a531d35eb52c52dbef53a84bcd9f64e22f80549b71053f0"
+  }
+}

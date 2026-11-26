@@ -1,0 +1,36 @@
+{
+  "dataset": "sg2-transfer",
+  "model": "trgnet-l0.1",
+  "seed": 0,
+  "transfer": true,
+  "source run": "dkasc-nodhi/trgnet-l0.1/seed0",
+  "source data sha256": "5dbac7fbeafd6720dcee8159108f34ce4296b7bfa4882214f1af10bd84e27ba8",
+  "weights sha256": "a94d698b0a7a8e1f6c2924e82cff25d01177f82426c42cff84217c7f785ca233",
+  "columns": [
+    "ghi",
+    "temp",
+    "rh",
+    "k",
+    "pcs",
+    "day",
+    "tod_sin",
+    "tod_cos",
+    "doy_sin",
+    "doy_cos",
+    "p_missing",
+    "p"
+  ],
+  "irradiance input": {
+    "file": "Solar station site 2 (Nominal capacity-130MW).xlsx",
+    "raw column": "Total solar irradiance (W/m2)",
+    "rows compared": 69467,
+    "used as": "the irradiance input (TSI), in place of DKASC's GHI (decision 10)"
+  },
+  "data sha256": "c3b9c8b4fb9e4ffa5a4f69e70cfc8389e6f6ba4e5a8cc6e5521805f8c5510075",
+  "device": "cuda:0",
+  "files": {
+    "history.csv": "3773b759ea83c33ed864f15b9d4f7ee69122c057545ab18fbf81f50871eb60a2",
+    "val_predictions.npz": "f2e4d0ba1e7546c05a860915784291c1d05b5903b91e19bbc05b50786ca270d8",
+    "test_forecasts.npz": "2fc5d3b2b7a37de988ecd7008df84a5d3a90286abfacea1770294fa7630022fa"
+  }
+}

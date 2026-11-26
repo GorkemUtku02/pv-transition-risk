@@ -1,0 +1,13 @@
+[10:48:12] [dkasc-nodhi/mamba/seed1 seed 1] epoch   1/60  train 0.02228  val 0.00378 * best@1  val nRMSE % 15m/1h/4h 4.26 / 6.36 / 7.41  70.6s/epoch  at most 69.4 min left  GPU 2.60 GB
+[10:49:22] [dkasc-nodhi/mamba/seed1 seed 1] epoch   2/60  train 0.00626  val 0.00366 * best@2  val nRMSE % 15m/1h/4h 4.11 / 6.28 / 7.30  69.7s/epoch  at most 67.8 min left  GPU 2.60 GB
+[10:50:33] [dkasc-nodhi/mamba/seed1 seed 1] epoch   3/60  train 0.00619  val 0.00354 * best@3  val nRMSE % 15m/1h/4h 4.04 / 5.78 / 7.50  70.2s/epoch  at most 66.7 min left  GPU 2.60 GB
+[10:51:44] [dkasc-nodhi/mamba/seed1 seed 1] epoch   4/60  train 0.00599  val 0.00397   best@3  val nRMSE % 15m/1h/4h 4.07 / 6.21 / 8.00  70.8s/epoch  at most 65.6 min left  GPU 2.60 GB
+[10:52:54] [dkasc-nodhi/mamba/seed1 seed 1] epoch   5/60  train 0.00593  val 0.00383   best@3  val nRMSE % 15m/1h/4h 4.84 / 5.90 / 7.53  70.3s/epoch  at most 64.5 min left  GPU 2.60 GB
+[10:54:05] [dkasc-nodhi/mamba/seed1 seed 1] epoch   6/60  train 0.00590  val 0.00419   best@3  val nRMSE % 15m/1h/4h 4.04 / 6.46 / 8.23  69.8s/epoch  at most 63.2 min left  GPU 2.60 GB
+[10:55:01] [dkasc-nodhi/mamba/seed1 seed 1] epoch   7/60  train 0.00570  val 0.00475   best@3  val nRMSE % 15m/1h/4h 4.13 / 7.67 / 8.16  56.0s/epoch  at most 60.2 min left  GPU 2.60 GB
+[10:56:10] [dkasc-nodhi/mamba/seed1 seed 1] epoch   8/60  train 0.00575  val 0.00524   best@3  val nRMSE % 15m/1h/4h 5.29 / 7.90 / 8.17  69.9s/epoch  at most 59.3 min left  GPU 2.60 GB
+[10:57:21] [dkasc-nodhi/mamba/seed1 seed 1] epoch   9/60  train 0.00551  val 0.00403   best@3  val nRMSE % 15m/1h/4h 4.56 / 6.17 / 7.87  70.1s/epoch  at most 58.3 min left  GPU 2.60 GB
+[10:58:30] [dkasc-nodhi/mamba/seed1 seed 1] epoch  10/60  train 0.00543  val 0.00436   best@3  val nRMSE % 15m/1h/4h 4.34 / 6.05 / 8.68  69.3s/epoch  at most 57.2 min left  GPU 2.60 GB
+[10:59:41] [dkasc-nodhi/mamba/seed1 seed 1] epoch  11/60  train 0.00539  val 0.00500   best@3  val nRMSE % 15m/1h/4h 5.95 / 7.11 / 8.01  70.4s/epoch  at most 56.2 min left  GPU 2.60 GB
+[10:59:41] [dkasc-nodhi/mamba/seed1 seed 1] early stop: no improvement for 8 epochs; best epoch 3
+[10:59:54] done: best epoch 3, validation nRMSE 15 min 4.04, nRMSE transition 15 min 4.86, nRMSE 1 h 5.78, nRMSE transition 1 h 6.57, nRMSE 4 h 7.50, nRMSE transition 4 h 8.36

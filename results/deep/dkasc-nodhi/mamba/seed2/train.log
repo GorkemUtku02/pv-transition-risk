@@ -1,0 +1,19 @@
+[11:01:21] [dkasc-nodhi/mamba/seed2 seed 2] epoch   1/60  train 0.01538  val 0.00417 * best@1  val nRMSE % 15m/1h/4h 4.34 / 6.27 / 8.18  71.6s/epoch  at most 70.4 min left  GPU 2.60 GB
+[11:02:32] [dkasc-nodhi/mamba/seed2 seed 2] epoch   2/60  train 0.00626  val 0.00452   best@1  val nRMSE % 15m/1h/4h 4.91 / 6.00 / 8.69  71.2s/epoch  at most 69.0 min left  GPU 2.60 GB
+[11:03:44] [dkasc-nodhi/mamba/seed2 seed 2] epoch   3/60  train 0.00623  val 0.00411 * best@3  val nRMSE % 15m/1h/4h 4.24 / 5.91 / 8.39  71.5s/epoch  at most 67.8 min left  GPU 2.60 GB
+[11:04:55] [dkasc-nodhi/mamba/seed2 seed 2] epoch   4/60  train 0.00589  val 0.00379 * best@4  val nRMSE % 15m/1h/4h 4.27 / 6.06 / 7.66  70.9s/epoch  at most 66.5 min left  GPU 2.60 GB
+[11:06:07] [dkasc-nodhi/mamba/seed2 seed 2] epoch   5/60  train 0.00591  val 0.00442   best@4  val nRMSE % 15m/1h/4h 3.99 / 7.04 / 8.19  71.4s/epoch  at most 65.3 min left  GPU 2.60 GB
+[11:07:18] [dkasc-nodhi/mamba/seed2 seed 2] epoch   6/60  train 0.00591  val 0.00506   best@4  val nRMSE % 15m/1h/4h 4.19 / 6.10 / 9.86  71.3s/epoch  at most 64.2 min left  GPU 2.60 GB
+[11:08:28] [dkasc-nodhi/mamba/seed2 seed 2] epoch   7/60  train 0.00571  val 0.00371 * best@7  val nRMSE % 15m/1h/4h 4.24 / 5.97 / 7.60  70.0s/epoch  at most 62.8 min left  GPU 2.60 GB
+[11:09:39] [dkasc-nodhi/mamba/seed2 seed 2] epoch   8/60  train 0.00580  val 0.00467   best@7  val nRMSE % 15m/1h/4h 4.15 / 6.05 / 9.28  70.3s/epoch  at most 61.5 min left  GPU 2.60 GB
+[11:10:49] [dkasc-nodhi/mamba/seed2 seed 2] epoch   9/60  train 0.00554  val 0.00347 * best@9  val nRMSE % 15m/1h/4h 4.02 / 5.94 / 7.24  70.2s/epoch  at most 60.3 min left  GPU 2.60 GB
+[11:12:00] [dkasc-nodhi/mamba/seed2 seed 2] epoch  10/60  train 0.00550  val 0.00422   best@9  val nRMSE % 15m/1h/4h 5.14 / 6.60 / 7.53  70.3s/epoch  at most 59.0 min left  GPU 2.60 GB
+[11:13:12] [dkasc-nodhi/mamba/seed2 seed 2] epoch  11/60  train 0.00552  val 0.00432   best@9  val nRMSE % 15m/1h/4h 4.14 / 5.93 / 8.79  71.5s/epoch  at most 57.9 min left  GPU 2.60 GB
+[11:14:22] [dkasc-nodhi/mamba/seed2 seed 2] epoch  12/60  train 0.00538  val 0.00370   best@9  val nRMSE % 15m/1h/4h 4.14 / 6.20 / 7.44  70.5s/epoch  at most 56.7 min left  GPU 2.60 GB
+[11:15:33] [dkasc-nodhi/mamba/seed2 seed 2] epoch  13/60  train 0.00519  val 0.00460   best@9  val nRMSE % 15m/1h/4h 4.37 / 6.80 / 8.52  70.3s/epoch  at most 55.5 min left  GPU 2.60 GB
+[11:16:43] [dkasc-nodhi/mamba/seed2 seed 2] epoch  14/60  train 0.00504  val 0.00404   best@9  val nRMSE % 15m/1h/4h 4.64 / 6.20 / 7.83  70.6s/epoch  at most 54.3 min left  GPU 2.60 GB
+[11:17:53] [dkasc-nodhi/mamba/seed2 seed 2] epoch  15/60  train 0.00504  val 0.00529   best@9  val nRMSE % 15m/1h/4h 4.63 / 6.74 / 9.58  70.1s/epoch  at most 53.1 min left  GPU 2.60 GB
+[11:19:04] [dkasc-nodhi/mamba/seed2 seed 2] epoch  16/60  train 0.00486  val 0.00434   best@9  val nRMSE % 15m/1h/4h 4.32 / 6.20 / 8.54  70.0s/epoch  at most 51.9 min left  GPU 2.60 GB
+[11:20:14] [dkasc-nodhi/mamba/seed2 seed 2] epoch  17/60  train 0.00467  val 0.00466   best@9  val nRMSE % 15m/1h/4h 4.15 / 6.44 / 9.01  70.3s/epoch  at most 50.7 min left  GPU 2.60 GB
+[11:20:14] [dkasc-nodhi/mamba/seed2 seed 2] early stop: no improvement for 8 epochs; best epoch 9
+[11:20:27] done: best epoch 9, validation nRMSE 15 min 4.02, nRMSE transition 15 min 4.90, nRMSE 1 h 5.94, nRMSE transition 1 h 6.79, nRMSE 4 h 7.24, nRMSE transition 4 h 7.79
