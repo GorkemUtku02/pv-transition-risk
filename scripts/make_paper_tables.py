@@ -1,0 +1,158 @@
+"""Tables for the paper, read from the result files only (nothing is computed again, nothing is chosen).
+Usage: python scripts/make_paper_tables.py   ->  results/paper/tables/*.csv and results/paper/tables.md (+ records)
+
+T1  DKASC test: every model, nRMSE % of the seed-mean forecast, transition windows and all daytime, 1 h and 4 h
+    (results/test_scores.csv).
+T2  DKASC test, the planned tests (decision 9): TRG-Net against the comparator (day and 3-day blocks, Diebold-Mariano),
+    the no-BCE control, the strongest rival, each component (Holm) (results/test_inference.json).
+T3  The risk head as a transition classifier on the test split, next to the LightGBM classifier (test_inference.json).
+T4  Transfer, descriptive: nRMSE % of the seed-mean forecast on the transition windows, per station
+    (results/transfer_scores.csv).
+T5  Transfer, TRG-Net against the comparator and the no-BCE control per station (results/transfer_inference.json).
+T6  DKASC test, the contribution of DHI (with against without, transfer_inference.json).
+T7  Exploratory comparisons made after the test split was opened (results/exploratory_test.json), marked as such."""
+import json
+import sys
+from pathlib import Path
+
+import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from pvtr.provenance import ROOT, write_manifest  # noqa: E402
+
+RES = ROOT / "results"
+OUT = RES / "paper" / "tables"
+HZ = ("1 h", "4 h")
+SUBSETS = ("transition window", "all daytime")
+
+
+def seed_mean(scores: pd.DataFrame) -> pd.DataFrame:
+    return scores[scores["forecast"].isin(["seed mean", "single"])]
+
+
+def t1(scores):
+    s = seed_mean(scores)
+    s = s[s["horizon"].isin(HZ) & s["subset"].isin(SUBSETS)]
+    t = s.pivot_table(index="model", columns=["subset", "horizon"], values="nRMSE %")
+    t = t[[(sub, h) for sub in SUBSETS for h in HZ]]
+    t.columns = [f"{sub}, {h}" for sub, h in t.columns]
+    return t.sort_values("transition window, 1 h").round(2).reset_index()
+
+
+def sup_row(label, horizon, r, extra=None):
+    s = r["superiority"] if "superiority" in r else r
+    g = r.get("guard", {})
+    lo, hi = s.get("difference 95% interval", [None, None])
+    row = {"horizon": horizon, "comparison": label, "A": s["A"], "B": s["B"], "difference": s["difference"],
+           "relative reduction %": s["relative reduction %"],
+           "upper bound of difference": s["upper bound of difference"],
+           "95% interval low": lo, "95% interval high": hi, "p": s["p"],
+           "superior (bound < 0)": bool(s["H0 rejected"]),
+           "guard: upper bound of ratio": g.get("upper bound of ratio"), "guard passes": g.get("passes")}
+    row.update(extra or {})
+    return row
+
+
+def t2(inf):
+    rows = []
+    for hn in HZ:
+        h = inf["horizons"][hn]
+        rows.append(sup_row(f"TRG-Net vs comparator ({h['comparator']}), days", hn, h["main"]))
+        rows.append(sup_row(f"TRG-Net vs comparator ({h['comparator']}), 3-day blocks", hn, h["main, 3-day blocks"]))
+        rows.append(sup_row("TRG-Net vs no-BCE control", hn, h["against the no-BCE control"]))
+        rows.append(sup_row(f"TRG-Net vs strongest rival ({h['rival']})", hn, h["against the strongest rival"]))
+        for comp, r in h["against each component"].items():
+            rows.append(sup_row(f"TRG-Net vs component {comp}", hn, r,
+                                {"p (Holm)": (r["superiority"] if "superiority" in r else r).get("p (Holm)")}))
+    t = pd.DataFrame(rows)
+    dm = [{"horizon": hn, "loss differential": k, "DM statistic": v["statistic"],
+           "p (TRG-Net better)": v["p (A better)"], "lags": v["lags"], "n": v["n"]}
+          for hn in HZ for k, v in inf["horizons"][hn]["Diebold-Mariano"].items()]
+    return t, pd.DataFrame(dm)
+
+
+def t3(inf):
+    return pd.DataFrame([{"horizon": hn, "classifier": k, **v} for hn in HZ
+                         for k, v in inf["horizons"][hn]["risk head (test)"].items()])
+
+
+def t4(scores):
+    s = seed_mean(scores)
+    s = s[s["horizon"].isin(HZ) & (s["subset"] == "transition window")]
+    t = s.pivot_table(index="model", columns=["dataset", "horizon"], values="nRMSE %")
+    t.columns = [f"{d}, {h}" for d, h in t.columns]
+    return t.round(2).reset_index()
+
+
+def t5(tinf):
+    rows = []
+    for key in ("dkasc", "sg1-transfer", "sg2-transfer", "sg6-transfer"):
+        c = tinf[key]["comparisons (DHI-free)" if key == "dkasc" else "comparisons"]
+        for hn in HZ:
+            v = c[hn]
+            name = "DKASC (DHI-free models)" if key == "dkasc" else key
+            rows.append(sup_row(f"{name}: TRG-Net vs comparator ({v['comparator (DHI-free)']})", hn,
+                                v["against the comparator"]))
+            rows.append(sup_row(f"{name}: TRG-Net vs no-BCE control", hn, v["against the no-BCE control"]))
+    return pd.DataFrame(rows)
+
+
+def t6(tinf):
+    dhi = tinf["dkasc"]["contribution of DHI (with against without)"]
+    return pd.DataFrame([sup_row(f"{m}: with DHI vs without", hn, r) for hn in HZ for m, r in dhi[hn].items()])
+
+
+def t7(ex):
+    rows = []
+    for hn in HZ:
+        for k, r in ex["horizons"][hn]["comparisons"].items():
+            rows.append(sup_row(k, hn, r, {"p (Holm, within this horizon)":
+                                           r["superiority"]["p (Holm, within this horizon)"], "exploratory": True}))
+    return pd.DataFrame(rows)
+
+
+def to_markdown(t: pd.DataFrame) -> str:
+    """A plain Markdown table (no extra package); floats of size 1 or more to 2 decimals, smaller ones to 3
+    significant digits (p-values, AUCs)."""
+    def cell(v):
+        if isinstance(v, float):
+            return "" if pd.isna(v) else f"{v:.2f}" if abs(v) >= 1 else f"{v:.3g}"
+        return str(v)
+    lines = ["| " + " | ".join(map(str, t.columns)) + " |", "|" + "---|" * len(t.columns)]
+    lines += ["| " + " | ".join(cell(v) for v in row) + " |" for row in t.itertuples(index=False)]
+    return "\n".join(lines)
+
+
+def main() -> int:
+    OUT.mkdir(parents=True, exist_ok=True)
+    src = {"test scores": RES / "test_scores.csv", "test inference": RES / "test_inference.json",
+           "transfer scores": RES / "transfer_scores.csv", "transfer inference": RES / "transfer_inference.json",
+           "exploratory": RES / "exploratory_test.json"}
+    test_scores, tr_scores = pd.read_csv(src["test scores"]), pd.read_csv(src["transfer scores"])
+    inf, tinf, ex = (json.loads(src[k].read_text(encoding="utf-8"))
+                     for k in ("test inference", "transfer inference", "exploratory"))
+    t2a, t2b = t2(inf)
+    tables = {"T1_dkasc_test_scores": (t1(test_scores), "DKASC test: nRMSE % of the seed-mean forecast"),
+              "T2_dkasc_test_planned_tests": (t2a, "DKASC test: planned tests (decision 9)"),
+              "T2b_dkasc_test_diebold_mariano": (t2b, "DKASC test: Diebold-Mariano, TRG-Net vs comparator"),
+              "T3_risk_head_classification": (t3(inf), "DKASC test: risk head as a transition classifier"),
+              "T4_transfer_scores": (t4(tr_scores), "Transfer: transition-window nRMSE % of the seed-mean forecast"),
+              "T5_transfer_tests": (t5(tinf), "Transfer: TRG-Net vs comparator and no-BCE control (descriptive)"),
+              "T6_dhi_contribution": (t6(tinf), "DKASC test: contribution of DHI (descriptive)"),
+              "T7_exploratory": (t7(ex), "EXPLORATORY, made after the test split was opened")}
+    inputs = list(src.items())
+    md = ["# Tables (generated by scripts/make_paper_tables.py; do not edit by hand)", ""]
+    for name, (t, title) in tables.items():
+        path = OUT / f"{name}.csv"
+        t.to_csv(path, index=False)
+        write_manifest(path, inputs, {"table": name})
+        md += [f"## {name}: {title}", "", to_markdown(t), ""]
+    (RES / "paper" / "tables.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    print("provenance:", write_manifest(RES / "paper" / "tables.md", inputs, {"tables": list(tables)}))
+    print(f"{len(tables)} tables written to {OUT}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

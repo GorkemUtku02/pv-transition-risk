@@ -212,3 +212,15 @@ Proje sahibinin kararı: iki dallı ve üç dallı sürümlerin hepsi eğitilip 
   - **Tolerans gerekçesi** (inceleme 23, E1): 10⁻⁴, per-unit güçte kapasitenin %0,01'i. GPU ile CPU'nun float32 hesapları son hanelerde ayrılıyor; geliştirme denemesinde 10⁻⁶–10⁻⁵ görüldü. Her noktada en çok 10⁻⁴ farklı bir tahmin, nRMSE'yi en çok 0,01 yüzde puanı değiştirir; bu, makalede tartışılan en küçük model farkının onda biri. Farklı ağırlıklar 10⁻² ve üstü fark verir. Çıktılar `results/transfer_scores.csv` ve `results/transfer_inference.json`. State Grid sonuçları betimsel.
 - **Uygulama:** `pvtr/transfer.py`, `scripts/run_transfer.py` (Kaggle planında `transfer`). DKASC çerçevesinden DHI sütunu, pencereler kurulmadan önce çıkarılır; geri kalan her şey ana DKASC eğitimleriyle aynıdır (aynı betikler, ayarlar, tohumlar). DHI'sız DKASC eğitimleri `results/deep/dkasc-nodhi/`'a, State Grid uygulamaları `results/deep/<istasyon>-transfer/`'a yazılır. Uygulamada hiçbir şey hedefte öğrenilmez. Pencere sütunları kaynakla aynı değilse uygulama reddedilir. Chronos-2 hedeflerde zero-shot çalışır.
 - **Takvim:** gerçekçi ilk taslak tarihi 2–3 Aralık.
+
+## 11. Keşifsel analizler, tablolar ve şekiller (26 Kasım 2026, test bölümleri açıldıktan sonra)
+
+- **Durum:** DKASC testi (karar 9) ve transfer (karar 10) birer kez puanlandı. Bu karardaki her şey sonuçlar görüldükten sonra yazıldı. Planlanan sonuçların hiçbirini değiştirmez.
+- **Keşifsel karşılaştırmalar** (`scripts/exploratory_comparisons.py` → `results/exploratory_test.json`):
+  - Soru: hibrit modeller tek modelleri ve güçlü basit yöntemleri geçiyor mu, yönlendirme ne kadar pay bırakıyor?
+  - "En iyi hibrit" ve "en iyi tek model" test bölümünde değil, **doğrulama bölümünde** kural 2.2 ile seçilir; havuzlar sabittir. Hibritler: üç eşit ağırlıklı ikili ve karar 7'nin altı birleştirmesi. Tek modeller: kayıttaki sekiz derin model ve LightGBM. TRG-Net dosyadaki sürümdür.
+  - Karşılaştırmalar (ufuk başına): en iyi hibrit, en iyi tek modele, smart persistence'a ve Chronos-2'ye karşı; TRG-Net, en iyi tek modele, smart persistence'a, Chronos-2'ye ve LightGBM'e karşı; Oracle, TRG-Net'e karşı.
+  - Karar 9'un istatistikleri kullanılır. Holm, bir ufkun sekiz karşılaştırması içinde uygulanır.
+  - Makalede hepsi "keşifsel, test açıldıktan sonra" diye işaretlenir ve ana iddia olarak sunulmaz.
+- **Tablolar ve şekiller:** `scripts/make_paper_tables.py` (`results/paper/tables/`, `results/paper/tables.md`) ve `scripts/make_paper_figures.py` (`results/paper/figures/`). Bunlar yalnızca sonuç dosyalarını okur; hiçbir şeyi yeniden hesaplamaz ve hiçbir seçim yapmaz. Elle düzeltilmez.
+
