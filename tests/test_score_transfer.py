@@ -93,3 +93,37 @@ def test_check_applied_refuses_weights_other_than_the_checked_ones(tmp_path):
     _applied(tmp_path, "xlstm", st.SEEDS, **{"weights sha256": "w-xlstm-0"})
     with pytest.raises(SystemExit):  # seeds 1 and 2 carry the same hash as seed 0 here
         st.check_applied(tmp_path, "xlstm", "abc", {f"xlstm/seed{s}": f"w-xlstm-{s}" for s in st.SEEDS})
+
+
+def _inputs_mod():
+    import sys
+
+    from pvtr.provenance import ROOT
+
+    sys.path.insert(0, str(ROOT / "scripts"))
+    spec = importlib.util.spec_from_file_location("check_score_inputs_under_test",
+                                                  ROOT / "scripts" / "check_score_inputs.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def test_expected_run_sets_are_complete():
+    ci = _inputs_mod()
+    from pvtr import transfer as tr
+
+    t = ci.expected_runs("test_inference.json")
+    assert len(t) == 52 and "results/deep/dkasc/chronos2/seed0" in t  # 8 deep models and 9 TRG-Net names x 3, + 1
+    x = ci.expected_runs("transfer_inference.json")
+    assert len(x) == 2 * len(tr.MODELS) * 3 + len(tr.TARGETS) * (len(tr.MODELS) * 3 + 1)
+
+
+def test_input_check_fails_on_a_record_without_forecast_inputs(tmp_path):
+    ci = _inputs_mod()
+    from pvtr.provenance import write_manifest
+
+    res = tmp_path / "test_inference.json"
+    res.write_text("{}", encoding="utf-8")
+    write_manifest(res, [])
+    rec = ci.check(res)
+    assert rec["result matches its record"] and rec["runs in the record"] == 0 and not rec["ok"]

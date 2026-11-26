@@ -1,4 +1,4 @@
-## 1. Kritik hatalar
+﻿## 1. Kritik hatalar
 
 **K1 — Transfer ağırlıklarının kaynağa bağlı olduğu doğrulanamıyor.** `check_applied`, uygulama özetindeki kaynak adını ve kaynak veri parmak izini kontrol ediyor; fakat kullanılan ağırlık dosyasını açıp doğrulamıyor. Özetteki `weights sha256` da burada kaynak eğitim ağırlıklarına karşı yeniden hesaplanıp karşılaştırılmıyor. `run_status`, uygulama çıktılarının ve provenance kaydının tutarlılığını gösterir; uygulamada gerçekten belirtilen DKASC ağırlıklarının kullanıldığını tek başına kanıtlamaz. Bu, State Grid transfer iddiasının temel dayanağını zayıflatır.  
 **Düzeltme:** Transfer ağırlıklarını puanlama sırasında erişilebilir kılın ve dosyanın SHA-256’sını uygulama özetindeki değerle doğrulayın. Ağırlıklar erişilebilir olmayacaksa, kaynak bağını bağımsız doğrulanmış gibi sunmayın; sınırı açıkça raporlayın.

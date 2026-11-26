@@ -5,8 +5,11 @@ The weights are not in git: the Kaggle import copies them to runs/weights/dkasc-
 record of this check names each file with its SHA-256. For every model of pvtr.transfer.MODELS and every seed:
 * the SHA-256 of the weights file equals the "weights sha256" of every applied run made from it (State Grid 1, 2, 6);
 * the weights, loaded here, reproduce the source run's own validation forecasts (DKASC without DHI) and the
-  validation forecasts of every applied run: largest absolute difference at most TOL (per-unit power; the runs were
-  made on a Kaggle GPU, the check runs on a CPU, so the last digits differ).
+  validation forecasts of every applied run: largest absolute difference at most TOL.
+TOL = 1e-4 per-unit power (0.01 % of capacity): the runs were made in float32 on a Kaggle GPU and the check runs on
+a CPU, which differ in the last digits (about 1e-6 to 1e-5 in the development check); a forecast that differs by at
+most 1e-4 at every point changes an nRMSE by at most 0.01 percentage points, a tenth of the smallest model
+difference the paper discusses (inspection 23, E1). Different weights give differences of order 1e-2 or more.
 Only validation forecasts are recomputed and compared; no test file is opened and nothing is scored."""
 import json
 import sys
@@ -26,7 +29,7 @@ from pvtr.provenance import ROOT, sha256_file, write_manifest  # noqa: E402
 DEEP = ROOT / "results" / "deep"
 WEIGHTS = ROOT / "runs" / "weights" / tr.SOURCE
 OUT = ROOT / "results" / "data_checks" / "transfer_weights.json"
-TOL = 1e-3
+TOL = 1e-4
 
 
 def forecasts(model_name: str, weights: Path, df, split: str):
@@ -61,7 +64,8 @@ def largest_difference(run: Path, rows, fc) -> float:
 def main() -> int:
     frames = {tr.SOURCE: tr.without_dhi(load_protocol("dkasc", "dkasc-locked"))}
     frames.update({ds: load_protocol(ds, "dkasc-locked") for ds in tr.TARGETS})
-    out, inputs, ok_all = {"tolerance": TOL, "runs": {}}, list(inputs_for(["dkasc", *tr.TARGETS], "dkasc-locked")), True
+    out = {"tolerance": TOL, "compared": "validation forecasts only", "test files opened": False, "runs": {}}
+    inputs, ok_all = list(inputs_for(["dkasc", *tr.TARGETS], "dkasc-locked")), True
     for m in tr.MODELS:
         for s in SEEDS:
             w = WEIGHTS / m / f"seed{s}.pt"
