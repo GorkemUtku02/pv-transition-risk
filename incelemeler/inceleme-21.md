@@ -1,4 +1,4 @@
-## 1. Kritik hatalar
+﻿## 1. Kritik hatalar
 
 **K1 — Transfer ışınım sütunu eşlemesi kapandı.** `irradiance_source`, TSI değerlerini ham dosyadaki sütunlarla karşılaştırıyor; eksik satırları da eşleştiriyor, tek bir eşleşme bekliyor ve bunun “Total solar irradiance” olmasını şart koşuyor. `run_transfer.py` bu denetimi her hedef istasyon için uygulamadan önce çağırıyor. Denetim başarısızsa çalışma duruyor. Bu, `load_state_grid` içindeki eşlemeyi değiştirmeden uygulama tarafında denetlenebilir bir güvence sağlıyor. Uç durumlar için sentetik testler var; gerçek dosyalarla üç istasyonun denetim sonucu da kaydedilmiş.
 

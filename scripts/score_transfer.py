@@ -16,7 +16,10 @@ scripts/score_test_split.py (recheck_choices).
 
 Every run must pass pvtr.deep.runner.run_status and have been made on the windows rebuilt here; every applied run
 must name its DHI-free DKASC source run (whose data fingerprint it repeats) and the "Total solar irradiance" column
-as its irradiance input. Outputs: results/transfer_scores.csv and results/transfer_inference.json (+ records).
+as its irradiance input, and its weights must be the ones checked by scripts/check_transfer_weights.py
+(results/data_checks/transfer_weights.json: the weights file's SHA-256 equals the applied runs' and the weights
+reproduce the source and applied validation forecasts; inspection 22, K1). Outputs: results/transfer_scores.csv and
+results/transfer_inference.json (+ records).
 
 --rehearse: the same computation on the validation splits (val_predictions.npz; no test forecast is opened, no
 record is written, the outputs go to a temporary folder). It only shows that every step runs; its numbers are
@@ -44,12 +47,13 @@ from pvtr import transfer as tr  # noqa: E402
 from pvtr.deep import windows  # noqa: E402
 from pvtr.deep.runner import data_fingerprint, load_test_forecasts, run_status  # noqa: E402
 from pvtr.deep.trg_rules import model_name, parse_name  # noqa: E402
-from pvtr.provenance import ROOT, rel_path, write_manifest  # noqa: E402
+from pvtr.provenance import ROOT, manifest_path, rel_path, sha256_file, write_manifest  # noqa: E402
 
 DEEP = ROOT / "results" / "deep"
 OUT_SCORES = ROOT / "results" / "transfer_scores.csv"
 OUT_INFERENCE = ROOT / "results" / "transfer_inference.json"
 CHRONOS = "chronos2"
+WEIGHTS_CHECK = ROOT / "results" / "data_checks" / "transfer_weights.json"
 
 
 def windows_of(df):
@@ -73,11 +77,14 @@ def forecasts_of(ds_dir: Path, name: str, n: int, fingerprint: str, split: str, 
     return out
 
 
-def check_applied(ds_dir: Path, name: str, source_fp: str) -> dict:
-    """The applied runs of one model name their DHI-free DKASC source run and the irradiance column."""
+def check_applied(ds_dir: Path, name: str, source_fp: str, weights: dict = None) -> dict:
+    """The applied runs of one model name their DHI-free DKASC source run, the irradiance column and (when given,
+    {'<model>/seed<k>': sha256} from weights_check) the checked weights."""
     irr = set()
     for s in SEEDS:
         summ = json.loads((ds_dir / name / f"seed{s}" / "summary.json").read_text(encoding="utf-8"))
+        if weights is not None and summ.get("weights sha256") != weights.get(f"{name}/seed{s}"):
+            raise SystemExit(f"{ds_dir.name}/{name}/seed{s}: weights are not the checked ones")
         if not summ.get("transfer") or summ.get("source run") != f"{tr.SOURCE}/{name}/seed{s}":
             raise SystemExit(f"{ds_dir.name}/{name}/seed{s} does not name its source run {tr.SOURCE}/{name}/seed{s}")
         if summ.get("source data sha256") != source_fp:
@@ -87,6 +94,22 @@ def check_applied(ds_dir: Path, name: str, source_fp: str) -> dict:
             raise SystemExit(f"{ds_dir.name}/{name}/seed{s}: irradiance input {col!r}, not 'Total solar irradiance'")
         irr.add(col)
     return {"irradiance input": sorted(irr)}
+
+
+def weights_check(path: Path = WEIGHTS_CHECK) -> dict:
+    """The weights check on file: present, recorded, every model and seed checked and passed. Returns
+    {'<model>/seed<k>': weights sha256}."""
+    if not path.is_file() or not manifest_path(path).is_file():
+        raise SystemExit(f"{rel_path(path)} (+ record) is missing: run scripts/check_transfer_weights.py first")
+    meta = json.loads(manifest_path(path).read_text(encoding="utf-8"))
+    if meta.get("output_sha256") != sha256_file(path):
+        raise SystemExit(f"{rel_path(path)} does not match its record")
+    rec = json.loads(path.read_text(encoding="utf-8"))
+    want = {f"{m}/seed{s}" for m in tr.MODELS for s in SEEDS}
+    runs = rec.get("runs", {})
+    if not rec.get("all ok") or set(runs) != want or not all(runs[k].get("ok") for k in want):
+        raise SystemExit(f"{rel_path(path)}: not every transfer run passed the weights check")
+    return {k: runs[k]["weights sha256"] for k in want}
 
 
 def comparator_forecast(fc: dict, comp: str) -> dict:
@@ -152,6 +175,8 @@ def main() -> int:
         raise SystemExit(f"{trg} or {control} is not among the transfer models {tr.MODELS}")
     print("choices agree with their files:", json.dumps(choice), "| no-BCE control:", control, flush=True)
     inputs += [(f"choice {f}", sts.SEL / f) for f in ("lambda.json", "version.json", "rival.json")]
+    weights = weights_check()
+    inputs.append(("weights check", WEIGHTS_CHECK))
 
     nodhi = tr.without_dhi(df)
     data_nd = windows_of(nodhi)
@@ -195,7 +220,7 @@ def main() -> int:
         checks = {}
         for m in tr.MODELS:
             src = json.loads((DEEP / tr.SOURCE / m / "seed0" / "summary.json").read_text(encoding="utf-8"))
-            checks[m] = check_applied(d_dir, m, src["data sha256"])
+            checks[m] = check_applied(d_dir, m, src["data sha256"], weights)
         fc_t = {m: sts.with_seed_mean(forecasts_of(d_dir, m, n_t, fp_t, split)) for m in tr.MODELS}
         for p in scoring.PAIRS:
             fc_t["+".join(p)] = scoring.pair_average(fc_t, p)

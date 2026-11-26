@@ -59,3 +59,37 @@ def test_check_applied_refuses(tmp_path, over):
     _applied(tmp_path, "mamba", st.SEEDS, **over)
     with pytest.raises(SystemExit):
         st.check_applied(tmp_path, "mamba", "abc")
+
+
+def _weights_file(tmp_path, st, bad=None):
+    from pvtr.provenance import write_manifest
+
+    runs = {f"{m}/seed{s}": {"weights sha256": f"w-{m}-{s}", "ok": True} for m in st.tr.MODELS for s in st.SEEDS}
+    if bad:
+        runs[bad]["ok"] = False
+    path = tmp_path / "transfer_weights.json"
+    path.write_text(json.dumps({"runs": runs, "all ok": bad is None}), encoding="utf-8")
+    write_manifest(path, [])
+    return path
+
+
+def test_weights_check_needs_every_run_checked_and_the_recorded_file(tmp_path):
+    st = _mod()
+    path = _weights_file(tmp_path, st)
+    w = st.weights_check(path)
+    assert w["xlstm/seed0"] == "w-xlstm-0" and len(w) == len(st.tr.MODELS) * len(st.SEEDS)
+    path.write_text(path.read_text(encoding="utf-8").replace("w-xlstm-0", "w-other"), encoding="utf-8")
+    with pytest.raises(SystemExit):  # the file no longer matches its record
+        st.weights_check(path)
+    with pytest.raises(SystemExit):  # one run failed the check
+        st.weights_check(_weights_file(tmp_path / "b" if (tmp_path / "b").mkdir() is None else tmp_path, st,
+                                       bad="mamba/seed1"))
+    with pytest.raises(SystemExit):  # no check on file
+        st.weights_check(tmp_path / "missing.json")
+
+
+def test_check_applied_refuses_weights_other_than_the_checked_ones(tmp_path):
+    st = _mod()
+    _applied(tmp_path, "xlstm", st.SEEDS, **{"weights sha256": "w-xlstm-0"})
+    with pytest.raises(SystemExit):  # seeds 1 and 2 carry the same hash as seed 0 here
+        st.check_applied(tmp_path, "xlstm", "abc", {f"xlstm/seed{s}": f"w-xlstm-{s}" for s in st.SEEDS})
