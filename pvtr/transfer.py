@@ -101,7 +101,7 @@ def apply_run(source: Path, weights: Path, source_columns: tuple, target_df: pd.
             np.savez_compressed(out / TEST_FILE, **arrays)  # forecasts only; not scored here
     pd.DataFrame(hist).to_csv(out / "history.csv", index=False)
     summary = {"dataset": target_name(target), "model": src["model"], "seed": src["seed"], "transfer": True,
-               "source run": source.as_posix(), "source data sha256": src["data sha256"],
+               "source run": f"{SOURCE}/{src['model']}/seed{src['seed']}", "source data sha256": src["data sha256"],
                "weights sha256": sha256_file(weights), "columns": list(data.columns),
                "data sha256": data_fingerprint(data), "device": device,
                "files": {f: sha256_file(out / f) for f in RUN_FILES}}

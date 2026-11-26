@@ -39,8 +39,8 @@ Bu, 18. paketin birinci turu. Test bölümü hiçbir model için açılmadı. Bu
   - `scripts/run_transfer.py`: iki adım. Önce DHI'sız DKASC eğitimleri (`train_models.py`'nin zamanlayıcısı, kilidi, atlama kuralı); sonra uygulama ve hedeflerde Chronos-2.
   - `scripts/kaggle_session.py`: plan adı `transfer` (`training_plan`, `planned_runs`).
   - 6. oturumun planı `kaggle/pvtr_train.ipynb`'de.
-- **Testler:** `test_transfer.py`, `test_score_test_split.py`, `test_kaggle.py`'ye eklemeler. Toplam 130.
-- **Duman testi:** `run_transfer.py --smoke` bulutta, gerçek verilerle (sonucu yanıtta).
+- **Testler:** `test_transfer.py`, `test_score_test_split.py`, `test_kaggle.py`'ye eklemeler. Toplam 128.
+- **Duman testi** (bulutta, gerçek verilerle, CPU, 1 tohum, kısa eğitim, Chronos'suz): `run_transfer.py --smoke` DHI'sız DKASC'de 5 modeli eğitti (pencere sütunları: ghi, temp, rh, k, pcs, gün ve zaman sütunları, p; DHI yok), sonra her birini sg1, sg2 ve sg6'ya uyguladı: 15/15 uygulama `run_status` ok, çıkış kodu 0. Testin etiketleri transfer klasörlerine yazılmıyor. Duman testinden sonra tek düzeltme: özetteki `source run` artık makineye bağlı bir yol değil, `dkasc-nodhi/<model>/seed<n>` adı.
 
 ## Kontrol etmeni istediklerim
 

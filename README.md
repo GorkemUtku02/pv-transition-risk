@@ -81,7 +81,7 @@ pip install -r requirements.txt
 python -m pytest -q
 ```
 
-The 130 tests run on synthetic data and need no data files. Most of them are leakage tests (see below). The tests of
+The 128 tests run on synthetic data and need no data files. Most of them are leakage tests (see below). The tests of
 the deep models need PyTorch and are skipped without it. GPU environment: `_calistir/KURULUM.bat` installs PyTorch
 2.11 (CUDA 12.8 build) into its own folder; then `pip install -r requirements-gpu.txt`.
 

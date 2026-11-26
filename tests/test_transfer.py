@@ -46,6 +46,7 @@ def test_apply_run_writes_a_verified_run_without_test_labels(tmp_path):
     out = tmp_path / "tgt" / "timexer" / "seed0"
     s = tr.apply_run(run_dir, weights, data.columns, tgt, "syn", out, [], "cpu")
     assert runner.run_status(out) == (True, "ok") and s["transfer"] is True and s["dataset"] == "syn-transfer"
+    assert s["source run"] == f"{tr.SOURCE}/timexer/seed0"  # a portable name, not a machine path
     test = np.load(out / runner.TEST_FILE)
     assert set(test.files) == {"row", "time", "forecast", "horizons"}
     assert np.isfinite(np.load(out / "val_predictions.npz")["forecast"]).all()
