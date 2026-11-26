@@ -31,3 +31,21 @@ def test_markdown_table_has_one_line_per_row():
     md = t.to_markdown(pd.DataFrame({"model": ["a", "b"], "nRMSE": [11.234, float("nan")]}))
     lines = md.splitlines()
     assert len(lines) == 4 and "11.23" in lines[2] and lines[3].endswith("|  |")
+
+
+def test_t7_needs_both_criteria_and_marks_the_oracle():
+    t = _mod()
+
+    def entry(upper_below_zero, holm):
+        sup = {"A": 1.0, "B": 1.1, "difference": -0.1, "relative reduction %": 9.0,
+               "upper bound of difference": -0.01 if upper_below_zero else 0.2, "difference 95% interval": [-0.2, 0.0],
+               "p": holm / 8, "H0 rejected": upper_below_zero, "share of replicates with difference >= 0": 0.03,
+               "p (Holm, within this horizon)": holm}
+        return {"superiority": sup, "guard": {}}
+
+    comps = {"x vs y": entry(True, 0.40), "x vs z": entry(True, 0.01), "Oracle vs TRG-Net": entry(False, 0.9)}
+    ex = {"horizons": {hn: {"comparisons": comps} for hn in t.HZ}}
+    tab = t.t7(ex)
+    got = dict(zip(tab["comparison"][:3], tab["superior (both)"][:3]))
+    assert got == {"x vs y": False, "x vs z": True, "Oracle vs TRG-Net": False}
+    assert tab["note"].iloc[2].startswith("diagnostic only") and tab["note"].iloc[0] == ""

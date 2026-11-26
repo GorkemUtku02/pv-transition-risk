@@ -222,5 +222,10 @@ Proje sahibinin kararı: iki dallı ve üç dallı sürümlerin hepsi eğitilip 
   - Karşılaştırmalar (ufuk başına): en iyi hibrit, en iyi tek modele, smart persistence'a ve Chronos-2'ye karşı; TRG-Net, en iyi tek modele, smart persistence'a, Chronos-2'ye ve LightGBM'e karşı; Oracle, TRG-Net'e karşı.
   - Karar 9'un istatistikleri kullanılır. Holm, bir ufkun sekiz karşılaştırması içinde uygulanır.
   - Makalede hepsi "keşifsel, test açıldıktan sonra" diye işaretlenir ve ana iddia olarak sunulmaz.
+  - **Raporlama kuralı** (inceleme 24'ten sonra):
+    - Keşifsel bir karşılaştırmaya "anlamlı" denmesi için iki ölçüt birlikte sağlanmalı: yüzdelik üst sınır < 0 **ve** Holm düzeltmeli p < 0,05 (`superior (both)`, T7).
+    - İki ölçüt bootstrap dağılımı çarpıksa ayrışabilir. Üst sınır yüzdelik yöntemdir; p ise sıfıra kaydırılmış (basic) yöntemdir: p = (1 + #{d* − d̂ ≤ d̂}) / (B + 1). İkisi de standarttır. Örnek: 1 sa en iyi hibrit – en iyi tek model için d̂ = −0,28; %95 aralık [−0,70; 0,00], yani sol kuyruk uzun; üst sınır −0,03, p = 0,08.
+    - Makalede ikisi de verilir. Planlanan ana kararlar karar 9'daki gibi kalır.
+  - **Oracle karşılaştırması:** yalnızca tanısal. Oracle kapısı gerçek geçiş etiketlerini görür; tahmin anında kullanılabilecek bir model değildir. Etiketlere göre yönlendirmenin en çok ne kazandırabileceğini gösterir (T7'de not sütunu).
 - **Tablolar ve şekiller:** `scripts/make_paper_tables.py` (`results/paper/tables/`, `results/paper/tables.md`) ve `scripts/make_paper_figures.py` (`results/paper/figures/`). Bunlar yalnızca sonuç dosyalarını okur; hiçbir şeyi yeniden hesaplamaz ve hiçbir seçim yapmaz. Elle düzeltilmez.
 

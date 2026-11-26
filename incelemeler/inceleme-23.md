@@ -1,4 +1,4 @@
-## 1. Kritik hatalar
+﻿## 1. Kritik hatalar
 
 **K1 — Kapatıldı.** [check_transfer_weights.py](/C:/Users/gutku_zfmr6br/Desktop/pv-transition-risk/scripts/check_transfer_weights.py) ağırlık dosyasının SHA-256’sını hesaplıyor; bu özeti her uygulama koşusunun özetindeki değerle karşılaştırıyor ve aynı ağırlıkları yükleyerek kaynak ile uygulama koşularının doğrulama tahminlerini yeniden üretiyor. `score_transfer.py` kaydın tam 15 model/tohum koşusunu kapsamasını, hepsinin başarılı olmasını ve uygulama özetlerinin kontrol edilen ağırlıklarla eşleşmesini şart koşuyor. Bu, kaynak eğitim–transfer ağırlığı bağını makul ve denetlenebilir biçimde kuruyor.
 
