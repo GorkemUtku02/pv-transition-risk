@@ -54,3 +54,15 @@ def test_compare_finds_the_better_model_and_classifier_scores():
     y = np.array([0, 1, 0, 1, np.nan])
     c = st.classifier_scores(np.array([0.1, 0.9, 0.2, 0.8, 0.5]), y)
     assert c["ROC-AUC"] == 1.0 and c["n"] == 4
+
+
+def test_same_scores_accepts_equal_and_refuses_changed_or_missing():
+    st = _mod()
+    computed = {0.1: {"1 h": 6.37, "4 h": 7.54}, 0.01: {"1 h": 6.5, "4 h": 7.7}}
+    st.same_scores({0.1: {"1 h": 6.37, "4 h": 7.54}, 0.01: {"1 h": 6.5, "4 h": 7.7}}, computed, "lambda.json")
+    with pytest.raises(SystemExit):  # one score edited by hand
+        st.same_scores({0.1: {"1 h": 6.30, "4 h": 7.54}, 0.01: {"1 h": 6.5, "4 h": 7.7}}, computed, "lambda.json")
+    with pytest.raises(SystemExit):  # a candidate left out
+        st.same_scores({0.1: {"1 h": 6.37, "4 h": 7.54}}, computed, "lambda.json")
+    with pytest.raises(SystemExit):  # a horizon left out
+        st.same_scores({0.1: {"1 h": 6.37}, 0.01: {"1 h": 6.5, "4 h": 7.7}}, computed, "lambda.json")

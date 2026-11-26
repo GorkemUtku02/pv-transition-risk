@@ -7,7 +7,11 @@
   pvtr.deep.runner.run_status, the Kaggle import and the scoring treat them like runs. The summary names the source
   run and the SHA-256 of the weights; nothing is fitted on the target.
 The window columns of a DHI-free DKASC frame and of a State Grid frame are the same, in the same order; apply_run
-refuses a target whose columns differ from the source's."""
+refuses a target whose columns differ from the source's.
+Irradiance input (decision 10): DKASC's GHI and State Grid's "Total solar irradiance" (TSI) both enter as the TSI
+column. irradiance_source checks, against the original file, which raw column a State Grid frame's TSI came from,
+and the applied runs record it (inspection 20, K1)."""
+import re
 import json
 import time
 from pathlib import Path
@@ -29,6 +33,38 @@ def without_dhi(df: pd.DataFrame) -> pd.DataFrame:
 
 def target_name(ds: str) -> str:
     return f"{ds}-transfer"
+
+
+def irradiance_source(ds: str, df: pd.DataFrame, sg_dir=None) -> dict:
+    """Which column of the original State Grid file the frame's TSI equals. Every numeric column of the file is
+    cleaned as pvtr.data.load_state_grid cleans TSI (missing codes, range, clip at 0) and compared with df['TSI'] on
+    the frame's times (equal values and equal missing rows). Exactly one column may match and it must be the
+    'Total solar irradiance' column; anything else raises ValueError. No power value is read."""
+    from .data import find_state_grid
+
+    path = find_state_grid(int(ds.removeprefix("sg")), sg_dir)
+    raw = pd.read_excel(path)
+    raw.columns = [str(c).strip() for c in raw.columns]
+    tcol = next(c for c in raw.columns if c.lower().startswith("time"))
+    raw[tcol] = pd.to_datetime(raw[tcol], errors="coerce")
+    raw = raw.dropna(subset=[tcol]).set_index(tcol).sort_index()
+    raw = raw[~raw.index.duplicated(keep="first")]
+    y = df["TSI"]
+    matches = []
+    for c in raw.columns:
+        if c.lower().startswith("power"):
+            continue
+        v = pd.to_numeric(raw[c], errors="coerce")
+        v = v.mask(v <= -90)
+        x = v.where(v.between(-10, 1500)).clip(lower=0).reindex(y.index)
+        both = x.notna() & y.notna()
+        if both.any() and (x.isna() == y.isna()).all() and np.array_equal(x[both].to_numpy(), y[both].to_numpy()):
+            matches.append((c, int(both.sum())))
+    if len(matches) != 1 or not re.search(r"total solar irradiance", matches[0][0], re.I):
+        raise ValueError(f"{ds}: TSI does not come from exactly the 'Total solar irradiance' column of {path.name}: "
+                         f"matching columns {matches}")
+    return {"file": path.name, "raw column": matches[0][0], "rows compared": matches[0][1],
+            "used as": "the irradiance input (TSI), in place of DKASC's GHI (decision 10)"}
 
 
 def run_task(task: dict) -> dict:
@@ -57,9 +93,10 @@ def build_model(name: str, n_inputs: int, n_future: int):
 
 
 def apply_run(source: Path, weights: Path, source_columns: tuple, target_df: pd.DataFrame, target: str, out: Path,
-              inputs: list, device: str = "cpu") -> dict:
+              inputs: list, device: str = "cpu", irradiance: dict = None) -> dict:
     """Forecast the target's validation and test origins with a trained source run; write a run folder.
-    source_columns: the window columns the source run was trained on (windows.build of the DHI-free DKASC frame)."""
+    source_columns: the window columns the source run was trained on (windows.build of the DHI-free DKASC frame).
+    irradiance: the result of irradiance_source for the target, kept in the summary and the record."""
     import torch
 
     from .deep import windows
@@ -102,12 +139,12 @@ def apply_run(source: Path, weights: Path, source_columns: tuple, target_df: pd.
     pd.DataFrame(hist).to_csv(out / "history.csv", index=False)
     summary = {"dataset": target_name(target), "model": src["model"], "seed": src["seed"], "transfer": True,
                "source run": f"{SOURCE}/{src['model']}/seed{src['seed']}", "source data sha256": src["data sha256"],
-               "weights sha256": sha256_file(weights), "columns": list(data.columns),
+               "weights sha256": sha256_file(weights), "columns": list(data.columns), "irradiance input": irradiance,
                "data sha256": data_fingerprint(data), "device": device,
                "files": {f: sha256_file(out / f) for f in RUN_FILES}}
     _write_atomic(out / "summary.json", json.dumps(summary, indent=2) + "\n")
     # the weights are not in git (runs/weights): their SHA-256 is in the summary, the source run is the input
     write_manifest(out / "summary.json", [*inputs, ("source run", source / "summary.json")],
                    {"run": f"{target_name(target)}/{src['model']}/seed{src['seed']}", "transfer from": SOURCE,
-                    "data sha256": summary["data sha256"]})
+                    "data sha256": summary["data sha256"], "irradiance input": irradiance})
     return summary

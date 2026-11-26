@@ -1,4 +1,4 @@
-## 1. Kritik hatalar
+﻿## 1. Kritik hatalar
 
 **K1 — Holm’a verilen “p” değerleri geçerli p-değerleri değil.** `superiority()` içindeki `p`, bootstrap tekrarlarında farkın sıfır veya üstünde çıkma oranı. Bu, sıfır hipotezi altında kalibre edilmiş bir p-değeri değil; eşit tahminlerde bile `p=1` çıkması bunu gösteriyor. Bu oranla `holm()` uygulamak, karar 9’daki bileşen karşılaştırmalarının düzeltilmiş p-değerlerini ve bunlara dayalı çıkarımı savunulamaz kılar. Üst güven sınırına dayalı ana karar kuralı bundan ayrı; bu kusur onu tek başına geçersiz kılmaz. Holm’dan önce her karşılaştırma için geçerli bootstrap test p-değerleri hesaplanmalı; mevcut oran kullanılacaksa “p-değeri” ve “Holm düzeltmeli p” olarak raporlanmamalı. Değişiklikten önce test bölümü açılmamalı.
 

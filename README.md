@@ -35,7 +35,9 @@ scored once with `scripts/score_test_split.py` (decision 9; it first recomputes 
 refuses if one disagrees with its file). Decision 10: every model is trained on DKASC only; other datasets are test
 sets. For transfer, TRG-Net, its no-BCE control, xLSTM, Mamba and TimeXer are trained once on DKASC without DHI and
 applied unchanged to State Grid 1, 2 and 6 (`pvtr/transfer.py`, `scripts/run_transfer.py`, Kaggle plan name
-`transfer`; runs in `results/deep/dkasc-nodhi/` and `results/deep/<station>-transfer/`). The State Grid runs of the
+`transfer`; runs in `results/deep/dkasc-nodhi/` and `results/deep/<station>-transfer/`). On State Grid the
+"Total solar irradiance" column is the irradiance input in place of DKASC's GHI, an assumption described in
+decision 10 and documented by `scripts/check_sg_irradiance.py`; every applied run checks and records the column. The State Grid runs of the
 standalone models (the former replication) are kept in the repository but not used.
 
 ## Repository map
@@ -81,7 +83,7 @@ pip install -r requirements.txt
 python -m pytest -q
 ```
 
-The 128 tests run on synthetic data and need no data files. Most of them are leakage tests (see below). The tests of
+The 130 tests run on synthetic data and need no data files. Most of them are leakage tests (see below). The tests of
 the deep models need PyTorch and are skipped without it. GPU environment: `_calistir/KURULUM.bat` installs PyTorch
 2.11 (CUDA 12.8 build) into its own folder; then `pip install -r requirements-gpu.txt`.
 

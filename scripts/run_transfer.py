@@ -104,6 +104,9 @@ def apply_step(a, out_root: Path, weights_root: Path, device: str) -> int:
     for ds in tr.TARGETS:
         df = load_protocol(ds, "dkasc-locked")
         inputs = [tuple(i) for i in inputs_for([ds], "dkasc-locked")]
+        irr = tr.irradiance_source(ds, df)  # raises unless TSI is the file's "Total solar irradiance" (decision 10)
+        print(f"{ds}: irradiance input = {irr['raw column']!r} of {irr['file']} ({irr['rows compared']} rows)",
+              flush=True)
         for m in tr.MODELS:
             for s in a.seeds:
                 src = out_root / tr.SOURCE / m / f"seed{s}"
@@ -115,7 +118,7 @@ def apply_step(a, out_root: Path, weights_root: Path, device: str) -> int:
                     bad += 1
                     continue
                 w = weights_root / tr.SOURCE / m / f"seed{s}.pt"
-                tr.apply_run(src, w, src_cols, df, ds, out, inputs, device)
+                tr.apply_run(src, w, src_cols, df, ds, out, inputs, device, irradiance=irr)
                 print(f"{ds}: {m}/seed{s} applied", flush=True)
     if not a.no_chronos:
         import run_chronos as rc

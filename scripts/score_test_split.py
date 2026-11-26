@@ -3,10 +3,12 @@ Usage: python scripts/score_test_split.py [--dry-run] [--B 10000]
 
 Before any test forecast is opened:
 * pvtr.deep.runner.check_selection must pass (results/selection/rival.json, chosen on validation, strict record);
-* every choice is computed again from what it was made of and must agree with its file: lambda (lambda.json, with
-  pvtr.deep.trg_rules.choose_lambda on the scores it lists), the TRG-Net version (version.json, with
-  pvtr.selection.choose_version) and the comparator and strongest rival (rival.json, with pvtr.scoring.select_rival
-  on the validation score files, as scripts/select_rivals.py; inspection 18, K2 and E3).
+* every choice is computed again from what it was made of and must agree with its file: the validation scores of
+  every lambda and every TRG-Net version are recomputed here from the validation forecasts of their runs, exactly as
+  scripts/select_lambda.py and scripts/select_version.py do, must equal the scores listed in lambda.json and
+  version.json, and give the same choice (pvtr.deep.trg_rules.choose_lambda, pvtr.selection.choose_version;
+  inspection 20, K2); the comparator and strongest rival follow from the validation score files with
+  pvtr.scoring.select_rival, as scripts/select_rivals.py (inspection 18, K2 and E3).
 --dry-run stops here. Otherwise the test forecasts are read through pvtr.deep.runner.load_test_forecasts (every run
 must pass run_status and have the windows rebuilt here), the combinations of frozen experts are learned on the
 whole validation split and applied to the test split (decision 7), LightGBM is refitted as in
@@ -38,10 +40,10 @@ from pvtr import config, features, models, scoring, stats  # noqa: E402
 from pvtr.deep import windows  # noqa: E402
 from pvtr.deep.experts import all_models  # noqa: E402
 from pvtr.deep.runner import check_selection, data_fingerprint, load_test_forecasts  # noqa: E402
-from pvtr.deep.trg_rules import choose_lambda, model_name  # noqa: E402
+from pvtr.deep.trg_rules import LAMBDAS, choose_lambda, model_name  # noqa: E402
 from pvtr.experiments import power_target, transition_target  # noqa: E402
 from pvtr.provenance import ROOT, write_manifest  # noqa: E402
-from pvtr.selection import choose_version  # noqa: E402
+from pvtr.selection import choose_version, version_candidates  # noqa: E402
 
 SEL = ROOT / "results" / "selection"
 OUT_SCORES = ROOT / "results" / "test_scores.csv"
@@ -51,19 +53,55 @@ DEEP = ROOT / "results" / "deep" / "dkasc"
 
 # ---- choices, checked again ----------------------------------------------------------------------------------
 
-def recheck_choices() -> dict:
-    """The three choice files, each recomputed from its inputs; raises SystemExit on any disagreement."""
+def validation_scores(names, df, data, fingerprint, inputs, common, sp) -> dict:
+    """{run name: {'1 h': ..., '4 h': ...}} transition-window nRMSE % of the seed-mean validation forecast, on the
+    common validation rows, against smart persistence: the computation of scripts/select_lambda.py and
+    scripts/select_version.py."""
+    from score_validation import deep_forecasts
+
+    out = {}
+    for name in names:
+        fc = deep_forecasts("dkasc", name, fingerprint, inputs, len(df))["seed mean"]
+        out[name] = {}
+        for hn in config.RISK_HORIZONS:
+            j = windows.HORIZON_NAMES.index(hn)
+            rows = common[hn]["transition window"]
+            yhat = scoring.on_rows(fc, rows, j, f"dkasc/{name}")
+            yref = scoring.on_rows(sp, rows, j, "smart persistence")
+            out[name][hn] = float(scoring.score_rows(data, rows, j, yhat, yref)["nRMSE %"])
+    return out
+
+
+def same_scores(on_file: dict, computed: dict, what: str) -> None:
+    """The scores a choice file lists must be the ones computed again (same keys, equal up to 1e-9)."""
+    if set(on_file) != set(computed):
+        raise SystemExit(f"{what}: lists {sorted(on_file)}, computed {sorted(computed)}")
+    for k in computed:
+        if set(on_file[k]) != set(computed[k]) or \
+                any(abs(float(on_file[k][hn]) - computed[k][hn]) > 1e-9 for hn in computed[k]):
+            raise SystemExit(f"{what}: the scores of {k} on file {on_file[k]} differ from the recomputed {computed[k]}")
+
+
+def recheck_choices(df, data, fingerprint, inputs, common_val, sp) -> dict:
+    """The three choice files, each recomputed from its inputs; raises SystemExit on any disagreement. Reads
+    validation forecasts and validation scores only."""
     problems = check_selection()
     if problems:
         raise SystemExit("selection file not accepted: " + "; ".join(problems))
     lam_rec = json.loads((SEL / "lambda.json").read_text(encoding="utf-8"))
-    lam_scores = {float(k): v for k, v in lam_rec["transition nRMSE % by lambda"].items()}
+    lam_scores = validation_scores([model_name(lam) for lam in LAMBDAS], df, data, fingerprint, inputs, common_val, sp)
+    lam_scores = {lam: lam_scores[model_name(lam)] for lam in LAMBDAS}
+    same_scores({float(k): v for k, v in lam_rec["transition nRMSE % by lambda"].items()}, lam_scores, "lambda.json")
     if choose_lambda(lam_scores)["lambda"] != lam_rec["lambda"]:
-        raise SystemExit("lambda.json does not follow its own scores")
+        raise SystemExit("lambda.json does not follow the recomputed validation scores")
     ver_rec = json.loads((SEL / "version.json").read_text(encoding="utf-8"))
-    if ver_rec["lambda"] != lam_rec["lambda"] or \
-            choose_version(ver_rec["transition nRMSE % by version"], ver_rec["lambda"])["model"] != ver_rec["model"]:
-        raise SystemExit("version.json does not follow lambda.json or its own scores")
+    if ver_rec["lambda"] != lam_rec["lambda"]:
+        raise SystemExit("version.json was chosen with another lambda than lambda.json")
+    ver_scores = validation_scores(version_candidates(lam_rec["lambda"]), df, data, fingerprint, inputs, common_val,
+                                   sp)
+    same_scores(ver_rec["transition nRMSE % by version"], ver_scores, "version.json")
+    if choose_version(ver_scores, ver_rec["lambda"])["model"] != ver_rec["model"]:
+        raise SystemExit("version.json does not follow the recomputed validation scores")
     riv_rec = json.loads((SEL / "rival.json").read_text(encoding="utf-8"))
     if riv_rec["TRG-Net"] != ver_rec["model"]:
         raise SystemExit("rival.json names another TRG-Net than version.json")
@@ -196,21 +234,23 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true", help="check the choices and stop before any test forecast")
     ap.add_argument("--B", type=int, default=stats.B_DEFAULT)
     a = ap.parse_args()
-    choice = recheck_choices()
-    print("choices agree with their files:", json.dumps(choice), flush=True)
-    if a.dry_run:
-        return 0
-    trg, lam = choice["TRG-Net"], choice["lambda"]
     df = load_protocol("dkasc", "dkasc-locked")
     data = windows.build(df)
     data = dataclasses.replace(data, index=data.index.as_unit("ns"))  # as in score_validation.py
     fp, n = data_fingerprint(data), len(df)
     observed = scoring.window_observed(df)
-    common_val, common_test = scoring.common_rows(data, observed, "val"), scoring.common_rows(data, observed, "test")
+    common_val = scoring.common_rows(data, observed, "val")
+    base = scoring.baseline_forecasts(df)
+    inputs = list(inputs_for(["dkasc"], "dkasc-locked"))
+    choice = recheck_choices(df, data, fp, inputs, common_val, base["smart persistence"])
+    print("choices agree with their files and with the recomputed validation scores:", json.dumps(choice), flush=True)
+    if a.dry_run:
+        return 0
+    trg, lam = choice["TRG-Net"], choice["lambda"]
+    common_test = scoring.common_rows(data, observed, "test")
     from score_validation import deep_forecasts
 
-    inputs = list(inputs_for(["dkasc"], "dkasc-locked")) + [(f"choice {f}", SEL / f) for f in
-                                                           ("lambda.json", "version.json", "rival.json")]
+    inputs += [(f"choice {f}", SEL / f) for f in ("lambda.json", "version.json", "rival.json")]
     fc = {}
     for m in all_models():
         fc[m] = with_seed_mean(test_forecasts_of(DEEP, m, n, fp))
@@ -221,7 +261,6 @@ def main() -> int:
     for p in scoring.PAIRS:
         fc["+".join(p)] = with_seed_mean({f"seed {s}": scoring.pair_average(
             {m: fc[m][f"seed {s}"] for m in p}, p) for s in SEEDS})
-    base = scoring.baseline_forecasts(df)
     fc["smart persistence"] = {"single": base["smart persistence"]}
     fc["persistence"] = {"single": base["persistence"]}
     fc["LightGBM"] = with_seed_mean(lightgbm_test(df))
