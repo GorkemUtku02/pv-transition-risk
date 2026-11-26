@@ -1,0 +1,974 @@
+{
+  "exploratory": true,
+  "made after the test split was opened": true,
+  "B": 10000,
+  "rng seed": 20261121,
+  "pools": {
+    "hybrids": [
+      "xlstm+mamba",
+      "xlstm+timexer",
+      "mamba+timexer",
+      "static ensemble",
+      "B1a",
+      "B1b",
+      "B2",
+      "C",
+      "C-ramp"
+    ],
+    "single models": [
+      "xlstm",
+      "mamba",
+      "timexer",
+      "patchtst",
+      "itransformer",
+      "dlinear",
+      "cnn_bilstm_att",
+      "tcn_bilstm",
+      "LightGBM"
+    ]
+  },
+  "TRG-Net": "trgnet-l0.1",
+  "Oracle": "trgnet-oracle-l0.1",
+  "horizons": {
+    "1 h": {
+      "chosen on validation": {
+        "best hybrid": {
+          "model": "xlstm+mamba",
+          "validation transition nRMSE %": 6.267130035393899
+        },
+        "best single model": {
+          "model": "xlstm",
+          "validation transition nRMSE %": 6.2823841725603335
+        }
+      },
+      "comparisons": {
+        "best hybrid (xlstm+mamba) vs best single model (xlstm)": {
+          "superiority": {
+            "A per seed": [
+              11.355516389265127,
+              11.387001549810138,
+              11.097365859529715
+            ],
+            "B per seed": [
+              11.612476491946948,
+              11.521730433037888,
+              11.553083960209207
+            ],
+            "A": 11.27996126620166,
+            "B": 11.562430295064681,
+            "difference": -0.28246902886302117,
+            "ratio": 0.9755776758620337,
+            "relative reduction %": 2.44223241379663,
+            "upper bound of difference": -0.03271709250126919,
+            "H0 rejected": true,
+            "p": 0.08049195080491951,
+            "share of replicates with difference >= 0": 0.0259,
+            "difference 95% interval": [
+              -0.7005605310382903,
+              0.0012747496090638932
+            ],
+            "relative reduction 95% interval": [
+              -0.011882581810909662,
+              5.922098005448463
+            ],
+            "rows": 1661,
+            "days": 135,
+            "p (Holm, within this horizon)": 0.40245975402459755
+          },
+          "guard": {
+            "A per seed": [
+              9.81004222229744,
+              9.895186387938438,
+              9.53790970780584
+            ],
+            "B per seed": [
+              9.928209254754005,
+              10.034289514478385,
+              9.890803835299062
+            ],
+            "A": 9.747712772680572,
+            "B": 9.95110086817715,
+            "difference": -0.2033880954965781,
+            "ratio": 0.9795186861920034,
+            "relative reduction %": 2.048131380799656,
+            "upper bound of ratio": 0.9942631948160663,
+            "passes": true,
+            "passes at 1.01": true,
+            "passes at 1.03": true,
+            "rows": 6245,
+            "days": 143
+          }
+        },
+        "best hybrid (xlstm+mamba) vs smart persistence": {
+          "superiority": {
+            "A per seed": [
+              11.355516389265127,
+              11.387001549810138,
+              11.097365859529715
+            ],
+            "B per seed": [
+              12.129587696037158,
+              12.129587696037158,
+              12.129587696037158
+            ],
+            "A": 11.27996126620166,
+            "B": 12.129587696037158,
+            "difference": -0.8496264298354976,
+            "ratio": 0.9299542201163954,
+            "relative reduction %": 7.004577988360461,
+            "upper bound of difference": -0.3584359834014374,
+            "H0 rejected": true,
+            "p": 0.0037996200379962005,
+            "share of replicates with difference >= 0": 0.0022,
+            "difference 95% interval": [
+              -1.4879966140978567,
+              -0.2765426196006357
+            ],
+            "relative reduction 95% interval": [
+              2.3931345480385957,
+              11.850711477054391
+            ],
+            "rows": 1661,
+            "days": 135,
+            "p (Holm, within this horizon)": 0.026597340265973404
+          },
+          "guard": {
+            "A per seed": [
+              9.81004222229744,
+              9.895186387938438,
+              9.53790970780584
+            ],
+            "B per seed": [
+              10.871545798012958,
+              10.871545798012958,
+              10.871545798012958
+            ],
+            "A": 9.747712772680572,
+            "B": 10.871545798012958,
+            "difference": -1.1238330253323856,
+            "ratio": 0.8966261977631742,
+            "relative reduction %": 10.33738022368258,
+            "upper bound of ratio": 0.9280937637516637,
+            "passes": true,
+            "passes at 1.01": true,
+            "passes at 1.03": true,
+            "rows": 6245,
+            "days": 143
+          }
+        },
+        "best hybrid (xlstm+mamba) vs Chronos-2": {
+          "superiority": {
+            "A per seed": [
+              11.355516389265127,
+              11.387001549810138,
+              11.097365859529715
+            ],
+            "B per seed": [
+              12.39723300983303,
+              12.39723300983303,
+              12.39723300983303
+            ],
+            "A": 11.27996126620166,
+            "B": 12.39723300983303,
+            "difference": -1.1172717436313704,
+            "ratio": 0.9098773296633861,
+            "relative reduction %": 9.012267033661391,
+            "upper bound of difference": -0.6278830327991259,
+            "H0 rejected": true,
+            "p": 0.0004999500049995,
+            "share of replicates with difference >= 0": 0.0002,
+            "difference 95% interval": [
+              -1.7541945632982414,
+              -0.5331105227343701
+            ],
+            "relative reduction 95% interval": [
+              4.48857006902472,
+              13.873273677394671
+            ],
+            "rows": 1661,
+            "days": 135,
+            "p (Holm, within this horizon)": 0.003999600039996
+          },
+          "guard": {
+            "A per seed": [
+              9.81004222229744,
+              9.895186387938438,
+              9.53790970780584
+            ],
+            "B per seed": [
+              10.747610499988294,
+              10.747610499988294,
+              10.747610499988294
+            ],
+            "A": 9.747712772680572,
+            "B": 10.747610499988292,
+            "difference": -0.9998977273077218,
+            "ratio": 0.9069655783200545,
+            "relative reduction %": 9.303442167994547,
+            "upper bound of ratio": 0.9408846926416423,
+            "passes": true,
+            "passes at 1.01": true,
+            "passes at 1.03": true,
+            "rows": 6245,
+            "days": 143
+          }
+        },
+        "TRG-Net vs best single model (xlstm)": {
+          "superiority": {
+            "A per seed": [
+              11.479372235418,
+              12.152496880066915,
+              11.333450873436423
+            ],
+            "B per seed": [
+              11.612476491946948,
+              11.521730433037888,
+              11.553083960209207
+            ],
+            "A": 11.655106662973779,
+            "B": 11.562430295064681,
+            "difference": 0.09267636790909783,
+            "ratio": 1.0080909520659518,
+            "relative reduction %": -0.8090952065951784,
+            "upper bound of difference": 0.8505559236315663,
+            "H0 rejected": false,
+            "p": 0.6747325267473253,
+            "share of replicates with difference >= 0": 0.408,
+            "difference 95% interval": [
+              -0.4870094240182433,
+              0.9389174445917369
+            ],
+            "relative reduction 95% interval": [
+              -8.286308795295868,
+              4.081557660160612
+            ],
+            "rows": 1661,
+            "days": 135,
+            "p (Holm, within this horizon)": 1.0
+          },
+          "guard": {
+            "A per seed": [
+              9.931908722791555,
+              10.461209868086108,
+              9.795182594681716
+            ],
+            "B per seed": [
+              9.928209254754005,
+              10.034289514478385,
+              9.890803835299062
+            ],
+            "A": 10.062767061853126,
+            "B": 9.95110086817715,
+            "difference": 0.11166619367597559,
+            "ratio": 1.0110836923426494,
+            "relative reduction %": -1.1083692342649387,
+            "upper bound of ratio": 1.0538345427663425,
+            "passes": false,
+            "passes at 1.01": false,
+            "passes at 1.03": false,
+            "rows": 6245,
+            "days": 143
+          }
+        },
+        "TRG-Net vs smart persistence": {
+          "superiority": {
+            "A per seed": [
+              11.479372235418,
+              12.152496880066915,
+              11.333450873436423
+            ],
+            "B per seed": [
+              12.129587696037158,
+              12.129587696037158,
+              12.129587696037158
+            ],
+            "A": 11.655106662973779,
+            "B": 12.129587696037158,
+            "difference": -0.47448103306337863,
+            "ratio": 0.9608823444824596,
+            "relative reduction %": 3.911765551754043,
+            "upper bound of difference": 0.34125176319465217,
+            "H0 rejected": false,
+            "p": 0.1683831616838316,
+            "share of replicates with difference >= 0": 0.1856,
+            "difference 95% interval": [
+              -1.3106962480290119,
+              0.4644692511173633
+            ],
+            "relative reduction 95% interval": [
+              -3.9873099827189162,
+              10.408868410536606
+            ],
+            "rows": 1661,
+            "days": 135,
+            "p (Holm, within this horizon)": 0.6735326467353264
+          },
+          "guard": {
+            "A per seed": [
+              9.931908722791555,
+              10.461209868086108,
+              9.795182594681716
+            ],
+            "B per seed": [
+              10.871545798012958,
+              10.871545798012958,
+              10.871545798012958
+            ],
+            "A": 10.062767061853126,
+            "B": 10.871545798012958,
+            "difference": -0.808778736159832,
+            "ratio": 0.9256059118743117,
+            "relative reduction %": 7.439408812568827,
+            "upper bound of ratio": 0.9826837640270267,
+            "passes": true,
+            "passes at 1.01": true,
+            "passes at 1.03": true,
+            "rows": 6245,
+            "days": 143
+          }
+        },
+        "TRG-Net vs Chronos-2": {
+          "superiority": {
+            "A per seed": [
+              11.479372235418,
+              12.152496880066915,
+              11.333450873436423
+            ],
+            "B per seed": [
+              12.39723300983303,
+              12.39723300983303,
+              12.39723300983303
+            ],
+            "A": 11.655106662973779,
+            "B": 12.39723300983303,
+            "difference": -0.7421263468592514,
+            "ratio": 0.9401377431342443,
+            "relative reduction %": 5.986225686575574,
+            "upper bound of difference": 0.07195972478576153,
+            "H0 rejected": false,
+            "p": 0.04839516048395161,
+            "share of replicates with difference >= 0": 0.0721,
+            "difference 95% interval": [
+              -1.5799249123113834,
+              0.1911747011728369
+            ],
+            "relative reduction 95% interval": [
+              -1.6217749939024229,
+              12.385811276870283
+            ],
+            "rows": 1661,
+            "days": 135,
+            "p (Holm, within this horizon)": 0.2903709629037097
+          },
+          "guard": {
+            "A per seed": [
+              9.931908722791555,
+              10.461209868086108,
+              9.795182594681716
+            ],
+            "B per seed": [
+              10.747610499988294,
+              10.747610499988294,
+              10.747610499988294
+            ],
+            "A": 10.062767061853126,
+            "B": 10.747610499988292,
+            "difference": -0.684843438135168,
+            "ratio": 0.9362794699216245,
+            "relative reduction %": 6.372053007837552,
+            "upper bound of ratio": 0.9942393659660429,
+            "passes": true,
+            "passes at 1.01": true,
+            "passes at 1.03": true,
+            "rows": 6245,
+            "days": 143
+          }
+        },
+        "TRG-Net vs LightGBM": {
+          "superiority": {
+            "A per seed": [
+              11.479372235418,
+              12.152496880066915,
+              11.333450873436423
+            ],
+            "B per seed": [
+              11.476708700444402,
+              11.371594117493716,
+              11.561682903051986
+            ],
+            "A": 11.655106662973779,
+            "B": 11.469995240330036,
+            "difference": 0.18511142264374433,
+            "ratio": 1.0163876847313211,
+            "relative reduction %": -1.6387684731321128,
+            "upper bound of difference": 1.0627915135405506,
+            "H0 rejected": false,
+            "p": 0.6646335366463354,
+            "share of replicates with difference >= 0": 0.5632,
+            "difference 95% interval": [
+              -0.6076961757224395,
+              1.1870037444558477
+            ],
+            "relative reduction 95% interval": [
+              -10.93033649433382,
+              5.101373768554175
+            ],
+            "rows": 1661,
+            "days": 135,
+            "p (Holm, within this horizon)": 1.0
+          },
+          "guard": {
+            "A per seed": [
+              9.931908722791555,
+              10.461209868086108,
+              9.795182594681716
+            ],
+            "B per seed": [
+              9.749649872139502,
+              9.768596191451712,
+              9.788892483528693
+            ],
+            "A": 10.062767061853126,
+            "B": 9.769046182373302,
+            "difference": 0.2937208794798239,
+            "ratio": 1.0300795105592406,
+            "relative reduction %": -3.007951055924063,
+            "upper bound of ratio": 1.0935192510667358,
+            "passes": false,
+            "passes at 1.01": false,
+            "passes at 1.03": false,
+            "rows": 6245,
+            "days": 143
+          }
+        },
+        "Oracle vs TRG-Net": {
+          "superiority": {
+            "A per seed": [
+              11.500520609295338,
+              12.120817141054442,
+              11.479377081107746
+            ],
+            "B per seed": [
+              11.479372235418,
+              12.152496880066915,
+              11.333450873436423
+            ],
+            "A": 11.700238277152508,
+            "B": 11.655106662973779,
+            "difference": 0.045131614178729386,
+            "ratio": 1.004037050566257,
+            "relative reduction %": -0.4037050566257028,
+            "upper bound of difference": 0.2806742441542363,
+            "H0 rejected": false,
+            "p": 0.7721227877212279,
+            "share of replicates with difference >= 0": 0.5216,
+            "difference 95% interval": [
+              -0.06329760416149215,
+              0.3451258801814444
+            ],
+            "relative reduction 95% interval": [
+              -3.097394567302276,
+              0.5470298059695543
+            ],
+            "rows": 1661,
+            "days": 135,
+            "p (Holm, within this horizon)": 1.0
+          },
+          "guard": {
+            "A per seed": [
+              10.008075422746279,
+              10.473322866229658,
+              9.805923618031633
+            ],
+            "B per seed": [
+              9.931908722791555,
+              10.461209868086108,
+              9.795182594681716
+            ],
+            "A": 10.095773969002524,
+            "B": 10.062767061853126,
+            "difference": 0.0330069071493971,
+            "ratio": 1.0033077822506626,
+            "relative reduction %": -0.33077822506626386,
+            "upper bound of ratio": 1.0111248106136599,
+            "passes": true,
+            "passes at 1.01": false,
+            "passes at 1.03": true,
+            "rows": 6245,
+            "days": 143
+          }
+        }
+      }
+    },
+    "4 h": {
+      "chosen on validation": {
+        "best hybrid": {
+          "model": "xlstm+mamba",
+          "validation transition nRMSE %": 7.574704890048702
+        },
+        "best single model": {
+          "model": "cnn_bilstm_att",
+          "validation transition nRMSE %": 7.450337122291923
+        }
+      },
+      "comparisons": {
+        "best hybrid (xlstm+mamba) vs best single model (cnn_bilstm_att)": {
+          "superiority": {
+            "A per seed": [
+              14.179532127500089,
+              14.417991660779942,
+              14.453866374736984
+            ],
+            "B per seed": [
+              14.711571557226197,
+              16.530790609029044,
+              14.296428553397837
+            ],
+            "A": 14.350463387672336,
+            "B": 15.179596906551026,
+            "difference": -0.8291335188786876,
+            "ratio": 0.9490125941799707,
+            "relative reduction %": 5.098740582002925,
+            "upper bound of difference": 0.5718529075573316,
+            "H0 rejected": false,
+            "p": 0.24717528247175283,
+            "share of replicates with difference >= 0": 0.2343,
+            "difference 95% interval": [
+              -3.0948223926494545,
+              0.7411109307203357
+            ],
+            "relative reduction 95% interval": [
+              -5.308666636748924,
+              18.046900046579612
+            ],
+            "rows": 1707,
+            "days": 134,
+            "p (Holm, within this horizon)": 0.9887011298870113
+          },
+          "guard": {
+            "A per seed": [
+              12.890927471865876,
+              13.110745218478067,
+              13.188631836776462
+            ],
+            "B per seed": [
+              13.686400906228242,
+              14.84917303851747,
+              13.061044889669269
+            ],
+            "A": 13.063434842373468,
+            "B": 13.865539611471661,
+            "difference": -0.8021047690981918,
+            "ratio": 0.944858232105955,
+            "relative reduction %": 5.514176789404502,
+            "upper bound of ratio": 1.0317767298556102,
+            "passes": false,
+            "passes at 1.01": false,
+            "passes at 1.03": false,
+            "rows": 4542,
+            "days": 142
+          }
+        },
+        "best hybrid (xlstm+mamba) vs smart persistence": {
+          "superiority": {
+            "A per seed": [
+              14.179532127500089,
+              14.417991660779942,
+              14.453866374736984
+            ],
+            "B per seed": [
+              17.018716571192545,
+              17.018716571192545,
+              17.018716571192545
+            ],
+            "A": 14.350463387672336,
+            "B": 17.018716571192545,
+            "difference": -2.668253183520207,
+            "ratio": 0.843216545010407,
+            "relative reduction %": 15.6783454989593,
+            "upper bound of difference": -1.468682009009115,
+            "H0 rejected": true,
+            "p": 0.00039996000399960006,
+            "share of replicates with difference >= 0": 0.0003,
+            "difference 95% interval": [
+              -4.075325974217761,
+              -1.2317075964637778
+            ],
+            "relative reduction 95% interval": [
+              7.7250806617506536,
+              22.76541479078398
+            ],
+            "rows": 1707,
+            "days": 134,
+            "p (Holm, within this horizon)": 0.0023997600239976003
+          },
+          "guard": {
+            "A per seed": [
+              12.890927471865876,
+              13.110745218478067,
+              13.188631836776462
+            ],
+            "B per seed": [
+              16.44706725774984,
+              16.44706725774984,
+              16.44706725774984
+            ],
+            "A": 13.063434842373468,
+            "B": 16.44706725774984,
+            "difference": -3.3836324153763715,
+            "ratio": 0.7942713821041859,
+            "relative reduction %": 20.57286178958141,
+            "upper bound of ratio": 0.8430741371026002,
+            "passes": true,
+            "passes at 1.01": true,
+            "passes at 1.03": true,
+            "rows": 4542,
+            "days": 142
+          }
+        },
+        "best hybrid (xlstm+mamba) vs Chronos-2": {
+          "superiority": {
+            "A per seed": [
+              14.179532127500089,
+              14.417991660779942,
+              14.453866374736984
+            ],
+            "B per seed": [
+              19.283350971137377,
+              19.283350971137377,
+              19.283350971137377
+            ],
+            "A": 14.350463387672336,
+            "B": 19.283350971137377,
+            "difference": -4.932887583465039,
+            "ratio": 0.7441892962043575,
+            "relative reduction %": 25.581070379564252,
+            "upper bound of difference": -3.700470314979306,
+            "H0 rejected": true,
+            "p": 9.999000099990002e-05,
+            "share of replicates with difference >= 0": 0.0,
+            "difference 95% interval": [
+              -6.388935289751877,
+              -3.4407326363658193
+            ],
+            "relative reduction 95% interval": [
+              18.97495055652187,
+              31.519998196914003
+            ],
+            "rows": 1707,
+            "days": 134,
+            "p (Holm, within this horizon)": 0.0007999200079992001
+          },
+          "guard": {
+            "A per seed": [
+              12.890927471865876,
+              13.110745218478067,
+              13.188631836776462
+            ],
+            "B per seed": [
+              17.179305226105132,
+              17.179305226105132,
+              17.179305226105132
+            ],
+            "A": 13.063434842373468,
+            "B": 17.179305226105132,
+            "difference": -4.1158703837316635,
+            "ratio": 0.7604169476261871,
+            "relative reduction %": 23.958305237381296,
+            "upper bound of ratio": 0.8145840981576833,
+            "passes": true,
+            "passes at 1.01": true,
+            "passes at 1.03": true,
+            "rows": 4542,
+            "days": 142
+          }
+        },
+        "TRG-Net vs best single model (cnn_bilstm_att)": {
+          "superiority": {
+            "A per seed": [
+              14.389215201038889,
+              14.794049397134732,
+              15.503940659748547
+            ],
+            "B per seed": [
+              14.711571557226197,
+              16.530790609029044,
+              14.296428553397837
+            ],
+            "A": 14.895735085974058,
+            "B": 15.179596906551026,
+            "difference": -0.28386182057696985,
+            "ratio": 0.9858299187571412,
+            "relative reduction %": 1.417008124285879,
+            "upper bound of difference": 1.7891225135189945,
+            "H0 rejected": false,
+            "p": 0.38476152384761525,
+            "share of replicates with difference >= 0": 0.3736,
+            "difference 95% interval": [
+              -2.8025866608216554,
+              2.046466238917484
+            ],
+            "relative reduction 95% interval": [
+              -14.284714599969972,
+              16.57944562282645
+            ],
+            "rows": 1707,
+            "days": 134,
+            "p (Holm, within this horizon)": 0.9887011298870113
+          },
+          "guard": {
+            "A per seed": [
+              13.093635068708762,
+              13.652919566025245,
+              13.836227877158827
+            ],
+            "B per seed": [
+              13.686400906228242,
+              14.84917303851747,
+              13.061044889669269
+            ],
+            "A": 13.527594170630943,
+            "B": 13.865539611471661,
+            "difference": -0.3379454408407157,
+            "ratio": 0.9784933056778901,
+            "relative reduction %": 2.1506694322109943,
+            "upper bound of ratio": 1.0902663516719018,
+            "passes": false,
+            "passes at 1.01": false,
+            "passes at 1.03": false,
+            "rows": 4542,
+            "days": 142
+          }
+        },
+        "TRG-Net vs smart persistence": {
+          "superiority": {
+            "A per seed": [
+              14.389215201038889,
+              14.794049397134732,
+              15.503940659748547
+            ],
+            "B per seed": [
+              17.018716571192545,
+              17.018716571192545,
+              17.018716571192545
+            ],
+            "A": 14.895735085974058,
+            "B": 17.018716571192545,
+            "difference": -2.122981485218489,
+            "ratio": 0.8752560760773204,
+            "relative reduction %": 12.474392392267964,
+            "upper bound of difference": -0.3998826777310154,
+            "H0 rejected": true,
+            "p": 0.0082991700829917,
+            "share of replicates with difference >= 0": 0.0266,
+            "difference 95% interval": [
+              -3.8370923065218427,
+              0.030828321893033504
+            ],
+            "relative reduction 95% interval": [
+              -0.1899572984191133,
+              21.824155911821364
+            ],
+            "rows": 1707,
+            "days": 134,
+            "p (Holm, within this horizon)": 0.0414958504149585
+          },
+          "guard": {
+            "A per seed": [
+              13.093635068708762,
+              13.652919566025245,
+              13.836227877158827
+            ],
+            "B per seed": [
+              16.44706725774984,
+              16.44706725774984,
+              16.44706725774984
+            ],
+            "A": 13.527594170630943,
+            "B": 16.44706725774984,
+            "difference": -2.919473087118895,
+            "ratio": 0.822492786016714,
+            "relative reduction %": 17.750721398328594,
+            "upper bound of ratio": 0.8930749442961566,
+            "passes": true,
+            "passes at 1.01": true,
+            "passes at 1.03": true,
+            "rows": 4542,
+            "days": 142
+          }
+        },
+        "TRG-Net vs Chronos-2": {
+          "superiority": {
+            "A per seed": [
+              14.389215201038889,
+              14.794049397134732,
+              15.503940659748547
+            ],
+            "B per seed": [
+              19.283350971137377,
+              19.283350971137377,
+              19.283350971137377
+            ],
+            "A": 14.895735085974058,
+            "B": 19.283350971137377,
+            "difference": -4.387615885163322,
+            "ratio": 0.7724661086275645,
+            "relative reduction %": 22.753389137243552,
+            "upper bound of difference": -2.7540401901633667,
+            "H0 rejected": true,
+            "p": 9.999000099990002e-05,
+            "share of replicates with difference >= 0": 0.0,
+            "difference 95% interval": [
+              -6.0185936858854925,
+              -2.409572202455386
+            ],
+            "relative reduction 95% interval": [
+              12.924369602397864,
+              30.157566397736563
+            ],
+            "rows": 1707,
+            "days": 134,
+            "p (Holm, within this horizon)": 0.0007999200079992001
+          },
+          "guard": {
+            "A per seed": [
+              13.093635068708762,
+              13.652919566025245,
+              13.836227877158827
+            ],
+            "B per seed": [
+              17.179305226105132,
+              17.179305226105132,
+              17.179305226105132
+            ],
+            "A": 13.527594170630943,
+            "B": 17.179305226105132,
+            "difference": -3.6517110554741876,
+            "ratio": 0.787435463343118,
+            "relative reduction %": 21.256453665688202,
+            "upper bound of ratio": 0.8528997041127077,
+            "passes": true,
+            "passes at 1.01": true,
+            "passes at 1.03": true,
+            "rows": 4542,
+            "days": 142
+          }
+        },
+        "TRG-Net vs LightGBM": {
+          "superiority": {
+            "A per seed": [
+              14.389215201038889,
+              14.794049397134732,
+              15.503940659748547
+            ],
+            "B per seed": [
+              15.16847721061744,
+              15.046237710490761,
+              15.22483335619977
+            ],
+            "A": 14.895735085974058,
+            "B": 15.14651609243599,
+            "difference": -0.2507810064619343,
+            "ratio": 0.9833992344047747,
+            "relative reduction %": 1.6600765595225275,
+            "upper bound of difference": 0.7957913938253893,
+            "H0 rejected": false,
+            "p": 0.40105989401059894,
+            "share of replicates with difference >= 0": 0.3501,
+            "difference 95% interval": [
+              -1.2696380452187135,
+              0.9589941795376139
+            ],
+            "relative reduction 95% interval": [
+              -6.266845922611794,
+              8.36482584294739
+            ],
+            "rows": 1707,
+            "days": 134,
+            "p (Holm, within this horizon)": 0.9887011298870113
+          },
+          "guard": {
+            "A per seed": [
+              13.093635068708762,
+              13.652919566025245,
+              13.836227877158827
+            ],
+            "B per seed": [
+              13.894585226425363,
+              13.755250189784993,
+              13.935866078004643
+            ],
+            "A": 13.527594170630943,
+            "B": 13.861900498071668,
+            "difference": -0.33430632744072203,
+            "ratio": 0.9759220256264642,
+            "relative reduction %": 2.407797437353576,
+            "upper bound of ratio": 1.0464967584034868,
+            "passes": false,
+            "passes at 1.01": false,
+            "passes at 1.03": false,
+            "rows": 4542,
+            "days": 142
+          }
+        },
+        "Oracle vs TRG-Net": {
+          "superiority": {
+            "A per seed": [
+              14.394651222450827,
+              14.844232411971827,
+              15.371145636934664
+            ],
+            "B per seed": [
+              14.389215201038889,
+              14.794049397134732,
+              15.503940659748547
+            ],
+            "A": 14.870009757119107,
+            "B": 14.895735085974058,
+            "difference": -0.025725328854949936,
+            "ratio": 0.9984015497656543,
+            "relative reduction %": 0.1598450234345683,
+            "upper bound of difference": 0.32321835000381394,
+            "H0 rejected": false,
+            "p": 0.25247475252474755,
+            "share of replicates with difference >= 0": 0.6271,
+            "difference 95% interval": [
+              -0.7824513538108939,
+              0.4629911548716298
+            ],
+            "relative reduction 95% interval": [
+              -3.131905093198951,
+              4.850930916294698
+            ],
+            "rows": 1707,
+            "days": 134,
+            "p (Holm, within this horizon)": 0.9887011298870113
+          },
+          "guard": {
+            "A per seed": [
+              13.192177359803239,
+              13.630595758085803,
+              14.083233787918441
+            ],
+            "B per seed": [
+              13.093635068708762,
+              13.652919566025245,
+              13.836227877158827
+            ],
+            "A": 13.635335635269163,
+            "B": 13.527594170630943,
+            "difference": 0.10774146463821666,
+            "ratio": 1.007914329467133,
+            "relative reduction %": -0.7914329467133108,
+            "upper bound of ratio": 1.0573456028913983,
+            "passes": false,
+            "passes at 1.01": false,
+            "passes at 1.03": false,
+            "rows": 4542,
+            "days": 142
+          }
+        }
+      }
+    }
+  }
+}
