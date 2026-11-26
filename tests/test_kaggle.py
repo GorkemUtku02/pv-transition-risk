@@ -85,5 +85,8 @@ def test_training_plan_sends_trgnet_runs_to_their_own_script():
     assert ks.training_plan(["trgnet-l0"]) == [("training TRG-Net", "scripts/train_trgnet.py", ["trgnet-l0"])]
     plan = ks.training_plan(["chronos2", "xlstm", "trgnet-l0.1"])
     assert [p[0] for p in plan] == ["training", "training TRG-Net", "Chronos-2"] and plan[0][2] == ["xlstm"]
+    t = ks.planned_runs(["transfer"], ["dkasc"], [0])
+    assert "dkasc-nodhi/trgnet-l0.1/seed0" in t and "sg6-transfer/timexer/seed0" in t and "sg1-transfer/chronos2/seed0" in t
+    assert len(t) == 5 + 3 * 5 + 3 and ks.training_plan(["transfer"])[0][1] == "scripts/run_transfer.py"
     assert ks.planned_runs(["chronos2", "xlstm"], ["dkasc"], [0, 1]) == ["dkasc/chronos2/seed0", "dkasc/xlstm/seed0",
                                                                        "dkasc/xlstm/seed1"]

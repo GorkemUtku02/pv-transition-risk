@@ -30,8 +30,13 @@ compared on DKASC validation and one is chosen before State Grid and before the 
 B1a, B1b, B2, C, C-ramp; decision 7) are scored out-of-fold on validation (`scripts/score_combiners.py` →
 `results/validation_scores_combiners.csv`). The comparator and the strongest rival are chosen with
 `scripts/select_rivals.py` once Chronos-2 is scored. Chronos-2 zero-shot (decision 8) runs on Kaggle
-(`scripts/run_chronos.py`, run name `chronos2`) and is scored with `scripts/score_chronos.py`. Not included yet: the
-test scoring and cross-dataset transfer.
+(`scripts/run_chronos.py`, run name `chronos2`) and is scored with `scripts/score_chronos.py`. The test split is
+scored once with `scripts/score_test_split.py` (decision 9; it first recomputes every choice from its inputs and
+refuses if one disagrees with its file). Decision 10: every model is trained on DKASC only; other datasets are test
+sets. For transfer, TRG-Net, its no-BCE control, xLSTM, Mamba and TimeXer are trained once on DKASC without DHI and
+applied unchanged to State Grid 1, 2 and 6 (`pvtr/transfer.py`, `scripts/run_transfer.py`, Kaggle plan name
+`transfer`; runs in `results/deep/dkasc-nodhi/` and `results/deep/<station>-transfer/`). The State Grid runs of the
+standalone models (the former replication) are kept in the repository but not used.
 
 ## Repository map
 
@@ -76,7 +81,7 @@ pip install -r requirements.txt
 python -m pytest -q
 ```
 
-The 123 tests run on synthetic data and need no data files. Most of them are leakage tests (see below). The tests of
+The 130 tests run on synthetic data and need no data files. Most of them are leakage tests (see below). The tests of
 the deep models need PyTorch and are skipped without it. GPU environment: `_calistir/KURULUM.bat` installs PyTorch
 2.11 (CUDA 12.8 build) into its own folder; then `pip install -r requirements-gpu.txt`.
 

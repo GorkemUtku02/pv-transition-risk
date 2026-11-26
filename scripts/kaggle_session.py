@@ -23,7 +23,8 @@ Steps:
    pvtr.deep.runner.run_status (strict provenance check and file SHA-256s); the others are listed and trained again.
 5. Training: the standalone models with scripts/train_models.py, then the TRG-Net runs (names starting with
    'trgnet', pvtr/deep/trg_rules.py) with scripts/train_trgnet.py, then Chronos-2 ('chronos2', zero-shot, seed 0
-   only) with scripts/run_chronos.py; each gets what is left of --hours.
+   only) with scripts/run_chronos.py, then the transfer runs of decision 10 ('transfer') with
+   scripts/run_transfer.py; each gets what is left of --hours.
 6. Strict check of every record (scripts/check_provenance.py --strict).
 7. Session record results/kaggle/session-<UTC time>.json (+ .meta.json): plan, commit, exit code of each step, runs
    carried over, runs rejected, failed runs with the last line of their traceback, and which planned runs are finished
@@ -81,20 +82,34 @@ def copy_data(inp: Path, dst: Path) -> list:
 
 
 CHRONOS = "chronos2"  # zero-shot, one forecast: only seed 0 (scripts/run_chronos.py)
+TRANSFER = "transfer"  # decision 10: DKASC without DHI, applied to the targets (scripts/run_transfer.py)
 
 
 def training_plan(models: list) -> list:
     """[(step name, script, models)]: standalone models first, then TRG-Net runs, then Chronos-2 (no training, one
     forecast); empty groups left out."""
-    plan = [("training", "scripts/train_models.py", [m for m in models if not is_trg(m) and m != CHRONOS]),
+    plan = [("training", "scripts/train_models.py",
+             [m for m in models if not is_trg(m) and m not in (CHRONOS, TRANSFER)]),
             ("training TRG-Net", "scripts/train_trgnet.py", [m for m in models if is_trg(m)]),
-            ("Chronos-2", "scripts/run_chronos.py", [m for m in models if m == CHRONOS])]
+            ("Chronos-2", "scripts/run_chronos.py", [m for m in models if m == CHRONOS]),
+            ("transfer", "scripts/run_transfer.py", [m for m in models if m == TRANSFER])]
     return [p for p in plan if p[2]]
 
 
 def planned_runs(models: list, datasets: list, seeds: list) -> list:
-    """Run folders the plan asks for; Chronos-2 has seed 0 only."""
-    return [f"{ds}/{m}/seed{k}" for ds in datasets for m in models for k in ([0] if m == CHRONOS else seeds)]
+    """Run folders the plan asks for; Chronos-2 has seed 0 only; 'transfer' stands for the DKASC-without-DHI runs,
+    their application to every target and Chronos-2 on the targets (pvtr.transfer; the datasets are not used)."""
+    from pvtr import transfer as tr
+
+    out = []
+    for m in models:
+        if m == TRANSFER:
+            out += [f"{tr.SOURCE}/{x}/seed{k}" for x in tr.MODELS for k in seeds]
+            out += [f"{tr.target_name(t)}/{x}/seed{k}" for t in tr.TARGETS for x in tr.MODELS for k in seeds]
+            out += [f"{tr.target_name(t)}/{CHRONOS}/seed0" for t in tr.TARGETS]
+        else:
+            out += [f"{ds}/{m}/seed{k}" for ds in datasets for k in ([0] if m == CHRONOS else seeds)]
+    return out
 
 
 def notebook_check(cells_file) -> dict:

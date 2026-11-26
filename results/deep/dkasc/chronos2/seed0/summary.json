@@ -1,0 +1,32 @@
+{
+  "dataset": "dkasc",
+  "model": "chronos2",
+  "seed": 0,
+  "zero-shot": true,
+  "model id": "amazon/chronos-2",
+  "snapshot": "29ec3766d36d6f73f0696f85560a422f50e8498c",
+  "device": "cuda:0",
+  "chronos-forecasting": "2.3.2",
+  "inputs": {
+    "target": "P_pu",
+    "past covariates": [
+      "TSI",
+      "T",
+      "RH",
+      "DHI",
+      "pcs"
+    ],
+    "future covariates": [
+      "pcs"
+    ],
+    "window": 96,
+    "prediction length": 16,
+    "point forecast": "0.5 quantile, clipped at 0"
+  },
+  "data sha256": "319ee47eb61541a7a18fb6501f859a8cf3dce1ed191a8a4d0b91dbd0a15bf22c",
+  "files": {
+    "history.csv": "08783a563de5c07bff1684f69d80cdf7e7053cffdd1c4bc99b4b2658c346d22e",
+    "val_predictions.npz": "252c2e69c4974fabddf3060c21bf037aec4caf93dc50691fdd28a69e559cbb6d",
+    "test_forecasts.npz": "1d1fefb3202f6b9585fc01d871eca8940556bfc2fa2e719b7a9c95d26ccf21d9"
+  }
+}
