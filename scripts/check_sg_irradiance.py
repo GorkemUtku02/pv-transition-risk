@@ -10,8 +10,9 @@ and maximum of each column; the numbers computed here from the files are put nex
 For each State Grid file used (sites 1, 2, 6): every irradiance column after the missing-value codes (<= -90) are
 removed; the mean and maximum over all rows; the clock hour with the highest mean TSI and the means of the three
 columns in that hour; on daytime rows (TSI > 50 W/m2) the median ratio of the GHI-labelled column to TSI on the
-brightest and on the dullest quarter of days (days ranked by their daytime TSI sum over the largest daytime sum
-within 15 days either side, so that the ranking follows cloud rather than season). DKASC (training split only):
+brightest and on the dullest quarter of days. A day's brightness is its daytime TSI sum over the largest daytime
+sum within 15 days either side; it is not a cloudiness measure and does not fully remove the season (inspection 21,
+Y2), so the ratios are descriptive only. DKASC (training split only):
 the same for GHI and DHI. No power value is read and nothing here is used by a model; the file documents the data
 behind the choice already written in decision 10."""
 import json
@@ -52,7 +53,7 @@ def describe(cols: dict, main: str, other: str) -> dict:
     day = g > DAYTIME
     dsum = g.where(day).resample("D").sum()
     dsum = dsum[dsum > 0]
-    clear = dsum / dsum.rolling(31, center=True, min_periods=1).max()  # against the brightest day within 15 days
+    clear = dsum / dsum.rolling(31, center=True, min_periods=1).max()  # brightness (see the docstring)
     q1, q3 = clear.quantile([0.25, 0.75])
     per_row = pd.Series(g.index.normalize(), index=g.index).map(clear)
     ratio = (cols[other] / g).where(day)

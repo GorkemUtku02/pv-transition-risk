@@ -1,4 +1,4 @@
-## 1. Kritik hatalar
+﻿## 1. Kritik hatalar
 
 **K1 — Transferde GHI eşlemesi henüz kodla güvenceye alınmamış.** Karar 10, State Grid’de “Total solar irradiance” sütununun kullanılacağını söylüyor; fakat `windows.build()` yalnızca hazırlanan çerçevenin `TSI` sütununu alıp `ghi` girdisine dönüştürüyor. `apply_run()` da bu sütunun hangi ham sütundan geldiğini denetlemiyor. Bu nedenle kararın doğru eşlemeyi tarif etmesi tek başına yeterli değil: `load_state_grid()` eşlemeyi yanlış yaparsa transfer sessizce yanlış girdiyi kullanabilir. Test açılmadan önce ham sütun → `TSI` eşlemesini kodda ve veri sözlüğünde doğrulayın; sütun kimliğini kayıt/provenance’a yazın.
 
