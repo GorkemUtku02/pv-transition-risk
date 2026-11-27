@@ -234,3 +234,4 @@ Proje sahibinin kararı: iki dallı ve üç dallı sürümlerin hepsi eğitilip 
   - **İstatistik:** karar 9'unkiler; ana testin ortak satırları. Holm 24 karşılaştırmanın hepsi üzerinde. "Anlamlı" için iki ölçüt birlikte gerekir (yukarıdaki raporlama kuralı).
   - **Bilinenler ve seçim yasağı:** tohum ortalamalı tahminlerin nokta değerleri (T1) zaten görülmüştü; anlamlılık hesaplanmamıştı. Testte iyi çıkan bir hibrit "bizim modelimiz" diye seçilmez; ailenin tamamı raporlanır.
   - **Prova:** betik önce doğrulama bölümünde prova edilir, sonra test bölümünde temiz commit'te bir kez çalıştırılır.
+  - **Çalıştırma (27 Kasım 2026):** doğrulamada prova edildi; inceleme 26 betikte hata bulmadı. Test bölümünde 9af695d'nin temiz kopyasında bir kez çalıştırıldı. Sonuç: 24 karşılaştırmanın 1'i iki ölçütü sağladı (1 sa, Mamba+TimeXer ortalaması TimeXer'e karşı). Hiçbir hibrit iki bileşenini birden anlamlı biçimde geçmedi.

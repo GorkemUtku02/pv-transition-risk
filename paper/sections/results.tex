@@ -64,6 +64,25 @@ intervals. Circles: planned comparisons; diamonds: exploratory comparisons. Nega
 
 \input{generated/tab_exploratory}
 
+\subsection{Two-model hybrids against their components}\label{sec:pairwise}
+A hybrid of two models is useful only if it is more accurate than each model it combines. We therefore compared each
+of the six two-model hybrids -- the three equal-weight averages and the three two-branch TRG-Nets -- with each of its
+two components alone, at both horizons (Table~\ref{tab:pairwise}). This analysis is exploratory: it was defined
+after the test split had been scored and after the point values in Table~\ref{tab:dkasc-scores} had been seen; its
+family of \PairwiseN{} comparisons was fixed before any of them was computed, and all of them are reported. Holm's
+correction is applied over all \PairwiseN{}, with the significance rule of Section~\ref{sec:exploratory}.
+
+In most comparisons the hybrid had the lower point error, and the averages were below both of their components at
+both horizons except for xLSTM+Mamba against Mamba at 1~h, where they were level. The differences were small,
+however, and only \PairwiseSig{} of the \PairwiseN{} comparisons met the significance rule: the Mamba+TimeXer average
+against TimeXer, the weaker of its two components at 1~h. Several other average-versus-component differences had
+an upper bound below zero -- for the xLSTM+TimeXer average at 1~h, against both of its components -- but none of
+them survived the correction. No hybrid was significantly better than both of its components, and no two-branch
+TRG-Net was significantly better than either of its components. In these data, combining two of the experts lowered
+the error significantly only relative to the weaker component, in one case, and never relative to the stronger one.
+
+\input{generated/tab_pairwise}
+
 \subsection{Transfer to State Grid}\label{sec:transfer}
 Applied without retraining, the DKASC-trained models lost much of their accuracy (Table~\ref{tab:transfer},
 Fig.~\ref{fig:transfer}). At 1~h, none of them beat smart persistence at any station. Chronos-2, which was not trained
@@ -72,7 +91,8 @@ DKASC-trained models, TimeXer and the averages that contain it transferred best,
 of the six cases. The seed-to-seed
 spread was large: the same model could differ by several percentage points between seeds at one station.
 
-TRG-Net was better than its comparator at stations 1 and 2 and worse at station 6 (Table~\ref{tab:transfer-tests}).
+TRG-Net had a lower point error than its comparator at stations 1 and 2 and a higher one at station 6
+(Table~\ref{tab:transfer-tests}).
 The point differences at stations 1 and 2 were large (\TrSgOneOneDiff{} and \TrSgOneFourDiff{} percentage points at
 station 1), but the statistical support was mixed: at station 1 and 4~h the upper bound was below zero
 (\TrSgOneFourUpper{}) while the basic p-value was \TrSgOneFourP{}; at station 2 and 1~h both criteria held (upper

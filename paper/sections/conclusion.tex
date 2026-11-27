@@ -2,11 +2,11 @@
 
 We asked whether a learned estimate of the risk of a weather-regime change, used to gate three recent sequence
 models, lowers PV forecast errors where they are largest. Under a protocol fixed on validation data and with the
-test split opened once, it did not: TRG-Net was not better than the strongest of its own components and their simple
+test scores computed once, it did not: TRG-Net was not better than the strongest of its own components and their simple
 combinations at 1~h or 4~h, its auxiliary label supervision gave no measurable gain, and a gate that was told the
 true future regime did not improve either. Equal-weight averages of the experts were the most reliable hybrid, better
 than smart persistence and a zero-shot foundation model in our exploratory analysis, but not clearly better than the
-best single deep model. Applied unchanged to three plants in another climate, the DKASC-trained models fell behind
+best single deep model, and no two-model hybrid was significantly better than both of the models it combined. Applied unchanged to three plants in another climate, the DKASC-trained models fell behind
 smart persistence at 1~h, while the zero-shot Chronos-2 held up best.
 
 For practitioners, these results favour simple averaging of strong, different forecasters within a site, and

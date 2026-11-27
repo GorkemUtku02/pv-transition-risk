@@ -83,4 +83,6 @@ averages and the six combinations of Section~\ref{sec:combiners}) and the ``best
 models and LightGBM) are chosen on the validation split with the rule above. Holm's correction is applied over the
 eight comparisons of each horizon, and an exploratory difference is called significant only if both the percentile
 bound is below zero and the Holm-adjusted basic p-value is below 0.05; this reporting rule was also set after the
-results were seen.
+results were seen. The comparison of each two-model hybrid with each of its components (Section~\ref{sec:pairwise})
+was added later, after the point values of the test split had been seen; its family of 24 comparisons was fixed
+before any of them was computed, and Holm's correction is applied over all of them.

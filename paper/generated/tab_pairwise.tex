@@ -1,0 +1,39 @@
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Exploratory} (decision 11, addendum): each two-model hybrid (A) against each of its two components alone (B), DKASC test split, transition windows; mean of per-seed nRMSE. $\Delta$ = A $-$ B; upper: one-sided 95\% bound; p (Holm): basic bootstrap p, Holm-adjusted over all 24 comparisons; `both': upper bound $<0$ and p (Holm) $<0.05$. The family was fixed before any of these tests was run.}
+\label{tab:pairwise}
+\footnotesize
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lllrrrrrc}
+\toprule
+ & Hybrid (A) & Component (B) & A & B & $\Delta$ & Upper & p (Holm) & Both \\
+\midrule
+1 h & xLSTM+Mamba (avg.) & xLSTM & 11.28 & 11.56 & $-$0.28 & $-$0.03 & 1.000 & no \\
+1 h & xLSTM+Mamba (avg.) & Mamba & 11.28 & 11.28 & 0.00 & 0.20 & 1.000 & no \\
+1 h & xLSTM+TimeXer (avg.) & xLSTM & 11.22 & 11.56 & $-$0.34 & $-$0.07 & 0.782 & no \\
+1 h & xLSTM+TimeXer (avg.) & TimeXer & 11.22 & 11.50 & $-$0.28 & $-$0.07 & 0.422 & no \\
+1 h & Mamba+TimeXer (avg.) & Mamba & 11.17 & 11.28 & $-$0.11 & 0.15 & 1.000 & no \\
+1 h & Mamba+TimeXer (avg.) & TimeXer & 11.17 & 11.50 & $-$0.34 & $-$0.13 & 0.041 & yes \\
+1 h & TRG-Net 2-branch xLSTM+Mamba & xLSTM & 11.33 & 11.56 & $-$0.23 & 0.15 & 1.000 & no \\
+1 h & TRG-Net 2-branch xLSTM+Mamba & Mamba & 11.33 & 11.28 & 0.05 & 0.48 & 1.000 & no \\
+1 h & TRG-Net 2-branch xLSTM+TimeXer & xLSTM & 11.36 & 11.56 & $-$0.20 & 0.19 & 1.000 & no \\
+1 h & TRG-Net 2-branch xLSTM+TimeXer & TimeXer & 11.36 & 11.50 & $-$0.14 & 0.26 & 1.000 & no \\
+1 h & TRG-Net 2-branch Mamba+TimeXer & Mamba & 11.25 & 11.28 & $-$0.03 & 0.13 & 1.000 & no \\
+1 h & TRG-Net 2-branch Mamba+TimeXer & TimeXer & 11.25 & 11.50 & $-$0.25 & 0.13 & 1.000 & no \\
+\midrule
+4 h & xLSTM+Mamba (avg.) & xLSTM & 14.35 & 14.67 & $-$0.31 & 0.25 & 1.000 & no \\
+4 h & xLSTM+Mamba (avg.) & Mamba & 14.35 & 14.50 & $-$0.15 & 0.40 & 1.000 & no \\
+4 h & xLSTM+TimeXer (avg.) & xLSTM & 14.46 & 14.67 & $-$0.21 & 0.31 & 1.000 & no \\
+4 h & xLSTM+TimeXer (avg.) & TimeXer & 14.46 & 15.00 & $-$0.54 & $-$0.18 & 0.182 & no \\
+4 h & Mamba+TimeXer (avg.) & Mamba & 14.37 & 14.50 & $-$0.13 & 0.31 & 1.000 & no \\
+4 h & Mamba+TimeXer (avg.) & TimeXer & 14.37 & 15.00 & $-$0.63 & $-$0.22 & 0.475 & no \\
+4 h & TRG-Net 2-branch xLSTM+Mamba & xLSTM & 14.68 & 14.67 & 0.01 & 0.77 & 1.000 & no \\
+4 h & TRG-Net 2-branch xLSTM+Mamba & Mamba & 14.68 & 14.50 & 0.17 & 0.91 & 1.000 & no \\
+4 h & TRG-Net 2-branch xLSTM+TimeXer & xLSTM & 14.54 & 14.67 & $-$0.13 & 0.54 & 1.000 & no \\
+4 h & TRG-Net 2-branch xLSTM+TimeXer & TimeXer & 14.54 & 15.00 & $-$0.46 & 0.32 & 1.000 & no \\
+4 h & TRG-Net 2-branch Mamba+TimeXer & Mamba & 14.69 & 14.50 & 0.19 & 0.68 & 1.000 & no \\
+4 h & TRG-Net 2-branch Mamba+TimeXer & TimeXer & 14.69 & 15.00 & $-$0.31 & 0.55 & 1.000 & no \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

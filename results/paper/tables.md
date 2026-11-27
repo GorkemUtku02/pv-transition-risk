@@ -166,3 +166,32 @@
 | 4 h | TRG-Net vs LightGBM | 14.90 | 15.15 | -0.251 | 1.66 | 0.796 | -1.27 | 0.959 | 0.401 | False | 1.05 | False | 0.989 | 0.35 | False | True |  |
 | 4 h | Oracle vs TRG-Net | 14.87 | 14.90 | -0.0257 | 0.16 | 0.323 | -0.782 | 0.463 | 0.252 | False | 1.06 | False | 0.989 | 0.627 | False | True | diagnostic, retrospective comparison: the Oracle gate is given the true transition labels, so it is not a forecaster usable at forecast time |
 
+## T8_pairwise_hybrids: EXPLORATORY: each two-model hybrid against each of its components
+
+| horizon | comparison | A | B | difference | relative reduction % | upper bound of difference | 95% interval low | 95% interval high | p | superior (bound < 0) | guard: upper bound of ratio | guard passes | p (Holm, all 24) | share of replicates with difference >= 0 | superior (both) | exploratory |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 h | xlstm+mamba vs xlstm | 11.28 | 11.56 | -0.282 | 2.44 | -0.0327 | -0.701 | 0.00127 | 0.0805 | True | 0.994 | True | 1.00 | 0.0259 | False | True |
+| 1 h | xlstm+mamba vs mamba | 11.28 | 11.28 | 0.00125 | -0.018 | 0.199 | -0.192 | 0.256 | 0.544 | False | 1.01 | True | 1.00 | 0.466 | False | True |
+| 1 h | xlstm+timexer vs xlstm | 11.22 | 11.56 | -0.345 | 2.98 | -0.0734 | -0.727 | -0.0306 | 0.0391 | True | 0.983 | True | 0.782 | 0.0135 | False | True |
+| 1 h | xlstm+timexer vs timexer | 11.22 | 11.50 | -0.284 | 2.47 | -0.0725 | -0.553 | -0.028 | 0.0192 | True | 0.993 | True | 0.422 | 0.015 | False | True |
+| 1 h | mamba+timexer vs mamba | 11.17 | 11.28 | -0.113 | 0.984 | 0.154 | -0.396 | 0.191 | 0.265 | False | 1.01 | True | 1.00 | 0.263 | False | True |
+| 1 h | mamba+timexer vs timexer | 11.17 | 11.50 | -0.336 | 2.92 | -0.132 | -0.568 | -0.0926 | 0.0017 | True | 0.989 | True | 0.0408 | 0.0021 | True | True |
+| 1 h | trgnet-xlstm+mamba-l0.1 vs xlstm | 11.33 | 11.56 | -0.232 | 2.00 | 0.146 | -0.784 | 0.209 | 0.183 | False | 1.01 | True | 1.00 | 0.184 | False | True |
+| 1 h | trgnet-xlstm+mamba-l0.1 vs mamba | 11.33 | 11.28 | 0.0517 | -0.483 | 0.475 | -0.458 | 0.535 | 0.616 | False | 1.04 | False | 1.00 | 0.509 | False | True |
+| 1 h | trgnet-xlstm+timexer-l0.1 vs xlstm | 11.36 | 11.56 | -0.202 | 1.75 | 0.192 | -0.714 | 0.255 | 0.203 | False | 0.994 | True | 1.00 | 0.197 | False | True |
+| 1 h | trgnet-xlstm+timexer-l0.1 vs timexer | 11.36 | 11.50 | -0.142 | 1.23 | 0.261 | -0.579 | 0.34 | 0.289 | False | 1.00 | True | 1.00 | 0.254 | False | True |
+| 1 h | trgnet-mamba+timexer-l0.1 vs mamba | 11.25 | 11.28 | -0.0271 | 0.228 | 0.132 | -0.217 | 0.161 | 0.352 | False | 1.00 | True | 1.00 | 0.491 | False | True |
+| 1 h | trgnet-mamba+timexer-l0.1 vs timexer | 11.25 | 11.50 | -0.25 | 2.17 | 0.128 | -0.711 | 0.199 | 0.139 | False | 1.02 | False | 1.00 | 0.142 | False | True |
+| 4 h | xlstm+mamba vs xlstm | 14.35 | 14.67 | -0.315 | 2.09 | 0.253 | -1.24 | 0.342 | 0.219 | False | 1.01 | True | 1.00 | 0.231 | False | True |
+| 4 h | xlstm+mamba vs mamba | 14.35 | 14.50 | -0.15 | 1.01 | 0.402 | -0.732 | 0.525 | 0.336 | False | 1.03 | False | 1.00 | 0.308 | False | True |
+| 4 h | xlstm+timexer vs xlstm | 14.46 | 14.67 | -0.207 | 1.36 | 0.311 | -1.04 | 0.371 | 0.273 | False | 1.02 | False | 1.00 | 0.352 | False | True |
+| 4 h | xlstm+timexer vs timexer | 14.46 | 15.00 | -0.543 | 3.62 | -0.181 | -0.97 | -0.102 | 0.0079 | True | 0.98 | True | 0.182 | 0.0087 | False | True |
+| 4 h | mamba+timexer vs mamba | 14.37 | 14.50 | -0.128 | 0.855 | 0.309 | -0.812 | 0.397 | 0.306 | False | 1.03 | False | 1.00 | 0.375 | False | True |
+| 4 h | mamba+timexer vs timexer | 14.37 | 15.00 | -0.629 | 4.18 | -0.223 | -1.24 | -0.153 | 0.0226 | True | 0.971 | True | 0.475 | 0.0035 | False | True |
+| 4 h | trgnet-xlstm+mamba-l0.1 vs xlstm | 14.68 | 14.67 | 0.0102 | -0.121 | 0.771 | -1.24 | 0.908 | 0.468 | False | 1.05 | False | 1.00 | 0.551 | False | True |
+| 4 h | trgnet-xlstm+mamba-l0.1 vs mamba | 14.68 | 14.50 | 0.174 | -1.24 | 0.907 | -0.553 | 1.04 | 0.676 | False | 1.06 | False | 1.00 | 0.61 | False | True |
+| 4 h | trgnet-xlstm+timexer-l0.1 vs xlstm | 14.54 | 14.67 | -0.128 | 0.841 | 0.535 | -1.31 | 0.656 | 0.326 | False | 1.05 | False | 1.00 | 0.426 | False | True |
+| 4 h | trgnet-xlstm+timexer-l0.1 vs timexer | 14.54 | 15.00 | -0.465 | 3.09 | 0.322 | -1.61 | 0.454 | 0.184 | False | 1.01 | True | 1.00 | 0.189 | False | True |
+| 4 h | trgnet-mamba+timexer-l0.1 vs mamba | 14.69 | 14.50 | 0.189 | -1.32 | 0.676 | -0.179 | 0.756 | 0.783 | False | 1.05 | False | 1.00 | 0.795 | False | True |
+| 4 h | trgnet-mamba+timexer-l0.1 vs timexer | 14.69 | 15.00 | -0.312 | 2.08 | 0.547 | -1.33 | 0.743 | 0.244 | False | 1.03 | False | 1.00 | 0.249 | False | True |
+

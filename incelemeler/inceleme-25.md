@@ -1,4 +1,4 @@
-## 1. Kritik hatalar
+﻿## 1. Kritik hatalar
 
 **K1 — Oracle için “üst sınır” ifadesi matematiksel olarak desteklenmiyor.** Karar 11’deki not Oracle’ın gerçek geçiş etiketlerini gördüğünü ve tahmin anında kullanılamayacağını doğru açıklıyor. Ancak “etiketlere göre yönlendirmenin en çok ne kazandırabileceğini gösterir” ifadesi, ölçülen Oracle sonucunun mümkün olan en iyi yönlendirmenin üst sınırı olduğunu iddia ediyor. Oracle, etiketleri kullanan belirli bir kapı düzenidir; bunun tüm olası yönlendirmeler arasında en iyi sonucu verdiği gösterilmemiş. **Düzeltme:** “etiket bilgisinden yararlanan tanısal, geriye dönük bir karşılaştırma” deyin; “üst sınır” ve “en çok” ifadelerini ancak optimallik kanıtlanırsa kullanın.
 

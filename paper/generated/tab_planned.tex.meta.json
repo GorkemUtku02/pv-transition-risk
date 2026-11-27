@@ -1,22 +1,22 @@
 {
   "output": "paper/generated/tab_planned.tex",
   "output_sha256": "f5b442216685b3c997e36be2d05f3cbe28cbc90074fe2ab18d86600e7f4b2f45",
-  "created_utc": "2026-11-26T18:20:44+00:00",
+  "created_utc": "2026-11-27T20:03:16+00:00",
   "command": [
     "scripts/make_latex.py"
   ],
-  "git_head": "9c23b45db749e83d070f538b5524a8b3285b18ca",
+  "git_head": "9af695d946f7e462b7c585936c6bce67b13134a3",
   "worktree": "clean",
   "differing": [],
-  "code_sha256": "aa4888db4e11b718ffb56b98d0b5c5a1b29d4955de3f27d55fd05746e2da9874",
+  "code_sha256": "28197f4d35464d6f984928df2c899448447f326f9801e81ee41b33b172d62b38",
   "code_files": {
     "pvtr/__init__.py": "bd7d39ea0fe1745770fddef5096e15449ae85618b5ed15e3b80804ea3ef2e157",
     "pvtr/provenance.py": "62eee31f8b6653e6e82fe0080779f5225ebd66800d10664e764de044b22bc847",
     "requirements-gpu.txt": "dd94dabf503e64dcd0638a6e165a80555b602a52800b4068d02675969792ce8b",
     "requirements.txt": "50a8c744e557264b13933a87e0e64797ffc71961c8e45ffa2309777aa9d64ffa",
-    "scripts/make_latex.py": "52d1d01641820f2c66f0e49b3f65ddbf96e74b56711265853d96989128561f23"
+    "scripts/make_latex.py": "f8736e1f42e47366954d6dfd646ce9da7c34212028cd11d04e8069ef1accf4d1"
   },
-  "code_scope_sha256": "d29f6a38bfd79180f85075421a105c537cf8d73c1a8e3f45923a2d68f9415ab9",
+  "code_scope_sha256": "4f53d6c05b9477504e6bc908c8a4316a5ea780c1d0dcbea9788c5341ef30ff91",
   "inputs": [
     {
       "role": "T1_dkasc_test_scores.csv",
@@ -67,6 +67,12 @@
       "sha256": "f2c425b1b12a632749838613bd3a51324b35d1faa47efb38e9c4c130170ec356"
     },
     {
+      "role": "T8_pairwise_hybrids.csv",
+      "name": "T8_pairwise_hybrids.csv",
+      "path": "results/paper/tables/T8_pairwise_hybrids.csv",
+      "sha256": "91f60eeecf0cfec20a8c2df3f8d4d39f9067665b99d89070675c549eaf875771"
+    },
+    {
       "role": "test_inference.json",
       "name": "test_inference.json",
       "path": "results/test_inference.json",
@@ -83,6 +89,12 @@
       "name": "transfer_inference.json",
       "path": "results/transfer_inference.json",
       "sha256": "291f764ef2d7cfc2aa5439384a0f17326a8073da70ed366f5d8250b61c9c7d1d"
+    },
+    {
+      "role": "exploratory_pairwise.json",
+      "name": "exploratory_pairwise.json",
+      "path": "results/exploratory_pairwise.json",
+      "sha256": "c71fc3f1edc6875587544d3055be1a1f171d0402ce015ef7a938b24576d20b0b"
     },
     {
       "role": "selection lambda.json",

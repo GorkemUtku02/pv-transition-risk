@@ -26,7 +26,9 @@ harder test period was seen.
 \subsection{What did help}
 Averaging experts of different architectures was the most reliable choice in-domain: in the exploratory analysis,
 the best hybrid chosen on validation beat smart persistence and Chronos-2 at both horizons, but its margin over the
-best single deep model was small and not significant. The learned combinations (B1a, B1b, B2, C, C-ramp), which
+best single deep model was small and not significant. Compared with their own components, the averages had a lower
+point error in almost every case, yet only one of these differences was significant, against the weaker of the two combined experts
+(Section~\ref{sec:pairwise}). The learned combinations (B1a, B1b, B2, C, C-ramp), which
 have to learn their weights or switching rules from 74 validation days, were consistently worse than the plain
 averages; with this little data, simple combinations are hard to beat.
 
@@ -35,8 +37,8 @@ Models trained on one desert site lost much of their accuracy at three Chinese p
 smart persistence at 1~h, while the zero-shot Chronos-2, trained on neither dataset, was the most accurate in four of
 six cases. For a new plant without its own training history, a pretrained foundation model or persistence is
 therefore a safer start than a network trained elsewhere; adapting the trained models to the target, which we
-excluded by design, is the obvious next step. TRG-Net transferred better than its comparator at two of the three
-plants. Because xLSTM, which dominates the comparator, transferred particularly badly, and TRG-Net's gate can lean on
+excluded by design, is the obvious next step. TRG-Net had a lower point error than its comparator at two of the three
+plants and a higher one at the third, with mixed statistical support. Because xLSTM, which dominates the comparator, transferred particularly badly, and TRG-Net's gate can lean on
 its TimeXer branch, we do not attribute this to the transition-risk signal. The large seed-to-seed spread after
 transfer also warns against conclusions from a single trained model.
 

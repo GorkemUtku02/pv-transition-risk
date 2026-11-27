@@ -28,8 +28,9 @@ prediction (NWP) is used.
 The second aim of this study is the way the claim is tested. Comparisons of new hybrid forecasters are easy to
 bias: the comparator, the metric, the horizon and the network version can each be chosen after the test results are
 known. We fixed the rules on the validation split, recorded every decision with its date and with what had been
-seen at that time, and opened the test split once, with a scoring script that recomputed every choice from its
-inputs before reading any test forecast. Every result file carries a provenance record that ties it to the code
+seen at that time, and computed the test scores once, with a scoring script that recomputed every choice from its
+inputs before reading any test forecast (an earlier run loaded the test forecasts but stopped on a programming error
+before computing any score; Section~\ref{sec:protocol}). Every result file carries a provenance record that ties it to the code
 commit and to the hashes of its inputs. One change to the main claim was made after the validation scores of the
 stand-alone models had been seen and before any test score existed; we report it as such
 (Section~\ref{sec:protocol}).

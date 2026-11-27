@@ -1,22 +1,22 @@
 {
   "output": "results/paper/tables.md",
-  "output_sha256": "aade4a8a0711f7999cf5f4d1f069335a258ed6a479c532f1f6974ced1f6f0252",
-  "created_utc": "2026-11-26T18:05:16+00:00",
+  "output_sha256": "0794506db700967fce5b8431fbae4343f198ad4873e2eec97ac7cb261b422498",
+  "created_utc": "2026-11-27T20:03:14+00:00",
   "command": [
     "scripts/make_paper_tables.py"
   ],
-  "git_head": "01ddd26f311400895417de64081acf0722a971aa",
+  "git_head": "9af695d946f7e462b7c585936c6bce67b13134a3",
   "worktree": "clean",
   "differing": [],
-  "code_sha256": "bc74fab65e650496a95162a15e441ada5988de9e1c21358fec5d1584ebea2bbe",
+  "code_sha256": "5b7843f9ab9fa1a8f7ec9a36d09bd27cb9859eefbfa9680347b9d0bba6802f8b",
   "code_files": {
     "pvtr/__init__.py": "bd7d39ea0fe1745770fddef5096e15449ae85618b5ed15e3b80804ea3ef2e157",
     "pvtr/provenance.py": "62eee31f8b6653e6e82fe0080779f5225ebd66800d10664e764de044b22bc847",
     "requirements-gpu.txt": "dd94dabf503e64dcd0638a6e165a80555b602a52800b4068d02675969792ce8b",
     "requirements.txt": "50a8c744e557264b13933a87e0e64797ffc71961c8e45ffa2309777aa9d64ffa",
-    "scripts/make_paper_tables.py": "4b40e9b79eab972baa13e56bd4d36be3955725a4babdb81bbb701822410aadf1"
+    "scripts/make_paper_tables.py": "dfca723233adf7b15705b2b3cf8771c9469e205b0b7144d58b56f530c59420b2"
   },
-  "code_scope_sha256": "af5574aa770468d4a6b05d4f3f4a964371d7ba0b81432f389311eaabecfb5798",
+  "code_scope_sha256": "4f53d6c05b9477504e6bc908c8a4316a5ea780c1d0dcbea9788c5341ef30ff91",
   "inputs": [
     {
       "role": "test scores",
@@ -47,6 +47,12 @@
       "name": "exploratory_test.json",
       "path": "results/exploratory_test.json",
       "sha256": "dc416720e0a023eff2269c6615837747de48b6f469fc501e55a2d8fca801fbe8"
+    },
+    {
+      "role": "pairwise",
+      "name": "exploratory_pairwise.json",
+      "path": "results/exploratory_pairwise.json",
+      "sha256": "c71fc3f1edc6875587544d3055be1a1f171d0402ce015ef7a938b24576d20b0b"
     }
   ],
   "python": "3.13.18",
@@ -310,7 +316,8 @@
       "T4_transfer_scores",
       "T5_transfer_tests",
       "T6_dhi_contribution",
-      "T7_exploratory"
+      "T7_exploratory",
+      "T8_pairwise_hybrids"
     ]
   }
 }
