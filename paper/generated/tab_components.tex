@@ -1,0 +1,35 @@
+\begin{table}[!htbp]
+\centering
+\caption{DKASC test split: TRG-Net against each member of the component pool (secondary, decision 4). nRMSE of the member on the transition windows (mean of per-seed values), $\Delta$ = TRG-Net $-$ member, its one-sided 95\% upper bound and the Holm-adjusted p-value within each horizon.}
+\label{tab:components}
+\footnotesize
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llrrrr}
+\toprule
+ & Member & Member nRMSE & $\Delta$ & Upper & p (Holm) \\
+\midrule
+1 h & xLSTM & 11.56 & 0.09 & 0.85 & 1.000 \\
+1 h & Mamba & 11.28 & 0.38 & 0.83 & 1.000 \\
+1 h & TimeXer & 11.50 & 0.15 & 0.89 & 1.000 \\
+1 h & xLSTM+Mamba (avg.) & 11.28 & 0.38 & 0.92 & 1.000 \\
+1 h & xLSTM+TimeXer (avg.) & 11.22 & 0.44 & 1.07 & 1.000 \\
+1 h & Mamba+TimeXer (avg.) & 11.17 & 0.49 & 1.05 & 1.000 \\
+1 h & Static ensemble (A) & 11.15 & 0.51 & 1.06 & 1.000 \\
+1 h & B1a & 12.14 & $-$0.49 & 0.22 & 1.000 \\
+1 h & B1b & 12.12 & $-$0.46 & 0.37 & 1.000 \\
+1 h & B2 & 13.23 & $-$1.57 & $-$0.93 & $<$0.001 \\
+\midrule
+4 h & xLSTM & 14.67 & 0.23 & 0.97 & 1.000 \\
+4 h & Mamba & 14.50 & 0.39 & 1.73 & 1.000 \\
+4 h & TimeXer & 15.00 & $-$0.11 & 0.96 & 1.000 \\
+4 h & xLSTM+Mamba (avg.) & 14.35 & 0.55 & 1.47 & 1.000 \\
+4 h & xLSTM+TimeXer (avg.) & 14.46 & 0.44 & 1.31 & 1.000 \\
+4 h & Mamba+TimeXer (avg.) & 14.37 & 0.52 & 1.67 & 1.000 \\
+4 h & Static ensemble (A) & 14.27 & 0.62 & 1.59 & 1.000 \\
+4 h & B1a & 16.53 & $-$1.64 & 0.09 & 0.179 \\
+4 h & B1b & 16.51 & $-$1.62 & 0.05 & 0.216 \\
+4 h & B2 & 16.62 & $-$1.73 & $-$0.34 & 0.079 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

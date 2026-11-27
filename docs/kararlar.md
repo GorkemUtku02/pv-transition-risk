@@ -228,4 +228,9 @@ Proje sahibinin kararı: iki dallı ve üç dallı sürümlerin hepsi eğitilip 
     - Makalede ikisi de verilir. Planlanan ana kararlar karar 9'daki gibi kalır.
   - **Oracle karşılaştırması:** gerçek geçiş etiketlerini kullanan, geriye dönük, tanısal bir karşılaştırmadır; tahmin anında uygulanamaz. Bu belirli kapı düzeninin etiketlerle ne yaptığını gösterir. Olası bütün yönlendirmelerin üst sınırı değildir; böyle sunulmaz (inceleme 25; T7'de not sütunu).
 - **Tablolar ve şekiller:** `scripts/make_paper_tables.py` (`results/paper/tables/`, `results/paper/tables.md`) ve `scripts/make_paper_figures.py` (`results/paper/figures/`). Bunlar yalnızca sonuç dosyalarını okur; hiçbir şeyi yeniden hesaplamaz ve hiçbir seçim yapmaz. Elle düzeltilmez.
-
+- **Ek (27 Kasım 2026): ikili hibritler kendi bileşenlerine karşı** (`scripts/pairwise_hybrids.py` → `results/exploratory_pairwise.json`):
+  - **Soru:** iki modeli birleştirmek, birleştirilen modellerin her birinin hatasını düşürüyor mu? Soruyu proje sahibinin danıştığı bir arkadaş önerdi.
+  - **Aile, hiçbir sonuç hesaplanmadan bu satırda sabitlendi:** üç eşit ağırlıklı ikili ortalama (xLSTM+Mamba, xLSTM+TimeXer, Mamba+TimeXer) ve dosyadaki λ ile üç iki dallı TRG-Net. Her biri, iki bileşeninin (tek başına uzmanlar) her birine karşı, 1 sa ve 4 sa: 6 × 2 × 2 = 24 karşılaştırma.
+  - **İstatistik:** karar 9'unkiler; ana testin ortak satırları. Holm 24 karşılaştırmanın hepsi üzerinde. "Anlamlı" için iki ölçüt birlikte gerekir (yukarıdaki raporlama kuralı).
+  - **Bilinenler ve seçim yasağı:** tohum ortalamalı tahminlerin nokta değerleri (T1) zaten görülmüştü; anlamlılık hesaplanmamıştı. Testte iyi çıkan bir hibrit "bizim modelimiz" diye seçilmez; ailenin tamamı raporlanır.
+  - **Prova:** betik önce doğrulama bölümünde prova edilir, sonra test bölümünde temiz commit'te bir kez çalıştırılır.

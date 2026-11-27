@@ -1,0 +1,27 @@
+\begin{table}[!htbp]
+\centering
+\caption{Transfer (decision 10): transition-window nRMSE (\% of capacity) of the seed-mean forecast. Deep models trained once on DKASC without DHI and applied unchanged to State Grid stations 1, 2 and 6; DKASC column: the same DHI-free models on the DKASC test split (Chronos-2 is in Table~\ref{tab:dkasc-scores}). Descriptive.}
+\label{tab:transfer}
+\footnotesize
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Model & \multicolumn{2}{c}{DKASC} & \multicolumn{2}{c}{State Grid 1} & \multicolumn{2}{c}{State Grid 2} & \multicolumn{2}{c}{State Grid 6} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+ & 1 h & 4 h & 1 h & 4 h & 1 h & 4 h & 1 h & 4 h \\
+\midrule
+\textbf{TRG-Net} & 11.19 & 14.11 & 18.57 & 19.76 & 12.98 & 20.52 & 10.38 & 17.95 \\
+TRG-Net, no BCE & 11.20 & 14.19 & 19.31 & 20.47 & 13.54 & 21.41 & 10.38 & 18.57 \\
+xLSTM & 11.53 & 14.33 & 24.05 & 23.13 & 14.49 & 23.40 & 12.53 & 17.90 \\
+Mamba & 11.23 & 14.23 & 21.43 & 21.63 & 12.45 & 21.42 & 10.65 & 20.30 \\
+TimeXer & 11.53 & 14.68 & 13.78 & 19.67 & 12.28 & 16.38 & 10.94 & 17.49 \\
+xLSTM+Mamba (avg.) & 11.31 & 14.13 & 22.45 & 22.15 & 13.28 & 22.08 & 10.93 & 18.76 \\
+xLSTM+TimeXer (avg.) & 11.31 & 14.27 & 15.12 & 18.10 & 12.73 & 18.91 & 10.45 & 17.26 \\
+Mamba+TimeXer (avg.) & 11.24 & 14.22 & 13.95 & 17.73 & 11.78 & 18.28 & 10.44 & 18.37 \\
+Chronos-2 (zero-shot) & -- & -- & 10.96 & 20.46 & 9.34 & 14.12 & 10.11 & 16.84 \\
+Smart persistence & 12.13 & 17.02 & 11.04 & 18.92 & 10.14 & 17.01 & 10.09 & 18.13 \\
+Persistence & 20.68 & 50.58 & 19.16 & 45.48 & 15.16 & 32.49 & 16.66 & 40.61 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

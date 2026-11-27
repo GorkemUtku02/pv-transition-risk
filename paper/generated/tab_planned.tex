@@ -1,0 +1,23 @@
+\begin{table}[!htbp]
+\centering
+\caption{DKASC test split, planned tests (decisions 2, 4 and 9). A = TRG-Net, B = the other model; nRMSE (\% of capacity) on the transition windows, mean of the per-seed values; $\Delta$ = A $-$ B (negative favours TRG-Net); upper bound: one-sided 95\% day-bootstrap bound of $\Delta$ (paired seeds, 10\,000 replicates); p: one-sided basic bootstrap p-value; guard: one-sided 95\% upper bound of the all-daytime nRMSE ratio A/B, which must stay below 1.02.}
+\label{tab:planned}
+\footnotesize
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llrrrrrcrc}
+\toprule
+ & Comparison & A & B & $\Delta$ & Upper & p & $\Delta<0$ & Guard & Pass \\
+\midrule
+1 h & vs comparator (xLSTM+Mamba (avg.)), days & 11.66 & 11.28 & 0.38 & 0.92 & 0.829 & no & 1.066 & no \\
+1 h & vs comparator (xLSTM+Mamba (avg.)), 3-day blocks & 11.66 & 11.28 & 0.38 & 0.94 & 0.824 & no & 1.068 & no \\
+1 h & vs no-BCE control & 11.66 & 11.53 & 0.13 & 0.52 & 0.672 & no & 1.050 & no \\
+1 h & vs strongest rival (xLSTM) & 11.66 & 11.56 & 0.09 & 0.85 & 0.675 & no & 1.054 & no \\
+\midrule
+4 h & vs comparator (xLSTM), days & 14.90 & 14.67 & 0.23 & 0.97 & 0.723 & no & 1.081 & no \\
+4 h & vs comparator (xLSTM), 3-day blocks & 14.90 & 14.67 & 0.23 & 0.92 & 0.717 & no & 1.075 & no \\
+4 h & vs no-BCE control & 14.90 & 14.78 & 0.12 & 0.71 & 0.686 & no & 1.046 & no \\
+4 h & vs strongest rival (CNN-BiLSTM-Att) & 14.90 & 15.18 & $-$0.28 & 1.79 & 0.385 & no & 1.090 & no \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

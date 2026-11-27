@@ -1,0 +1,18 @@
+\begin{table}[!htbp]
+\centering
+\caption{DKASC test split: the transition-risk outputs as classifiers of the future regime-change label. TRG-Net: probability of its seed-mean risk head; LightGBM: the stand-alone transition classifier trained on the training split.}
+\label{tab:risk}
+\footnotesize
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llrrrrr}
+\toprule
+ & Classifier & ROC-AUC & PR-AUC & Brier & Positive rate & n \\
+\midrule
+1 h & TRG-Net risk head & 0.719 & 0.461 & 0.180 & 0.286 & 5817 \\
+1 h & LightGBM classifier & 0.865 & 0.705 & 0.133 & 0.286 & 5817 \\
+4 h & TRG-Net risk head & 0.744 & 0.634 & 0.201 & 0.415 & 4113 \\
+4 h & LightGBM classifier & 0.846 & 0.784 & 0.159 & 0.415 & 4113 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

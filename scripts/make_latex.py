@@ -231,6 +231,25 @@ def t_dhi():
           ["", "Model", "With DHI", "Without", r"$\Delta$", "Upper"], rows)
 
 
+def t_pairwise():
+    t = pd.read_csv(TAB / "T8_pairwise_hybrids.csv")
+    rows = []
+    for hn in HZ:
+        if rows:
+            rows.append("MID")
+        for _, r in t[t["horizon"] == hn].iterrows():
+            hyb, comp = r["comparison"].split(" vs ")
+            rows.append([hn, tex(name(hyb)), tex(name(comp)), f(r["A"]), f(r["B"]), f(r["difference"]),
+                         f(r["upper bound of difference"]), fp(r["p (Holm, all 24)"]), yn(r["superior (both)"])])
+    table(OUT / "tab_pairwise.tex",
+          "\\textbf{Exploratory} (decision 11, addendum): each two-model hybrid (A) against each of its two "
+          "components alone (B), DKASC test split, transition windows; mean of per-seed nRMSE. $\\Delta$ = A $-$ B; "
+          "upper: one-sided 95\\% bound; p (Holm): basic bootstrap p, Holm-adjusted over all 24 comparisons; "
+          "`both': upper bound $<0$ and p (Holm) $<0.05$. The family was fixed before any of these tests was run.",
+          "tab:pairwise", "lllrrrrrc", ["", "Hybrid (A)", "Component (B)", "A", "B", r"$\Delta$", "Upper",
+                                        "p (Holm)", "Both"], rows)
+
+
 def macro(k, v) -> str:
     return "\\newcommand{\\" + k + "}{" + v + "}"
 
@@ -282,15 +301,20 @@ def numbers():
         by = lam["transition nRMSE % by lambda"]
         out += [macro(f"ValTrg{H}", f(by[f"{lam['lambda']:g}"][hn])),
                 macro(f"ValComp{H}", f(riv["details"][hn.replace(" ", "")]["comparator"]["transition nRMSE %"]))]
+    pw = json.loads((RES / "exploratory_pairwise.json").read_text(encoding="utf-8"))
+    sig = [k for k, r in pw["comparisons"].items() if r["superiority"]["significant (both)"]]
+    out += [macro("PairwiseN", str(len(pw["comparisons"]))), macro("PairwiseSig", str(len(sig)))]
     (OUT / "numbers.tex").write_text("\n".join(out) + "\n", encoding="utf-8")
 
 
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
-    for fn in (t_scores, t_planned, t_components, t_exploratory, t_risk, t_transfer, t_transfer_tests, t_dhi, numbers):
+    for fn in (t_scores, t_planned, t_components, t_exploratory, t_risk, t_transfer, t_transfer_tests, t_dhi,
+               t_pairwise, numbers):
         fn()
     inputs = [(p.name, p) for p in sorted(TAB.glob("*.csv"))]
-    inputs += [(n, RES / n) for n in ("test_inference.json", "exploratory_test.json", "transfer_inference.json")]
+    inputs += [(n, RES / n) for n in ("test_inference.json", "exploratory_test.json", "transfer_inference.json",
+                                      "exploratory_pairwise.json")]
     inputs += [(f"selection {n}", RES / "selection" / n) for n in ("lambda.json", "rival.json")]
     for p in sorted(OUT.glob("*.tex")):
         write_manifest(p, inputs, {"latex": p.name})
