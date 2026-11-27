@@ -28,9 +28,8 @@ its settings fixed on the first. This statement rests on our literature searches
 reading of the full texts listed above, not on an exhaustive review.
 
 \paragraph{Recent sequence models and foundation models}
-xLSTM extends the LSTM with exponential gating and matrix memory \citep{beck2024xlstm}; Mamba is a selective
-state-space model with linear-time inference \citep{gu2023mamba}; TimeXer embeds the target series as patches and
-exogenous variables as variate tokens \citep{wang2024timexer}. We compare them with PatchTST \citep{nie2023patchtst},
-iTransformer \citep{liu2024itransformer}, DLinear \citep{zeng2023dlinear}, a CNN-BiLSTM with attention after
-\citet{nadour2026cnnbilstm}, the TCN-BiLSTM network of \citet{zhang2024tcn}, LightGBM \citep{ke2017lightgbm} and the
-pretrained Chronos-2 \citep{ansari2025chronos2}, used zero-shot.
+Three recent sequence architectures serve as the experts of this study: the extended LSTM (xLSTM), a selective
+state-space model (Mamba) and a transformer that embeds exogenous variables as variate tokens (TimeXer). They are
+compared with PatchTST, iTransformer, DLinear, a CNN-BiLSTM with attention after \citet{nadour2026cnnbilstm}, the
+TCN-BiLSTM network of \citet{zhang2024tcn}, LightGBM and the pretrained foundation model Chronos-2, used zero-shot.
+The original sources of these models are cited where the models are described (Section~\ref{sec:methods}).

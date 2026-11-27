@@ -1,4 +1,4 @@
-## Kritik hatalar
+﻿## Kritik hatalar
 
 **K1 — İkili hibrit analizi henüz sonuç dosyalarıyla doğrulanamıyor.** `results/exploratory_pairwise.json` ve T8 tablosu depoda yok; dolayısıyla yeni analiz için sayıların ve üretilen LaTeX’in makaleyle tutarlılığını kontrol etmek mümkün değil. Betik bu çıktılar olmadan test sonuçlarını hesaplamaz; `make_paper_tables.py` da eksik JSON yüzünden çalışamaz. Testte bir kez çalıştırılmadan önce bu eksikliği giderin, ardından T8 ve LaTeX çıktılarının 24 karşılaştırmayı içerdiğini doğrulayın.
 

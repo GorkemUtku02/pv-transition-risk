@@ -5,14 +5,14 @@ transition-risk-gated network, combines xLSTM, Mamba and TimeXer branches throug
 predicted probability of a weather-regime change within the horizon, learned jointly from an auxiliary
 binary cross-entropy loss on the future regime label; no numerical weather prediction is used. On the
 DKASC Alice Springs data (15-min resolution, 2019--2020), every setting, the weight of the auxiliary loss, the
-network version and the comparator were fixed on the validation split before any test score was computed, and the
-test scores were computed once.
+network version and the comparator were fixed on the validation split before the planned test was scored, and the
+planned test was scored once.
 The planned claim was that TRG-Net lowers the transition-window nRMSE of the strongest of its own components and
 their simple combinations at both 1~h and 4~h. It was not supported: TRG-Net was \MainOneDiff{} and
 \MainFourDiff{} percentage points worse than the comparators (one-sided 95\% upper bounds \MainOneUpper{} and
 \MainFourUpper{}), its auxiliary loss gave no measurable gain over the same network trained without it, and a
 retrospective diagnostic whose gate saw the true labels did not improve either. In exploratory analyses made after
-the test was opened, the best hybrid chosen on validation (an equal-weight xLSTM+Mamba average) was clearly better
+the planned test had been scored, the best hybrid chosen on validation (an equal-weight xLSTM+Mamba average) was clearly better
 than smart persistence and the Chronos-2 foundation model, but not than the best single deep model, and no two-model hybrid was significantly better than both of its
 components. When the
 DKASC-trained models were applied unchanged to three State Grid plants in China, none of them beat smart
