@@ -250,6 +250,34 @@ def t_pairwise():
                                         "p (Holm)", "Both"], rows)
 
 
+def t_lambda():
+    t = pd.read_csv(TAB / "T9_lambda_extension.csv", dtype={"lambda": str})
+    order = ["0", "0.001", "0.01", "0.1", "0.3", "1"]
+    label = {"0": "0 (no BCE)", "0.1": "0.1 (main)"}
+    rows = []
+    for hn in HZ:
+        if rows:
+            rows.append("MID")
+        sub = t[t["horizon"] == hn].set_index("lambda")
+        for lam in [x for x in order if x in sub.index]:
+            r = sub.loc[lam]
+            fam = bool(r["in the family"])
+            comp = r["comparison"].split(" vs ")[1]
+            rows.append([hn, label.get(lam, lam), f(r["validation transition nRMSE % (seed-mean forecast)"]),
+                         f(r["A"]), tex(name(comp)), f(r["B"]), f(r["difference"]), f(r["upper bound of difference"]),
+                         fp(r["p (Holm, the 4 of decision 12)"]) if fam else "--",
+                         yn(r["superior (both)"]) if fam else "--"])
+    table(OUT / "tab_lambda.tex",
+          "\\textbf{Exploratory} (decision 12): TRG-Net with each risk-loss weight $\\lambda$ against the comparator "
+          "of the main claim, DKASC test split, transition windows. Validation: transition-window nRMSE of the "
+          "seed-mean forecast (the selection criterion of $\\lambda$); test: mean of per-seed nRMSE. Only "
+          "$\\lambda$ = 0.3 and 1.0, trained after the test split had been scored, form the tested family "
+          "(p: basic bootstrap, Holm-adjusted over these 4; `both': upper bound $<0$ and p $<0.05$); the other "
+          "rows are descriptive.",
+          "tab:lambda", "llrrlrrrrc", ["", r"$\lambda$", "Validation", "Test", "Comparator", "Comp.", r"$\Delta$",
+                                       "Upper", "p (Holm)", "Both"], rows)
+
+
 def macro(k, v) -> str:
     return "\\newcommand{\\" + k + "}{" + v + "}"
 
@@ -304,17 +332,22 @@ def numbers():
     pw = json.loads((RES / "exploratory_pairwise.json").read_text(encoding="utf-8"))
     sig = [k for k, r in pw["comparisons"].items() if r["superiority"]["significant (both)"]]
     out += [macro("PairwiseN", str(len(pw["comparisons"]))), macro("PairwiseSig", str(len(sig)))]
+    lx = json.loads((RES / "exploratory_lambda.json").read_text(encoding="utf-8"))
+    fam = [r for r in lx["comparisons"].values() if r["in the family of decision 12"]]
+    best = lx["validation (decision 5's rule on the extended grid, reported only)"]["best on the extended grid"]
+    n_sig = sum(r["superiority"]["significant (both)"] for r in fam)
+    out += [macro("LamN", str(len(fam))), macro("LamSig", str(n_sig)), macro("LamValBest", f"{best:g}")]
     (OUT / "numbers.tex").write_text("\n".join(out) + "\n", encoding="utf-8")
 
 
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     for fn in (t_scores, t_planned, t_components, t_exploratory, t_risk, t_transfer, t_transfer_tests, t_dhi,
-               t_pairwise, numbers):
+               t_pairwise, t_lambda, numbers):
         fn()
     inputs = [(p.name, p) for p in sorted(TAB.glob("*.csv"))]
     inputs += [(n, RES / n) for n in ("test_inference.json", "exploratory_test.json", "transfer_inference.json",
-                                      "exploratory_pairwise.json")]
+                                      "exploratory_pairwise.json", "exploratory_lambda.json")]
     inputs += [(f"selection {n}", RES / "selection" / n) for n in ("lambda.json", "rival.json")]
     for p in sorted(OUT.glob("*.tex")):
         write_manifest(p, inputs, {"latex": p.name})

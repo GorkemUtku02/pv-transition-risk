@@ -235,3 +235,30 @@ Proje sahibinin kararı: iki dallı ve üç dallı sürümlerin hepsi eğitilip 
   - **Bilinenler ve seçim yasağı:** tohum ortalamalı tahminlerin nokta değerleri (T1) zaten görülmüştü; anlamlılık hesaplanmamıştı. Testte iyi çıkan bir hibrit "bizim modelimiz" diye seçilmez; ailenin tamamı raporlanır.
   - **Prova:** betik önce doğrulama bölümünde prova edilir, sonra test bölümünde temiz commit'te bir kez çalıştırılır.
   - **Çalıştırma (27 Kasım 2026):** doğrulamada prova edildi; inceleme 26 betikte hata bulmadı. Test bölümünde 9af695d'nin temiz kopyasında bir kez çalıştırıldı. Sonuç: 24 karşılaştırmanın 1'i iki ölçütü sağladı (1 sa, Mamba+TimeXer ortalaması TimeXer'e karşı). Hiçbir hibrit iki bileşenini birden anlamlı biçimde geçmedi.
+
+## 12. λ ızgarasının keşifsel genişletilmesi (28 Kasım 2026, test bölümleri açıldıktan sonra; hiçbir yeni eğitim yapılmadan yazıldı)
+
+- **Neden:** karar 5'in ızgarasında (0,001; 0,01; 0,1) seçilen λ = 0,1 ızgaranın ucunda. Doğrulama ölçütü 0,001 → 0,01 → 0,1 boyunca düzenli azalıyordu: 1 sa 6,43 → 6,40 → 6,37; 4 sa 7,75 → 7,64 → 7,54 (`results/selection/lambda.json`). Daha büyük bir λ'nın denenmemiş olması, test açıldıktan sonra fark edilen bir açık.
+- **Eğitim:**
+  - İki yeni değer: λ = 0,3 ve λ = 1,0.
+  - Yalnızca üç dallı TRG-Net, DKASC, tohum 0, 1, 2. İki dallı sürüm, Oracle ve transfer yok.
+  - Karar 5'in eğitim ayarları, hiçbir değişiklik olmadan.
+  - **Yalnızca yeni dosyalarla:** `pvtr/deep/trg_extra.py` (`EXTRA_LAMBDAS`, `planned_extra`, `run_trg_extra`) ve `scripts/train_trgnet_extra.py`.
+    - `trg_rules.py`, `trgnet.py`, `train_trgnet.py` ve `kaggle_session.py` değişmez. Daha önceki her eğitimin kaydı bu dosyaların özetlerini içeriyor; bunlardan biri değişirse o kayıtların hepsi `--strict` kontrolünden kalır (28 Kasım'da denendi, geri alındı).
+    - `run_trg_extra`, her eğitimin kendi yeni sürecinde `planned_name`'i genişletip `run_trg`'yi olduğu gibi çağırır.
+  - **Nerede:** Kaggle oturum betiği değiştirilemediği için 6 eğitim proje bilgisayarında (RTX 4050 Laptop GPU, Windows, torch 2.11) yapılır, tek tek.
+    - Diğer TRG-Net eğitimleri Kaggle'da (2× T4, Linux) yapıldı. Aynı tohum aynı başlangıç ağırlıklarını verir, ama GPU hesapları son basamaklarda farklılaşabilir. Bu fark, tohumlar arası farkla aynı türden bir oynama olarak not edilir.
+- **Doğrulama:** karar 5'in kuralı (1 sa ve 4 sa geçiş penceresi nRMSE'sinin ortalaması, tohum ortalamalı tahmin, eşitlikte küçük λ) genişletilmiş ızgaraya (0,001 – 1,0) uygulanır ve sonucu raporlanır.
+  - **Ana seçim ve ana test değişmez:** `lambda.json` (λ = 0,1), `version.json`, `rival.json` ve `results/test_inference.json` olduğu gibi kalır.
+- **Test (keşifsel):**
+  - λ = 0,3 ve λ = 1,0'ın her biri, ana karşılaştırmanın karşılaştırılan modeline karşı test edilir: `rival.json`'dan 1 sa'te xLSTM+Mamba ortalaması, 4 sa'te xLSTM.
+  - Karar 9'un istatistikleri, ana testin ortak satırları: 2 λ × 2 ufuk = 4 karşılaştırma. Holm 4'ün hepsi üzerinde; karar 11'in iki ölçütlü kuralı.
+  - Diğer λ değerlerinin (0,001; 0,01; 0,1 ve no-BCE kontrolü λ = 0) test puanları yalnızca betimsel olarak verilir.
+  - Hangi λ iyi çıkarsa çıksın hepsi raporlanır; testte iyi çıkan λ "bizim modelimiz" diye seçilmez.
+  - Betik: `scripts/lambda_extension.py` → `results/exploratory_lambda.json`; tablo T9 ve `tab_lambda`. Önce doğrulama bölümünde prova edilir, sonra temiz commit'te test bölümünde bir kez çalıştırılır.
+- **Önceden yazılan beklenti (Claude, 28 Kasım):** ana sonuç değişmez. Gerekçeler:
+  - Doğrulamada λ'nın her on katı yalnızca 0,03–0,1 puan kazandırdı. TRG-Net testte 1 sa'te 0,38 puan geride.
+  - Geleceğin gerçek etiketini gören Oracle bile iyileşme getirmedi.
+  - Testte λ = 0 kontrolü λ = 0,1'den daha iyiydi.
+- **Kapsam dışı:** tam hiperparametre araması (uzmanlar ve TRG-Net, eşit bütçe). Bu ancak hiç görülmemiş yeni bir test dönemiyle anlamlıdır; şimdi yapılmıyor.
+

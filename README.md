@@ -41,7 +41,9 @@ decision 10 and documented by `scripts/check_sg_irradiance.py`; every applied ru
 The transfer is scored once by `scripts/score_transfer.py` (after a rehearsal on the validation splits), which
 requires `scripts/check_transfer_weights.py` to have tied every applied run to its source run's weights.
 After both test splits were opened: exploratory comparisons (`scripts/exploratory_comparisons.py` and
-`scripts/pairwise_hybrids.py`, each two-model hybrid against its two components; decision 11, always labelled exploratory) and the paper's tables and figures (`scripts/make_paper_tables.py`,
+`scripts/pairwise_hybrids.py`, each two-model hybrid against its two components; decision 11, always labelled exploratory)
+and the exploratory extension of TRG-Net's lambda grid to 0.3 and 1.0 (decision 12: new files only,
+`pvtr/deep/trg_extra.py`, `scripts/train_trgnet_extra.py` on the project computer, `scripts/lambda_extension.py`) and the paper's tables and figures (`scripts/make_paper_tables.py`,
 `scripts/make_paper_figures.py`; they only read the result files). The paper's LaTeX source is in `paper/`; its
 tables and number macros are written by `scripts/make_latex.py` from the result files, so no number is typed by hand. The State Grid runs of the
 standalone models (the former replication) are kept in the repository but not used.
@@ -89,7 +91,7 @@ pip install -r requirements.txt
 python -m pytest -q
 ```
 
-The 146 tests run on synthetic data and need no data files. Most of them are leakage tests (see below). The tests of
+The 150 tests run on synthetic data and need no data files. Most of them are leakage tests (see below). The tests of
 the deep models need PyTorch and are skipped without it. GPU environment: `_calistir/KURULUM.bat` installs PyTorch
 2.11 (CUDA 12.8 build) into its own folder; then `pip install -r requirements-gpu.txt`.
 

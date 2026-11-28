@@ -1,0 +1,127 @@
+"""Exploratory: TRG-Net with a larger risk-loss weight lambda (decision 12, 28 Nov 2026).
+Usage: python scripts/lambda_extension.py [--B 10000]   ->  results/exploratory_lambda.json (+ record)
+
+Made after both test splits were scored; every number is exploratory and nothing here changes the main choice
+(results/selection/lambda.json, lambda = 0.1) or the main test (results/test_inference.json).
+  validation: decision 5's rule (mean of the 1 h and 4 h transition-window nRMSE of the seed-mean forecast on the
+              common validation rows, exact tie to the smaller lambda) applied to the extended grid
+              LAMBDAS + EXTRA_LAMBDAS (pvtr/deep/trg_extra.py); reported, not used to choose anything;
+  test:       each lambda of EXTRA_LAMBDAS against the comparator of the main claim (results/selection/rival.json) at
+              1 h and 4 h with decision 9's statistics on the common test rows: 2 x 2 = 4 comparisons, Holm over the 4,
+              decision 11's rule (percentile bound below 0 and Holm-adjusted basic p below 0.05). The other lambdas
+              (LAMBDAS and the no-BCE control lambda = 0) are scored against the same comparator for description
+              only; they are not in the family.
+The forecasts are built exactly as in scripts/score_test_split.py (same functions, same rows)."""
+import argparse
+import dataclasses
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import score_test_split as sts  # noqa: E402
+from _common import inputs_for, load_protocol  # noqa: E402
+from score_validation import SEEDS, deep_forecasts  # noqa: E402
+
+from pvtr import config, scoring, stats  # noqa: E402
+from pvtr.deep import windows  # noqa: E402
+from pvtr.deep.runner import data_fingerprint  # noqa: E402
+from pvtr.deep.trg_extra import EXTRA_LAMBDAS  # noqa: E402
+from pvtr.deep.trg_rules import LAMBDAS, model_name  # noqa: E402
+from pvtr.provenance import ROOT, write_manifest  # noqa: E402
+
+OUT = ROOT / "results" / "exploratory_lambda.json"
+
+
+def extended_ranking(scores: dict) -> list:
+    """Decision 5's rule on any grid: [(lambda, mean of the 1 h and 4 h scores)], best first, exact tie to the
+    smaller lambda."""
+    crit = {lam: (s["1 h"] + s["4 h"]) / 2 for lam, s in scores.items()}
+    return [(lam, crit[lam]) for lam in sorted(crit, key=lambda lam: (crit[lam], lam))]
+
+
+def family(extra=None) -> list:
+    """The comparisons of decision 12 that enter Holm: (horizon, lambda), lambda from EXTRA_LAMBDAS."""
+    return [(hn, lam) for hn in config.RISK_HORIZONS for lam in (EXTRA_LAMBDAS if extra is None else extra)]
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--B", type=int, default=stats.B_DEFAULT)
+    a = ap.parse_args()
+    df = load_protocol("dkasc", "dkasc-locked")
+    data = windows.build(df)
+    data = dataclasses.replace(data, index=data.index.as_unit("ns"))  # as in score_validation.py
+    fp, n = data_fingerprint(data), len(df)
+    observed = scoring.window_observed(df)
+    common_val, common_test = scoring.common_rows(data, observed, "val"), scoring.common_rows(data, observed, "test")
+    base = scoring.baseline_forecasts(df)
+    sp = base["smart persistence"]
+    inputs = list(inputs_for(["dkasc"], "dkasc-locked"))
+    choice = sts.recheck_choices(df, data, fp, inputs, common_val, sp)
+
+    # validation: decision 5's rule on the extended grid (reported only)
+    grid = [*LAMBDAS, *EXTRA_LAMBDAS]
+    val = {}
+    for lam in grid:
+        fc = deep_forecasts("dkasc", model_name(lam), fp, inputs, n)["seed mean"]
+        val[lam] = {}
+        for hn in config.RISK_HORIZONS:
+            j = windows.HORIZON_NAMES.index(hn)
+            rows = common_val[hn]["transition window"]
+            yhat = scoring.on_rows(fc, rows, j, f"dkasc/{model_name(lam)}")
+            yref = scoring.on_rows(sp, rows, j, "smart persistence")
+            val[lam][hn] = float(scoring.score_rows(data, rows, j, yhat, yref)["nRMSE %"])
+    ranking = extended_ranking(val)
+
+    # test: forecasts as in scripts/score_test_split.py
+    fc = {m: sts.with_seed_mean(sts.test_forecasts_of(sts.DEEP, m, n, fp)) for m in ("xlstm", "mamba")}
+    fc["xlstm+mamba"] = scoring.pair_average(fc, ("xlstm", "mamba"))
+    for lam in (*grid, 0):
+        fc[model_name(lam)] = sts.with_seed_mean(sts.test_forecasts_of(sts.DEEP, model_name(lam), n, fp))
+    for m in ("xlstm", "mamba", *(model_name(lam) for lam in (*grid, 0))):
+        for s in SEEDS:
+            inputs.append((f"test forecasts dkasc/{m}/seed{s}", sts.DEEP / m / f"seed{s}" / "test_forecasts.npz"))
+    inputs += [(f"choice {f}", sts.SEL / f) for f in ("lambda.json", "version.json", "rival.json")]
+
+    res = {}
+    for hn in config.RISK_HORIZONS:
+        j = windows.HORIZON_NAMES.index(hn)
+        comp = choice["comparator"][hn.replace(" ", "")]
+        if comp not in fc:
+            raise SystemExit(f"the comparator at {hn} is {comp!r}; this script builds only xlstm and xlstm+mamba")
+        for lam in (*grid, 0):
+            r = sts.compare(fc[model_name(lam)], fc[comp], data, common_test, j, hn, a.B, stats.RNG_SEED)
+            r["comparator"] = comp
+            r["in the family of decision 12"] = (hn, lam) in family()
+            res[f"{hn} | lambda {lam:g} vs {comp}"] = r
+    fam = {k: r for k, r in res.items() if r["in the family of decision 12"]}
+    adj = stats.holm({k: r["superiority"]["p"] for k, r in fam.items()})
+    for k, r in fam.items():
+        s = r["superiority"]
+        s["p (Holm, the 4 of decision 12)"] = adj[k]
+        s["significant (both)"] = bool(s["H0 rejected"] and adj[k] < 0.05)
+    out = {"exploratory": True, "made after the test splits were scored": True, "decision": 12,
+           "main lambda (unchanged)": choice["lambda"], "B": a.B, "rng seed": stats.RNG_SEED,
+           "validation (decision 5's rule on the extended grid, reported only)": {
+               "transition nRMSE % by lambda": {f"{lam:g}": v for lam, v in val.items()},
+               "ranking": [[lam, c] for lam, c in ranking], "best on the extended grid": ranking[0][0]},
+           "family": [f"{hn} | lambda {lam:g}" for hn, lam in family()], "Holm": "over the 4 comparisons of the family",
+           "comparisons": res}
+    OUT.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
+    print("provenance:", write_manifest(OUT, inputs, {"B": a.B, "exploratory": True, "decision": 12}))
+    print("validation ranking (decision 5's rule, extended grid):",
+          ", ".join(f"{lam:g}: {c:.3f}" for lam, c in ranking))
+    for k, r in res.items():
+        s = r["superiority"]
+        extra = (f", p (Holm) {s['p (Holm, the 4 of decision 12)']:.4f}, significant {s['significant (both)']}"
+                 if r["in the family of decision 12"] else " (descriptive)")
+        print(f"{k}: {s['A']:.2f} vs {s['B']:.2f}, difference {s['difference']:+.2f}, upper bound "
+              f"{s['upper bound of difference']:+.2f}, guard {r['guard']['upper bound of ratio']:.3f}{extra}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
