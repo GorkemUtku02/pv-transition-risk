@@ -14,7 +14,10 @@ Made after both test splits were scored; every number is exploratory and nothing
               (LAMBDAS and the no-BCE control lambda = 0) are scored against the same comparator for description
               only; they are not in the family.
 The forecasts are built exactly as in scripts/score_test_split.py (same functions, same rows). Every run used is
-checked with pvtr.deep.runner.run_status (record, code and output hashes) before its test forecasts are read."""
+checked with pvtr.deep.runner.run_status (record, code and output hashes) before its test forecasts are read.
+Fingerprints: the runs of decision 12 were trained on the project computer with pandas 3.1.1, whose time index is in
+microseconds; every other run (Kaggle) has a nanosecond index. Both fingerprints are computed here from one and the
+same window object, changing only the unit of its index, and each run must match the one of its own environment."""
 import argparse
 import dataclasses
 import json
@@ -60,6 +63,8 @@ def main() -> int:
     data = windows.build(df)
     data = dataclasses.replace(data, index=data.index.as_unit("ns"))  # as in score_validation.py
     fp, n = data_fingerprint(data), len(df)
+    fp_us = data_fingerprint(dataclasses.replace(data, index=data.index.as_unit("us")))  # same windows, index in us
+    run_fp = {model_name(lam): fp_us for lam in EXTRA_LAMBDAS}  # decision 12's runs (project computer, pandas 3.1.1)
     observed = scoring.window_observed(df)
     common_val, common_test = scoring.common_rows(data, observed, "val"), scoring.common_rows(data, observed, "test")
     base = scoring.baseline_forecasts(df)
@@ -70,7 +75,7 @@ def main() -> int:
     # validation: decision 5's rule on the extended grid (reported only); deep_forecasts checks run_status
     grid = [*LAMBDAS, *EXTRA_LAMBDAS]
     used = ("xlstm", "mamba", *(model_name(lam) for lam in (*grid, 0)))
-    vfc = {m: deep_forecasts("dkasc", m, fp, inputs, n) for m in used}
+    vfc = {m: deep_forecasts("dkasc", m, run_fp.get(m, fp), inputs, n) for m in used}
     vfc["xlstm+mamba"] = scoring.pair_average(vfc, ("xlstm", "mamba"))
 
     def val_nrmse(m, tag, hn):
@@ -92,10 +97,11 @@ def main() -> int:
             ok, why = run_status(sts.DEEP / m / f"seed{s}")
             if not ok:
                 raise SystemExit(f"dkasc/{m}/seed{s} is not a verified run: {why}")
-    fc = {m: sts.with_seed_mean(sts.test_forecasts_of(sts.DEEP, m, n, fp)) for m in ("xlstm", "mamba")}
+    fc = {m: sts.with_seed_mean(sts.test_forecasts_of(sts.DEEP, m, n, run_fp.get(m, fp))) for m in ("xlstm", "mamba")}
     fc["xlstm+mamba"] = scoring.pair_average(fc, ("xlstm", "mamba"))
     for lam in (*grid, 0):
-        fc[model_name(lam)] = sts.with_seed_mean(sts.test_forecasts_of(sts.DEEP, model_name(lam), n, fp))
+        m = model_name(lam)
+        fc[m] = sts.with_seed_mean(sts.test_forecasts_of(sts.DEEP, m, n, run_fp.get(m, fp)))
     for m in ("xlstm", "mamba", *(model_name(lam) for lam in (*grid, 0))):
         for s in SEEDS:
             inputs.append((f"test forecasts dkasc/{m}/seed{s}", sts.DEEP / m / f"seed{s}" / "test_forecasts.npz"))
@@ -120,6 +126,9 @@ def main() -> int:
         s["significant (both)"] = bool(s["H0 rejected"] and adj[k] < 0.05)
     out = {"exploratory": True, "made after the test splits were scored": True, "decision": 12,
            "main lambda (unchanged)": choice["lambda"], "B": a.B, "rng seed": stats.RNG_SEED,
+           "data fingerprints": {"time index in ns (Kaggle runs)": fp,
+                                 "time index in us (decision 12's runs, pandas 3.1.1)": fp_us,
+                                 "note": "both computed from the same window object; only the index unit differs"},
            "validation (decision 5's rule on the extended grid, reported only)": {
                "transition nRMSE % by lambda": {f"{lam:g}": v for lam, v in val.items()},
                "ranking": [[lam, c] for lam, c in ranking], "best on the extended grid": ranking[0][0]},

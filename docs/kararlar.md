@@ -251,6 +251,10 @@ Proje sahibinin kararı: iki dallı ve üç dallı sürümlerin hepsi eğitilip 
   - **Yapıldı (28 Kasım 2026):**
     - 6 eğitimin 6'sı bitti, 15:37–18:19, 2,70 saat. 60d6dbd'de, worktree clean.
     - Proje bilgisayarında `check_provenance --strict` altısını da kabul etti.
+  - **Veri parmak izi (28 Kasım, 18:40):** `lambda_extension.py`'nin ilk çalıştırması (61e187a), doğrulama adımında, hiçbir test dosyası okunmadan durdu. Yeni eğitimlerin parmak izi farklıydı (e21c416… ≠ 319ee47…).
+    - Neden: proje bilgisayarındaki pandas 3.1.1 zaman dizinini mikrosaniye biriminde tutuyor; Kaggle'daki eğitimler nanosaniye birimindeydi.
+    - Kanıt: aynı pencere nesnesinden yalnızca dizin birimi değiştirilerek iki parmak izi de elde edildi (us → e21c416…, ns → 319ee47…). Diziler ve zaman damgaları aynı; yalnızca birim farklı.
+    - Düzeltme: betik her eğitimi kendi ortamının parmak iziyle karşılaştırıyor (karar 12'nin eğitimleri us, diğerleri ns); iki parmak izi de çıktıya yazılıyor. Gerçek eğitimlerle doğrulama bölümünde prova edildi.
 - **Doğrulama:** karar 5'in kuralı (1 sa ve 4 sa geçiş penceresi nRMSE'sinin ortalaması, tohum ortalamalı tahmin, eşitlikte küçük λ) genişletilmiş ızgaraya (0,001 – 1,0) uygulanır ve sonucu raporlanır.
   - **Ana seçim ve ana test değişmez:** `lambda.json` (λ = 0,1), `version.json`, `rival.json` ve `results/test_inference.json` olduğu gibi kalır.
 - **Test (keşifsel):**
