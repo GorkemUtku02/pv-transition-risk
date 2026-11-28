@@ -1,6 +1,6 @@
 \begin{table}[!htbp]
 \centering
-\caption{Transfer (decision 10): transition-window nRMSE (\% of capacity) of the seed-mean forecast. Deep models trained once on DKASC without DHI and applied unchanged to State Grid stations 1, 2 and 6; DKASC column: the same DHI-free models on the DKASC test split (Chronos-2 is in Table~\ref{tab:dkasc-scores}). Descriptive.}
+\caption{Transfer (decision 10): transition-window nRMSE (\% of capacity), mean of the per-seed values. Deep models trained once on DKASC without DHI and applied unchanged to State Grid stations 1, 2 and 6; DKASC column: the same DHI-free models on the DKASC test split (Chronos-2 is in Table~\ref{tab:dkasc-scores}). Descriptive.}
 \label{tab:transfer}
 \footnotesize
 \begin{adjustbox}{max width=\linewidth}
@@ -10,14 +10,14 @@ Model & \multicolumn{2}{c}{DKASC} & \multicolumn{2}{c}{State Grid 1} & \multicol
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
  & 1 h & 4 h & 1 h & 4 h & 1 h & 4 h & 1 h & 4 h \\
 \midrule
-\textbf{TRG-Net} & 11.19 & 14.11 & 18.57 & 19.76 & 12.98 & 20.52 & 10.38 & 17.95 \\
-TRG-Net, no BCE & 11.20 & 14.19 & 19.31 & 20.47 & 13.54 & 21.41 & 10.38 & 18.57 \\
-xLSTM & 11.53 & 14.33 & 24.05 & 23.13 & 14.49 & 23.40 & 12.53 & 17.90 \\
-Mamba & 11.23 & 14.23 & 21.43 & 21.63 & 12.45 & 21.42 & 10.65 & 20.30 \\
-TimeXer & 11.53 & 14.68 & 13.78 & 19.67 & 12.28 & 16.38 & 10.94 & 17.49 \\
-xLSTM+Mamba (avg.) & 11.31 & 14.13 & 22.45 & 22.15 & 13.28 & 22.08 & 10.93 & 18.76 \\
-xLSTM+TimeXer (avg.) & 11.31 & 14.27 & 15.12 & 18.10 & 12.73 & 18.91 & 10.45 & 17.26 \\
-Mamba+TimeXer (avg.) & 11.24 & 14.22 & 13.95 & 17.73 & 11.78 & 18.28 & 10.44 & 18.37 \\
+\textbf{TRG-Net} & 11.55 & 14.69 & 20.71 & 21.18 & 14.13 & 22.21 & 11.46 & 19.89 \\
+TRG-Net, no BCE & 11.56 & 14.89 & 20.86 & 21.52 & 14.41 & 22.96 & 11.87 & 20.22 \\
+xLSTM & 11.77 & 14.72 & 27.16 & 26.88 & 16.95 & 25.96 & 13.54 & 18.90 \\
+Mamba & 11.41 & 14.65 & 23.01 & 23.36 & 13.56 & 22.75 & 10.86 & 20.87 \\
+TimeXer & 11.67 & 14.95 & 16.88 & 21.85 & 13.04 & 17.55 & 11.44 & 18.41 \\
+xLSTM+Mamba (avg.) & 11.42 & 14.37 & 24.58 & 24.23 & 14.87 & 23.30 & 11.26 & 19.22 \\
+xLSTM+TimeXer (avg.) & 11.41 & 14.43 & 17.58 & 20.30 & 13.70 & 20.21 & 10.98 & 17.63 \\
+Mamba+TimeXer (avg.) & 11.33 & 14.49 & 15.79 & 19.03 & 12.36 & 19.00 & 10.55 & 18.78 \\
 Chronos-2 (zero-shot) & -- & -- & 10.96 & 20.46 & 9.34 & 14.12 & 10.11 & 16.84 \\
 Smart persistence & 12.13 & 17.02 & 11.04 & 18.92 & 10.14 & 17.01 & 10.09 & 18.13 \\
 Persistence & 20.68 & 50.58 & 19.16 & 45.48 & 15.16 & 32.49 & 16.66 & 40.61 \\

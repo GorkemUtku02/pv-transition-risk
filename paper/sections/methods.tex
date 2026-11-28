@@ -61,7 +61,8 @@ TRG-Net has about 394 thousand parameters, roughly the three experts plus the en
 
 \paragraph{Choices made on validation} $\lambda$ was chosen from $\{0.001, 0.01, 0.1\}$ by the mean of the 1-h and
 4-h transition-window nRMSE of the seed-mean forecast on the DKASC validation split; $\lambda = \ValLambda{}$ was
-chosen, at the edge of the grid. After the three-branch results had been seen on validation, three two-branch
+chosen, at the edge of the grid (larger values were tried after the test split had been scored;
+Section~\ref{sec:lambda}). After the three-branch results had been seen on validation, three two-branch
 versions (one per pair of experts) were added and trained with the same $\lambda$; the three-branch version had the
 lowest validation criterion and is ``TRG-Net'' in what follows. The two-branch versions are reported descriptively.
 

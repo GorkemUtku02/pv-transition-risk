@@ -16,9 +16,10 @@ label therefore made no measurable difference to the forecast. Against each memb
 separately (Table~\ref{tab:components}), TRG-Net was significantly better than B2 at 1~h after Holm's correction
 and not significantly better than any other member.
 
-Table~\ref{tab:dkasc-scores} and Fig.~\ref{fig:dkasc-scores} show all models. The deep models and their averages
-form a tight group: at 1~h the seed-mean transition-window nRMSE of the best sixteen models, TRG-Net included,
-lies within about 0.3 percentage points, and TRG-Net is sixteenth. The learned combinations B1a, B1b, B2, C and
+Table~\ref{tab:dkasc-scores} and Fig.~\ref{fig:dkasc-scores} show all models, each as the mean of its per-seed
+values, the quantity used in every test. The deep models, their averages and LightGBM form a tight group: at 1~h the
+transition-window nRMSE of the best eighteen models, TRG-Net included, lies within about half a percentage point,
+and TRG-Net is eighteenth. The learned combinations B1a, B1b, B2, C and
 C-ramp are clearly worse than the simple averages, and smart persistence and Chronos-2 are worse than every deep
 model at 4~h. The two-branch versions of TRG-Net, which were not chosen on validation, scored slightly better than
 the chosen three-branch version on the test split; this is reported only descriptively.
@@ -26,8 +27,8 @@ the chosen three-branch version on the test split; this is reported only descrip
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\linewidth]{F1_dkasc_test_nrmse.pdf}
-\caption{DKASC test split: transition-window nRMSE of each model's seed-mean forecast at 1~h and 4~h. TRG-Net in
-blue, the comparator of each horizon in orange.}
+\caption{DKASC test split: transition-window nRMSE of each model at 1~h and 4~h, mean of the per-seed values.
+TRG-Net in blue, the comparator of each horizon in orange.}
 \label{fig:dkasc-scores}
 \end{figure}
 
@@ -84,6 +85,22 @@ the error significantly only relative to the weaker component, in one case, and 
 
 \input{generated/tab_pairwise}
 
+\subsection{A larger risk-loss weight}\label{sec:lambda}
+The weight $\lambda$ of the auxiliary loss was chosen at the edge of its grid (Section~\ref{sec:methods}), and the
+validation criterion was still falling at $\lambda = 0.1$. After the test split had been scored, we therefore trained
+the three-branch network with $\lambda = 0.3$ and $1.0$ (three seeds each, all other settings unchanged; decision 12,
+written before these runs) and compared each with the comparator of the main claim (Table~\ref{tab:lambda}). These
+six runs were trained on a different machine (a laptop GPU under Windows) than all other runs (cloud GPUs under
+Linux), on the same data windows; the numerical effect of this difference was not measured. Applied to the extended
+grid, the validation rule for $\lambda$ would have chosen $\lambda = \LamValBest{}$. On the test split, neither value
+made TRG-Net better than its comparator: \LamSig{} of the \LamN{} comparisons met the significance rule and every
+difference was positive. The test errors did not fall with $\lambda$ as the validation criterion had: at both
+horizons the smallest weight ($\lambda = 0.001$) and the network without the auxiliary loss had lower test errors than
+the larger weights. A heavier weight on the risk label therefore did not rescue the gate, in line with the Oracle
+result.
+
+\input{generated/tab_lambda}
+
 \subsection{Transfer to State Grid}\label{sec:transfer}
 Applied without retraining, the DKASC-trained models lost much of their accuracy (Table~\ref{tab:transfer},
 Fig.~\ref{fig:transfer}). At 1~h, none of them beat smart persistence at any station. Chronos-2, which was not trained
@@ -104,8 +121,8 @@ models scored close to the models trained with DHI (Table~\ref{tab:dhi}): the di
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\linewidth]{F3_transfer_nrmse.pdf}
-\caption{Transfer: transition-window nRMSE of the seed-mean forecast of the DKASC-trained models applied unchanged to
-State Grid stations 1, 2 and 6, with Chronos-2 (zero-shot) and smart persistence for reference.}
+\caption{Transfer: transition-window nRMSE (mean of the per-seed values) of the DKASC-trained models applied
+unchanged to State Grid stations 1, 2 and 6, with Chronos-2 (zero-shot) and smart persistence for reference.}
 \label{fig:transfer}
 \end{figure}
 

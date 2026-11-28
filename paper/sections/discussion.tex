@@ -9,19 +9,28 @@ transition is coming did not tell this gate which branch to trust. We read this 
 experts and this label, the regime-change signal carries little information about \emph{which} forecaster is
 right, rather than as a failure to estimate the signal. Third, the risk head was a weaker classifier than a
 stand-alone LightGBM (Table~\ref{tab:risk}), and its supervision by the label made no measurable difference
-(Table~\ref{tab:planned}). A larger $\lambda$ than the grid's 0.1, or a stronger classifier feeding the gate, might
-sharpen the risk estimate; the Oracle result suggests that it would not change the forecast much.
+(Table~\ref{tab:planned}). Larger values of $\lambda$, tried after the test split had been scored, did not help either
+(Section~\ref{sec:lambda}); a stronger classifier feeding the gate might sharpen the risk estimate, but the Oracle
+result suggests that it would not change the forecast much.
 
 Joint training may also have cost diversity. The branches of TRG-Net learn together through one loss, whereas the
 simple averages combine experts trained separately; the averages were consistently better than TRG-Net on the test
 split. The two-branch versions, which also scored better than the chosen three-branch version on the test split
-but not on validation, show how small and unstable the differences between versions are. A further cause is the
-change of season between the splits. The validation period (late May to early August, austral winter) is calmer
-than the test period (August to December): TRG-Net's seed-mean transition-window nRMSE at 1~h was \ValTrgOne{} on
-validation and \TestTrgSmOne{} on the test split. Choices made in the calm season were made on small differences --
-TRG-Net was already slightly behind its 1-h comparator on validation (\ValTrgOne{} against \ValCompOne{}) and level
-with it at 4~h (\ValTrgFour{} against \ValCompFour{}) -- and the locked protocol prevented any adjustment once the
-harder test period was seen.
+but not on validation, show how small and unstable the differences between versions are.
+
+The change of season between the splits does not explain the result. The validation period (late May to early
+August, austral winter) was calmer than the test period (August to December), and every model's error was much
+higher on the test split: TRG-Net's transition-window nRMSE at 1~h, as the mean of the per-seed values, was
+\ValPsTrgOne{} on validation and \MainOneA{} on the test split. The ranking, however, was the same. On validation,
+TRG-Net was already behind its 1-h comparator (\ValPsTrgOne{} against \ValPsCompOne{}) and about level with its 4-h
+comparator (\ValPsTrgFour{} against \ValPsCompFour{}); on the test split it was behind both (\MainOneA{} against
+\MainOneB{} and \MainFourA{} against \MainFourB{}). The training split covers more than a full year, including the
+season of the test period; only the choices of $\lambda$, version and comparator and the early stopping were made in
+the calmer season. The versions that were best on the test split in hindsight, the two-branch networks, did not
+significantly beat their own components either (Section~\ref{sec:pairwise}), nor did the larger values of $\lambda$
+(Section~\ref{sec:lambda}), and the Oracle does not depend on the validation split at all. What the change of season
+does explain is the size of the errors, and why choices made on small validation differences, such as the version of
+the network, did not carry over to the test split.
 
 \subsection{What did help}
 Averaging experts of different architectures was the most reliable choice in-domain: in the exploratory analysis,
@@ -49,7 +58,11 @@ model cannot describe the seed distribution.
 \item The main claim was redefined after the stand-alone validation scores had been seen (Section~\ref{sec:protocol}),
 and the two-branch versions were added after the three-branch validation results; both happened before the test
 split was opened.
-\item $\lambda$ was chosen at the edge of a three-value grid; larger values were not tried.
+\item $\lambda$ was chosen at the edge of a three-value grid; the larger values 0.3 and 1.0 were tried only after the
+test split had been scored, and on different hardware (Section~\ref{sec:lambda}).
+\item Validation (late May to early August) and test (August to December) fall in different seasons. The training
+split covers all seasons, but the choices made on validation were made in the calmer one.
+\item No hyperparameter search was made for any model; all deep models share one set of training settings.
 \item The DKASC capacity is a training-split proxy; this scales all DKASC errors alike and does not affect model
 comparisons.
 \item On State Grid, the irradiance input is the ``Total solar irradiance'' column, whose plane of measurement is not

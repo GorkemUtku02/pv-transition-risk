@@ -1,0 +1,833 @@
+{
+  "exploratory": true,
+  "made after the test splits were scored": true,
+  "decision": 12,
+  "main lambda (unchanged)": 0.1,
+  "B": 10000,
+  "rng seed": 20261121,
+  "data fingerprints": {
+    "time index in ns (Kaggle runs)": "319ee47eb61541a7a18fb6501f859a8cf3dce1ed191a8a4d0b91dbd0a15bf22c",
+    "time index in us (decision 12's runs, pandas 3.1.1)": "e21c416089547bad382884944a4558cde51e59c38ceff9d5b209bfeedf88dd42",
+    "note": "both computed from the same window object; only the index unit differs"
+  },
+  "validation (decision 5's rule on the extended grid, reported only)": {
+    "transition nRMSE % by lambda": {
+      "0.001": {
+        "1 h": 6.426479780265952,
+        "4 h": 7.748483027762912
+      },
+      "0.01": {
+        "1 h": 6.396643456324277,
+        "4 h": 7.635025712651104
+      },
+      "0.1": {
+        "1 h": 6.3658391577974065,
+        "4 h": 7.5420815590468235
+      },
+      "0.3": {
+        "1 h": 6.38268481154525,
+        "4 h": 7.678989295338505
+      },
+      "1": {
+        "1 h": 6.311822953416963,
+        "4 h": 7.438551825309182
+      }
+    },
+    "ranking": [
+      [
+        1.0,
+        6.875187389363073
+      ],
+      [
+        0.1,
+        6.9539603584221155
+      ],
+      [
+        0.01,
+        7.01583458448769
+      ],
+      [
+        0.3,
+        7.030837053441878
+      ],
+      [
+        0.001,
+        7.087481404014432
+      ]
+    ],
+    "best on the extended grid": 1.0
+  },
+  "validation, mean of the per-seed transition nRMSE % (descriptive)": {
+    "xlstm": {
+      "1 h": 6.413581600788455,
+      "4 h": 7.813655431971006
+    },
+    "xlstm+mamba": {
+      "1 h": 6.358884835317025,
+      "4 h": 7.706826525986087
+    },
+    "trgnet-l0.001": {
+      "1 h": 6.5216855648063,
+      "4 h": 8.148817045784522
+    },
+    "trgnet-l0.01": {
+      "1 h": 6.574473127210386,
+      "4 h": 7.961111394493353
+    },
+    "trgnet-l0.1": {
+      "1 h": 6.554992153521886,
+      "4 h": 7.838651975752125
+    },
+    "trgnet-l0.3": {
+      "1 h": 6.547665519464741,
+      "4 h": 7.946239602943085
+    },
+    "trgnet-l1": {
+      "1 h": 6.589206939056055,
+      "4 h": 7.770837389654922
+    },
+    "trgnet-l0": {
+      "1 h": 6.595698269197438,
+      "4 h": 8.13932395656306
+    }
+  },
+  "runs verified with run_status before the test forecasts were read": [
+    "dkasc/xlstm/seed0",
+    "dkasc/xlstm/seed1",
+    "dkasc/xlstm/seed2",
+    "dkasc/mamba/seed0",
+    "dkasc/mamba/seed1",
+    "dkasc/mamba/seed2",
+    "dkasc/trgnet-l0.001/seed0",
+    "dkasc/trgnet-l0.001/seed1",
+    "dkasc/trgnet-l0.001/seed2",
+    "dkasc/trgnet-l0.01/seed0",
+    "dkasc/trgnet-l0.01/seed1",
+    "dkasc/trgnet-l0.01/seed2",
+    "dkasc/trgnet-l0.1/seed0",
+    "dkasc/trgnet-l0.1/seed1",
+    "dkasc/trgnet-l0.1/seed2",
+    "dkasc/trgnet-l0.3/seed0",
+    "dkasc/trgnet-l0.3/seed1",
+    "dkasc/trgnet-l0.3/seed2",
+    "dkasc/trgnet-l1/seed0",
+    "dkasc/trgnet-l1/seed1",
+    "dkasc/trgnet-l1/seed2",
+    "dkasc/trgnet-l0/seed0",
+    "dkasc/trgnet-l0/seed1",
+    "dkasc/trgnet-l0/seed2"
+  ],
+  "family": [
+    "1 h | lambda 0.3",
+    "1 h | lambda 1",
+    "4 h | lambda 0.3",
+    "4 h | lambda 1"
+  ],
+  "Holm": "over the 4 comparisons of the family",
+  "comparisons": {
+    "1 h | lambda 0.001 vs xlstm+mamba": {
+      "superiority": {
+        "A per seed": [
+          11.40106189148209,
+          11.710285699389226,
+          11.422735535350133
+        ],
+        "B per seed": [
+          11.355516389265127,
+          11.387001549810138,
+          11.097365859529715
+        ],
+        "A": 11.511361042073817,
+        "B": 11.27996126620166,
+        "difference": 0.23139977587215674,
+        "ratio": 1.0205736805249932,
+        "relative reduction %": -2.05736805249932,
+        "upper bound of difference": 0.5001952599391654,
+        "H0 rejected": false,
+        "p": 0.9153084691530847,
+        "share of replicates with difference >= 0": 0.8945,
+        "difference 95% interval": [
+          -0.07805803888115692,
+          0.5449622458142728
+        ],
+        "relative reduction 95% interval": [
+          -4.991318063433861,
+          0.6877004487053343
+        ],
+        "rows": 1661,
+        "days": 135
+      },
+      "guard": {
+        "A per seed": [
+          9.86760028954364,
+          10.01519368906717,
+          9.968991611870933
+        ],
+        "B per seed": [
+          9.81004222229744,
+          9.895186387938438,
+          9.53790970780584
+        ],
+        "A": 9.950595196827248,
+        "B": 9.747712772680572,
+        "difference": 0.2028824241466752,
+        "ratio": 1.0210639305675902,
+        "relative reduction %": -2.106393056759015,
+        "upper bound of ratio": 1.0562554498738275,
+        "passes": false,
+        "passes at 1.01": false,
+        "passes at 1.03": false,
+        "rows": 6245,
+        "days": 143
+      },
+      "comparator": "xlstm+mamba",
+      "in the family of decision 12": false
+    },
+    "1 h | lambda 0.01 vs xlstm+mamba": {
+      "superiority": {
+        "A per seed": [
+          11.714550644156986,
+          11.810627438246598,
+          11.547227784183644
+        ],
+        "B per seed": [
+          11.355516389265127,
+          11.387001549810138,
+          11.097365859529715
+        ],
+        "A": 11.690801955529077,
+        "B": 11.27996126620166,
+        "difference": 0.4108406893274162,
+        "ratio": 1.0364526376520056,
+        "relative reduction %": -3.645263765200557,
+        "upper bound of difference": 0.7402073504500549,
+        "H0 rejected": false,
+        "p": 0.9728027197280272,
+        "share of replicates with difference >= 0": 0.9605,
+        "difference 95% interval": [
+          -0.07058038906894293,
+          0.836426462157207
+        ],
+        "relative reduction 95% interval": [
+          -7.6176939594020805,
+          0.6170320290380489
+        ],
+        "rows": 1661,
+        "days": 135
+      },
+      "guard": {
+        "A per seed": [
+          9.872441183553464,
+          10.1252624117049,
+          10.025865151487547
+        ],
+        "B per seed": [
+          9.81004222229744,
+          9.895186387938438,
+          9.53790970780584
+        ],
+        "A": 10.007856248915305,
+        "B": 9.747712772680572,
+        "difference": 0.2601434762347316,
+        "ratio": 1.0269238698598349,
+        "relative reduction %": -2.692386985983486,
+        "upper bound of ratio": 1.0622455555188315,
+        "passes": false,
+        "passes at 1.01": false,
+        "passes at 1.03": false,
+        "rows": 6245,
+        "days": 143
+      },
+      "comparator": "xlstm+mamba",
+      "in the family of decision 12": false
+    },
+    "1 h | lambda 0.1 vs xlstm+mamba": {
+      "superiority": {
+        "A per seed": [
+          11.479372235418,
+          12.152496880066915,
+          11.333450873436423
+        ],
+        "B per seed": [
+          11.355516389265127,
+          11.387001549810138,
+          11.097365859529715
+        ],
+        "A": 11.655106662973779,
+        "B": 11.27996126620166,
+        "difference": 0.375145396772119,
+        "ratio": 1.033135480487017,
+        "relative reduction %": -3.3135480487016977,
+        "upper bound of difference": 0.9205174239280457,
+        "H0 rejected": false,
+        "p": 0.8288171182881712,
+        "share of replicates with difference >= 0": 0.9584,
+        "difference 95% interval": [
+          -0.026254326755368092,
+          0.9857618562409681
+        ],
+        "relative reduction 95% interval": [
+          -8.773326212073535,
+          0.22905444620346885
+        ],
+        "rows": 1661,
+        "days": 135
+      },
+      "guard": {
+        "A per seed": [
+          9.931908722791555,
+          10.461209868086108,
+          9.795182594681716
+        ],
+        "B per seed": [
+          9.81004222229744,
+          9.895186387938438,
+          9.53790970780584
+        ],
+        "A": 10.062767061853126,
+        "B": 9.747712772680572,
+        "difference": 0.3150542891725537,
+        "ratio": 1.032199415780588,
+        "relative reduction %": -3.2199415780588048,
+        "upper bound of ratio": 1.0661864458125676,
+        "passes": false,
+        "passes at 1.01": false,
+        "passes at 1.03": false,
+        "rows": 6245,
+        "days": 143
+      },
+      "comparator": "xlstm+mamba",
+      "in the family of decision 12": false
+    },
+    "1 h | lambda 0.3 vs xlstm+mamba": {
+      "superiority": {
+        "A per seed": [
+          11.460954903978621,
+          12.11791258335966,
+          11.691646455688078
+        ],
+        "B per seed": [
+          11.355516389265127,
+          11.387001549810138,
+          11.097365859529715
+        ],
+        "A": 11.756837981008786,
+        "B": 11.27996126620166,
+        "difference": 0.47687671480712623,
+        "ratio": 1.042341638717093,
+        "relative reduction %": -4.2341638717092955,
+        "upper bound of difference": 0.9339277528362449,
+        "H0 rejected": false,
+        "p": 0.9578042195780422,
+        "share of replicates with difference >= 0": 0.9462,
+        "difference 95% interval": [
+          -0.04426478616618765,
+          1.0030695656541637
+        ],
+        "relative reduction 95% interval": [
+          -9.122802173640368,
+          0.3825933885828692
+        ],
+        "rows": 1661,
+        "days": 135,
+        "p (Holm, the 4 of decision 12)": 1.0,
+        "significant (both)": false
+      },
+      "guard": {
+        "A per seed": [
+          9.919879746250524,
+          10.434912034690438,
+          9.992609335236184
+        ],
+        "B per seed": [
+          9.81004222229744,
+          9.895186387938438,
+          9.53790970780584
+        ],
+        "A": 10.115800372059049,
+        "B": 9.747712772680572,
+        "difference": 0.36808759937847607,
+        "ratio": 1.0378045268292724,
+        "relative reduction %": -3.780452682927238,
+        "upper bound of ratio": 1.0668624821568333,
+        "passes": false,
+        "passes at 1.01": false,
+        "passes at 1.03": false,
+        "rows": 6245,
+        "days": 143
+      },
+      "comparator": "xlstm+mamba",
+      "in the family of decision 12": true
+    },
+    "1 h | lambda 1 vs xlstm+mamba": {
+      "superiority": {
+        "A per seed": [
+          11.397216424799844,
+          12.016721128443958,
+          11.38066863685814
+        ],
+        "B per seed": [
+          11.355516389265127,
+          11.387001549810138,
+          11.097365859529715
+        ],
+        "A": 11.598202063367316,
+        "B": 11.27996126620166,
+        "difference": 0.3182407971656538,
+        "ratio": 1.0281675577933154,
+        "relative reduction %": -2.8167557793315368,
+        "upper bound of difference": 0.7783865640613328,
+        "H0 rejected": false,
+        "p": 0.8429157084291571,
+        "share of replicates with difference >= 0": 0.8335,
+        "difference 95% interval": [
+          -0.34002996251029083,
+          0.8457286503108361
+        ],
+        "relative reduction 95% interval": [
+          -7.488385734432176,
+          3.018475360735757
+        ],
+        "rows": 1661,
+        "days": 135,
+        "p (Holm, the 4 of decision 12)": 1.0,
+        "significant (both)": false
+      },
+      "guard": {
+        "A per seed": [
+          9.707811398370797,
+          10.31892253269318,
+          9.76418987722666
+        ],
+        "B per seed": [
+          9.81004222229744,
+          9.895186387938438,
+          9.53790970780584
+        ],
+        "A": 9.93030793609688,
+        "B": 9.747712772680572,
+        "difference": 0.18259516341630663,
+        "ratio": 1.0187085691535698,
+        "relative reduction %": -1.8708569153569776,
+        "upper bound of ratio": 1.0512748310849314,
+        "passes": false,
+        "passes at 1.01": false,
+        "passes at 1.03": false,
+        "rows": 6245,
+        "days": 143
+      },
+      "comparator": "xlstm+mamba",
+      "in the family of decision 12": true
+    },
+    "1 h | lambda 0 vs xlstm+mamba": {
+      "superiority": {
+        "A per seed": [
+          11.421351540451044,
+          11.706017848263313,
+          11.448482558345754
+        ],
+        "B per seed": [
+          11.355516389265127,
+          11.387001549810138,
+          11.097365859529715
+        ],
+        "A": 11.52528398235337,
+        "B": 11.27996126620166,
+        "difference": 0.2453227161517102,
+        "ratio": 1.0218177031258555,
+        "relative reduction %": -2.1817703125855514,
+        "upper bound of difference": 0.5031641838503217,
+        "H0 rejected": false,
+        "p": 0.9401059894010599,
+        "share of replicates with difference >= 0": 0.9162,
+        "difference 95% interval": [
+          -0.06729845283896152,
+          0.5452526430042145
+        ],
+        "relative reduction 95% interval": [
+          -5.042810903339288,
+          0.5843731815594184
+        ],
+        "rows": 1661,
+        "days": 135
+      },
+      "guard": {
+        "A per seed": [
+          9.871375426214136,
+          10.010833990844068,
+          9.870083705286543
+        ],
+        "B per seed": [
+          9.81004222229744,
+          9.895186387938438,
+          9.53790970780584
+        ],
+        "A": 9.917431040781583,
+        "B": 9.747712772680572,
+        "difference": 0.16971826810101,
+        "ratio": 1.0175886834578172,
+        "relative reduction %": -1.7588683457817167,
+        "upper bound of ratio": 1.0440623518375831,
+        "passes": false,
+        "passes at 1.01": false,
+        "passes at 1.03": false,
+        "rows": 6245,
+        "days": 143
+      },
+      "comparator": "xlstm+mamba",
+      "in the family of decision 12": false
+    },
+    "4 h | lambda 0.001 vs xlstm": {
+      "superiority": {
+        "A per seed": [
+          14.460174476802534,
+          14.547388448529954,
+          15.20851395999587
+        ],
+        "B per seed": [
+          14.381965013804718,
+          14.381389135959404,
+          15.231757374953602
+        ],
+        "A": 14.738692295109452,
+        "B": 14.66503717490591,
+        "difference": 0.07365512020354419,
+        "ratio": 1.0051515625513547,
+        "relative reduction %": -0.5151562551354738,
+        "upper bound of difference": 0.7609405907177128,
+        "H0 rejected": false,
+        "p": 0.5563443655634437,
+        "share of replicates with difference >= 0": 0.5958,
+        "difference 95% interval": [
+          -0.9543173678924592,
+          0.9072554735639388
+        ],
+        "relative reduction 95% interval": [
+          -6.207819651249517,
+          6.184921818333004
+        ],
+        "rows": 1707,
+        "days": 134
+      },
+      "guard": {
+        "A per seed": [
+          13.16715392910805,
+          13.257247467327366,
+          13.886533256079808
+        ],
+        "B per seed": [
+          13.133651728884749,
+          13.142997944709778,
+          13.932831228769842
+        ],
+        "A": 13.436978217505073,
+        "B": 13.403160300788123,
+        "difference": 0.03381791671695152,
+        "ratio": 1.0026402438964268,
+        "relative reduction %": -0.2640243896426808,
+        "upper bound of ratio": 1.0515348143175416,
+        "passes": false,
+        "passes at 1.01": false,
+        "passes at 1.03": false,
+        "rows": 4542,
+        "days": 142
+      },
+      "comparator": "xlstm",
+      "in the family of decision 12": false
+    },
+    "4 h | lambda 0.01 vs xlstm": {
+      "superiority": {
+        "A per seed": [
+          15.061733160341397,
+          14.598644042902094,
+          15.297269836883661
+        ],
+        "B per seed": [
+          14.381965013804718,
+          14.381389135959404,
+          15.231757374953602
+        ],
+        "A": 14.985882346709053,
+        "B": 14.66503717490591,
+        "difference": 0.32084517180314265,
+        "ratio": 1.0222243441599175,
+        "relative reduction %": -2.2224344159917475,
+        "upper bound of difference": 1.1521038092262283,
+        "H0 rejected": false,
+        "p": 0.7504249575042495,
+        "share of replicates with difference >= 0": 0.7344,
+        "difference 95% interval": [
+          -0.6602400295171413,
+          1.3354858862890442
+        ],
+        "relative reduction 95% interval": [
+          -9.547960078568975,
+          4.359388098080886
+        ],
+        "rows": 1707,
+        "days": 134
+      },
+      "guard": {
+        "A per seed": [
+          13.934253506721273,
+          13.323928535860274,
+          13.66463948739391
+        ],
+        "B per seed": [
+          13.133651728884749,
+          13.142997944709778,
+          13.932831228769842
+        ],
+        "A": 13.640940509991816,
+        "B": 13.403160300788123,
+        "difference": 0.23778020920369572,
+        "ratio": 1.0184918180620353,
+        "relative reduction %": -1.849181806203526,
+        "upper bound of ratio": 1.0908450470464188,
+        "passes": false,
+        "passes at 1.01": false,
+        "passes at 1.03": false,
+        "rows": 4542,
+        "days": 142
+      },
+      "comparator": "xlstm",
+      "in the family of decision 12": false
+    },
+    "4 h | lambda 0.1 vs xlstm": {
+      "superiority": {
+        "A per seed": [
+          14.389215201038889,
+          14.794049397134732,
+          15.503940659748547
+        ],
+        "B per seed": [
+          14.381965013804718,
+          14.381389135959404,
+          15.231757374953602
+        ],
+        "A": 14.895735085974058,
+        "B": 14.66503717490591,
+        "difference": 0.2306979110681476,
+        "ratio": 1.015689208113532,
+        "relative reduction %": -1.5689208113532027,
+        "upper bound of difference": 0.9704560456734131,
+        "H0 rejected": false,
+        "p": 0.7229277072292771,
+        "share of replicates with difference >= 0": 0.6827,
+        "difference 95% interval": [
+          -0.5568395404476979,
+          1.1355102793957172
+        ],
+        "relative reduction 95% interval": [
+          -7.905475374731952,
+          3.8055547448218947
+        ],
+        "rows": 1707,
+        "days": 134
+      },
+      "guard": {
+        "A per seed": [
+          13.093635068708762,
+          13.652919566025245,
+          13.836227877158827
+        ],
+        "B per seed": [
+          13.133651728884749,
+          13.142997944709778,
+          13.932831228769842
+        ],
+        "A": 13.527594170630943,
+        "B": 13.403160300788123,
+        "difference": 0.12443386984282157,
+        "ratio": 1.0096058612897114,
+        "relative reduction %": -0.9605861289711415,
+        "upper bound of ratio": 1.080504564473559,
+        "passes": false,
+        "passes at 1.01": false,
+        "passes at 1.03": false,
+        "rows": 4542,
+        "days": 142
+      },
+      "comparator": "xlstm",
+      "in the family of decision 12": false
+    },
+    "4 h | lambda 0.3 vs xlstm": {
+      "superiority": {
+        "A per seed": [
+          14.397877602668313,
+          14.788805962292212,
+          15.792387500051245
+        ],
+        "B per seed": [
+          14.381965013804718,
+          14.381389135959404,
+          15.231757374953602
+        ],
+        "A": 14.993023688337255,
+        "B": 14.66503717490591,
+        "difference": 0.3279865134313482,
+        "ratio": 1.0220808453412606,
+        "relative reduction %": -2.2080845341260646,
+        "upper bound of difference": 1.2852023179599823,
+        "H0 rejected": false,
+        "p": 0.7447255274472553,
+        "share of replicates with difference >= 0": 0.707,
+        "difference 95% interval": [
+          -0.6169243535851068,
+          1.488193808644402
+        ],
+        "relative reduction 95% interval": [
+          -10.180252380877773,
+          4.059168651733074
+        ],
+        "rows": 1707,
+        "days": 134,
+        "p (Holm, the 4 of decision 12)": 1.0,
+        "significant (both)": false
+      },
+      "guard": {
+        "A per seed": [
+          13.096258730089168,
+          13.659063816674205,
+          14.476964793183694
+        ],
+        "B per seed": [
+          13.133651728884749,
+          13.142997944709778,
+          13.932831228769842
+        ],
+        "A": 13.744095779982354,
+        "B": 13.403160300788123,
+        "difference": 0.3409354791942327,
+        "ratio": 1.0251574676007922,
+        "relative reduction %": -2.5157467600792183,
+        "upper bound of ratio": 1.0958916261740164,
+        "passes": false,
+        "passes at 1.01": false,
+        "passes at 1.03": false,
+        "rows": 4542,
+        "days": 142
+      },
+      "comparator": "xlstm",
+      "in the family of decision 12": true
+    },
+    "4 h | lambda 1 vs xlstm": {
+      "superiority": {
+        "A per seed": [
+          14.521255692386076,
+          14.843332002188841,
+          15.27614652192984
+        ],
+        "B per seed": [
+          14.381965013804718,
+          14.381389135959404,
+          15.231757374953602
+        ],
+        "A": 14.880244738834918,
+        "B": 14.66503717490591,
+        "difference": 0.21520756392901083,
+        "ratio": 1.014906740991073,
+        "relative reduction %": -1.490674099107303,
+        "upper bound of difference": 1.0228150421587014,
+        "H0 rejected": false,
+        "p": 0.6982301769823017,
+        "share of replicates with difference >= 0": 0.699,
+        "difference 95% interval": [
+          -0.9187961740621183,
+          1.1908614797836021
+        ],
+        "relative reduction 95% interval": [
+          -8.343184775330823,
+          5.8660136707077
+        ],
+        "rows": 1707,
+        "days": 134,
+        "p (Holm, the 4 of decision 12)": 1.0,
+        "significant (both)": false
+      },
+      "guard": {
+        "A per seed": [
+          13.140569882979507,
+          13.72340810387683,
+          13.897096399112918
+        ],
+        "B per seed": [
+          13.133651728884749,
+          13.142997944709778,
+          13.932831228769842
+        ],
+        "A": 13.587024795323083,
+        "B": 13.403160300788123,
+        "difference": 0.18386449453496212,
+        "ratio": 1.0140410421840071,
+        "relative reduction %": -1.4041042184007146,
+        "upper bound of ratio": 1.0875831929210906,
+        "passes": false,
+        "passes at 1.01": false,
+        "passes at 1.03": false,
+        "rows": 4542,
+        "days": 142
+      },
+      "comparator": "xlstm",
+      "in the family of decision 12": true
+    },
+    "4 h | lambda 0 vs xlstm": {
+      "superiority": {
+        "A per seed": [
+          14.467377993033734,
+          14.543384003265059,
+          15.327092522864582
+        ],
+        "B per seed": [
+          14.381965013804718,
+          14.381389135959404,
+          15.231757374953602
+        ],
+        "A": 14.779284839721123,
+        "B": 14.66503717490591,
+        "difference": 0.11424766481521687,
+        "ratio": 1.007820689640423,
+        "relative reduction %": -0.7820689640422929,
+        "upper bound of difference": 0.84573211843967,
+        "H0 rejected": false,
+        "p": 0.5993400659934006,
+        "share of replicates with difference >= 0": 0.6223,
+        "difference 95% interval": [
+          -0.9187340776506335,
+          1.0053006024472588
+        ],
+        "relative reduction 95% interval": [
+          -6.855481991823932,
+          5.982322601125241
+        ],
+        "rows": 1707,
+        "days": 134
+      },
+      "guard": {
+        "A per seed": [
+          13.167343218153379,
+          13.248515165430888,
+          13.905461136217578
+        ],
+        "B per seed": [
+          13.133651728884749,
+          13.142997944709778,
+          13.932831228769842
+        ],
+        "A": 13.44043983993395,
+        "B": 13.403160300788123,
+        "difference": 0.037279539145825304,
+        "ratio": 1.0028764154356755,
+        "relative reduction %": -0.28764154356755167,
+        "upper bound of ratio": 1.0513285491369138,
+        "passes": false,
+        "passes at 1.01": false,
+        "passes at 1.03": false,
+        "rows": 4542,
+        "days": 142
+      },
+      "comparator": "xlstm",
+      "in the family of decision 12": false
+    }
+  }
+}

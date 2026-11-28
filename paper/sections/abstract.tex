@@ -12,7 +12,7 @@ their simple combinations at both 1~h and 4~h. It was not supported: TRG-Net was
 \MainFourDiff{} percentage points worse than the comparators (one-sided 95\% upper bounds \MainOneUpper{} and
 \MainFourUpper{}), its auxiliary loss gave no measurable gain over the same network trained without it, and a
 retrospective diagnostic whose gate saw the true labels did not improve either. In exploratory analyses made after
-the planned test had been scored, the best hybrid chosen on validation (an equal-weight xLSTM+Mamba average) was clearly better
+the planned test had been scored, larger auxiliary-loss weights did not change this, and the best hybrid chosen on validation (an equal-weight xLSTM+Mamba average) was clearly better
 than smart persistence and the Chronos-2 foundation model, but not than the best single deep model, and no two-model hybrid was significantly better than both of its
 components. When the
 DKASC-trained models were applied unchanged to three State Grid plants in China, none of them beat smart

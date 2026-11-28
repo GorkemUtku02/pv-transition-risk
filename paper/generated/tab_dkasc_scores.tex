@@ -1,6 +1,6 @@
 \begin{table}[!htbp]
 \centering
-\caption{DKASC test split: nRMSE (\% of capacity) of each model's seed-mean forecast on the common rows, sorted by the 1-h transition-window value. Descriptive; the tests are in Table~\ref{tab:planned}.}
+\caption{DKASC test split: nRMSE (\% of capacity) on the common rows, mean of the per-seed values (as in every test table), sorted by the 1-h transition-window value. Descriptive; the tests are in Table~\ref{tab:planned}.}
 \label{tab:dkasc-scores}
 \footnotesize
 \begin{adjustbox}{max width=\linewidth}
@@ -10,35 +10,35 @@ Model & \multicolumn{2}{c}{Transition windows} & \multicolumn{2}{c}{All daytime}
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}
  & 1 h & 4 h & 1 h & 4 h \\
 \midrule
-TRG-Net 2-branch Mamba+TimeXer, no BCE & 11.03 & 14.25 & 9.40 & 13.01 \\
-Static ensemble (A) & 11.05 & 14.13 & 9.48 & 12.88 \\
-TRG-Net 2-branch Mamba+TimeXer & 11.05 & 14.17 & 9.50 & 12.87 \\
-xLSTM+Mamba (avg.) & 11.07 & 14.07 & 9.54 & 12.76 \\
-Mamba & 11.09 & 14.19 & 9.59 & 12.88 \\
-Mamba+TimeXer (avg.) & 11.10 & 14.27 & 9.53 & 13.05 \\
-xLSTM+TimeXer (avg.) & 11.12 & 14.33 & 9.52 & 13.11 \\
-TRG-Net 2-branch xLSTM+Mamba & 11.13 & 14.26 & 9.56 & 12.87 \\
-TRG-Net 2-branch xLSTM+TimeXer, no BCE & 11.13 & 14.22 & 9.48 & 13.00 \\
-TRG-Net 2-branch xLSTM+Mamba, no BCE & 11.14 & 14.22 & 9.55 & 12.84 \\
-TRG-Net 2-branch xLSTM+TimeXer & 11.14 & 14.22 & 9.44 & 12.98 \\
-xLSTM & 11.19 & 14.22 & 9.60 & 12.90 \\
-TCN-BiLSTM & 11.30 & 14.23 & 9.51 & 13.08 \\
-CNN-BiLSTM-Att & 11.31 & 14.39 & 9.59 & 13.25 \\
-TRG-Net, no BCE & 11.32 & 14.47 & 9.72 & 13.12 \\
-\textbf{TRG-Net} & 11.34 & 14.37 & 9.75 & 12.99 \\
-TRG-Net, Oracle gate & 11.42 & 14.39 & 9.80 & 13.09 \\
-iTransformer & 11.43 & 14.80 & 9.72 & 13.50 \\
-PatchTST & 11.44 & 15.66 & 9.93 & 14.47 \\
-TimeXer & 11.44 & 14.90 & 9.80 & 13.74 \\
-LightGBM & 11.45 & 15.10 & 9.75 & 13.82 \\
-DLinear & 11.87 & 15.75 & 10.37 & 14.47 \\
-B1a & 12.06 & 16.45 & 10.25 & 15.78 \\
-B1b & 12.09 & 16.50 & 10.57 & 14.97 \\
+Static ensemble (A) & 11.15 & 14.27 & 9.59 & 13.03 \\
+Mamba+TimeXer (avg.) & 11.17 & 14.37 & 9.60 & 13.16 \\
+TRG-Net 2-branch Mamba+TimeXer, no BCE & 11.18 & 14.76 & 9.56 & 13.54 \\
+xLSTM+TimeXer (avg.) & 11.22 & 14.46 & 9.61 & 13.25 \\
+TRG-Net 2-branch Mamba+TimeXer & 11.25 & 14.69 & 9.72 & 13.38 \\
+Mamba & 11.28 & 14.50 & 9.79 & 13.20 \\
+xLSTM+Mamba (avg.) & 11.28 & 14.35 & 9.75 & 13.06 \\
+TRG-Net 2-branch xLSTM+Mamba & 11.33 & 14.68 & 9.77 & 13.36 \\
+TRG-Net 2-branch xLSTM+Mamba, no BCE & 11.36 & 14.49 & 9.78 & 13.15 \\
+TRG-Net 2-branch xLSTM+TimeXer & 11.36 & 14.54 & 9.67 & 13.38 \\
+TCN-BiLSTM & 11.38 & 14.40 & 9.59 & 13.24 \\
+TRG-Net 2-branch xLSTM+TimeXer, no BCE & 11.41 & 14.59 & 9.75 & 13.49 \\
+LightGBM & 11.47 & 15.15 & 9.77 & 13.86 \\
+TimeXer & 11.50 & 15.00 & 9.86 & 13.85 \\
+TRG-Net, no BCE & 11.53 & 14.78 & 9.92 & 13.44 \\
+xLSTM & 11.56 & 14.67 & 9.95 & 13.40 \\
+iTransformer & 11.60 & 15.04 & 9.90 & 13.73 \\
+\textbf{TRG-Net} & 11.66 & 14.90 & 10.06 & 13.53 \\
+TRG-Net, Oracle gate & 11.70 & 14.87 & 10.10 & 13.64 \\
+CNN-BiLSTM-Att & 11.73 & 15.18 & 9.95 & 13.87 \\
+PatchTST & 11.79 & 15.77 & 10.30 & 14.57 \\
+DLinear & 11.87 & 15.75 & 10.37 & 14.48 \\
+B1b & 12.12 & 16.51 & 10.62 & 14.99 \\
 Smart persistence & 12.13 & 17.02 & 10.87 & 16.45 \\
+B1a & 12.14 & 16.53 & 10.32 & 15.84 \\
 Chronos-2 (zero-shot) & 12.40 & 19.28 & 10.75 & 17.18 \\
-B2 & 13.12 & 16.51 & 12.08 & 14.89 \\
-C & 13.45 & 16.71 & 12.13 & 15.07 \\
-C-ramp & 13.70 & 16.60 & 12.31 & 15.07 \\
+B2 & 13.23 & 16.62 & 12.18 & 15.02 \\
+C & 13.56 & 16.83 & 12.23 & 15.20 \\
+C-ramp & 13.80 & 16.72 & 12.40 & 15.21 \\
 Persistence & 20.68 & 50.58 & 19.29 & 49.65 \\
 \bottomrule
 \end{tabular}

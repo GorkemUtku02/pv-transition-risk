@@ -1,28 +1,28 @@
 {
   "output": "paper/generated/tab_dkasc_scores.tex",
-  "output_sha256": "5dd8419d36d545d2bf7871b5966e59d88d75ed42bf9a1e4998813674e571772c",
-  "created_utc": "2026-11-27T20:03:16+00:00",
+  "output_sha256": "669bfdae5514299d5beb764e0713108dda7fd0502441b01854542777089ef4bf",
+  "created_utc": "2026-11-28T16:22:28+00:00",
   "command": [
     "scripts/make_latex.py"
   ],
-  "git_head": "9af695d946f7e462b7c585936c6bce67b13134a3",
+  "git_head": "36acf0fb22223ec26099693367b872bb12dfd1bc",
   "worktree": "clean",
   "differing": [],
-  "code_sha256": "28197f4d35464d6f984928df2c899448447f326f9801e81ee41b33b172d62b38",
+  "code_sha256": "f231cfad9cce958714e795a054353c113e77d229d955b561999b41a0d3f658ac",
   "code_files": {
     "pvtr/__init__.py": "bd7d39ea0fe1745770fddef5096e15449ae85618b5ed15e3b80804ea3ef2e157",
     "pvtr/provenance.py": "62eee31f8b6653e6e82fe0080779f5225ebd66800d10664e764de044b22bc847",
     "requirements-gpu.txt": "dd94dabf503e64dcd0638a6e165a80555b602a52800b4068d02675969792ce8b",
     "requirements.txt": "50a8c744e557264b13933a87e0e64797ffc71961c8e45ffa2309777aa9d64ffa",
-    "scripts/make_latex.py": "f8736e1f42e47366954d6dfd646ce9da7c34212028cd11d04e8069ef1accf4d1"
+    "scripts/make_latex.py": "9f111c1fca690e91d4b54b4b8276a8df142ab88aaf5ce6bed909da24f108716e"
   },
-  "code_scope_sha256": "4f53d6c05b9477504e6bc908c8a4316a5ea780c1d0dcbea9788c5341ef30ff91",
+  "code_scope_sha256": "69f511d48138e3b9692416eebb7bf1bce02ef1286f05b7219954278b5f4baab4",
   "inputs": [
     {
       "role": "T1_dkasc_test_scores.csv",
       "name": "T1_dkasc_test_scores.csv",
       "path": "results/paper/tables/T1_dkasc_test_scores.csv",
-      "sha256": "7ad596d606d2e0366e808045155cbf271cd44dc81460567312a54b2c3ebd0db3"
+      "sha256": "f4f44f2d9883047f1a102afb65a9d1c507a572f86d537001d5a37e9c974f0efe"
     },
     {
       "role": "T2_dkasc_test_planned_tests.csv",
@@ -46,7 +46,7 @@
       "role": "T4_transfer_scores.csv",
       "name": "T4_transfer_scores.csv",
       "path": "results/paper/tables/T4_transfer_scores.csv",
-      "sha256": "d9466e47e7633b06ceec80d16cde6b8c8a055c6db82f57cdfc14134d798eac89"
+      "sha256": "83da4981e53c488f29a6e67e7c7c5f4b945f0d127b2bf83a1c34aa47c8763863"
     },
     {
       "role": "T5_transfer_tests.csv",
@@ -73,6 +73,12 @@
       "sha256": "91f60eeecf0cfec20a8c2df3f8d4d39f9067665b99d89070675c549eaf875771"
     },
     {
+      "role": "T9_lambda_extension.csv",
+      "name": "T9_lambda_extension.csv",
+      "path": "results/paper/tables/T9_lambda_extension.csv",
+      "sha256": "541bc759c43b458607afa568c4fdc367caa8fb908d79b9aa34fb23463134c704"
+    },
+    {
       "role": "test_inference.json",
       "name": "test_inference.json",
       "path": "results/test_inference.json",
@@ -95,6 +101,12 @@
       "name": "exploratory_pairwise.json",
       "path": "results/exploratory_pairwise.json",
       "sha256": "c71fc3f1edc6875587544d3055be1a1f171d0402ce015ef7a938b24576d20b0b"
+    },
+    {
+      "role": "exploratory_lambda.json",
+      "name": "exploratory_lambda.json",
+      "path": "results/exploratory_lambda.json",
+      "sha256": "c06a58797ad6b6d7c734d7da256ea2276fd1015e1f9c3c459b742037fb5a4bdf"
     },
     {
       "role": "selection lambda.json",

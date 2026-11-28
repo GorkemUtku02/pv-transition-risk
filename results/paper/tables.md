@@ -4,35 +4,35 @@
 
 | model | transition window, 1 h | transition window, 4 h | all daytime, 1 h | all daytime, 4 h |
 |---|---|---|---|---|
-| trgnet-mamba+timexer-l0 | 11.03 | 14.25 | 9.40 | 13.01 |
-| static ensemble | 11.05 | 14.13 | 9.48 | 12.88 |
-| trgnet-mamba+timexer-l0.1 | 11.05 | 14.17 | 9.50 | 12.87 |
-| xlstm+mamba | 11.07 | 14.07 | 9.54 | 12.76 |
-| mamba | 11.09 | 14.19 | 9.59 | 12.88 |
-| mamba+timexer | 11.10 | 14.27 | 9.53 | 13.05 |
-| xlstm+timexer | 11.12 | 14.33 | 9.52 | 13.11 |
-| trgnet-xlstm+mamba-l0.1 | 11.13 | 14.26 | 9.56 | 12.87 |
-| trgnet-xlstm+timexer-l0 | 11.13 | 14.22 | 9.48 | 13.00 |
-| trgnet-xlstm+mamba-l0 | 11.14 | 14.22 | 9.55 | 12.84 |
-| trgnet-xlstm+timexer-l0.1 | 11.14 | 14.22 | 9.44 | 12.98 |
-| xlstm | 11.19 | 14.22 | 9.60 | 12.90 |
-| tcn_bilstm | 11.30 | 14.23 | 9.51 | 13.08 |
-| cnn_bilstm_att | 11.31 | 14.39 | 9.59 | 13.25 |
-| trgnet-l0 | 11.32 | 14.47 | 9.72 | 13.12 |
-| trgnet-l0.1 | 11.34 | 14.37 | 9.75 | 12.99 |
-| trgnet-oracle-l0.1 | 11.42 | 14.39 | 9.80 | 13.09 |
-| itransformer | 11.43 | 14.80 | 9.72 | 13.50 |
-| patchtst | 11.44 | 15.66 | 9.93 | 14.47 |
-| timexer | 11.44 | 14.90 | 9.80 | 13.74 |
-| LightGBM | 11.45 | 15.10 | 9.75 | 13.82 |
-| dlinear | 11.87 | 15.75 | 10.37 | 14.47 |
-| B1a | 12.06 | 16.45 | 10.25 | 15.78 |
-| B1b | 12.09 | 16.50 | 10.57 | 14.97 |
+| static ensemble | 11.15 | 14.27 | 9.59 | 13.03 |
+| mamba+timexer | 11.17 | 14.37 | 9.60 | 13.16 |
+| trgnet-mamba+timexer-l0 | 11.18 | 14.76 | 9.56 | 13.54 |
+| xlstm+timexer | 11.22 | 14.46 | 9.61 | 13.25 |
+| trgnet-mamba+timexer-l0.1 | 11.25 | 14.69 | 9.72 | 13.38 |
+| mamba | 11.28 | 14.50 | 9.79 | 13.20 |
+| xlstm+mamba | 11.28 | 14.35 | 9.75 | 13.06 |
+| trgnet-xlstm+mamba-l0.1 | 11.33 | 14.68 | 9.77 | 13.36 |
+| trgnet-xlstm+mamba-l0 | 11.36 | 14.49 | 9.78 | 13.15 |
+| trgnet-xlstm+timexer-l0.1 | 11.36 | 14.54 | 9.67 | 13.38 |
+| tcn_bilstm | 11.38 | 14.40 | 9.59 | 13.24 |
+| trgnet-xlstm+timexer-l0 | 11.41 | 14.59 | 9.75 | 13.49 |
+| LightGBM | 11.47 | 15.15 | 9.77 | 13.86 |
+| timexer | 11.50 | 15.00 | 9.86 | 13.85 |
+| trgnet-l0 | 11.53 | 14.78 | 9.92 | 13.44 |
+| xlstm | 11.56 | 14.67 | 9.95 | 13.40 |
+| itransformer | 11.60 | 15.04 | 9.90 | 13.73 |
+| trgnet-l0.1 | 11.66 | 14.90 | 10.06 | 13.53 |
+| trgnet-oracle-l0.1 | 11.70 | 14.87 | 10.10 | 13.64 |
+| cnn_bilstm_att | 11.73 | 15.18 | 9.95 | 13.87 |
+| patchtst | 11.79 | 15.77 | 10.30 | 14.57 |
+| dlinear | 11.87 | 15.75 | 10.37 | 14.48 |
+| B1b | 12.12 | 16.51 | 10.62 | 14.99 |
 | smart persistence | 12.13 | 17.02 | 10.87 | 16.45 |
+| B1a | 12.14 | 16.53 | 10.32 | 15.84 |
 | Chronos-2 | 12.40 | 19.28 | 10.75 | 17.18 |
-| B2 | 13.12 | 16.51 | 12.08 | 14.89 |
-| C | 13.45 | 16.71 | 12.13 | 15.07 |
-| C-ramp | 13.70 | 16.60 | 12.31 | 15.07 |
+| B2 | 13.23 | 16.62 | 12.18 | 15.02 |
+| C | 13.56 | 16.83 | 12.23 | 15.20 |
+| C-ramp | 13.80 | 16.72 | 12.40 | 15.21 |
 | persistence | 20.68 | 50.58 | 19.29 | 49.65 |
 
 ## T2_dkasc_test_planned_tests: DKASC test: planned tests (decision 9)
@@ -93,21 +93,21 @@
 | model | dkasc, 1 h | dkasc, 4 h | sg1-transfer, 1 h | sg1-transfer, 4 h | sg2-transfer, 1 h | sg2-transfer, 4 h | sg6-transfer, 1 h | sg6-transfer, 4 h |
 |---|---|---|---|---|---|---|---|---|
 | Chronos-2 |  |  | 10.96 | 20.46 | 9.34 | 14.12 | 10.11 | 16.84 |
-| mamba | 11.23 | 14.23 | 21.43 | 21.63 | 12.45 | 21.42 | 10.65 | 20.30 |
-| mamba (with DHI) | 11.09 | 14.19 |  |  |  |  |  |  |
-| mamba+timexer | 11.24 | 14.22 | 13.95 | 17.73 | 11.78 | 18.28 | 10.44 | 18.37 |
+| mamba | 11.41 | 14.65 | 23.01 | 23.36 | 13.56 | 22.75 | 10.86 | 20.87 |
+| mamba (with DHI) | 11.28 | 14.50 |  |  |  |  |  |  |
+| mamba+timexer | 11.33 | 14.49 | 15.79 | 19.03 | 12.36 | 19.00 | 10.55 | 18.78 |
 | persistence | 20.68 | 50.58 | 19.16 | 45.48 | 15.16 | 32.49 | 16.66 | 40.61 |
 | smart persistence | 12.13 | 17.02 | 11.04 | 18.92 | 10.14 | 17.01 | 10.09 | 18.13 |
-| timexer | 11.53 | 14.68 | 13.78 | 19.67 | 12.28 | 16.38 | 10.94 | 17.49 |
-| timexer (with DHI) | 11.44 | 14.90 |  |  |  |  |  |  |
-| trgnet-l0 | 11.20 | 14.19 | 19.31 | 20.47 | 13.54 | 21.41 | 10.38 | 18.57 |
-| trgnet-l0 (with DHI) | 11.32 | 14.47 |  |  |  |  |  |  |
-| trgnet-l0.1 | 11.19 | 14.11 | 18.57 | 19.76 | 12.98 | 20.52 | 10.38 | 17.95 |
-| trgnet-l0.1 (with DHI) | 11.34 | 14.37 |  |  |  |  |  |  |
-| xlstm | 11.53 | 14.33 | 24.05 | 23.13 | 14.49 | 23.40 | 12.53 | 17.90 |
-| xlstm (with DHI) | 11.19 | 14.22 |  |  |  |  |  |  |
-| xlstm+mamba | 11.31 | 14.13 | 22.45 | 22.15 | 13.28 | 22.08 | 10.93 | 18.76 |
-| xlstm+timexer | 11.31 | 14.27 | 15.12 | 18.10 | 12.73 | 18.91 | 10.45 | 17.26 |
+| timexer | 11.67 | 14.95 | 16.88 | 21.85 | 13.04 | 17.55 | 11.44 | 18.41 |
+| timexer (with DHI) | 11.50 | 15.00 |  |  |  |  |  |  |
+| trgnet-l0 | 11.56 | 14.89 | 20.86 | 21.52 | 14.41 | 22.96 | 11.87 | 20.22 |
+| trgnet-l0 (with DHI) | 11.53 | 14.78 |  |  |  |  |  |  |
+| trgnet-l0.1 | 11.55 | 14.69 | 20.71 | 21.18 | 14.13 | 22.21 | 11.46 | 19.89 |
+| trgnet-l0.1 (with DHI) | 11.66 | 14.90 |  |  |  |  |  |  |
+| xlstm | 11.77 | 14.72 | 27.16 | 26.88 | 16.95 | 25.96 | 13.54 | 18.90 |
+| xlstm (with DHI) | 11.56 | 14.67 |  |  |  |  |  |  |
+| xlstm+mamba | 11.42 | 14.37 | 24.58 | 24.23 | 14.87 | 23.30 | 11.26 | 19.22 |
+| xlstm+timexer | 11.41 | 14.43 | 17.58 | 20.30 | 13.70 | 20.21 | 10.98 | 17.63 |
 
 ## T5_transfer_tests: Transfer: TRG-Net vs comparator and no-BCE control (descriptive)
 
@@ -194,4 +194,21 @@
 | 4 h | trgnet-xlstm+timexer-l0.1 vs timexer | 14.54 | 15.00 | -0.465 | 3.09 | 0.322 | -1.61 | 0.454 | 0.184 | False | 1.01 | True | 1.00 | 0.189 | False | True |
 | 4 h | trgnet-mamba+timexer-l0.1 vs mamba | 14.69 | 14.50 | 0.189 | -1.32 | 0.676 | -0.179 | 0.756 | 0.783 | False | 1.05 | False | 1.00 | 0.795 | False | True |
 | 4 h | trgnet-mamba+timexer-l0.1 vs timexer | 14.69 | 15.00 | -0.312 | 2.08 | 0.547 | -1.33 | 0.743 | 0.244 | False | 1.03 | False | 1.00 | 0.249 | False | True |
+
+## T9_lambda_extension: EXPLORATORY (decision 12): TRG-Net at every lambda
+
+| horizon | comparison | A | B | difference | relative reduction % | upper bound of difference | 95% interval low | 95% interval high | p | superior (bound < 0) | guard: upper bound of ratio | guard passes | lambda | validation transition nRMSE % (seed-mean forecast) | in the family | p (Holm, the 4 of decision 12) | superior (both) | exploratory |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 h | lambda 0.001 vs xlstm+mamba | 11.51 | 11.28 | 0.231 | -2.06 | 0.5 | -0.0781 | 0.545 | 0.915 | False | 1.06 | False | 0.001 | 6.43 | False |  | None | True |
+| 1 h | lambda 0.01 vs xlstm+mamba | 11.69 | 11.28 | 0.411 | -3.65 | 0.74 | -0.0706 | 0.836 | 0.973 | False | 1.06 | False | 0.01 | 6.40 | False |  | None | True |
+| 1 h | lambda 0.1 vs xlstm+mamba | 11.66 | 11.28 | 0.375 | -3.31 | 0.921 | -0.0263 | 0.986 | 0.829 | False | 1.07 | False | 0.1 | 6.37 | False |  | None | True |
+| 1 h | lambda 0.3 vs xlstm+mamba | 11.76 | 11.28 | 0.477 | -4.23 | 0.934 | -0.0443 | 1.00 | 0.958 | False | 1.07 | False | 0.3 | 6.38 | True | 1.00 | False | True |
+| 1 h | lambda 1 vs xlstm+mamba | 11.60 | 11.28 | 0.318 | -2.82 | 0.778 | -0.34 | 0.846 | 0.843 | False | 1.05 | False | 1 | 6.31 | True | 1.00 | False | True |
+| 1 h | lambda 0 vs xlstm+mamba | 11.53 | 11.28 | 0.245 | -2.18 | 0.503 | -0.0673 | 0.545 | 0.94 | False | 1.04 | False | 0 |  | False |  | None | True |
+| 4 h | lambda 0.001 vs xlstm | 14.74 | 14.67 | 0.0737 | -0.515 | 0.761 | -0.954 | 0.907 | 0.556 | False | 1.05 | False | 0.001 | 7.75 | False |  | None | True |
+| 4 h | lambda 0.01 vs xlstm | 14.99 | 14.67 | 0.321 | -2.22 | 1.15 | -0.66 | 1.34 | 0.75 | False | 1.09 | False | 0.01 | 7.64 | False |  | None | True |
+| 4 h | lambda 0.1 vs xlstm | 14.90 | 14.67 | 0.231 | -1.57 | 0.97 | -0.557 | 1.14 | 0.723 | False | 1.08 | False | 0.1 | 7.54 | False |  | None | True |
+| 4 h | lambda 0.3 vs xlstm | 14.99 | 14.67 | 0.328 | -2.21 | 1.29 | -0.617 | 1.49 | 0.745 | False | 1.10 | False | 0.3 | 7.68 | True | 1.00 | False | True |
+| 4 h | lambda 1 vs xlstm | 14.88 | 14.67 | 0.215 | -1.49 | 1.02 | -0.919 | 1.19 | 0.698 | False | 1.09 | False | 1 | 7.44 | True | 1.00 | False | True |
+| 4 h | lambda 0 vs xlstm | 14.78 | 14.67 | 0.114 | -0.782 | 0.846 | -0.919 | 1.01 | 0.599 | False | 1.05 | False | 0 |  | False |  | None | True |
 

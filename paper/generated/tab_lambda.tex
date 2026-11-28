@@ -1,0 +1,27 @@
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Exploratory} (decision 12): TRG-Net with each risk-loss weight $\lambda$ against the comparator of the main claim, DKASC test split, transition windows. Validation: transition-window nRMSE of the seed-mean forecast (the selection criterion of $\lambda$); test: mean of per-seed nRMSE. Only $\lambda$ = 0.3 and 1.0, trained after the test split had been scored, form the tested family (p: basic bootstrap, Holm-adjusted over these 4; `both': upper bound $<0$ and p $<0.05$); the other rows are descriptive.}
+\label{tab:lambda}
+\footnotesize
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llrrlrrrrc}
+\toprule
+ & $\lambda$ & Validation & Test & Comparator & Comp. & $\Delta$ & Upper & p (Holm) & Both \\
+\midrule
+1 h & 0 (no BCE) & -- & 11.53 & xLSTM+Mamba (avg.) & 11.28 & 0.25 & 0.50 & -- & -- \\
+1 h & 0.001 & 6.43 & 11.51 & xLSTM+Mamba (avg.) & 11.28 & 0.23 & 0.50 & -- & -- \\
+1 h & 0.01 & 6.40 & 11.69 & xLSTM+Mamba (avg.) & 11.28 & 0.41 & 0.74 & -- & -- \\
+1 h & 0.1 (main) & 6.37 & 11.66 & xLSTM+Mamba (avg.) & 11.28 & 0.38 & 0.92 & -- & -- \\
+1 h & 0.3 & 6.38 & 11.76 & xLSTM+Mamba (avg.) & 11.28 & 0.48 & 0.93 & 1.000 & no \\
+1 h & 1 & 6.31 & 11.60 & xLSTM+Mamba (avg.) & 11.28 & 0.32 & 0.78 & 1.000 & no \\
+\midrule
+4 h & 0 (no BCE) & -- & 14.78 & xLSTM & 14.67 & 0.11 & 0.85 & -- & -- \\
+4 h & 0.001 & 7.75 & 14.74 & xLSTM & 14.67 & 0.07 & 0.76 & -- & -- \\
+4 h & 0.01 & 7.64 & 14.99 & xLSTM & 14.67 & 0.32 & 1.15 & -- & -- \\
+4 h & 0.1 (main) & 7.54 & 14.90 & xLSTM & 14.67 & 0.23 & 0.97 & -- & -- \\
+4 h & 0.3 & 7.68 & 14.99 & xLSTM & 14.67 & 0.33 & 1.29 & 1.000 & no \\
+4 h & 1 & 7.44 & 14.88 & xLSTM & 14.67 & 0.22 & 1.02 & 1.000 & no \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

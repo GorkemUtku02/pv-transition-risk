@@ -1,19 +1,69 @@
 ﻿# pv-transition-risk
 
-Code for a short-term PV power forecasting study: **can a weather-regime transition be anticipated from past
-measurements only (no NWP), and does that help forecasting?** DKASC Alice Springs is the main dataset; the State
-Grid solar stations (Chen & Xu, 2022) are used only to check that results repeat on another climate.
-All design choices are made on DKASC; nothing is chosen or changed after looking at State Grid results.
+Code, results and paper source for a short-term PV power forecasting study: **can a weather-regime transition be
+anticipated from past measurements only (no NWP), and does using that estimate improve PV power forecasts where errors
+are largest?** The proposed model, TRG-Net, combines xLSTM, Mamba and TimeXer through a gate fed by the predicted
+probability of a regime change within the horizon.
+
+- **Data.** DKASC Alice Springs (2019–2020, 15 min) is the only training set: every model, setting and choice is made
+  on it. State Grid stations 1, 2 and 6 (Chen & Xu, 2022) are test sets only: models trained on DKASC are applied to
+  them without retraining (decision 10).
+- **Protocol.** Chronological 70 / 10 / 20 split. Every rule is in a dated decision log (`docs/kararlar.md`). The
+  planned test was fixed on validation and scored once (decision 9), and every result file carries a provenance record.
+- **Paper.** LaTeX draft in `paper/`; its tables and number macros are generated from the result files.
+
+## Status (28 November 2026)
+
+All planned experiments are done and the paper draft is written. **The main claim was not supported.**
+
+## Main results
+
+DKASC test split (7 Aug – 31 Dec 2020), transition windows. nRMSE is in % of capacity, as the mean of the per-seed
+values over 3 seeds. Full tables: `results/paper/tables.md`.
+
+| Result | 1 h | 4 h | File |
+|---|---|---|---|
+| **Planned test (decision 9):** TRG-Net vs its comparator (1 h: xLSTM+Mamba average; 4 h: xLSTM) | 11.66 vs 11.28 (Δ +0.38, upper bound 0.92) | 14.90 vs 14.67 (Δ +0.23, upper bound 0.97) | `results/test_inference.json` |
+| All-daytime guard (upper bound of the ratio, must be < 1.02) | 1.066, fails | 1.081, fails | same |
+| TRG-Net vs the same network without the risk loss | Δ +0.13 | Δ +0.12 | same |
+| Risk head ROC-AUC vs a stand-alone LightGBM classifier | 0.72 vs 0.86 | 0.74 vs 0.85 | same |
+| Oracle (gate given the true future label) vs TRG-Net | Δ +0.05 | Δ −0.03 | `results/exploratory_test.json` |
+
+Exploratory analyses (made after the test split had been scored; decisions 11 and 12):
+
+- **Best hybrid chosen on validation (xLSTM+Mamba average):**
+  - better than smart persistence (Δ −0.85 at 1 h and −2.67 at 4 h; Holm p 0.027 and 0.002);
+  - better than Chronos-2 (Holm p 0.004 and < 0.001);
+  - not significantly better than the best single model (Holm p 0.40 and 0.99).
+- **Each two-model hybrid against each of its two components (24 comparisons):** 1 significant (the Mamba+TimeXer
+  average against TimeXer at 1 h). No hybrid beat both of its components (`results/exploratory_pairwise.json`).
+- **Larger risk-loss weights (λ = 0.3 and 1.0):** none better than the comparator, 0 of 4 significant
+  (`results/exploratory_lambda.json`).
+
+Transfer to State Grid, without retraining (`results/transfer_inference.json`):
+
+- No DKASC-trained model beat smart persistence at 1 h, at any station.
+- Zero-shot Chronos-2 had the lowest error in 4 of the 6 station–horizon cases.
+- Among the trained models, TimeXer and the averages containing it transferred best; xLSTM was the worst in 5 of 6
+  cases.
+- TRG-Net had a lower point error than its comparator at stations 1 and 2 and a higher one at station 6, with mixed
+  statistical support.
+
+In short: transitions can be predicted from past data (phase 1 below), but this did not improve the forecasts.
+Simple averages of the experts were the most reliable hybrid.
+
+## Protocol history
+
 **Main protocol (decided 21 November 2026):** the regime thresholds are the 50th / 75th percentiles of the DKASC
 training split (0.014 / 0.073), applied unchanged to every dataset ("DKASC-locked"), so no State Grid value enters a
-threshold. State Grid is then used two ways: replication (the method retrained on each station's training split with
-the settings locked on DKASC, as the supervisor's "same algorithm on 2–3 datasets" rule asks) and transfer (models
-trained on DKASC applied without retraining; phase 2). Two other threshold settings are kept as sensitivity checks
-only: percentiles fitted on each dataset's own training split, and the common absolute 0.05 / 0.10, which were chosen
-after the State Grid percentiles had been seen and are therefore **not** independent.
+threshold. State Grid was first also meant for replication (the method retrained on each station's training split
+with the settings locked on DKASC); decision 10 (25 November 2026) made it a test set only. Two other threshold
+settings are kept as sensitivity checks only: percentiles fitted on each dataset's own training split, and the common
+absolute 0.05 / 0.10, which were chosen after the State Grid percentiles had been seen and are therefore **not**
+independent.
 
 **Phase 1 (done):** leakage-safe data preparation, regime and transition labels, the transition feasibility test and
-the forecasting baselines. **Phase 2 (started):** input windows, the three expert forecasters (xLSTM, Mamba, TimeXer), five
+the forecasting baselines. **Phase 2 (done):** input windows, the three expert forecasters (xLSTM, Mamba, TimeXer), five
 reference forecasters (PatchTST, iTransformer, DLinear, CNN-BiLSTM-Attention, TCN-BiLSTM), the training loop and a
 parallel, resumable training script are in `pvtr/deep/` and `scripts/train_models.py`; long runs go to Kaggle
 (`kaggle/`). The 96 standalone runs (8 models × 4 datasets × 3 seeds) were trained on Kaggle on 24 Nov 2026 and are
@@ -149,7 +199,7 @@ python scripts/summarize_feasibility.py                   # win counts quoted in
 `tests/test_no_leakage.py` changes every value after a time t0 and checks that no input row at or before t0 changes.
 `tests/test_boundaries.py` checks that no target crosses a split boundary and that gaps in the data do not break scoring.
 
-## Phase 2: deep forecasters (in progress)
+## Deep forecasters (method)
 
 | Item | Choice | Where |
 |---|---|---|
@@ -162,9 +212,9 @@ python scripts/summarize_feasibility.py                   # win counts quoted in
 | Runs | `scripts/train_models.py`: every (dataset, model, seed) run not yet finished, several at once, each with history, validation forecasts, test forecasts without labels and a summary with its provenance record in `results/deep/`. A run counts as finished only if its record passes the strict check and its files match their SHA-256; otherwise it is moved to `runs/rejected/` and done again. One trainer per repository (lock file); each GPU takes at most ceil(workers/GPUs) runs at a time and every run gets a fresh process, so GPU memory is given back between runs; that limit and the SHA-256 of the input windows are recorded with each run; a failed run's traceback goes to `runs/failed/`; a time budget ends a session cleanly. Test forecasts are opened through `load_test_forecasts()`, which refuses until the rival chosen on validation is on file with a record that passes the strict check (rule 2.2); a procedural guard against opening them too early by mistake, not access control. Results trained on Kaggle come in through `scripts/import_kaggle_results.py`, which checks every run again on the project computer. | `pvtr/deep/runner.py` |
 | TRG-Net (decision 5) | Branches: the three experts at their standalone sizes, each with its own head, trained jointly from random weights. Shared encoder of the risk head and the gate: a one-layer GRU (64 units) over the same window, joined with the known-future vector. Risk head: two logits (1 h, 4 h). Gate per horizon: encoder state (15 min) or encoder state and p(t, h) (1 h, 4 h) → softmax over the branches. Loss: the experts' MSE + lambda × BCE on y(t, h); no gradient stopped; early stopping on the validation forecast loss only. lambda from {0.001, 0.01, 0.1}, chosen on DKASC validation (`scripts/select_lambda.py`); no-BCE control = lambda 0; Oracle = the gate gets the realized y(t, h). Run names `trgnet-l<lambda>`, `trgnet-oracle-l<lambda>`, and `trgnet-<a>+<b>-...` for a two-branch version over one pair of experts, which may be tried after the three-branch runs are scored on validation (`pvtr/deep/trg_rules.py`; only lambdas of the grid, or 0, can be trained); same run files and checks as every run, plus p(t, h), gate weights and branch forecasts in the npz files. Trained with `scripts/train_trgnet.py` (the scheduler of `train_models.py`). | `pvtr/deep/trgnet.py` |
 | Watching | One line per epoch in the terminal; TensorBoard charts of the losses, the validation nRMSE overall and in transition windows, and one fixed validation day (`runs/`). The test split is never shown during training. | `pvtr/deep/train.py` |
-| Hardware | RTX 4050 Laptop GPU (6 GB), Windows; versions go into every `.meta.json`. | — |
+| Hardware | Kaggle, 2× NVIDIA T4 (Linux), for every run except the six of decision 12 (RTX 4050 Laptop GPU, Windows, `scripts/train_trgnet_extra.py`); versions go into every `.meta.json`. | — |
 
-## Results (test split, last 20 % of 2019–2020)
+## Phase 1 results: transition feasibility and the LightGBM baseline (test split, last 20 % of 2019–2020)
 
 Main protocol, DKASC-locked thresholds 0.014 / 0.073 on every dataset.
 
@@ -227,8 +277,8 @@ predicting "change" everywhere already gives a high F1, and plain accuracy moves
 - The 0.05 / 0.10 thresholds were chosen after seeing the State Grid percentiles, so results under them are a sensitivity check, not independent validation. Every threshold setting has now been looked at; the main protocol was fixed by the rule "nothing fitted on State Grid", not by which results looked best.
 - State Grid results above use the original files (with humidity). `results/data_checksums.txt` lists the SHA-256 of every input file behind the results.
 - The two test periods (August–December 2020) fall in opposite seasons (southern vs northern hemisphere).
-- One LightGBM seed; no hyperparameter search.
-- At 15 min the transition label overlaps the 60-min variability window, so 15-min transition subsets are partly mechanical.
+- Phase 1 LightGBM baseline: one seed (the LightGBM of the main comparison uses three). No hyperparameter search for any model.
+- At 15 min the transition label overlaps the 60-min variability window, so 15-min transition subsets are partly mechanical; the main claim uses 1 h and 4 h only.
 
 ## References
 
