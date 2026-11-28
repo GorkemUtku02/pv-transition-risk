@@ -280,3 +280,21 @@ Proje sahibinin kararı: iki dallı ve üç dallı sürümlerin hepsi eğitilip 
   - Tohum ortalamalı tahmin yalnızca doğrulamadaki seçim kurallarında kalır (karar 5'in λ'sı, kural 2.2'nin karşılaştırılan modeli). Metinde öyle adlandırılır.
   - Hiçbir sonuç ve test değişmez; yalnızca sunuş. Kodda: `scripts/make_paper_tables.py`, `per_seed_mean`; F1 ve F3 aynı işlevi kullanır.
 
+## 14. Makalenin ve README'nin tüm modellerin karşılaştırmasıyla çerçevelenmesi; model güven kümesi (28 Kasım 2026, test bölümleri açıldıktan sonra; güven kümesi hesaplanmadan yazıldı)
+
+- **Çerçeve (proje sahibinin kararı, 28 Kasım):** makale ve README, TRG-Net yerine test edilen bütün modellerin karşılaştırmasıyla açılır.
+  - Soru: değişken havada hangi modeller doğru kalıyor, ve başka bir sahada da doğru kalıyorlar mı? Bu, 18 Kasım'da seçilen araştırma boşluğunun ilk hâli.
+  - Başlık, özet, giriş ve sonuçların sırası buna göre değişir.
+  - TRG-Net'in planlanan testi (karar 4 ve 9) olduğu gibi kalır ve eksiksiz raporlanır; olumsuz sonucu silinmez. Metin, çerçevenin sonuçlar görüldükten sonra değiştirildiğini açıkça söyler.
+  - Hiçbir analiz, seçim ya da sonuç değişmez; yalnızca sunuş.
+- **Model güven kümesi (MCS; Hansen, Lunde ve Nason, 2011), keşifsel:**
+  - Soru: DKASC test bölümünde, geçiş pencerelerinde, hangi modeller en iyiden istatistiksel olarak ayırt edilemiyor?
+  - **Modeller:** T1'deki bütün tahmin ediciler (29), Oracle hariç. Oracle geleceğin etiketini gördüğü için bir tahmin edici değil. Karar 12'nin eğitimleri (λ 0,3 ve 1,0) T1'de olmadığı için dahil değil.
+  - **Ufuklar:** 1 sa ve 4 sa, ayrı ayrı. Satırlar ana testin ortak satırları.
+  - **Ölçüt:** her modelin tohum başına nRMSE'lerinin ortalaması (tablolardaki değer). Tohumu olmayan modellerde tek tahmin.
+  - **Önyükleme:** karar 9'unki. Günler yerine koymalı çekilir (ana), duyarlılık için 3 günlük bloklar. Her kopyada bütün modeller için aynı günler ve aynı tohum sırası kullanılır. B = 10 000, RNG 20261121.
+  - **İstatistik:** T_max. Kümede kalan her modelin, kümenin ortalamasından farkı, önyüklemeyle bulunan standart sapmasına bölünür. En büyük değer, merkezlenmiş önyükleme dağılımıyla karşılaştırılır. p < α ise en kötü model çıkarılır ve işlem tekrarlanır. MCS p-değeri, bir modelin çıkarıldığı ana kadarki p-değerlerinin en büyüğü.
+  - **α = 0,10** (Hansen ve diğerlerinin önerdiği düzey). Her modelin MCS p-değeri raporlanır.
+  - **Kod:** `pvtr/mcs.py` (yeni dosya; `pvtr/stats.py` değişmez, çünkü eski kayıtlar onu içeriyor) ve `scripts/model_confidence_set.py` → `results/exploratory_mcs.json`.
+  - **Sıra:** önce doğrulama bölümünde prova, sonra temiz commit'te test bölümünde bir kez. Sonuç ne çıkarsa çıksın raporlanır; kümeye giren bir model "en iyi" diye ayrıca seçilmez.
+

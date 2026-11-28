@@ -1,13 +1,14 @@
 """Figures for the paper, read from the result files only (nothing is computed again, nothing is chosen).
 Usage: python scripts/make_paper_figures.py   ->  results/paper/figures/*.png and *.pdf (+ records)
 
-F1  DKASC test: transition-window nRMSE % of the seed-mean forecast of every model, 1 h and 4 h (dot plot, sorted;
-    TRG-Net highlighted, the comparator marked) - results/test_scores.csv.
+F1  DKASC test: transition-window nRMSE % (mean of the per-seed values) of every forecaster, 1 h and 4 h (dot plot,
+    sorted; the models in the 90% model confidence set highlighted, decision 14) - results/test_scores.csv,
+    results/exploratory_mcs.json.
 F2  DKASC test: TRG-Net minus each model it was compared with, with the 95% day-bootstrap interval (decision 9) and
     the exploratory comparisons beside them, marked - results/test_inference.json, results/exploratory_test.json.
     (The exploratory "best single model" is left out of F2 when it is the planned strongest rival: same pair.)
-F3  Transfer: transition-window nRMSE % per station and horizon for the transferred models, Chronos-2 and smart
-    persistence (small multiples) - results/transfer_scores.csv.
+F3  Transfer: transition-window nRMSE % (mean of the per-seed values) per station and horizon for the transferred
+    models, with Chronos-2 and smart persistence marked as references (small multiples) - results/transfer_scores.csv.
 Static figures for print: light surface, one highlight hue, labels name every mark (identity is never colour alone)."""
 import json
 import sys
@@ -29,7 +30,7 @@ from make_paper_tables import per_seed_mean  # noqa: E402
 RES = ROOT / "results"
 OUT = RES / "paper" / "figures"
 HZ = ("1 h", "4 h")
-HIGHLIGHT = "#257de0"   # categorical slot 1 (blue): TRG-Net
+HIGHLIGHT = "#257de0"   # categorical slot 1 (blue): F1 models in the model confidence set; F2 TRG-Net
 SECOND = "#f47230"      # slot 2 (orange): the comparator / the model a difference is taken against
 NEUTRAL = "#9a9a9a"
 TEXT, TEXT2, GRID = "#191919", "#666666", "#e6e6e6"
@@ -67,26 +68,26 @@ def save(fig, name, inputs):
     plt.close(fig)
 
 
-def f1(scores, inf, inputs):
+def f1(scores, mcsj, inputs):
+    """Every forecaster of the model confidence set analysis (decision 14); blue: in the set at alpha 0.10 (days).
+    Persistence is left out for the scale (it is far behind), the Oracle because it is not a forecaster."""
     s = per_seed_mean(scores)
-    s = s[s["subset"] == "transition window"]
-    s = s[~s["model"].isin(["persistence"])]
+    s = s[(s["subset"] == "transition window") & s["model"].isin(mcsj["models"]) & (s["model"] != "persistence")]
     fig, axes = plt.subplots(1, 2, figsize=(9.5, 7.2), sharey=False)
     for ax, hn in zip(axes, HZ):
         v = s[s["horizon"] == hn].set_index("model")["nRMSE %"].sort_values(ascending=False)
-        comp = inf["horizons"][hn]["comparator"]
-        colors = [HIGHLIGHT if m == "trgnet-l0.1" else SECOND if m == comp else NEUTRAL for m in v.index]
+        inside = set(mcsj["horizons"][hn]["days"]["in the MCS"])
+        colors = [HIGHLIGHT if m in inside else NEUTRAL for m in v.index]
         ax.hlines(range(len(v)), v.min() - 0.3, v.values, color=GRID, linewidth=1)
         ax.scatter(v.values, range(len(v)), s=36, color=colors, zorder=3, edgecolors="white", linewidths=1)
-        ax.set_yticks(range(len(v)), [label(m) + (" (comparator)" if m == comp else "") for m in v.index])
+        ax.set_yticks(range(len(v)), [label(m) for m in v.index])
         for t, m in zip(ax.get_yticklabels(), v.index):
-            t.set_color(TEXT if m in ("trgnet-l0.1", comp) else TEXT2)
-            t.set_fontweight("bold" if m == "trgnet-l0.1" else "normal")
+            t.set_color(TEXT if m in inside else TEXT2)
         ax.set_xlabel("nRMSE (% of capacity), transition windows", color=TEXT2, fontsize=8)
         ax.set_title(f"{hn} ahead", color=TEXT, fontsize=10, loc="left")
         style(ax)
-    fig.suptitle("DKASC test split: transition-window nRMSE of each model's seed-mean forecast",
-                 color=TEXT, fontsize=11, x=0.02, ha="left")
+    fig.suptitle("DKASC test split: transition-window nRMSE (mean of the per-seed values); "
+                 "blue: in the 90% model confidence set", color=TEXT, fontsize=11, x=0.02, ha="left")
     fig.tight_layout()
     save(fig, "F1_dkasc_test_nrmse", inputs)
 
@@ -138,8 +139,7 @@ def f3(scores, inputs):
         for c, (ds, title) in enumerate(stations):
             ax = axes[r][c]
             v = s[(s["dataset"] == ds) & (s["horizon"] == hn)].set_index("model")["nRMSE %"].reindex(models)
-            colors = [HIGHLIGHT if m == "trgnet-l0.1" else SECOND if m in ("Chronos-2", "smart persistence")
-                      else NEUTRAL for m in models]
+            colors = [SECOND if m in ("Chronos-2", "smart persistence") else NEUTRAL for m in models]
             ax.hlines(range(len(models)), 0, v.values, color=GRID, linewidth=1)
             ax.scatter(v.values, range(len(models)), s=30, color=colors, zorder=3, edgecolors="white", linewidths=1)
             ax.set_yticks(range(len(models)), [label(m) for m in models])
@@ -159,12 +159,13 @@ def f3(scores, inputs):
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     src = {"test scores": RES / "test_scores.csv", "test inference": RES / "test_inference.json",
-           "transfer scores": RES / "transfer_scores.csv", "exploratory": RES / "exploratory_test.json"}
+           "transfer scores": RES / "transfer_scores.csv", "exploratory": RES / "exploratory_test.json",
+           "model confidence set": RES / "exploratory_mcs.json"}
     inputs = list(src.items())
     inf = json.loads(src["test inference"].read_text(encoding="utf-8"))
     ex = json.loads(src["exploratory"].read_text(encoding="utf-8"))
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8})
-    f1(pd.read_csv(src["test scores"]), inf, inputs)
+    f1(pd.read_csv(src["test scores"]), json.loads(src["model confidence set"].read_text(encoding="utf-8")), inputs)
     f2(inf, ex, inputs)
     f3(pd.read_csv(src["transfer scores"]), inputs)
     print(f"figures written to {OUT}")

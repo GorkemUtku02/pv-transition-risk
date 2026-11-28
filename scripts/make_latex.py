@@ -83,25 +83,48 @@ def table(path: Path, caption: str, label: str, cols: str, header: list, rows: l
     path.write_text("\n".join(lines), encoding="utf-8")
 
 
+KIND = {**{m: "deep model" for m in ("xlstm", "mamba", "timexer", "patchtst", "itransformer", "cnn_bilstm_att",
+                                     "tcn_bilstm", "dlinear")},
+        **{m: "average of two" for m in ("xlstm+mamba", "xlstm+timexer", "mamba+timexer")},
+        "static ensemble": "fixed combination", "LightGBM": "gradient boosting", "Chronos-2": "foundation model",
+        **{m: "learned combination" for m in ("B1a", "B1b", "B2", "C", "C-ramp")},
+        "smart persistence": "reference", "persistence": "reference"}
+
+
+def kind(m: str) -> str:
+    if m.startswith("trgnet-oracle"):
+        return "diagnostic"
+    return "gated hybrid" if m.startswith("trgnet-") else KIND[m]
+
+
 def t_scores():
+    """Every forecaster (decision 14): type, transition-window and all-daytime nRMSE, MCS p-value (days)."""
     t = pd.read_csv(TAB / "T1_dkasc_test_scores.csv")
+    mc = pd.read_csv(TAB / "T10_model_confidence_set.csv")
+    mc = mc[mc["bootstrap"] == "days"].set_index(["horizon", "model"])
     rows = []
     for _, r in t.iterrows():
-        nm = tex(name(r["model"]))
-        if r["model"] == "trgnet-l0.1":
-            nm = r"\textbf{" + nm + "}"
-        rows.append([nm] + [f(r[c]) for c in ("transition window, 1 h", "transition window, 4 h",
-                                               "all daytime, 1 h", "all daytime, 4 h")])
+        m, cells = r["model"], [tex(name(r["model"])), kind(r["model"])]
+        for hn in HZ:
+            v = f(r[f"transition window, {hn}"])
+            if (hn, m) in mc.index:
+                row = mc.loc[(hn, m)]
+                cells += [r"\textbf{" + v + "}" if row["in the MCS (alpha 0.10)"] else v, f(row["MCS p-value"], 3)]
+            else:
+                cells += [v, "--"]
+        rows.append(cells + [f(r[c]) for c in ("all daytime, 1 h", "all daytime, 4 h")])
     table(OUT / "tab_dkasc_scores.tex",
-          "DKASC test split: nRMSE (\\% of capacity) on the common rows, mean of the per-seed values (as in every test "
-          "table), sorted by "
-          "the 1-h transition-window value. Descriptive; the tests are in Table~\\ref{tab:planned}.",
-          "tab:dkasc-scores", "lrrrr",
-          [r"Model", r"\multicolumn{2}{c}{Transition windows}", r"\multicolumn{2}{c}{All daytime}"], [], "")
-    # header with horizons: rebuild with two header lines
+          "DKASC test split: every forecaster, nRMSE (\\% of capacity) on the common rows, mean of the per-seed "
+          "values, sorted by the 1-h transition-window value. p: model confidence set p-value (decision 14; "
+          "exploratory, made after the test split had been scored; day bootstrap); bold: in the 90\\% model "
+          "confidence set, i.e. "
+          "not distinguishable from the best at the 10\\% level. The Oracle sees the future regime label and is not "
+          "part of the set.",
+          "tab:dkasc-scores", "llrrrrrr",
+          [r"Model", "Type", r"\multicolumn{4}{c}{Transition windows}", r"\multicolumn{2}{c}{All daytime}"], [], "")
     lines = (OUT / "tab_dkasc_scores.tex").read_text(encoding="utf-8").splitlines()
     i = lines.index(r"\midrule")
-    lines[i:i] = [r"\cmidrule(lr){2-3}\cmidrule(lr){4-5}", r" & 1 h & 4 h & 1 h & 4 h \\"]
+    lines[i:i] = [r"\cmidrule(lr){3-6}\cmidrule(lr){7-8}", r" & & 1 h & p & 4 h & p & 1 h & 4 h \\"]
     j = len(lines) - 1 - lines[::-1].index(r"\bottomrule")
     lines[j:j] = [" & ".join(r) + r" \\" for r in rows]
     (OUT / "tab_dkasc_scores.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -336,6 +359,11 @@ def numbers():
     lx = json.loads((RES / "exploratory_lambda.json").read_text(encoding="utf-8"))
     fam = [r for r in lx["comparisons"].values() if r["in the family of decision 12"]]
     best = lx["validation (decision 5's rule on the extended grid, reported only)"]["best on the extended grid"]
+    mx = json.loads((RES / "exploratory_mcs.json").read_text(encoding="utf-8"))
+    out.append(macro("McsModels", str(mx["number of models"])))
+    for hn, H in (("1 h", "One"), ("4 h", "Four")):
+        out += [macro(f"Mcs{H}N", str(len(mx["horizons"][hn]["days"]["in the MCS"]))),
+                macro(f"Mcs{H}BlockN", str(len(mx["horizons"][hn]["3-day blocks"]["in the MCS"])))]
     n_sig = sum(r["superiority"]["significant (both)"] for r in fam)
     vps = lx["validation, mean of the per-seed transition nRMSE % (descriptive)"]
     for hn, H in (("1 h", "One"), ("4 h", "Four")):
@@ -353,7 +381,7 @@ def main() -> int:
         fn()
     inputs = [(p.name, p) for p in sorted(TAB.glob("*.csv"))]
     inputs += [(n, RES / n) for n in ("test_inference.json", "exploratory_test.json", "transfer_inference.json",
-                                      "exploratory_pairwise.json", "exploratory_lambda.json")]
+                                      "exploratory_pairwise.json", "exploratory_lambda.json", "exploratory_mcs.json")]
     inputs += [(f"selection {n}", RES / "selection" / n) for n in ("lambda.json", "rival.json")]
     for p in sorted(OUT.glob("*.tex")):
         write_manifest(p, inputs, {"latex": p.name})
