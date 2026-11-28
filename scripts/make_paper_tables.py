@@ -170,7 +170,7 @@ def t10(mx):
     """MCS p-value and membership of every forecaster (decision 14), per horizon and bootstrap."""
     rows = []
     for hn, h in mx["horizons"].items():
-        for boot in ("days", "3-day blocks"):
+        for boot in [k for k in h if isinstance(h[k], dict)]:
             r = h[boot]
             for m, v in r["nRMSE % (mean of the per-seed values)"].items():
                 rows.append({"horizon": hn, "bootstrap": boot, "model": m, "nRMSE %": v,

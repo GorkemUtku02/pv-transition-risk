@@ -37,3 +37,32 @@ def test_point_loss_is_the_mean_of_per_seed_nrmse_and_draws_are_shared():
     assert same["x"] == same["x2"]
     with pytest.raises(ValueError):
         mcs.replicates({"x": sse["x"], "short": sse["x"][:2]}, n, 10, np.random.default_rng(5))
+
+
+def test_independent_seed_indices_change_only_the_bootstrap():
+    rng = np.random.default_rng(6)
+    sse = {m: _sse(rng, 0.1)[0] for m in ("x", "y")}
+    n = np.full(60, 10.0)
+    p1, b1 = mcs.replicates(sse, n, 300, np.random.default_rng(7), paired_seeds=True)
+    p2, b2 = mcs.replicates(sse, n, 300, np.random.default_rng(7), paired_seeds=False)
+    assert p1 == p2 and not np.allclose(b1["y"], b2["y"])
+
+
+def test_model_set_must_equal_table_minus_oracle():
+    import importlib.util
+    import sys
+
+    import pandas as pd
+
+    pytest.importorskip("torch")  # the script imports the model registry through score_test_split
+    from pvtr.provenance import ROOT
+
+    sys.path.insert(0, str(ROOT / "scripts"))
+    spec = importlib.util.spec_from_file_location("mcs_script_under_test", ROOT / "scripts" / "model_confidence_set.py")
+    mx = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mx)
+    scores = pd.DataFrame({"model": ["a", "b", "trgnet-oracle-l0.1"]})
+    mx.check_model_set(["a", "b"], scores, "trgnet-oracle-l0.1")
+    for bad in (["a"], ["a", "b", "c"], ["a", "b", "b"]):
+        with pytest.raises(SystemExit):
+            mx.check_model_set(bad, scores, "trgnet-oracle-l0.1")

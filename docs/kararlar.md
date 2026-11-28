@@ -294,7 +294,10 @@ Proje sahibinin kararı: iki dallı ve üç dallı sürümlerin hepsi eğitilip 
   - **Ölçüt:** her modelin tohum başına nRMSE'lerinin ortalaması (tablolardaki değer). Tohumu olmayan modellerde tek tahmin.
   - **Önyükleme:** karar 9'unki. Günler yerine koymalı çekilir (ana), duyarlılık için 3 günlük bloklar. Her kopyada bütün modeller için aynı günler ve aynı tohum sırası kullanılır. B = 10 000, RNG 20261121.
   - **İstatistik:** T_max. Kümede kalan her modelin, kümenin ortalamasından farkı, önyüklemeyle bulunan standart sapmasına bölünür. En büyük değer, merkezlenmiş önyükleme dağılımıyla karşılaştırılır. p < α ise en kötü model çıkarılır ve işlem tekrarlanır. MCS p-değeri, bir modelin çıkarıldığı ana kadarki p-değerlerinin en büyüğü.
-  - **α = 0,10** (Hansen ve diğerlerinin önerdiği düzey). Her modelin MCS p-değeri raporlanır.
+    - Bu, Hansen ve diğerlerinin T_max eleme yapısının bu nRMSE ve bu önyüklemeyle uyarlanmış hâli. Onların kurulumu zaman serisinin ortalama kaybı üzerine; makalede "uyarlama" diye yazılır (inceleme 30, E1/E3).
+  - **α = 0,10:** bu keşifsel analiz için bu çalışmanın tercihi. Bir yazar önerisi olarak sunulmaz (inceleme 30, Y2). Her modelin MCS p-değeri raporlanır.
+  - **Duyarlılık (inceleme 30, E2; test açılmadan eklendi):** günler, ama her model için tohum sırası ayrı ayrı çekilir. Tohumları eşleştirmenin sonucu değiştirip değiştirmediğini gösterir.
+  - **Kontroller (inceleme 30, K1/K2):** betik, kuracağı modellerin kümesinin `results/test_scores.csv`'deki tahmin ediciler eksi Oracle ile birebir aynı olduğunu hiçbir test tahminini okumadan önce doğrular. Kurduktan sonra bir kez daha doğrular. Her modelin nokta değeri de oradaki değerle aynı olmalı. Bu son kontrol yalnızca testte çalışabilir; provada test değerleri olmadığı için atlandı. Başarısız olursa betik, güven kümesini hesaplamadan durur.
   - **Kod:** `pvtr/mcs.py` (yeni dosya; `pvtr/stats.py` değişmez, çünkü eski kayıtlar onu içeriyor) ve `scripts/model_confidence_set.py` → `results/exploratory_mcs.json`.
   - **Sıra:** önce doğrulama bölümünde prova, sonra temiz commit'te test bölümünde bir kez. Sonuç ne çıkarsa çıksın raporlanır; kümeye giren bir model "en iyi" diye ayrıca seçilmez.
 

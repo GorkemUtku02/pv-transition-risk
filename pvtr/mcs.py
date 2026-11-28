@@ -6,7 +6,10 @@ unchanged; the day draws and the nRMSE come from pvtr/stats.py.
 Input per model: sse (S, D), the sum of squared errors of seed index s on day d, and n (D,) rows per day, as from
 pvtr.stats.day_sums. A model without seeds repeats its one row S times. The loss of a model is the mean over seed
 indices of its per-seed nRMSE (the value of the tables). One bootstrap replicate draws days (or 3-day blocks) with
-replacement and one seed index, the same for every model, and recomputes every model's nRMSE on those days.
+replacement and one seed index, the same for every model (paired_seeds=True, as in decision 9) or drawn for each model
+on its own (paired_seeds=False, a sensitivity check: seeds of different models share nothing), and recomputes every
+model's nRMSE on those days. This is the T_max elimination of Hansen et al. on this nRMSE and this bootstrap, an
+adaptation: their set-up uses mean losses of a time series.
 
 T_max procedure: for the models still in the set, d_i = L_i - mean_j L_j; its bootstrap replicates d*_i are centred at
 d_i and give var_i; t_i = d_i / sqrt(var_i); T = max_i t_i, compared with T* = max_i (d*_i - d_i) / sqrt(var_i).
@@ -18,8 +21,8 @@ import numpy as np
 from . import stats
 
 
-def replicates(sse: dict, n: np.ndarray, B: int, rng, block: int = 1) -> tuple:
-    """Point losses {model: L} and bootstrap losses {model: (B,)}, all models on the same draws."""
+def replicates(sse: dict, n: np.ndarray, B: int, rng, block: int = 1, paired_seeds: bool = True) -> tuple:
+    """Point losses {model: L} and bootstrap losses {model: (B,)}, all models on the same days."""
     names = list(sse)
     S = {sse[m].shape[0] for m in names}
     if len(S) != 1:
@@ -27,9 +30,10 @@ def replicates(sse: dict, n: np.ndarray, B: int, rng, block: int = 1) -> tuple:
     S = S.pop()
     w = stats.draw_days(len(n), B, rng, block)
     s = rng.integers(0, S, size=B)
+    seed_of = {m: (s if paired_seeds else rng.integers(0, S, size=B)) for m in names}
     nt = w @ n
     point = {m: float(stats.nrmse(sse[m].sum(axis=1), n.sum()).mean()) for m in names}
-    boot = {m: stats.nrmse((w @ sse[m].T)[np.arange(B), s], nt) for m in names}
+    boot = {m: stats.nrmse((w @ sse[m].T)[np.arange(B), seed_of[m]], nt) for m in names}
     return point, boot
 
 

@@ -1,4 +1,4 @@
-## Kritik hatalar
+﻿## Kritik hatalar
 
 Yok. İncelediğim sonuç dosyalarında veya metinde, belirtilen protokol kurallarını ihlal eden bir durum bulmadım.
 

@@ -363,7 +363,8 @@ def numbers():
     out.append(macro("McsModels", str(mx["number of models"])))
     for hn, H in (("1 h", "One"), ("4 h", "Four")):
         out += [macro(f"Mcs{H}N", str(len(mx["horizons"][hn]["days"]["in the MCS"]))),
-                macro(f"Mcs{H}BlockN", str(len(mx["horizons"][hn]["3-day blocks"]["in the MCS"])))]
+                macro(f"Mcs{H}BlockN", str(len(mx["horizons"][hn]["3-day blocks"]["in the MCS"]))),
+                macro(f"Mcs{H}IndepN", str(len(mx["horizons"][hn]["days, independent seed indices"]["in the MCS"])))]
     n_sig = sum(r["superiority"]["significant (both)"] for r in fam)
     vps = lx["validation, mean of the per-seed transition nRMSE % (descriptive)"]
     for hn, H in (("1 h", "One"), ("4 h", "Four")):
