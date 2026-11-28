@@ -1,4 +1,4 @@
-## Kritik hatalar
+﻿## Kritik hatalar
 
 **K1 — Kaynak kuralları karşılanmıyor.** `related.tex` içindeki mimari tanıtımında Mamba ve Chronos-2’ye arXiv ön baskılarıyla atıf yapılmış. Proje kuralları ilgili çalışmalar bölümünde arXiv’i yasaklıyor ve atıf yapılan tüm kaynakların Q1/Q2 dergilerden olmasını istiyor. Mamba kaydı arXiv ön baskısıdır ([DOI: 10.48550/arXiv.2312.00752](https://doi.org/10.48550/arXiv.2312.00752)); Chronos-2 kaydı da teknik rapor/ön baskı olarak listeleniyor ([DOI: 10.48550/arXiv.2510.15821](https://doi.org/10.48550/arXiv.2510.15821)). Karar 3’teki mimari makalesi istisnası, bu açık proje kurallarıyla çelişiyor; karar kaydı bu çelişkiyi kendiliğinden ortadan kaldırmıyor. **Düzeltme:** bu atıfları ilgili çalışmalar bölümünden çıkarın; Q1/Q2 şartını da uygulayacaksanız kaynakçada tutmak için proje sahibiyle kuralı açıkça uzlaştırın.
 

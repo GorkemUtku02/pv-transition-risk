@@ -93,7 +93,8 @@ def t_scores():
         rows.append([nm] + [f(r[c]) for c in ("transition window, 1 h", "transition window, 4 h",
                                                "all daytime, 1 h", "all daytime, 4 h")])
     table(OUT / "tab_dkasc_scores.tex",
-          "DKASC test split: nRMSE (\\% of capacity) of each model's seed-mean forecast on the common rows, sorted by "
+          "DKASC test split: nRMSE (\\% of capacity) on the common rows, mean of the per-seed values (as in every test "
+          "table), sorted by "
           "the 1-h transition-window value. Descriptive; the tests are in Table~\\ref{tab:planned}.",
           "tab:dkasc-scores", "lrrrr",
           [r"Model", r"\multicolumn{2}{c}{Transition windows}", r"\multicolumn{2}{c}{All daytime}"], [], "")
@@ -189,7 +190,7 @@ def t_transfer():
             nm = r"\textbf{" + nm + "}"
         rows.append([nm] + [f(t.loc[m, c]) if (m in t.index and c in t.columns) else "--" for c in cols])
     path = OUT / "tab_transfer.tex"
-    table(path, "Transfer (decision 10): transition-window nRMSE (\\% of capacity) of the seed-mean forecast. "
+    table(path, "Transfer (decision 10): transition-window nRMSE (\\% of capacity), mean of the per-seed values. "
           "Deep models trained once on DKASC without DHI and applied unchanged to State Grid stations 1, 2 and 6; "
           "DKASC column: the same DHI-free models on the DKASC test split (Chronos-2 is in "
           "Table~\\ref{tab:dkasc-scores}). Descriptive.", "tab:transfer", "l" + "r" * len(cols),
@@ -336,6 +337,11 @@ def numbers():
     fam = [r for r in lx["comparisons"].values() if r["in the family of decision 12"]]
     best = lx["validation (decision 5's rule on the extended grid, reported only)"]["best on the extended grid"]
     n_sig = sum(r["superiority"]["significant (both)"] for r in fam)
+    vps = lx["validation, mean of the per-seed transition nRMSE % (descriptive)"]
+    for hn, H in (("1 h", "One"), ("4 h", "Four")):
+        comp = inf["horizons"][hn]["comparator"]
+        out += [macro(f"ValPsTrg{H}", f(vps[f"trgnet-l{lam['lambda']:g}"][hn])),
+                macro(f"ValPsComp{H}", f(vps[comp][hn]))]
     out += [macro("LamN", str(len(fam))), macro("LamSig", str(n_sig)), macro("LamValBest", f"{best:g}")]
     (OUT / "numbers.tex").write_text("\n".join(out) + "\n", encoding="utf-8")
 

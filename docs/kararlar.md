@@ -247,7 +247,10 @@ Proje sahibinin kararı: iki dallı ve üç dallı sürümlerin hepsi eğitilip 
     - `trg_rules.py`, `trgnet.py`, `train_trgnet.py` ve `kaggle_session.py` değişmez. Daha önceki her eğitimin kaydı bu dosyaların özetlerini içeriyor; bunlardan biri değişirse o kayıtların hepsi `--strict` kontrolünden kalır (28 Kasım'da denendi, geri alındı).
     - `run_trg_extra`, her eğitimin kendi yeni sürecinde `planned_name`'i genişletip `run_trg`'yi olduğu gibi çağırır.
   - **Nerede:** Kaggle oturum betiği değiştirilemediği için 6 eğitim proje bilgisayarında (RTX 4050 Laptop GPU, Windows, torch 2.11) yapılır, tek tek.
-    - Diğer TRG-Net eğitimleri Kaggle'da (2× T4, Linux) yapıldı. Aynı tohum aynı başlangıç ağırlıklarını verir, ama GPU hesapları son basamaklarda farklılaşabilir. Bu fark, tohumlar arası farkla aynı türden bir oynama olarak not edilir.
+    - Diğer TRG-Net eğitimleri Kaggle'da (2× T4, Linux) yapıldı. Aynı tohum aynı başlangıç ağırlıklarını verir, ama donanım ve yazılım ortamı farklı. Bu fark sonuçlarda sayısal fark yaratabilir; büyüklüğü ölçülmedi. Her eğitimin kaydında donanım, işletim sistemi, Python ve torch sürümleri yazılı. (İnceleme 28, Y1)
+  - **Yapıldı (28 Kasım 2026):**
+    - 6 eğitimin 6'sı bitti, 15:37–18:19, 2,70 saat. 60d6dbd'de, worktree clean.
+    - Proje bilgisayarında `check_provenance --strict` altısını da kabul etti.
 - **Doğrulama:** karar 5'in kuralı (1 sa ve 4 sa geçiş penceresi nRMSE'sinin ortalaması, tohum ortalamalı tahmin, eşitlikte küçük λ) genişletilmiş ızgaraya (0,001 – 1,0) uygulanır ve sonucu raporlanır.
   - **Ana seçim ve ana test değişmez:** `lambda.json` (λ = 0,1), `version.json`, `rival.json` ve `results/test_inference.json` olduğu gibi kalır.
 - **Test (keşifsel):**
@@ -255,10 +258,21 @@ Proje sahibinin kararı: iki dallı ve üç dallı sürümlerin hepsi eğitilip 
   - Karar 9'un istatistikleri, ana testin ortak satırları: 2 λ × 2 ufuk = 4 karşılaştırma. Holm 4'ün hepsi üzerinde; karar 11'in iki ölçütlü kuralı.
   - Diğer λ değerlerinin (0,001; 0,01; 0,1 ve no-BCE kontrolü λ = 0) test puanları yalnızca betimsel olarak verilir.
   - Hangi λ iyi çıkarsa çıksın hepsi raporlanır; testte iyi çıkan λ "bizim modelimiz" diye seçilmez.
-  - Betik: `scripts/lambda_extension.py` → `results/exploratory_lambda.json`; tablo T9 ve `tab_lambda`. Önce doğrulama bölümünde prova edilir, sonra temiz commit'te test bölümünde bir kez çalıştırılır.
+  - Betik: `scripts/lambda_extension.py` → `results/exploratory_lambda.json`; tablo T9 ve `tab_lambda`.
+  - Betik, test tahminlerini okumadan önce kullandığı her eğitimi `run_status` ile doğrular (inceleme 28, K1). Önce doğrulama bölümünde prova edilir, sonra temiz commit'te test bölümünde bir kez çalıştırılır.
 - **Önceden yazılan beklenti (Claude, 28 Kasım):** ana sonuç değişmez. Gerekçeler:
   - Doğrulamada λ'nın her on katı yalnızca 0,03–0,1 puan kazandırdı. TRG-Net testte 1 sa'te 0,38 puan geride.
   - Geleceğin gerçek etiketini gören Oracle bile iyileşme getirmedi.
   - Testte λ = 0 kontrolü λ = 0,1'den daha iyiydi.
 - **Kapsam dışı:** tam hiperparametre araması (uzmanlar ve TRG-Net, eşit bütçe). Bu ancak hiç görülmemiş yeni bir test dönemiyle anlamlıdır; şimdi yapılmıyor.
+
+## 13. Tablolarda tek tanım: tohum başına değerlerin ortalaması (28 Kasım 2026)
+
+- **Önceki durum:**
+  - Betimsel tablolar (T1 DKASC test, T4 transfer) ve şekiller (F1, F3) her modelin tohum ortalamalı tahmininin, yani üç tohumun birleşiminin nRMSE'sini veriyordu.
+  - Test tabloları (T2, T3, T5, T7–T9) karar 9 gereği tohum başına nRMSE'lerin ortalamasını veriyordu.
+  - Aynı model iki tabloda iki farklı değerle görünüyordu (örnek: TRG-Net 1 sa'te 11,34 ve 11,66). Bu, tanımları başlıklarda yazılı olsa bile hata gibi okunuyordu (dış değerlendirme, 28 Kasım).
+- **Karar:** bütün tablo ve şekillerde tohum başına değerlerin ortalaması; tohumu olmayan modellerde (persistence, smart persistence, Chronos-2) tek tahmin.
+  - Tohum ortalamalı tahmin yalnızca doğrulamadaki seçim kurallarında kalır (karar 5'in λ'sı, kural 2.2'nin karşılaştırılan modeli). Metinde öyle adlandırılır.
+  - Hiçbir sonuç ve test değişmez; yalnızca sunuş. Kodda: `scripts/make_paper_tables.py`, `per_seed_mean`; F1 ve F3 aynı işlevi kullanır.
 

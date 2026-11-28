@@ -1,0 +1,13 @@
+[17:01:23] [dkasc/trgnet-l1/seed1 seed 1] epoch   1/60  train 0.01786  val 0.00476 * best@1  val BCE 0.507  val nRMSE % 15m/1h/4h 4.91 / 7.45 / 7.95  gate 4h 0.37/0.37/0.26  138.3s/epoch  at most 136.0 min left  GPU 3.42 GB
+[17:03:54] [dkasc/trgnet-l1/seed1 seed 1] epoch   2/60  train 0.00646  val 0.00421 * best@2  val BCE 0.474  val nRMSE % 15m/1h/4h 3.98 / 6.22 / 8.48  gate 4h 0.38/0.37/0.25  140.1s/epoch  at most 134.5 min left  GPU 3.42 GB
+[17:06:16] [dkasc/trgnet-l1/seed1 seed 1] epoch   3/60  train 0.00615  val 0.00379 * best@3  val BCE 0.454  val nRMSE % 15m/1h/4h 4.34 / 5.76 / 7.84  gate 4h 0.38/0.39/0.23  132.0s/epoch  at most 129.9 min left  GPU 3.42 GB
+[17:08:34] [dkasc/trgnet-l1/seed1 seed 1] epoch   4/60  train 0.00567  val 0.00439   best@3  val BCE 0.449  val nRMSE % 15m/1h/4h 4.89 / 6.00 / 8.48  gate 4h 0.39/0.39/0.22  127.5s/epoch  at most 125.5 min left  GPU 3.42 GB
+[17:10:42] [dkasc/trgnet-l1/seed1 seed 1] epoch   5/60  train 0.00561  val 0.00444   best@3  val BCE 0.445  val nRMSE % 15m/1h/4h 4.06 / 5.98 / 9.00  gate 4h 0.40/0.40/0.21  128.2s/epoch  at most 122.1 min left  GPU 3.42 GB
+[17:13:02] [dkasc/trgnet-l1/seed1 seed 1] epoch   6/60  train 0.00554  val 0.00460   best@3  val BCE 0.442  val nRMSE % 15m/1h/4h 3.89 / 5.91 / 9.37  gate 4h 0.41/0.39/0.20  130.2s/epoch  at most 119.4 min left  GPU 3.42 GB
+[17:15:11] [dkasc/trgnet-l1/seed1 seed 1] epoch   7/60  train 0.00525  val 0.00478   best@3  val BCE 0.429  val nRMSE % 15m/1h/4h 4.56 / 6.99 / 8.59  gate 4h 0.41/0.41/0.19  128.4s/epoch  at most 116.7 min left  GPU 3.42 GB
+[17:17:16] [dkasc/trgnet-l1/seed1 seed 1] epoch   8/60  train 0.00508  val 0.00473   best@3  val BCE 0.445  val nRMSE % 15m/1h/4h 5.29 / 6.49 / 8.47  gate 4h 0.42/0.40/0.17  125.6s/epoch  at most 113.8 min left  GPU 3.42 GB
+[17:19:24] [dkasc/trgnet-l1/seed1 seed 1] epoch   9/60  train 0.00483  val 0.00513   best@3  val BCE 0.436  val nRMSE % 15m/1h/4h 5.69 / 6.30 / 9.04  gate 4h 0.43/0.40/0.17  128.1s/epoch  at most 111.3 min left  GPU 3.42 GB
+[17:21:36] [dkasc/trgnet-l1/seed1 seed 1] epoch  10/60  train 0.00474  val 0.00474   best@3  val BCE 0.425  val nRMSE % 15m/1h/4h 4.74 / 6.25 / 8.97  gate 4h 0.43/0.41/0.17  131.7s/epoch  at most 109.2 min left  GPU 3.42 GB
+[17:23:53] [dkasc/trgnet-l1/seed1 seed 1] epoch  11/60  train 0.00466  val 0.00619   best@3  val BCE 0.421  val nRMSE % 15m/1h/4h 6.71 / 7.43 / 9.25  gate 4h 0.42/0.41/0.17  126.5s/epoch  at most 106.6 min left  GPU 3.42 GB
+[17:23:53] [dkasc/trgnet-l1/seed1 seed 1] early stop: no improvement for 8 epochs; best epoch 3
+[17:24:09] done: best epoch 3, validation nRMSE 15 min 4.34, nRMSE transition 15 min 4.99, nRMSE 1 h 5.76, nRMSE transition 1 h 6.50, nRMSE 4 h 7.84, nRMSE transition 4 h 8.71

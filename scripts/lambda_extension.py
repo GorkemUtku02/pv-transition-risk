@@ -5,18 +5,23 @@ Made after both test splits were scored; every number is exploratory and nothing
 (results/selection/lambda.json, lambda = 0.1) or the main test (results/test_inference.json).
   validation: decision 5's rule (mean of the 1 h and 4 h transition-window nRMSE of the seed-mean forecast on the
               common validation rows, exact tie to the smaller lambda) applied to the extended grid
-              LAMBDAS + EXTRA_LAMBDAS (pvtr/deep/trg_extra.py); reported, not used to choose anything;
+              LAMBDAS + EXTRA_LAMBDAS (pvtr/deep/trg_extra.py); reported, not used to choose anything. Also, for
+              description only, the mean of the per-seed transition-window nRMSE of every lambda and of the two
+              comparators on the same rows (the quantity of the test tables);
   test:       each lambda of EXTRA_LAMBDAS against the comparator of the main claim (results/selection/rival.json) at
               1 h and 4 h with decision 9's statistics on the common test rows: 2 x 2 = 4 comparisons, Holm over the 4,
               decision 11's rule (percentile bound below 0 and Holm-adjusted basic p below 0.05). The other lambdas
               (LAMBDAS and the no-BCE control lambda = 0) are scored against the same comparator for description
               only; they are not in the family.
-The forecasts are built exactly as in scripts/score_test_split.py (same functions, same rows)."""
+The forecasts are built exactly as in scripts/score_test_split.py (same functions, same rows). Every run used is
+checked with pvtr.deep.runner.run_status (record, code and output hashes) before its test forecasts are read."""
 import argparse
 import dataclasses
 import json
 import sys
 from pathlib import Path
+
+import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -27,7 +32,7 @@ from score_validation import SEEDS, deep_forecasts  # noqa: E402
 
 from pvtr import config, scoring, stats  # noqa: E402
 from pvtr.deep import windows  # noqa: E402
-from pvtr.deep.runner import data_fingerprint  # noqa: E402
+from pvtr.deep.runner import data_fingerprint, run_status  # noqa: E402
 from pvtr.deep.trg_extra import EXTRA_LAMBDAS  # noqa: E402
 from pvtr.deep.trg_rules import LAMBDAS, model_name  # noqa: E402
 from pvtr.provenance import ROOT, write_manifest  # noqa: E402
@@ -62,21 +67,31 @@ def main() -> int:
     inputs = list(inputs_for(["dkasc"], "dkasc-locked"))
     choice = sts.recheck_choices(df, data, fp, inputs, common_val, sp)
 
-    # validation: decision 5's rule on the extended grid (reported only)
+    # validation: decision 5's rule on the extended grid (reported only); deep_forecasts checks run_status
     grid = [*LAMBDAS, *EXTRA_LAMBDAS]
-    val = {}
-    for lam in grid:
-        fc = deep_forecasts("dkasc", model_name(lam), fp, inputs, n)["seed mean"]
-        val[lam] = {}
-        for hn in config.RISK_HORIZONS:
-            j = windows.HORIZON_NAMES.index(hn)
-            rows = common_val[hn]["transition window"]
-            yhat = scoring.on_rows(fc, rows, j, f"dkasc/{model_name(lam)}")
-            yref = scoring.on_rows(sp, rows, j, "smart persistence")
-            val[lam][hn] = float(scoring.score_rows(data, rows, j, yhat, yref)["nRMSE %"])
-    ranking = extended_ranking(val)
+    used = ("xlstm", "mamba", *(model_name(lam) for lam in (*grid, 0)))
+    vfc = {m: deep_forecasts("dkasc", m, fp, inputs, n) for m in used}
+    vfc["xlstm+mamba"] = scoring.pair_average(vfc, ("xlstm", "mamba"))
 
-    # test: forecasts as in scripts/score_test_split.py
+    def val_nrmse(m, tag, hn):
+        j = windows.HORIZON_NAMES.index(hn)
+        rows = common_val[hn]["transition window"]
+        yhat = scoring.on_rows(vfc[m][tag], rows, j, f"dkasc/{m} {tag}")
+        yref = scoring.on_rows(sp, rows, j, "smart persistence")
+        return float(scoring.score_rows(data, rows, j, yhat, yref)["nRMSE %"])
+
+    val = {lam: {hn: val_nrmse(model_name(lam), "seed mean", hn) for hn in config.RISK_HORIZONS} for lam in grid}
+    ranking = extended_ranking(val)
+    val_per_seed = {m: {hn: float(np.mean([val_nrmse(m, f"seed {s}", hn) for s in SEEDS]))
+                        for hn in config.RISK_HORIZONS}
+                    for m in ("xlstm", "xlstm+mamba", *(model_name(lam) for lam in (*grid, 0)))}
+
+    # test: every run is verified first, then the forecasts are built as in scripts/score_test_split.py
+    for m in used:
+        for s in SEEDS:
+            ok, why = run_status(sts.DEEP / m / f"seed{s}")
+            if not ok:
+                raise SystemExit(f"dkasc/{m}/seed{s} is not a verified run: {why}")
     fc = {m: sts.with_seed_mean(sts.test_forecasts_of(sts.DEEP, m, n, fp)) for m in ("xlstm", "mamba")}
     fc["xlstm+mamba"] = scoring.pair_average(fc, ("xlstm", "mamba"))
     for lam in (*grid, 0):
@@ -108,6 +123,9 @@ def main() -> int:
            "validation (decision 5's rule on the extended grid, reported only)": {
                "transition nRMSE % by lambda": {f"{lam:g}": v for lam, v in val.items()},
                "ranking": [[lam, c] for lam, c in ranking], "best on the extended grid": ranking[0][0]},
+           "validation, mean of the per-seed transition nRMSE % (descriptive)": val_per_seed,
+           "runs verified with run_status before the test forecasts were read": [
+               f"dkasc/{m}/seed{s}" for m in used for s in SEEDS],
            "family": [f"{hn} | lambda {lam:g}" for hn, lam in family()], "Holm": "over the 4 comparisons of the family",
            "comparisons": res}
     OUT.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")

@@ -23,6 +23,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from pvtr.provenance import ROOT, write_manifest  # noqa: E402
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from make_paper_tables import per_seed_mean  # noqa: E402
+
 RES = ROOT / "results"
 OUT = RES / "paper" / "figures"
 HZ = ("1 h", "4 h")
@@ -65,7 +68,8 @@ def save(fig, name, inputs):
 
 
 def f1(scores, inf, inputs):
-    s = scores[scores["forecast"].isin(["seed mean", "single"]) & (scores["subset"] == "transition window")]
+    s = per_seed_mean(scores)
+    s = s[s["subset"] == "transition window"]
     s = s[~s["model"].isin(["persistence"])]
     fig, axes = plt.subplots(1, 2, figsize=(9.5, 7.2), sharey=False)
     for ax, hn in zip(axes, HZ):
@@ -124,7 +128,8 @@ def f2(inf, ex, inputs):
 
 
 def f3(scores, inputs):
-    s = scores[scores["forecast"].isin(["seed mean", "single"]) & (scores["subset"] == "transition window")]
+    s = per_seed_mean(scores)
+    s = s[s["subset"] == "transition window"]
     models = ["trgnet-l0.1", "trgnet-l0", "xlstm", "mamba", "timexer", "xlstm+mamba", "mamba+timexer",
               "Chronos-2", "smart persistence"]
     stations = [("sg1-transfer", "State Grid 1"), ("sg2-transfer", "State Grid 2"), ("sg6-transfer", "State Grid 6")]

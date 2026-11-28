@@ -30,12 +30,20 @@ HZ = ("1 h", "4 h")
 SUBSETS = ("transition window", "all daytime")
 
 
-def seed_mean(scores: pd.DataFrame) -> pd.DataFrame:
-    return scores[scores["forecast"].isin(["seed mean", "single"])]
+def per_seed_mean(scores: pd.DataFrame) -> pd.DataFrame:
+    """One row per model and cell: the mean of its per-seed scores (the quantity of the planned tests, decision 9),
+    or the single forecast of a model without seeds. The seed-mean forecast (an ensemble of the three seeds) is not
+    used in the tables: showing both made the same model appear with two values (28 Nov 2026)."""
+    keys = ["dataset", "horizon", "subset", "model"]
+    seeds = scores[scores["forecast"].str.fullmatch(r"seed \d+")]
+    num = [c for c in scores.columns if c not in keys + ["forecast"]]
+    m = seeds.groupby(keys, as_index=False)[num].mean()
+    m["forecast"] = "mean of the per-seed values"
+    return pd.concat([m, scores[scores["forecast"] == "single"]], ignore_index=True)
 
 
 def t1(scores):
-    s = seed_mean(scores)
+    s = per_seed_mean(scores)
     s = s[s["horizon"].isin(HZ) & s["subset"].isin(SUBSETS)]
     t = s.pivot_table(index="model", columns=["subset", "horizon"], values="nRMSE %")
     t = t[[(sub, h) for sub in SUBSETS for h in HZ]]
@@ -81,7 +89,7 @@ def t3(inf):
 
 
 def t4(scores):
-    s = seed_mean(scores)
+    s = per_seed_mean(scores)
     s = s[s["horizon"].isin(HZ) & (s["subset"] == "transition window")]
     t = s.pivot_table(index="model", columns=["dataset", "horizon"], values="nRMSE %")
     t.columns = [f"{d}, {h}" for d, h in t.columns]
