@@ -1,4 +1,4 @@
-## 1. Kritik hatalar
+﻿## 1. Kritik hatalar
 
 - **K1 — Test betiği yeni eğitim kayıtlarının tamamlığını doğrulamıyor.** `lambda_extension.py`, `score_test_split.py` içindeki `test_forecasts_of()` yolunu kullanıyor. Bu yol seçim kapısını ve veri parmak izini kontrol ediyor; fakat `run_status()` ile her koşunun provenance kaydını ve tahmin dosyası SHA-256 özetini doğrulamıyor. Böylece eksik veya sonradan değişmiş bir yeni tahmin dosyası, test karşılaştırmasına girebilir. Testi çalıştırmadan önce her yeni koşu için `run_status()` kontrolü eklenmeli ya da çalıştırma öncesi altı koşunun tamamı ayrıca doğrulanıp bu doğrulama kayda alınmalı.
 

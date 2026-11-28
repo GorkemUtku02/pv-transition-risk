@@ -34,3 +34,13 @@ Claude'un yaptığı her iş paketi, makaleye girmeden önce GPT'ye (Codex) kont
 | 17 | Danışma: TRG-Net'in sürüm seçimi (karar 6 taslağı) | ONAY: hayır (karar metninde belirsizlikler; yaklaşım savunulabilir) → K1, K2, Y1, Y2, E1–E4, Ö1–Ö5 kabul; Ö6 kısmen ret (yeni eğitim 18, 24 değil). Karar 6 düzeltildi (`yanit-17.md`) |
 | 18 | Donmuş uzmanlarla birleştirmeler (karar 7), sürüm ve rakip seçim betikleri, 3. oturum | ONAY: hayır (K1: C ve C-ramp'in sınıflandırıcıları doğrulama etiketleriyle erken duruyordu) → K1, Y1, Y2, Y4, E1–E3 kabul; K2 bilgi. Kod 759c55f'te (mesajı yanlış). Kontrol bir sonraki istekte (`yanit-18.md`) |
 | 19 | 17. paketin ikinci turu: K1 düzeltmesi, Chronos-2 (karar 8), test istatistiği (karar 9), sürüm seçimi | ONAY: hayır (K1: Holm'a verilen p kalibre değildi) → K1, Y2, Y3, E1, E2 kabul. İnceleme 18 kapandı. Paket 17 kapandı; kontrol test puanlama paketinin isteğinde (`yanit-19.md`) |
+| 20 | Test puanlama betiği, transfer kodu (karar 10), 5. oturum ve rakip seçimi | ONAY: hayır → `yanit-20.md` |
+| 21 | 18. paketin ikinci (son) turu: inceleme 20'nin düzeltmeleri | ONAY: hayır → `yanit-21.md`; paket iki turla kapatıldı |
+| 22 | 19. paket, birinci tur: transfer puanlama betiği | ONAY: hayır → `yanit-22.md` |
+| 23 | 19. paketin ikinci (son) turu | ONAY: hayır → `yanit-23.md`; paket iki turla kapatıldı |
+| 24 | 20. paket, birinci tur: keşifsel karşılaştırmalar, tablolar ve şekiller (karar 11) | ONAY: hayır → `yanit-24.md` (p formülü itirazı simülasyonla savunuldu) |
+| 25 | 20. paketin ikinci (son) turu | ONAY: hayır → `yanit-25.md`; p formülü kabul edildi; paket iki turla kapatıldı |
+| 26 | 21. paket, birinci tur: makalenin ilk taslağı (LaTeX) ve ikili hibrit analizi (karar 11 eki) | ONAY: hayır → `yanit-26.md` |
+| 27 | 21. paketin ikinci (son) turu | ONAY: hayır → `yanit-27.md`; KURALLAR madde 2 ile karar 3 arasındaki çelişki proje sahibine bırakıldı; paket iki turla kapatıldı |
+| 28 | 22. paket, birinci tur: λ ızgarasının keşifsel genişletilmesi (karar 12) | ONAY: hayır → `yanit-28.md` (K1: test öncesi run_status, Y1: donanım ifadesi) |
+| 29 | 22. paketin ikinci (son) turu: λ sonucu, tablolarda tek tanım (karar 13), metin ve README | **ONAY: evet** |
