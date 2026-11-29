@@ -3,8 +3,10 @@ is chosen). Usage: python scripts/make_latex.py   ->  paper/generated/*.tex (+ r
 
 Every number the paper prints comes from here: the tables are written from results/paper/tables/*.csv (themselves
 written from the result files by scripts/make_paper_tables.py) and the macros in paper/generated/numbers.tex from
-results/test_inference.json, results/exploratory_test.json and results/transfer_inference.json. The text uses the
-macros, so no number is typed by hand."""
+results/test_inference.json, results/exploratory_test.json and results/transfer_inference.json (and, decision 16,
+results/exploratory_metric.json, results/exploratory_diversity.json; the phase-1 feasibility values from
+results/feasibility_dkasc_locked.csv). The text uses the macros, so no number is
+typed by hand."""
 import json
 import math
 import sys
@@ -302,6 +304,56 @@ def t_lambda():
                                        "Upper", "p (Holm)", "Both"], rows)
 
 
+def t_diversity():
+    """Decision 16 (exploratory): how alike the three experts' errors are, validation and test, transition windows."""
+    dv = json.loads((RES / "exploratory_diversity.json").read_text(encoding="utf-8"))
+    rows = []
+    for split, sname in (("validation", "Validation"), ("test", "Test")):
+        for hn in HZ:
+            r = dv["splits"][split][hn]
+            c = r["error correlation"]
+            rows.append([sname, hn, str(r["rows"]), f(c["xlstm vs mamba"]), f(c["xlstm vs timexer"]),
+                         f(c["mamba vs timexer"]), f(100 * r["share of rows with the same sign"], 0),
+                         f"{tex(name(r['best single expert']))} {f(r['nRMSE %'][r['best single expert']])}",
+                         f(r["hindsight best expert nRMSE %"])])
+    table(OUT / "tab_diversity.tex",
+          "How alike the errors of the three experts are on the transition windows (stand-alone runs, mean over the "
+          "three seed indices; exploratory, decision 16).",
+          "tab:diversity", "llrrrrrlr",
+          ["Split", "Horizon", "Rows", r"$r$ xL--Ma", r"$r$ xL--TX", r"$r$ Ma--TX", r"Same sign (\%)",
+           "Best expert, nRMSE", "Hindsight, nRMSE"], rows,
+          note=r"$r$: Pearson correlation of the forecast errors of two experts (xL: xLSTM, Ma: Mamba, TX: TimeXer). "
+               r"Same sign: share of rows on which all three experts over- or all three under-forecast. Hindsight: "
+               r"on every row, the expert whose forecast turned out closest to the realised power; it uses the "
+               r"realised value and is not a forecaster, only an upper bound for any rule that picks one expert per "
+               r"row. nRMSE in \% of capacity.")
+
+
+def t_metric():
+    """Decision 16 (exploratory): every forecaster ranked by nRMSE and by nMAE (supplementary table)."""
+    mt = json.loads((RES / "exploratory_metric.json").read_text(encoding="utf-8"))
+    cells = {hn: mt["horizons"][hn]["transition window"]["models"] for hn in HZ}
+    order = sorted(cells["1 h"], key=lambda m: cells["1 h"][m]["nRMSE %"])
+    rows = []
+    for m in order:
+        r = [tex(name(m))]
+        for hn in HZ:
+            v = cells[hn][m]
+            r += [f(v["nRMSE %"]), f"{v['rank by nRMSE']:g}", f(v["nMAE %"]), f"{v['rank by nMAE']:g}",
+                  f(v["nMBE %"])]
+        rows.append(r)
+    rho = {hn: mt["horizons"][hn]["transition window"]["Spearman rank correlation (nRMSE vs nMAE)"] for hn in HZ}
+    table(OUT / "tab_metric.tex",
+          "DKASC test split, transition windows: every forecaster by nRMSE and by nMAE (mean of the per-seed values, "
+          r"\% of capacity) with its rank under each measure (exploratory, decision 16).",
+          "tab:metric", "l" + "rrrrr" * 2,
+          ["Model", "nRMSE 1 h", "Rank", "nMAE 1 h", "Rank", "nMBE 1 h", "nRMSE 4 h", "Rank", "nMAE 4 h", "Rank",
+           "nMBE 4 h"], rows,
+          note=f"Spearman rank correlation of the two rankings: {f(rho['1 h'])} at 1 h and {f(rho['4 h'])} at 4 h. "
+               "nMBE: mean bias (forecast minus observation); negative values are under-forecasts. The Oracle is "
+               "left out because it sees the future label.")
+
+
 def macro(k, v) -> str:
     return "\\newcommand{\\" + k + "}{" + v + "}"
 
@@ -372,17 +424,42 @@ def numbers():
         out += [macro(f"ValPsTrg{H}", f(vps[f"trgnet-l{lam['lambda']:g}"][hn])),
                 macro(f"ValPsComp{H}", f(vps[comp][hn]))]
     out += [macro("LamN", str(len(fam))), macro("LamSig", str(n_sig)), macro("LamValBest", f"{best:g}")]
+    mt = json.loads((RES / "exploratory_metric.json").read_text(encoding="utf-8"))
+    dv = json.loads((RES / "exploratory_diversity.json").read_text(encoding="utf-8"))
+    for hn, H in (("1 h", "One"), ("4 h", "Four")):
+        c = mt["horizons"][hn]["transition window"]
+        sp = c["models"]["smart persistence"]
+        out += [macro(f"MetricRho{H}", f(c["Spearman rank correlation (nRMSE vs nMAE)"])),
+                macro(f"MetricBestMae{H}", tex(name(c["lowest nMAE"]))),
+                macro(f"MetricSpMae{H}", f(sp["nMAE %"])), macro(f"MetricSpRankRmse{H}", f"{sp['rank by nRMSE']:g}"),
+                macro(f"MetricSpRankMae{H}", f"{sp['rank by nMAE']:g}"),
+                macro(f"MetricBestRmseMae{H}", f(c["models"][c["lowest nRMSE"]]["nMAE %"]))]
+        for split, S in (("validation", "Val"), ("test", "Test")):
+            r = dv["splits"][split][hn]
+            out += [macro(f"DivCorr{S}{H}", f(r["mean error correlation"])),
+                    macro(f"DivSame{S}{H}", f(100 * r["share of rows with the same sign"], 0)),
+                    macro(f"DivBest{S}{H}", f(r["nRMSE %"][r["best single expert"]])),
+                    macro(f"DivHind{S}{H}", f(r["hindsight best expert nRMSE %"])),
+                    macro(f"DivGain{S}{H}", f(r["hindsight gain over the best single expert, % of its nRMSE"], 0))]
+    out.append(macro("MetricModels", str(len(mt["models"]))))
+    fe = pd.read_csv(RES / "feasibility_dkasc_locked.csv")
+    for hn, H in (("1 h", "One"), ("4 h", "Four")):
+        r = fe[(fe["dataset"] == "dkasc") & (fe["horizon"] == hn)].iloc[0]
+        out += [macro(f"FeasAucFull{H}", f(r["ROC-AUC full"])), macro(f"FeasAucNaive{H}", f(r["ROC-AUC naive"])),
+                macro(f"FeasRate{H}", f(r["change rate test %"], 0))]
     (OUT / "numbers.tex").write_text("\n".join(out) + "\n", encoding="utf-8")
 
 
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     for fn in (t_scores, t_planned, t_components, t_exploratory, t_risk, t_transfer, t_transfer_tests, t_dhi,
-               t_pairwise, t_lambda, numbers):
+               t_pairwise, t_lambda, t_diversity, t_metric, numbers):
         fn()
     inputs = [(p.name, p) for p in sorted(TAB.glob("*.csv"))]
     inputs += [(n, RES / n) for n in ("test_inference.json", "exploratory_test.json", "transfer_inference.json",
-                                      "exploratory_pairwise.json", "exploratory_lambda.json", "exploratory_mcs.json")]
+                                      "exploratory_pairwise.json", "exploratory_lambda.json", "exploratory_mcs.json",
+                                      "exploratory_metric.json", "exploratory_diversity.json",
+                                      "feasibility_dkasc_locked.csv")]
     inputs += [(f"selection {n}", RES / "selection" / n) for n in ("lambda.json", "rival.json")]
     for p in sorted(OUT.glob("*.tex")):
         write_manifest(p, inputs, {"latex": p.name})

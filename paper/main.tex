@@ -1,7 +1,7 @@
-% Main file for Overleaf. Class: elsarticle (available on Overleaf). Target journal not chosen yet.
+% Main file for Overleaf. Class: elsarticle (available on Overleaf). Target journal: Solar Energy (Elsevier, ISES).
 % Every number in the text comes from generated/numbers.tex and every results table from generated/*.tex,
 % written by scripts/make_latex.py from the result files. Do not type numbers by hand.
-\documentclass[preprint,12pt,authoryear]{elsarticle}
+\documentclass[preprint,12pt,number,sort&compress]{elsarticle}
 
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
@@ -14,21 +14,21 @@
 
 \input{generated/numbers}
 
-\journal{(target journal to be decided)}
+\journal{Solar Energy}
 
 \begin{document}
 
 \begin{frontmatter}
 
-\title{Which PV power forecasters stay accurate when the weather changes?
-A locked comparison of deep models, hybrids and a foundation model on DKASC, with transfer to three Chinese plants}
+\title{Which photovoltaic power forecasters stay accurate when the weather changes? A comparison of deep models,
+hybrids and a foundation model in regime transitions, with transfer to three plants in China}
 
 \author[hu]{G{\"o}rkem Utku Kaymaz}
 \author[hu]{Alireza Souri\corref{cor}}
-\cortext[cor]{Corresponding author.}
+\cortext[cor]{Corresponding author. E-mail: [to be added].}
 \affiliation[hu]{organization={Hali{\c c} University, Department of Computer Engineering},
             city={Istanbul}, country={T{\"u}rkiye}}
-% TODO (authors): confirm author list, order, affiliations and corresponding author.
+% Author list, order and corresponding author confirmed by the authors (29 Nov 2026). E-mail addresses and ORCID iDs to be added.
 
 \input{sections/abstract}
 
@@ -37,7 +37,6 @@ A locked comparison of deep models, hybrids and a foundation model on DKASC, wit
 \linenumbers
 
 \input{sections/introduction}
-\input{sections/related}
 \input{sections/data}
 \input{sections/methods}
 \input{sections/protocol}
@@ -46,7 +45,7 @@ A locked comparison of deep models, hybrids and a foundation model on DKASC, wit
 \input{sections/conclusion}
 \input{sections/declarations}
 
-\bibliographystyle{elsarticle-harv}
+\bibliographystyle{elsarticle-num}
 \bibliography{references}
 
 \end{document}

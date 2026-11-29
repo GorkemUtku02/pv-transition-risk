@@ -1,17 +1,19 @@
 \section{Conclusion}\label{sec:conclusion}
 
-We compared \McsModels{} PV power forecasters inside weather-regime transitions under one locked protocol and asked
+We compared \McsModels{} PV power forecasters inside weather-regime transitions under one recorded protocol and asked
 which of them stay accurate and whether that holds at other plants. On DKASC, the recent deep models, their simple
 combinations and LightGBM formed one group that the test period could not separate, while persistence, a zero-shot
-foundation model and learned combinations fell behind. Combining helped little: no two-model hybrid was
-significantly better than both of its components, and TRG-Net, which gates three experts by a learned risk of a
-regime change, did not beat the strongest of its own components and their simple combinations in the one planned
-test; its auxiliary label supervision gave no measurable gain (also with larger weights, tried afterwards), and a
-gate that was told the true future regime did not improve either. Applied unchanged to three plants in another
-climate, the DKASC-trained models fell behind smart persistence at 1~h, while the zero-shot Chronos-2 held up best.
+foundation model and learned combinations fell behind. Combining helped little: no two-model hybrid was significantly
+better than both of its components, and TRG-Net, which gates three experts by a learned risk of a regime change, did not
+beat the strongest of its components in the one planned test. The experts' errors were so alike that a gate had
+little to choose from, and a gate told the true future regime did not improve either. Applied unchanged to three
+plants in another climate, the DKASC-trained models fell behind smart persistence at 1~h, while the zero-shot Chronos-2
+held up best.
 
-For practitioners, these results favour simple averaging of strong, different forecasters within a site, and
-pretrained or persistence models at a new site without training history. For researchers, they show that a
-plausible regime-aware gate can fail on both counts once the comparator, the horizon and the network version are
-fixed before the test. Future work should test the risk signal with NWP inputs and longer horizons, adapt
-transferred models to the target site, and repeat the protocol on more sites and test periods.
+For practice, these results favour a well-trained recent model or a simple average of a few strong, different
+forecasters at a site with its own history, and a pretrained or persistence model at a new site; the error measure
+should match the cost of an error, because the ranking can change with it. For research, they show that a plausible
+regime-aware gate can fail once the comparator, the horizon and the network version are fixed before the test, and that
+diversity among the combined forecasters is a precondition for any gate. Future work should build experts whose errors
+differ in changing weather, test the risk signal with NWP inputs and sky or satellite images, adapt transferred models
+to the target site, and repeat the protocol at more sites and test periods.

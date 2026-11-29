@@ -1,0 +1,42 @@
+% TRG-Net architecture. Standalone TikZ; compiled to figures/fig_trgnet.pdf. No data are read.
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage[scaled=0.92]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{sansmath}\sansmath
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\definecolor{ink}{HTML}{191919}\definecolor{ink2}{HTML}{666666}
+\definecolor{blue}{HTML}{257de0}\definecolor{aqua}{HTML}{00b894}\definecolor{orange}{HTML}{f47230}
+\begin{document}
+\begin{tikzpicture}[font=\fontsize{6.6}{7.9}\selectfont, color=ink,
+  b/.style={draw=#1, fill=white, rounded corners=1.5pt, line width=0.5pt, align=center, inner sep=2.5pt,
+            minimum height=7mm},
+  arr/.style={-{Stealth[length=2mm]}, line width=0.55pt, color=ink2},
+  loss/.style={-{Stealth[length=2mm]}, line width=0.55pt, color=orange, dash pattern=on 2pt off 1.5pt}]
+\node[b=ink2, text width=25mm, minimum height=34mm] (in) at (0,0) {\textbf{Input at origin $t$}\\[2pt]
+  96 steps of power,\\irradiance, temperature,\\humidity, clear-sky index,\\clear-sky power, flags,\\time encodings\\[2pt]
+  known future: clear-sky\\power and time at the\\three target times};
+\node[b=blue, text width=17mm] (x)  at (3.2, 1.45) {xLSTM};
+\node[b=blue, text width=17mm] (m)  at (3.2, 0.55) {Mamba};
+\node[b=blue, text width=17mm] (tx) at (3.2,-0.35) {TimeXer};
+\node[b=aqua, text width=17mm] (gru) at (3.2,-1.6) {GRU, 64 units};
+\node[b=ink, text width=21mm, minimum height=10mm] (sum) at (6.6, 0.75) {forecast at $t{+}h$\\
+  $\hat y=\sum_b w_b\,\hat y_b$};
+\node[b=aqua, text width=21mm, minimum height=9mm] (gate) at (6.6,-0.5) {gate per horizon\\softmax weights $w_b$};
+\node[b=aqua, text width=21mm, minimum height=9mm] (risk) at (6.6,-1.75) {risk head: $\hat p(t,h)$\\
+  regime change by $t{+}h$};
+\node[b=orange, text width=34mm, align=left, minimum height=17mm] (l) at (10.2,-0.5) {\textbf{training loss}\\[1pt]
+  MSE of $\hat y$ over three horizons\\$+\;\lambda\cdot$BCE of $\hat p$ against $y(t,h)$\\[1pt]
+  $y$: realised regime change,\\a target only, never an input};
+\foreach \n in {x,m,tx,gru} \draw[arr] (in.east) -- ++(0.35,0) |- (\n.west);
+\foreach \n/\l/\dy in {x/xL/0.25,m/Ma/0,tx/TX/-0.25} \draw[arr] (\n.east) -- node[above, pos=0.4, inner sep=1pt,
+  text=ink2] {$\hat y_{\mathrm{\l}}$} ($(sum.west)+(0,\dy)$);
+\draw[arr] (gru.east) -- node[below, inner sep=1pt, text=ink2] {$e$} (risk.west);
+\draw[arr] ($(gru.east)+(0.3,0)$) |- (gate.west);
+\draw[arr] (risk) -- node[right, inner sep=2pt, text=ink2] {$\hat p(t,h)$} (gate);
+\draw[arr] (gate) -- node[right, inner sep=2pt, text=ink2] {$w_b$} (sum);
+\draw[loss] (sum.east) -| ($(l.north)+(-0.6,0)$);
+\draw[loss] (risk.east) -| ($(l.south)+(-0.6,0)$);
+\end{tikzpicture}
+\end{document}

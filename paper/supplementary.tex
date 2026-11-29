@@ -1,0 +1,131 @@
+% Supplementary material (separate file for the submission). Numbers and tables come from generated/ as in main.tex.
+\documentclass[11pt]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{adjustbox}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\input{generated/numbers}
+\title{Supplementary material for: Which photovoltaic power forecasters stay accurate when the weather changes? A
+comparison of deep models, hybrids and a foundation model in regime transitions, with transfer to three plants in
+China}
+\author{G\"orkem Utku Kaymaz, Alireza Souri}
+\date{}
+\makeatletter\newlabel{tab:planned}{{4 of the main text}{}{}{}{}}\makeatother
+\begin{document}
+\maketitle
+
+\section{Protocol details}\label{sec:s-protocol}
+
+\paragraph{Decision record} Every rule of the study was written down with its date and with what had been seen at the
+time, in a decision log kept with the code. The table captions refer to these decisions by number.
+\begin{enumerate}
+\item Use of the State Grid data; regime thresholds from the DKASC training split (21 November 2026).
+\item Primary metric, pass criterion, guard and statistics, fixed when only persistence, smart persistence and LightGBM
+had been run (21 November).
+\item Rule for literature sources (21 November).
+\item Main claim redefined as TRG-Net against the strongest of its own components, after the validation scores of the
+stand-alone deep models had been seen and before any combination or TRG-Net existed (25 November).
+\item Details of TRG-Net and the rule for $\lambda$ (25 November).
+\item Choice between the three-branch and the two-branch versions (25 November).
+\item Combinations of the frozen experts (25 November).
+\item Chronos-2, zero-shot (25 November).
+\item Test statistics and the scoring of the test split (25 November).
+\item State Grid as test data only; transferred models trained without diffuse irradiance (25 November).
+\item Exploratory comparisons after the test split was opened (26 November; hybrids against components added
+27 November).
+\item Exploratory extension of the $\lambda$ grid (28 November).
+\item One definition in all tables: the mean of the per-seed values (28 November).
+\item Presentation around the comparison of all forecasters; model confidence set (28 November).
+\item Scope of the rule for literature sources (29 November).
+\item Checks before submission: error measure, similarity of the experts' errors, data figure (29 November).
+\end{enumerate}
+
+\paragraph{Comparator and strongest rival} The comparator of the planned test was \MainOneComparator{} at 1~h
+(validation transition-window nRMSE of its seed-mean forecast \ValCompOne{} against \ValTrgOne{} for TRG-Net) and
+\MainFourComparator{} at 4~h (\ValCompFour{} against \ValTrgFour{}). The strongest rival among all models, the original
+claim, was \MainOneRival{} at 1~h and \MainFourRival{} at 4~h. Both were chosen without tolerance; ties would have been
+broken by the all-daytime nRMSE and then by the order of the pool.
+
+\paragraph{Opening the test split} Test forecasts were stored without labels during training, and the function that
+reads them refuses until the choice file of the comparator exists with a valid provenance record. Before reading any
+test forecast, the scoring script checked that each choice file had a valid record and recomputed every choice from its
+inputs -- $\lambda$, the network version, the comparator and the rival from the validation forecasts -- and stopped if
+any differed. The first official run stopped on a programming error after loading the test forecasts and before
+computing any score; the error was fixed without a change of method, the whole script was rehearsed on the validation
+split with every test input replaced by its validation counterpart, and the official run was then made once at a clean
+commit. All runs used in the results pass an independent check of their files against their records.
+
+\paragraph{Bootstrap} The statistic is the difference $d = \text{nRMSE}_A - \text{nRMSE}_B$ on the transition windows,
+built from per-day sums of squared errors so that a replicate costs one matrix product. The point estimate $\hat d$ is
+the mean of the per-seed differences on the whole test subset. $H_0$: $d \ge 0$ is rejected when the 95th percentile
+of the bootstrap differences $d^*$ is below zero. The one-sided basic bootstrap p-value is
+$p = (1 + \#\{d^* - \hat d \le \hat d\}) / (B+1)$, the share of replicates with $d^* \le 2\hat d$; it is used for Holm's
+correction. The percentile bound and the basic p-value can disagree when the bootstrap distribution is skewed. The guard
+uses the 95th percentile of the bootstrap ratio of the all-daytime nRMSE. The random generator seed (20261121) was fixed
+before the test split was opened.
+
+\paragraph{Diebold--Mariano test} The loss differential $(e_A^2 - e_B^2)\,\mathbf{1}[\text{transition}]$ is computed
+over the time-ordered test series of seed-mean forecasts, with a heteroscedasticity- and autocorrelation-consistent
+variance at $h-1$ and $2h$ lags and at the automatic bandwidth of Newey and West, and the small-sample correction of
+Harvey, Leybourne and Newbold. At $h-1$ lags the statistic was \DmOneStat{} at 1~h and \DmFourStat{} at 4~h; positive
+values favour the comparator.
+
+\paragraph{Model confidence set} The loss of a model is the mean of its per-seed transition-window nRMSE. In each of
+$B = 10\,000$ replicates, days are drawn with replacement and one seed index, the same for every model. At each step the
+deviation of every model's loss from the mean of the remaining set is divided by its bootstrap standard deviation; the
+largest of these, $T_{\max}$, is compared with its bootstrap distribution, and the model with the largest deviation is
+removed while the hypothesis of equal accuracy is rejected. The MCS p-value of a model is the largest p-value of the
+tests up to its removal. The set at the 10\% level, our choice for this exploratory analysis, keeps the models with an
+MCS p-value of at least 0.10. Sensitivity checks use three-day blocks and an independent seed index for each model.
+
+\paragraph{Transfer} The link between each applied run and the weights of its source run was checked independently: the
+weights file has the hash recorded by every run made from it, and, reloaded on a CPU, it reproduces the source run's
+and each applied run's validation forecasts to within $10^{-4}$ per unit. On DKASC the models trained without diffuse
+irradiance are scored on the common rows of the main test (Table~\ref{tab:dhi}).
+
+\paragraph{Computing} All runs were trained on two NVIDIA T4 GPUs (Linux) in six cloud sessions, except the six runs
+with $\lambda = 0.3$ and $1.0$, which were trained on a laptop GPU (Windows) on the same data windows; the numerical
+effect of this difference was not measured. Every result file carries a record of its code, inputs, packages and
+hardware.
+
+\section{Combination details}\label{sec:s-combiners}
+B1a uses the 3-step (45-min) ramp $|P(t)-P(t-3)|$ ending at the origin; when it is at least the maximum of the 80th
+percentile of daytime training ramps and 0.02 per unit, the expert with the lowest error on the gate-open learning rows
+takes over if it beats smart persistence there; otherwise smart persistence is used. B1b fits a logistic regression on
+the training split to a realised-ramp label ($|P(t+h)-P(t)|$ at least the maximum of the 90th percentile of daytime
+training ramps and 0.05 per unit), with inputs at the origin (power changes over 1 and 3 steps, $k$, the diffuse
+fraction on DKASC, the 6-step standard deviations of power and irradiance, the target-time envelope and time of day);
+its threshold maximises F1 on the learning rows, and the same hard switch as B1a follows. B2 is a LightGBM regressor
+per horizon and seed (300 trees, learning rate 0.03, 15 leaves, at least 50 samples per leaf, row and column
+sampling 0.8) on the three expert forecasts, the LightGBM baseline's features and the current regime. C and C-ramp add
+to B2 the probability of a LightGBM classifier trained on the training split only (early stopping on its last 10\%)
+for the transition label (C) or the realised-ramp label (C-ramp). Validation forecasts of every combination are
+out-of-fold over five blocks of consecutive days; test forecasts come from the combination learned on the whole
+validation split.
+
+\section{Additional tables and figure}\label{sec:s-tables}
+\input{generated/tab_components}
+\input{generated/tab_exploratory}
+\input{generated/tab_risk}
+\input{generated/tab_lambda}
+\input{generated/tab_transfer_tests}
+\input{generated/tab_dhi}
+\input{generated/tab_metric}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{S1_metric_robustness.pdf}
+\caption{DKASC test split, transition windows: nRMSE against nMAE of every forecaster at (a) 1~h and (b) 4~h (mean of
+the per-seed values; persistence not shown; exploratory). Colour: model family as in the main text.}
+\label{fig:s-metric}
+\end{figure}
+
+\end{document}

@@ -1,96 +1,76 @@
-\section{Models}\label{sec:methods}
+\section{Forecasters}\label{sec:methods}
 
 \subsection{Common set-up}
-All deep models see the same input: a 24-h window (96 steps) of past values ending at the origin $t$ --
+All deep models receive the same input: a 24-h window (96 steps) of past values ending at the origin $t$ --
 irradiance, diffuse irradiance (DKASC only, and not in the transferred models), air temperature, relative humidity,
-the clear-sky index, $P_{cs}$, a daytime flag, time-of-day and day-of-year encodings, a missing-power flag and power
--- each scaled with fixed physical constants, so that no statistic is fitted on any split. A short
-\emph{known-future} vector adds $P_{cs}$ and the time of day at the three target times, which are known at $t$
-because the envelope of a day uses previous days only. Every model predicts power at $t+15$~min, $t+1$~h and
-$t+4$~h directly (one output per horizon). To isolate the encoders, each architecture is used as a sequence
-encoder followed by the same form of head, a linear layer from the encoder output and the known-future vector to the
-three forecasts; the original output heads are not used.
-
-\paragraph{Training}
-Every deep model is trained with AdamW (learning rate $10^{-3}$, weight decay $10^{-4}$), batch size 128, gradient
-clipping at 1, at most 60 epochs and early stopping with patience 8 on the validation forecast loss (mean squared
-error averaged over the three horizons), with seeds 0, 1 and 2. There was no hyperparameter search; sizes were fixed
-before any deep result.
+$k$, $P_{cs}$, a daytime flag, time-of-day and day-of-year encodings, a missing-power flag and power -- each scaled
+with fixed physical constants, so that no statistic is fitted on any split. A short \emph{known-future} vector adds
+$P_{cs}$ and the time of day at the three target times, which are known at $t$ because the envelope of a day uses
+previous days only. Every model predicts power at $t+15$~min, $t+1$~h and $t+4$~h directly. To compare encoders
+rather than output layers, each architecture is used as a sequence encoder followed by the same form of head, a
+linear layer from the encoder output and the known-future vector to the three forecasts. Every deep model is trained
+with AdamW (learning rate $10^{-3}$, weight decay $10^{-4}$), batch size 128, gradient clipping at 1, at most 60 epochs
+and early stopping with patience 8 on the validation loss (mean squared error averaged over the three horizons), with
+seeds 0, 1 and 2. There was no hyperparameter search; all settings were fixed before any deep model was trained.
 
 \subsection{Stand-alone forecasters}
-\paragraph{Experts} xLSTM \citep{beck2024xlstm} (official block stack, mLSTM blocks with one sLSTM block),
-Mamba \citep{gu2023mamba} (a pure-PyTorch implementation of the selective scan) and TimeXer \citep{wang2024timexer}
-(power as the patched endogenous series, every other input as an exogenous variate token, instance normalisation
-off) have about 110 to 130 thousand parameters each. In the paper, ``TimeXer'' means the TimeXer encoder with the
-shared head.
+\paragraph{Experts} xLSTM \citep{beck2024xlstm} (official block stack), Mamba \citep{gu2023mamba} (a pure-PyTorch
+implementation of the selective scan) and TimeXer \citep{wang2024timexer} (power as the endogenous series, every other
+input as an exogenous variate token) were chosen from three model families -- recurrent, state-space and Transformer
+with exogenous inputs -- so that their errors could differ. Each has about 110 to 130 thousand parameters.
 
-\paragraph{References} PatchTST \citep{nie2023patchtst} and DLinear \citep{zeng2023dlinear} read the power history
-only, as in their design; iTransformer \citep{liu2024itransformer} makes every input column a variate token. CNN-BiLSTM-Att
-is our reference implementation of the CNN-BiLSTM hybrid of \citet{nadour2026cnnbilstm} with additive attention
-over time; TCN-BiLSTM is the network part of \citet{zhang2024tcn} without their decomposition and clustering.
+\paragraph{References} PatchTST \citep{nie2023patchtst} and DLinear \citep{zeng2023dlinear} read the power history only,
+as in their design; iTransformer \citep{liu2024itransformer} makes every input column a variate token.
+CNN-BiLSTM-Att is our implementation of the CNN-BiLSTM hybrid of \citet{nadour2026cnnbilstm} with additive attention
+over time, and TCN-BiLSTM is the network part of \citet{zhang2024tcn} without its decomposition and clustering.
 LightGBM \citep{ke2017lightgbm} is trained per horizon on lagged power, irradiance and weather features and the
 target-time clear-sky power. Persistence repeats the last power value; smart persistence repeats the last clear-sky
-index and multiplies it by the clear-sky power at the target time \citep{yang2020verification}.
+index and multiplies it by $P_{cs}$ at the target time \citep{yang2020verification}. The pretrained Chronos-2
+\citep{ansari2025chronos2} is used zero-shot: power as the target, the measured series as past covariates and $P_{cs}$
+as a known future covariate; its 0.5 quantile is the point forecast.
 
-\paragraph{Chronos-2} The pretrained Chronos-2 \citep{ansari2025chronos2} (\texttt{amazon/chronos-2}) is used
-zero-shot, without fine-tuning: power history as the target, irradiance, temperature, humidity (and diffuse
-irradiance on DKASC) as past covariates and the clear-sky power as a known future covariate; the 0.5 quantile is the
-point forecast. Its input representation differs from that of the trained models, which use the fixed 96-step
-window.
+\subsection{Combinations of the experts}\label{sec:combiners}
+The stand-alone xLSTM, Mamba and TimeXer are combined seed by seed. Because their training-split forecasts are
+in-sample, everything that uses expert forecasts is learned on the validation split, with out-of-fold validation
+forecasts from five blocks of consecutive days.
+\begin{itemize}
+\item \emph{Pairwise averages} of two experts, with equal weights, and a \emph{static ensemble} of all three with
+weights proportional to the inverse validation mean squared error.
+\item \emph{B1a} and \emph{B1b}: the ramp-gated rules of \citet{iqbal2026ramp} with our experts. B1a switches from smart
+persistence to the best expert when the 45-min ramp ending at $t$ exceeds a training-split threshold; B1b uses their
+logistic gate on a realised-ramp label instead.
+\item \emph{B2}: stacking after \citet{sarmas2023meta}, a LightGBM on the expert forecasts, the LightGBM baseline's
+features and the current regime.
+\item \emph{C} and \emph{C-ramp}: B2 plus the probability of a transition (C) or of a large ramp (C-ramp) from a
+classifier trained on the training split -- a two-stage version of the risk idea without joint training.
+\end{itemize}
+Iqbal et al.'s windows are kept in steps, not minutes, so at our 15-min resolution they are three times longer than in
+their 5-min original. Supplementary Section S2 gives the thresholds and settings.
 
 \subsection{TRG-Net}\label{sec:trgnet}
-TRG-Net (transition-risk-gated network) has four parts, trained together.
-% TODO (figure): add an architecture diagram of TRG-Net here.
-\begin{enumerate}
-\item \emph{Branches.} xLSTM, Mamba and TimeXer, each with the size and head of its stand-alone version, trained
-from random weights inside TRG-Net, each giving one forecast per horizon.
-\item \emph{Shared encoder.} A one-layer GRU with 64 units over the same 96-step window; its last state,
-concatenated with the known-future vector, is the encoder state $e$. The branches do not use it.
-\item \emph{Risk head.} $e \rightarrow 64$ units (GELU) $\rightarrow$ 2 logits; $\hat p(t,h) =
-\sigma(\text{logit}_h)$ for $h \in \{1\,\text{h}, 4\,\text{h}\}$ is the predicted probability of a regime change
-within the horizon. No risk is predicted at 15~min, where the label overlaps the input window.
-\item \emph{Gates.} One small network per horizon maps $[e]$ (15~min) or $[e, \hat p(t,h)]$ (1~h, 4~h)
-$\rightarrow 32$ units (GELU) $\rightarrow$ softmax weights over the branches; the forecast is the weighted sum of
-the branch forecasts.
-\end{enumerate}
-The loss is the mean squared error averaged over the three horizons plus $\lambda$ times the BCE of $\hat p$
-against $y(t,h)$, averaged over the two risk outputs. The label $y$ is a training target only; it is never an input
-and the gate never sees it. No gradient is stopped, so the forecast loss also reaches the risk head through the
-gate. Early stopping uses the forecast loss only, so that runs with different $\lambda$ stop by the same criterion.
-TRG-Net has about 394 thousand parameters, roughly the three experts plus the encoder, head and gates.
+TRG-Net (transition-risk-gated network; Fig.~\ref{fig:trgnet}) is a network in which the three experts are branches,
+trained together from random weights, and a gate weights them by a predicted risk of a regime change.
+A one-layer GRU with 64 units encodes the same 96-step window; its last state, joined with the known-future vector,
+is the encoder state $e$. A risk head maps $e$ to $\hat p(t,h)$, the probability that the regime changes within $h$,
+for $h \in \{1\,\text{h}, 4\,\text{h}\}$ (not at 15~min, where the label overlaps the input window). For each horizon,
+a gate maps $[e, \hat p(t,h)]$ (only $e$ at 15~min) to softmax weights over the branches, and the forecast is the
+weighted sum of the branch forecasts. The loss is the mean squared error over the three horizons plus $\lambda$ times
+the binary cross-entropy (BCE) of $\hat p$ against $y(t,h)$. The label is a training target only; the gate never sees
+it. No gradient is stopped, and early stopping uses the forecast loss only. TRG-Net has about 394 thousand parameters.
 
-\paragraph{Choices made on validation} $\lambda$ was chosen from $\{0.001, 0.01, 0.1\}$ by the mean of the 1-h and
-4-h transition-window nRMSE of the seed-mean forecast on the DKASC validation split; $\lambda = \ValLambda{}$ was
-chosen, at the edge of the grid (larger values were tried after the test split had been scored;
-Section~\ref{sec:lambda}). After the three-branch results had been seen on validation, three two-branch
-versions (one per pair of experts) were added and trained with the same $\lambda$; the three-branch version had the
-lowest validation criterion and is ``TRG-Net'' in what follows. The two-branch versions are reported descriptively.
+$\lambda$ was chosen from $\{0.001, 0.01, 0.1\}$ on DKASC validation; $\lambda = \ValLambda{}$ was chosen, at the edge
+of the grid. After the three-branch results had been seen on validation, three two-branch versions (one per pair of
+experts) were added with the same $\lambda$; the three-branch version had the lowest validation error and is
+``TRG-Net'' in what follows. Two ablations isolate the risk idea: the \emph{no-BCE control} is the same network with
+$\lambda = 0$, whose risk head still learns from the forecast loss through the gate but receives no label; the
+\emph{Oracle} is TRG-Net whose gate receives the realised label $y(t,h)$ instead of $\hat p(t,h)$. The Oracle is not a
+usable forecaster; it shows what this gate does when it is told the truth.
 
-\paragraph{Ablations} The \emph{no-BCE control} is the same network and training with $\lambda = 0$: its risk head
-still exists and still learns from the forecast loss through the gate; only the supervision by the future label is
-missing. TRG-Net against this control is the comparison of equal capacity and isolates the contribution of the
-label. The \emph{Oracle} is TRG-Net whose gates receive the realised label $y(t,h)$ instead of $\hat p(t,h)$ at 1~h
-and 4~h. It is not a usable forecaster: its test forecasts depend on test labels. We use it as a retrospective
-diagnostic of what this gate does when it is told the truth, not as an upper bound of all possible routing.
-
-\subsection{Combinations of frozen experts}\label{sec:combiners}
-These combine the stand-alone xLSTM, Mamba and TimeXer, frozen, seed by seed. Because the experts' training-split
-forecasts would be in-sample, everything that uses expert forecasts is learned on the validation split, with
-out-of-fold validation forecasts from five blocks of consecutive days, and test forecasts from a combination learned
-on the whole validation split.
-\begin{itemize}
-\item \emph{Pairwise averages}: equal-weight averages of two experts' forecasts.
-\item \emph{A, static ensemble}: weights proportional to the inverse validation MSE of each expert.
-\item \emph{B1a}: the deployed rule of \citet{iqbal2026ramp} with our experts: smart persistence by default; when
-the 3-step (45-min) ramp ending at $t$ is at least $\max$(80th percentile of training ramps, 0.02 pu), the expert
-with the lowest validation error on those rows takes over if it beats smart persistence there.
-\item \emph{B1b}: their logistic gate, fitted on the training split to a realised-ramp label ($|P(t+h)-P(t)| \ge
-\max$(90th percentile of training ramps, 0.05 pu)), with a validation-F1 threshold and the same hard switch.
-\item \emph{B2}: stacking after \citet{sarmas2023meta}: LightGBM on the expert forecasts, the LightGBM baseline's
-features and the current regime.
-\item \emph{C}: B2 plus the transition probability of a LightGBM classifier trained on the training split (a
-two-stage version of the risk idea, without joint training).
-\item \emph{C-ramp}: B2 plus the probability of the realised-ramp label instead.
-\end{itemize}
-Iqbal et al.'s windows are kept in steps, not minutes; at our 15-min resolution they are three times longer than in
-their 5-min original.
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_trgnet.pdf}
+\caption{TRG-Net. Three expert branches forecast power at the three horizons; a GRU encoder feeds a risk head that
+predicts the probability $\hat p(t,h)$ of a regime change by $t+h$, and a gate per horizon turns the encoder state and
+$\hat p(t,h)$ into weights over the branches. The realised label $y(t,h)$ enters only the training loss (dashed).}
+\label{fig:trgnet}
+\end{figure}

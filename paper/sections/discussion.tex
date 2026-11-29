@@ -1,88 +1,65 @@
 \section{Discussion}\label{sec:discussion}
 
 \subsection{What the comparison shows}
-Inside the transitions of this test period, the recent deep architectures, their simple combinations and LightGBM
-could not be told apart: the model confidence set kept \McsOneN{} and \McsFourN{} of the \McsModels{} forecasters,
-including every TRG-Net version, and the ranking within it is not supported by the data. The clear differences lay
-elsewhere -- between all of these and persistence, the zero-shot Chronos-2 and the learned combinations. For a
-practitioner at a site with its own training history, this means that a well-trained recent model or a simple
-average of several of them is a sound choice, and that the effort of designing a more elaborate combination is not
-repaid in these data.
-
-Averaging experts of different architectures gave the lowest point errors in-domain: in the exploratory analysis,
-the best hybrid chosen on validation beat smart persistence and Chronos-2 at both horizons, but its margin over the
-best single deep model was small and not significant. Compared with their own components, the averages had a lower
-point error in almost every case, yet only one of these differences was significant, against the weaker of the two combined experts
-(Section~\ref{sec:pairwise}). The learned combinations (B1a, B1b, B2, C, C-ramp), which
-have to learn their weights or switching rules from 74 validation days, were consistently worse than the plain
-averages; with this little data, simple combinations are hard to beat.
+Inside the transitions of this test period, the recent deep architectures, their simple combinations and LightGBM could
+not be told apart, and the ranking within that group is not supported by the data. The clear differences lay
+elsewhere, between all of these and persistence, the zero-shot Chronos-2 and the learned combinations. This agrees with
+the controlled benchmark of \citet{husein2026benchmark}, in which the leading architectures differed by less than a
+tenth of a percentage point and LightGBM ranked near the top, and it qualifies the large gains that single-site studies
+report for new hybrids over their own baselines
+\citep{zhu2025lstmxgb,yan2026fusion,liu2026physgated,liu2025winflash}: against strong, equally trained references
+and with the uncertainty of the test days taken into account, the differences between recent deep models in changing
+weather were small. For a plant with its own training history, a well-trained recent model or a simple average of a few
+of them is therefore a sound choice; the effort of a more elaborate combination was not repaid here. The learned
+combinations, which had to learn their weights or switching rules from 74 validation days, were consistently worse
+than the plain averages.
 
 \subsection{Why the transition-risk gate did not help}
-Three observations point to the same explanation. First, the experts form a tight group on the transition windows
-(Table~\ref{tab:dkasc-scores}); when they err in the same direction, no convex combination of their forecasts can
-remove the error, and weighting them differently can only help where they disagree and one of them is right.
-Second, the Oracle, whose gate was given the true future regime label, was not better than TRG-Net. Knowing that a
-transition is coming did not tell this gate which branch to trust. We read this as evidence that, for these
-experts and this label, the regime-change signal carries little information about \emph{which} forecaster is
-right, rather than as a failure to estimate the signal. Third, the risk head was a weaker classifier than a
-stand-alone LightGBM (Table~\ref{tab:risk}), and its supervision by the label made no measurable difference
-(Table~\ref{tab:planned}). Larger values of $\lambda$, tried after the test split had been scored, did not help either
-(Section~\ref{sec:lambda}); a stronger classifier feeding the gate might sharpen the risk estimate, but the Oracle
-result suggests that it would not change the forecast much.
+Three observations point to the same explanation. First, the experts were too alike: their errors in the transitions
+were correlated at about \DivCorrTestOne{}, and on about three quarters of the rows all three erred in the same
+direction (Table~\ref{tab:diversity}). A gate can only help where the experts disagree and one of them is right, and
+such rows were few. Second, the Oracle, whose gate was told whether a regime change was coming, was not better than
+TRG-Net. Knowing that a transition is coming did not tell this gate which branch to trust; for these experts and this
+label, the regime-change signal carried little information about \emph{which} forecaster is right, rather than the
+signal being poorly estimated. Third, the risk head was a weaker classifier than a stand-alone LightGBM, its
+supervision by the label made no measurable difference, and larger weights $\lambda$ did not help. The hindsight
+selector shows that a per-row choice of expert could in principle have lowered the error by about \DivGainTestOne{}\%
+at 1~h, but that bound uses the realised power; the best combination that used only the past, the static ensemble,
+closed less than a tenth of that gap. Joint
+training may also have reduced the branches' diversity: the simple averages, which combine separately trained
+experts, were consistently better than TRG-Net on the test split.
 
-Joint training may also have cost diversity. The branches of TRG-Net learn together through one loss, whereas the
-simple averages combine experts trained separately; the averages were consistently better than TRG-Net on the test
-split. The two-branch versions, which also scored better than the chosen three-branch version on the test split
-but not on validation, show how small and unstable the differences between versions are.
+The change of season between the splits does not explain the negative result. The validation period (late May to early
+August, austral winter) was calmer than the test period, and every model's error was higher on the test split; but
+TRG-Net was already behind its 1-h comparator on validation (\ValPsTrgOne{} against \ValPsCompOne{}, mean of the
+per-seed values) and about level with its 4-h comparator (\ValPsTrgFour{} against \ValPsCompFour{}). The versions that
+were best on the test split in hindsight, the two-branch networks, did not beat their own components either, and the
+Oracle does not depend on the validation split.
 
-The change of season between the splits does not explain the result. The validation period (late May to early
-August, austral winter) was calmer than the test period (August to December), and every model's error was much
-higher on the test split: TRG-Net's transition-window nRMSE at 1~h, as the mean of the per-seed values, was
-\ValPsTrgOne{} on validation and \MainOneA{} on the test split. The ranking, however, was the same. On validation,
-TRG-Net was already behind its 1-h comparator (\ValPsTrgOne{} against \ValPsCompOne{}) and about level with its 4-h
-comparator (\ValPsTrgFour{} against \ValPsCompFour{}); on the test split it was behind both (\MainOneA{} against
-\MainOneB{} and \MainFourA{} against \MainFourB{}). The training split covers more than a full year, including the
-season of the test period; only the choices of $\lambda$, version and comparator and the early stopping were made in
-the calmer season. The versions that were best on the test split in hindsight, the two-branch networks, did not
-significantly beat their own components either (Section~\ref{sec:pairwise}), nor did the larger values of $\lambda$
-(Section~\ref{sec:lambda}), and the Oracle does not depend on the validation split at all. What the change of season
-does explain is the size of the errors, and why choices made on small validation differences, such as the version of
-the network, did not carry over to the test split.
+\subsection{Transfer and the choice of error measure}
+Models trained at one desert site lost much of their accuracy at three plants in another climate, to the point that
+none beat smart persistence at 1~h, while Chronos-2 was the most accurate in four of six cases. This supports the
+conclusion of \citet{guarino2026foundation} that zero-shot foundation models suit plants without historical data, and
+it warns against transferring a network trained elsewhere without adaptation; adapting the trained models to the target
+site, which we excluded by design, is the obvious next step. The large seed-to-seed spread after transfer also warns
+against conclusions from a single trained model.
 
-\subsection{Transfer to other plants}
-Models trained on one desert site lost much of their accuracy at three Chinese plants, to the point that none beat
-smart persistence at 1~h, while the zero-shot Chronos-2, trained on neither dataset, was the most accurate in four of
-six cases. For a new plant without its own training history, a pretrained foundation model or persistence is
-therefore a safer start than a network trained elsewhere; adapting the trained models to the target, which we
-excluded by design, is the obvious next step. TRG-Net had a lower point error than its comparator at two of the three
-plants and a higher one at the third, with mixed statistical support. Because xLSTM, which dominates the comparator, transferred particularly badly, and TRG-Net's gate can lean on
-its TimeXer branch, we do not attribute this to the transition-risk signal. The large seed-to-seed spread after
-transfer also warns against conclusions from a single trained model.
+Which forecaster is ``best'' also depends on the cost of an error. nRMSE, fixed before the study, penalises the large
+misses of a ramp, which matter most for reserve planning; under that measure the trained models were clearly better than
+persistence. Under the mean absolute error, which is closer to a linear imbalance penalty, smart persistence was the
+most accurate at 1~h (Section~\ref{sec:metric}). A ranking under one measure can therefore reverse under another, and
+the measure should be chosen for the decision the forecast serves.
 
 \subsection{Limitations}
-\begin{itemize}
-\item The main claim rests on one site and one test period of 147 days in one season sequence; three seeds per
-model cannot describe the seed distribution.
-\item The main claim was redefined after the stand-alone validation scores had been seen (Section~\ref{sec:protocol}),
-and the two-branch versions were added after the three-branch validation results; both happened before the test
-split was opened.
-\item $\lambda$ was chosen at the edge of a three-value grid; the larger values 0.3 and 1.0 were tried only after the
-test split had been scored, and on different hardware (Section~\ref{sec:lambda}).
-\item Validation (late May to early August) and test (August to December) fall in different seasons. The training
-split covers all seasons, but the choices made on validation were made in the calmer one.
-\item No hyperparameter search was made for any model; all deep models share one set of training settings.
-\item The DKASC capacity is a training-split proxy; this scales all DKASC errors alike and does not affect model
-comparisons.
-\item On State Grid, the irradiance input is the ``Total solar irradiance'' column, whose plane of measurement is not
-documented, and the transferred models do without diffuse irradiance. The transfer result includes the effect of
-these input differences.
-\item Chronos-2 receives its inputs in its own format, not the fixed 96-step window of the trained models.
-\item No numerical weather prediction was used; with NWP, the risk of a regime change could be anticipated further
-ahead.
-\item The exploratory analyses and their reporting rule were defined after the test split had been opened. The model
-confidence set adapts the procedure of \citet{hansen2011mcs} to a nonlinear error measure and a day and seed
-bootstrap; with \MainOneDays{} (1~h) and \MainFourDays{} (4~h) test days that contain transition windows and three
-seeds, it can separate only large differences.
-\item The paper was first written around TRG-Net and was reframed around the comparison of all forecasters after
-all test results had been seen; no analysis or result changed (Section~\ref{sec:protocol}).
-\end{itemize}
+The main results rest on one site and one test period of five months, with three seeds per model and no hyperparameter
+search; the uncertainty statements are conditional on these seeds and days. The main claim was redefined after the
+stand-alone validation scores had been seen, the two-branch versions were added after the three-branch validation
+results, and the comparison of all forecasters, the model confidence set and the checks of Section~\ref{sec:metric} and
+Table~\ref{tab:diversity} were made after the test had been scored; the paper was first written around TRG-Net and
+reframed after all results were known. The model confidence set adapts the procedure of \citet{hansen2011mcs} to a
+nonlinear error measure, and with \MainOneDays{} test days that contain transition windows it can separate only large
+differences. Validation and test fell
+in different seasons. The DKASC capacity is a training-split proxy, which scales all DKASC errors alike. On State Grid
+the irradiance input is a column whose plane of measurement is not documented, and the transferred models do without
+diffuse irradiance. Chronos-2 receives its inputs in its own format. No numerical weather prediction was used; with it,
+regime changes could be anticipated further ahead.

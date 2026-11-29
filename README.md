@@ -148,12 +148,16 @@ After both test splits were opened: exploratory comparisons (`scripts/explorator
 `scripts/pairwise_hybrids.py`, each two-model hybrid against its two components; decision 11, always labelled exploratory)
 and the exploratory extension of TRG-Net's lambda grid to 0.3 and 1.0 (decision 12: new files only,
 `pvtr/deep/trg_extra.py`, `scripts/train_trgnet_extra.py` on the project computer, `scripts/lambda_extension.py`)
-and the model confidence set of every forecaster (decision 14: `pvtr/mcs.py`, `scripts/model_confidence_set.py`) and the paper's tables and figures (`scripts/make_paper_tables.py`,
+and the model confidence set of every forecaster (decision 14: `pvtr/mcs.py`, `scripts/model_confidence_set.py`), and before submission the metric check and the experts' error similarity (decision 16: `scripts/metric_robustness.py`, `scripts/expert_diversity.py`) and a figure of the data and regime labels on three training days (`scripts/make_data_figure.py`) and the paper's tables and figures (`scripts/make_paper_tables.py`,
 `scripts/make_paper_figures.py`; they only read the result files). The paper's LaTeX source is in `paper/`; its
 tables and number macros are written by `scripts/make_latex.py` from the result files, so no number is typed by hand. The State Grid runs of the
 standalone models (the former replication) are kept in the repository but not used.
 
 ## Repository map
+
+A map of every file grouped by task (data, preprocessing, training, scoring, paper), in Turkish, is in
+[`KOD_HARITASI.md`](KOD_HARITASI.md). The files stay where they are: every provenance record names its code files by
+path.
 
 | Folder | What is in it | Who wrote it |
 |---|---|---|
@@ -196,7 +200,7 @@ pip install -r requirements.txt
 python -m pytest -q
 ```
 
-The 154 tests run on synthetic data and need no data files. Most of them are leakage tests (see below). The tests of
+The 161 tests run on synthetic data and need no data files. Most of them are leakage tests (see below). The tests of
 the deep models need PyTorch and are skipped without it. GPU environment: `_calistir/KURULUM.bat` installs PyTorch
 2.11 (CUDA 12.8 build) into its own folder; then `pip install -r requirements-gpu.txt`.
 

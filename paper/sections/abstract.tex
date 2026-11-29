@@ -1,24 +1,23 @@
 \begin{abstract}
-Short-term photovoltaic (PV) forecast errors are largest when the weather regime changes, yet new forecasters are
-usually proposed one at a time and tested at one site. We compare \McsModels{} forecasters inside weather-regime
-transitions under one locked protocol: eight deep models including xLSTM, Mamba and TimeXer, their pairwise averages
-and a static ensemble, five learned combinations, versions of TRG-Net (a network that gates the three experts by a
-predicted risk of a regime change), LightGBM, the zero-shot Chronos-2 foundation model and persistence baselines.
-All models were trained on DKASC Alice Springs (15-min data, 2019--2020); every setting was fixed on validation data
-and recorded with its date, and the planned test was scored once. On the DKASC test split, the trained deep models,
-their simple combinations and LightGBM formed a tight group: a model confidence set at the 10\% level, computed
-after the test, kept \McsOneN{} of the \McsModels{} forecasters at 1~h and \McsFourN{} at 4~h and excluded smart
-persistence, Chronos-2, the learned combinations and DLinear. The planned test, that TRG-Net beats the strongest of
-its own components, was not supported (\MainOneDiff{} and \MainFourDiff{} percentage points of capacity worse than
-the comparator at 1~h and 4~h); larger risk-loss weights did not change this, and no two-model hybrid was
-significantly better than both of its components. Applied without retraining to three State Grid plants in China,
-no DKASC-trained model beat smart persistence at 1~h, and Chronos-2 had the lowest error in four of six cases.
-In-domain, the choice among recent deep architectures and their simple combinations mattered little; at a new site,
-a zero-shot or persistence model was the safer start. We release the code, the dated decision log and a provenance
-record for every result.
+Short-term photovoltaic (PV) power forecasts are least accurate when the weather regime changes, yet new forecasters
+are mostly proposed one at a time, tested at one site and compared without a test of significance. We compared
+\McsModels{} forecasters inside weather-regime transitions under one protocol whose rules were fixed on validation
+data and recorded with their dates: eight deep models (among them xLSTM, Mamba and TimeXer), their averages and a
+static ensemble, five learned combinations, versions of a new network that gates three experts by a predicted risk of
+a regime change (TRG-Net), LightGBM, the zero-shot foundation model Chronos-2 and two persistence baselines. All
+models were trained on 15-min data of the Desert Knowledge Australia Solar Centre (Alice Springs, 2019--2020). On its
+test period, a model confidence set kept \McsOneN{} of the \McsModels{} forecasters at 1~h and \McsFourN{} at 4~h:
+the trained deep models except DLinear, their simple combinations, all TRG-Net versions and LightGBM could not be
+told apart, while smart persistence, Chronos-2 and the learned combinations fell behind. Combining added little: no
+two-model hybrid was significantly better than both of its components, and TRG-Net did not beat the strongest of its
+components in the planned test (\MainOneDiff{} and \MainFourDiff{} percentage points of capacity worse at 1~h and
+4~h). The experts' errors were highly correlated (about \DivCorrTestOne{}) and had the same sign on about three
+quarters of the transition windows. Applied without retraining to three plants in China, no model trained at Alice
+Springs beat smart persistence at 1~h, and Chronos-2 was the most accurate in four of six cases. The ranking also
+depended on the error measure: under the mean absolute error, smart persistence ranked first at 1~h.
 \end{abstract}
 
 \begin{keyword}
-photovoltaic power forecasting \sep weather-regime transitions \sep model comparison \sep
-model confidence set \sep hybrid forecasting \sep locked evaluation protocol \sep transfer
+Photovoltaic power forecasting \sep Weather regime transitions \sep Deep learning \sep Forecast combination \sep
+Model confidence set \sep Transfer
 \end{keyword}

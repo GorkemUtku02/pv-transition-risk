@@ -2,14 +2,18 @@
 Usage: python scripts/make_paper_figures.py   ->  results/paper/figures/*.png and *.pdf (+ records)
 
 F1  DKASC test: transition-window nRMSE % (mean of the per-seed values) of every forecaster, 1 h and 4 h (dot plot,
-    sorted; the models in the 90% model confidence set highlighted, decision 14) - results/test_scores.csv,
+    sorted, coloured by family; filled: in the 90% model confidence set, decision 14) - results/test_scores.csv,
     results/exploratory_mcs.json.
 F2  DKASC test: TRG-Net minus each model it was compared with, with the 95% day-bootstrap interval (decision 9) and
     the exploratory comparisons beside them, marked - results/test_inference.json, results/exploratory_test.json.
     (The exploratory "best single model" is left out of F2 when it is the planned strongest rival: same pair.)
 F3  Transfer: transition-window nRMSE % (mean of the per-seed values) per station and horizon for the transferred
-    models, with Chronos-2 and smart persistence marked as references (small multiples) - results/transfer_scores.csv.
-Static figures for print: light surface, one highlight hue, labels name every mark (identity is never colour alone)."""
+    models, with Chronos-2 and smart persistence as references (small multiples) - results/transfer_scores.csv.
+S1  DKASC test: nRMSE against nMAE of every forecaster on the transition windows (decision 16, exploratory) -
+    results/exploratory_metric.json.
+Static figures for print (29 Nov 2026, Solar Energy): sized to the journal's column widths (90 / 190 mm), Arial-like
+font, no title inside the figure (the caption is in the paper), the same colour for a model family in every figure,
+and identity never by colour alone (every mark is labelled; filled / open marks carry the confidence set)."""
 import json
 import sys
 from pathlib import Path
@@ -30,16 +34,35 @@ from make_paper_tables import per_seed_mean  # noqa: E402
 RES = ROOT / "results"
 OUT = RES / "paper" / "figures"
 HZ = ("1 h", "4 h")
-HIGHLIGHT = "#257de0"   # categorical slot 1 (blue): F1 models in the model confidence set; F2 TRG-Net
-SECOND = "#f47230"      # slot 2 (orange): the comparator / the model a difference is taken against
-NEUTRAL = "#9a9a9a"
+MM = 1 / 25.4
+DOUBLE, SINGLE = 190 * MM, 90 * MM
 TEXT, TEXT2, GRID = "#191919", "#666666", "#e6e6e6"
+PLANNED, EXPLORATORY = "#257de0", "#9a9a9a"
+# model families, in the fixed order of the categorical palette (blue, orange, aqua, yellow, magenta)
+FAMILIES = {"Deep model": "#257de0", "Simple combination": "#f47230", "TRG-Net version": "#00b894",
+            "Learned combination": "#f2a600", "LightGBM, Chronos-2, persistence": "#ee7fac"}
+DEEP = ("xlstm", "mamba", "timexer", "patchtst", "itransformer", "cnn_bilstm_att", "tcn_bilstm", "dlinear")
+SIMPLE = ("xlstm+mamba", "xlstm+timexer", "mamba+timexer", "static ensemble")
+LEARNED = ("B1a", "B1b", "B2", "C", "C-ramp")
 NAMES = {"trgnet-l0.1": "TRG-Net", "trgnet-l0": "TRG-Net, no BCE", "trgnet-oracle-l0.1": "TRG-Net, Oracle gate",
          "xlstm": "xLSTM", "mamba": "Mamba", "timexer": "TimeXer", "patchtst": "PatchTST",
          "itransformer": "iTransformer",
          "cnn_bilstm_att": "CNN-BiLSTM-Att", "tcn_bilstm": "TCN-BiLSTM", "dlinear": "DLinear",
-         "xlstm+mamba": "xLSTM+Mamba (avg)", "xlstm+timexer": "xLSTM+TimeXer (avg)",
-         "mamba+timexer": "Mamba+TimeXer (avg)", "static ensemble": "Static ensemble"}
+         "xlstm+mamba": "xLSTM+Mamba avg.", "xlstm+timexer": "xLSTM+TimeXer avg.",
+         "mamba+timexer": "Mamba+TimeXer avg.", "static ensemble": "Static ensemble",
+         "smart persistence": "Smart persistence", "persistence": "Persistence"}
+
+
+def family(m: str) -> str:
+    if m.startswith("trgnet-"):
+        return "TRG-Net version"
+    if m in DEEP:
+        return "Deep model"
+    if m in SIMPLE:
+        return "Simple combination"
+    if m in LEARNED:
+        return "Learned combination"
+    return "LightGBM, Chronos-2, persistence"
 
 
 def label(m: str) -> str:
@@ -51,44 +74,64 @@ def label(m: str) -> str:
     return NAMES.get(m, m)
 
 
-def style(ax):
-    ax.grid(axis="x", color=GRID, linewidth=0.8)
+def style(ax, grid="x"):
+    ax.grid(axis=grid, color=GRID, linewidth=0.6)
     ax.set_axisbelow(True)
-    for side in ("top", "right", "left"):
+    for side in ("top", "right") + (("left",) if grid == "x" else ()):
         ax.spines[side].set_visible(False)
-    ax.spines["bottom"].set_color(TEXT2)
-    ax.tick_params(colors=TEXT2, labelsize=8, length=0)
+    for side in ("bottom", "left"):
+        ax.spines[side].set_color(TEXT2)
+        ax.spines[side].set_linewidth(0.6)
+    ax.tick_params(colors=TEXT2, labelsize=6.5, length=0 if grid == "x" else 2, width=0.6)
+
+
+def family_legend(fig, families, y=0.0, extra=(), ncol=None):
+    from matplotlib.lines import Line2D
+    h = [Line2D([], [], marker="o", linestyle="", markersize=4.5, markerfacecolor=FAMILIES[f],
+                markeredgecolor=FAMILIES[f], label=f) for f in families]
+    h += list(extra)
+    fig.legend(handles=h, loc="lower center", ncol=ncol or len(h), frameon=False, fontsize=6.5, handletextpad=0.3,
+               columnspacing=1.2, bbox_to_anchor=(0.5, y))
 
 
 def save(fig, name, inputs):
     for ext in ("png", "pdf"):
         path = OUT / f"{name}.{ext}"
-        fig.savefig(path, dpi=200 if ext == "png" else None, bbox_inches="tight")
+        fig.savefig(path, dpi=600 if ext == "png" else None)
         write_manifest(path, inputs, {"figure": name})
     plt.close(fig)
 
 
 def f1(scores, mcsj, inputs):
-    """Every forecaster of the model confidence set analysis (decision 14); blue: in the set at alpha 0.10 (days).
-    Persistence is left out for the scale (it is far behind), the Oracle because it is not a forecaster."""
+    """Every forecaster of the model confidence set analysis (decision 14), coloured by family; filled: in the set
+    at alpha 0.10 (days). Persistence is left out for the scale (it is far behind), the Oracle because it is not a
+    forecaster."""
+    from matplotlib.lines import Line2D
     s = per_seed_mean(scores)
     s = s[(s["subset"] == "transition window") & s["model"].isin(mcsj["models"]) & (s["model"] != "persistence")]
-    fig, axes = plt.subplots(1, 2, figsize=(9.5, 7.2), sharey=False)
+    fig, axes = plt.subplots(1, 2, figsize=(DOUBLE, 128 * MM))
     for ax, hn in zip(axes, HZ):
         v = s[s["horizon"] == hn].set_index("model")["nRMSE %"].sort_values(ascending=False)
         inside = set(mcsj["horizons"][hn]["days"]["in the MCS"])
-        colors = [HIGHLIGHT if m in inside else NEUTRAL for m in v.index]
-        ax.hlines(range(len(v)), v.min() - 0.3, v.values, color=GRID, linewidth=1)
-        ax.scatter(v.values, range(len(v)), s=36, color=colors, zorder=3, edgecolors="white", linewidths=1)
-        ax.set_yticks(range(len(v)), [label(m) for m in v.index])
+        y = range(len(v))
+        ax.hlines(y, v.min() - 0.25, v.values, color=GRID, linewidth=0.8)
+        for i, m in enumerate(v.index):
+            c = FAMILIES[family(m)]
+            ax.scatter([v[m]], [i], s=22, zorder=3, linewidths=1.0, edgecolors=c,
+                       facecolors=c if m in inside else "white")
+        ax.set_yticks(list(y), [label(m) for m in v.index])
         for t, m in zip(ax.get_yticklabels(), v.index):
             t.set_color(TEXT if m in inside else TEXT2)
-        ax.set_xlabel("nRMSE (% of capacity), transition windows", color=TEXT2, fontsize=8)
-        ax.set_title(f"{hn} ahead", color=TEXT, fontsize=10, loc="left")
+        ax.set_ylim(-0.7, len(v) - 0.3)
+        ax.set_xlabel("nRMSE in transition windows (% of capacity)", color=TEXT2, fontsize=7)
+        ax.set_title(f"({'ab'[HZ.index(hn)]}) {hn} ahead", color=TEXT, fontsize=7.5, loc="left")
         style(ax)
-    fig.suptitle("DKASC test split: transition-window nRMSE (mean of the per-seed values); "
-                 "blue: in the 90% model confidence set", color=TEXT, fontsize=11, x=0.02, ha="left")
-    fig.tight_layout()
+    extra = (Line2D([], [], marker="o", linestyle="", markersize=4.5, markerfacecolor=TEXT2, markeredgecolor=TEXT2,
+                    label="filled: in 90% MCS"),
+             Line2D([], [], marker="o", linestyle="", markersize=4.5, markerfacecolor="white", markeredgecolor=TEXT2,
+                    label="open: outside"))
+    fig.tight_layout(rect=(0, 0.075, 1, 1), w_pad=2.0)
+    family_legend(fig, list(FAMILIES), y=0.0, extra=extra, ncol=4)
     save(fig, "F1_dkasc_test_nrmse", inputs)
 
 
@@ -105,26 +148,25 @@ def f2(inf, ex, inputs):
             same_as_rival = k.startswith("TRG-Net vs best single") and best_single == h["rival"]
             if k.startswith("TRG-Net vs") and not same_as_rival:
                 name = k.removeprefix("TRG-Net ").replace(f"({best_single})", f"({label(best_single)})")
+                name = name.replace("smart persistence", "Smart persistence")
                 rows.append((hn, name, r["superiority"], "exploratory"))
-    fig, axes = plt.subplots(1, 2, figsize=(11, 4.2))
+    fig, axes = plt.subplots(1, 2, figsize=(DOUBLE, 62 * MM))
     for ax, hn in zip(axes, HZ):
         rs = [r for r in rows if r[0] == hn]
         for i, (_, name, s, kind) in enumerate(rs):
             lo, hi = s["difference 95% interval"]
-            c = HIGHLIGHT if kind == "planned" else NEUTRAL
-            ax.hlines(i, lo, hi, color=c, linewidth=2)
-            ax.scatter([s["difference"]], [i], s=34, color=c, zorder=3, edgecolors="white", linewidths=1,
+            c = PLANNED if kind == "planned" else EXPLORATORY
+            ax.hlines(i, lo, hi, color=c, linewidth=1.4)
+            ax.scatter([s["difference"]], [i], s=18, color=c, zorder=3, edgecolors="white", linewidths=0.6,
                        marker="o" if kind == "planned" else "D")
-        ax.axvline(0, color=TEXT2, linewidth=1)
-        ax.set_yticks(range(len(rs)), [f"TRG-Net {name}" + ("  [exploratory]" if kind == "exploratory" else "")
+        ax.axvline(0, color=TEXT2, linewidth=0.7)
+        ax.set_yticks(range(len(rs)), [name[3:] + (" *" if kind == "exploratory" else "")
                                        for _, name, _, kind in rs])
         ax.invert_yaxis()
-        ax.set_xlabel("difference in nRMSE (percentage points); < 0 means TRG-Net is better", color=TEXT2, fontsize=8)
-        ax.set_title(f"{hn} ahead", color=TEXT, fontsize=10, loc="left")
+        ax.set_xlabel("TRG-Net minus model, nRMSE (percentage points)", color=TEXT2, fontsize=7)
+        ax.set_title(f"({'ab'[HZ.index(hn)]}) {hn} ahead", color=TEXT, fontsize=7.5, loc="left")
         style(ax)
-    fig.suptitle("DKASC test split: TRG-Net minus each model, with 95% day-bootstrap intervals "
-                 "(circles planned, diamonds exploratory)", color=TEXT, fontsize=10, x=0.02, ha="left")
-    fig.tight_layout()
+    fig.tight_layout(w_pad=2.0)
     save(fig, "F2_dkasc_test_differences", inputs)
 
 
@@ -133,41 +175,72 @@ def f3(scores, inputs):
     s = s[s["subset"] == "transition window"]
     models = ["trgnet-l0.1", "trgnet-l0", "xlstm", "mamba", "timexer", "xlstm+mamba", "mamba+timexer",
               "Chronos-2", "smart persistence"]
-    stations = [("sg1-transfer", "State Grid 1"), ("sg2-transfer", "State Grid 2"), ("sg6-transfer", "State Grid 6")]
-    fig, axes = plt.subplots(2, 3, figsize=(11, 6.2), sharey=True)
+    stations = [("sg1-transfer", "Station 1"), ("sg2-transfer", "Station 2"), ("sg6-transfer", "Station 6")]
+    fig, axes = plt.subplots(2, 3, figsize=(DOUBLE, 100 * MM), sharey=True)
     for r, hn in enumerate(HZ):
+        top = float(s[s["dataset"].isin([d for d, _ in stations]) & (s["horizon"] == hn)
+                      & s["model"].isin(models)]["nRMSE %"].max())
         for c, (ds, title) in enumerate(stations):
             ax = axes[r][c]
             v = s[(s["dataset"] == ds) & (s["horizon"] == hn)].set_index("model")["nRMSE %"].reindex(models)
-            colors = [SECOND if m in ("Chronos-2", "smart persistence") else NEUTRAL for m in models]
-            ax.hlines(range(len(models)), 0, v.values, color=GRID, linewidth=1)
-            ax.scatter(v.values, range(len(models)), s=30, color=colors, zorder=3, edgecolors="white", linewidths=1)
+            ref = float(v["smart persistence"])
+            ax.axvline(ref, color=FAMILIES["LightGBM, Chronos-2, persistence"], linewidth=0.6, linestyle=(0, (2, 2)))
+            ax.hlines(range(len(models)), 0, v.values, color=GRID, linewidth=0.8)
+            for i, m in enumerate(models):
+                col = FAMILIES[family(m)]
+                ax.scatter([v[m]], [i], s=18, color=col, zorder=3, edgecolors="white", linewidths=0.6)
             ax.set_yticks(range(len(models)), [label(m) for m in models])
             ax.invert_yaxis()
-            ax.set_xlim(0, max(26, float(v.max()) + 1))
-            ax.set_title(f"{title}, {hn} ahead", color=TEXT, fontsize=9, loc="left")
+            ax.set_xlim(0, top * 1.05)
+            ax.set_title(f"({'abcdef'[3 * r + c]}) {title}, {hn} ahead", color=TEXT, fontsize=7.5, loc="left")
             if r == 1:
-                ax.set_xlabel("nRMSE (% of capacity), transition windows", color=TEXT2, fontsize=8)
+                ax.set_xlabel("nRMSE in transition windows (% of capacity)", color=TEXT2, fontsize=7)
             style(ax)
-    fig.suptitle("Transfer: models trained on DKASC, applied unchanged to State Grid; "
-                 "Chronos-2 (zero-shot) and smart persistence for reference", color=TEXT, fontsize=10, x=0.02,
-                 ha="left")
-    fig.tight_layout()
+    fig.tight_layout(rect=(0, 0.05, 1, 1), w_pad=1.2, h_pad=0.8)
+    family_legend(fig, ["Deep model", "Simple combination", "TRG-Net version", "LightGBM, Chronos-2, persistence"],
+                  y=0.0)
     save(fig, "F3_transfer_nrmse", inputs)
+
+
+def s1(metric, inputs):
+    """nRMSE against nMAE (mean of the per-seed values) on the transition windows (decision 16, exploratory)."""
+    fig, axes = plt.subplots(1, 2, figsize=(DOUBLE, 82 * MM))
+    for ax, hn in zip(axes, HZ):
+        c = metric["horizons"][hn]["transition window"]
+        ms = {m: v for m, v in c["models"].items() if m != "persistence"}
+        for m, v in ms.items():
+            col = FAMILIES[family(m)]
+            ax.scatter([v["nRMSE %"]], [v["nMAE %"]], s=16, color=col, zorder=3, edgecolors="white", linewidths=0.5)
+        lowest = [min(ms, key=lambda m: ms[m]["nRMSE %"]), min(ms, key=lambda m: ms[m]["nMAE %"])]
+        for m in dict.fromkeys([*lowest, "smart persistence", "Chronos-2"]):
+            left = m == lowest[0]
+            ax.annotate(label(m), (ms[m]["nRMSE %"], ms[m]["nMAE %"]), xytext=(1 if left else 4, -9 if left else -2),
+                        textcoords="offset points", fontsize=6, color=TEXT, ha="left")
+        rho = c["Spearman rank correlation (nRMSE vs nMAE)"]
+        ax.set_title(f"({'ab'[HZ.index(hn)]}) {hn} ahead (Spearman rank correlation {rho:.2f})", color=TEXT,
+                     fontsize=7.5, loc="left")
+        ax.set_xlabel("nRMSE in transition windows (% of capacity)", color=TEXT2, fontsize=7)
+        ax.set_ylabel("nMAE in transition windows (% of capacity)", color=TEXT2, fontsize=7)
+        style(ax, grid="both")
+    fig.tight_layout(rect=(0, 0.07, 1, 1), w_pad=2.0)
+    family_legend(fig, list(FAMILIES), y=0.0)
+    save(fig, "S1_metric_robustness", inputs)
 
 
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     src = {"test scores": RES / "test_scores.csv", "test inference": RES / "test_inference.json",
            "transfer scores": RES / "transfer_scores.csv", "exploratory": RES / "exploratory_test.json",
-           "model confidence set": RES / "exploratory_mcs.json"}
+           "model confidence set": RES / "exploratory_mcs.json", "metric robustness": RES / "exploratory_metric.json"}
     inputs = list(src.items())
     inf = json.loads(src["test inference"].read_text(encoding="utf-8"))
     ex = json.loads(src["exploratory"].read_text(encoding="utf-8"))
-    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8})
+    plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Arial", "Liberation Sans", "DejaVu Sans"],
+                         "font.size": 7, "pdf.fonttype": 42, "ps.fonttype": 42, "axes.linewidth": 0.6})
     f1(pd.read_csv(src["test scores"]), json.loads(src["model confidence set"].read_text(encoding="utf-8")), inputs)
     f2(inf, ex, inputs)
     f3(pd.read_csv(src["transfer scores"]), inputs)
+    s1(json.loads(src["metric robustness"].read_text(encoding="utf-8")), inputs)
     print(f"figures written to {OUT}")
     return 0
 

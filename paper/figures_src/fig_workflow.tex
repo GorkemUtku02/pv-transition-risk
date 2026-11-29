@@ -1,0 +1,35 @@
+% Study design (Fig. 1). Standalone TikZ; compiled to figures/fig_workflow.pdf. No data are read.
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage[scaled=0.92]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{sansmath}\sansmath
+\usepackage{xcolor}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds}
+\definecolor{ink}{HTML}{191919}\definecolor{ink2}{HTML}{666666}
+\definecolor{blue}{HTML}{257de0}\definecolor{orange}{HTML}{f47230}\definecolor{fillb}{HTML}{eaf3fd}
+\definecolor{fillo}{HTML}{fdeee6}\definecolor{fillg}{HTML}{f2f2f2}
+\begin{document}
+\begin{tikzpicture}[font=\fontsize{6.6}{7.9}\selectfont, color=ink,
+  box/.style={draw=#1, fill=white, rounded corners=1.5pt, line width=0.5pt, align=left, inner sep=3pt,
+              text width=30.5mm, minimum height=22mm},
+  arr/.style={-{Stealth[length=2.2mm]}, line width=0.6pt, color=ink2}]
+\node[box=blue] (data) {\textbf{DKASC Alice Springs}\\2019--2020, 15 min, one array\\[1pt]
+  chronological split\\70\,/\,10\,/\,20\,\% (train, val., test)\\[1pt]
+  regimes: 60-min variability\\of the clear-sky index\\transition windows: 1 h, 4 h};
+\node[box=blue, right=4mm of data] (models) {\textbf{29 forecasters}, same inputs\\[1pt]
+  8 deep models\\averages, static ensemble\\5 learned combinations\\TRG-Net versions (risk gate)\\
+  LightGBM, Chronos-2\\(zero-shot), persistence,\\smart persistence};
+\node[box=blue, right=4mm of models] (val) {\textbf{Choices on validation}\\written with their date\\
+  before the test is opened\\[1pt]$\lambda$ and version of TRG-Net\\comparator: strongest of\\its components};
+\node[box=blue, right=4mm of val] (test) {\textbf{DKASC test, scored once}\\[1pt]planned test: TRG-Net vs\\
+  strongest component\\day-level paired-seed\\bootstrap, Holm,\\Diebold--Mariano};
+\node[box=orange, right=4mm of test] (expl) {\textbf{Exploratory, after}\\\textbf{the test}\\[1pt]
+  model confidence set\\hybrids vs components\\error measure, error\\similarity of experts};
+\node[box=ink2, below=5mm of models, text width=72mm, minimum height=9mm] (sg) {\textbf{Transfer test:} State Grid
+  stations 1, 2 and 6 (China, 35--130 MW), test periods only; DKASC-trained models applied without retraining,
+  Chronos-2 zero-shot};
+\draw[arr] (data) -- (models); \draw[arr] (models) -- (val); \draw[arr] (val) -- (test); \draw[arr] (test) -- (expl);
+\draw[arr] (models.south) -- (sg.north);
+\node[anchor=west, text=ink2, align=left] at ([xshift=4mm]sg.east) {nothing fitted or chosen\\on the target plants};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,6 @@
+Highlights
+- 29 PV forecasters compared in weather-regime transitions under one locked protocol
+- Recent deep models, their averages and LightGBM could not be told apart statistically
+- Neither a transition-risk gate nor learned combinations beat simple averages
+- Expert errors were highly correlated, leaving little for a gate to exploit
+- At three unseen plants, zero-shot Chronos-2 or persistence beat transferred models

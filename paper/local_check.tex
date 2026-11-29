@@ -1,24 +1,28 @@
 % Local compile check only (elsarticle is not installed in the build container). Overleaf uses main.tex.
-\documentclass[11pt]{article}
+\documentclass[12pt]{article}
 \usepackage[margin=2.2cm]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{adjustbox}
 \usepackage{xcolor}
-\usepackage[authoryear,round]{natbib}
+\usepackage[numbers,sort&compress]{natbib}
 \usepackage[hidelinks]{hyperref}
+\usepackage{lineno}
 \graphicspath{{figures/}}
-\newenvironment{abstract*}{}{}
 \newenvironment{keyword}{\par\noindent\textbf{Keywords:} }{\par}
 \newcommand{\sep}{; }
-\newenvironment{highlights}{\par\noindent\textbf{Highlights}\begin{itemize}}{\end{itemize}}
 \input{generated/numbers}
 \begin{document}
-\title{Local check}\maketitle
+\title{Which photovoltaic power forecasters stay accurate when the weather changes? A comparison of deep models,
+hybrids and a foundation model in regime transitions, with transfer to three plants in China}
+\author{G\"orkem Utku Kaymaz, Alireza Souri\\Hali\c{c} University, Department of Computer Engineering, Istanbul,
+T\"urkiye}
+\date{}
+\maketitle
 \input{sections/abstract}
+\linenumbers
 \input{sections/introduction}
-\input{sections/related}
 \input{sections/data}
 \input{sections/methods}
 \input{sections/protocol}
@@ -26,6 +30,6 @@
 \input{sections/discussion}
 \input{sections/conclusion}
 \input{sections/declarations}
-\bibliographystyle{plainnat}
+\bibliographystyle{unsrtnat}
 \bibliography{references}
 \end{document}
