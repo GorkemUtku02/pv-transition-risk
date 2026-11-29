@@ -1,4 +1,4 @@
-## Kritik hatalar
+﻿## Kritik hatalar
 
 - **K1 — Hâlâ ana testte çalıştırmaya hazır değil.** Prova sırasında tahminler, `val_predictions.npz` ve doğrulama satırlarına yönlendirilmiş; ayrıca tablo karşılaştırması atlanmış. Bu, test tahminlerinin `score_test_split.py` ile aynı kurulduğunu kanıtlamıyor. Üstelik `model_confidence_set.py` her model için nokta kaybını `test_scores.csv` ile doğruluyor ama T1’deki model listesinin eksiksiz ve birebir olduğunu doğrulamıyor. Test bölümünde çalıştırmadan önce, tahminleri gerçekten aynı test yordamlarıyla kuran ve küme-model kümesini T1 − Oracle ile karşılaştıran bir kontrol eklenmeli; ardından doğrulama provası bu kontrollerle yeniden yapılmalı.
 
