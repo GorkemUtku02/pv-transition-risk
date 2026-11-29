@@ -1,7 +1,72 @@
 \section{Results}\label{sec:results}
 
-\subsection{Planned test on DKASC}\label{sec:planned}
-TRG-Net did not pass (Table~\ref{tab:planned}, Fig.~\ref{fig:differences}). On the transition windows its nRMSE
+\subsection{All forecasters on DKASC}\label{sec:all}
+Table~\ref{tab:dkasc-scores} and Fig.~\ref{fig:dkasc-scores} show every forecaster on the DKASC test split, each as
+the mean of its per-seed values, the quantity used in every test. Inside the transition windows, the trained deep
+models, their averages, the static ensemble, all versions of TRG-Net and LightGBM form a tight group: at 1~h the best
+eighteen lie within about half a percentage point. The lowest point values came from combinations of the three
+experts (the static ensemble and the pairwise averages), followed closely by Mamba and TCN-BiLSTM among the single
+models. The learned combinations B1a, B1b, B2, C and C-ramp were clearly worse than the simple averages, and smart
+persistence and the zero-shot Chronos-2 were worse than every trained deep model at 4~h.
+
+To see which of these differences the test period can resolve, we computed a model confidence set
+\citep{hansen2011mcs} over the \McsModels{} forecasters (exploratory; Section~\ref{sec:protocol-exploratory}). At the
+10\% level, \McsOneN{} forecasters at 1~h and \McsFourN{} at 4~h could not be distinguished from the best: every
+trained deep model except DLinear, the three pairwise averages, the static ensemble, every version of TRG-Net and
+LightGBM. Smart persistence, Chronos-2, persistence, DLinear and the learned combinations were outside the set at
+both horizons. With three-day blocks the set had \McsOneBlockN{} and \McsFourBlockN{} members (DLinear joins at
+4~h), and with an independent seed index for each model \McsOneIndepN{} and \McsFourIndepN{} (DLinear, B1a and B1b
+join at 4~h). The order of the models inside the set is therefore not supported by these data: on this test period,
+the choice among recent deep architectures and their simple combinations mattered much less than the step from
+persistence, the zero-shot foundation model and the learned combinations to any of them. The two-branch versions of
+TRG-Net, which were not chosen on validation, scored slightly better than the chosen three-branch version; this is
+reported only descriptively.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{F1_dkasc_test_nrmse.pdf}
+\caption{DKASC test split: transition-window nRMSE of every forecaster at 1~h and 4~h, mean of the per-seed values
+(persistence, far behind, and the Oracle, which sees the future label, are not shown). Blue: in the 90\% model
+confidence set (exploratory, day bootstrap).}
+\label{fig:dkasc-scores}
+\end{figure}
+
+\input{generated/tab_dkasc_scores}
+
+\subsection{Two-model hybrids against their components}\label{sec:pairwise}
+A hybrid of two models is useful only if it is more accurate than each model it combines. We therefore compared each
+of the six two-model hybrids -- the three equal-weight averages and the three two-branch TRG-Nets -- with each of its
+two components alone, at both horizons (Table~\ref{tab:pairwise}). This analysis is exploratory: it was defined
+after the test split had been scored and after the point values in Table~\ref{tab:dkasc-scores} had been seen; its
+family of \PairwiseN{} comparisons was fixed before any of them was computed, and all of them are reported. Holm's
+correction is applied over all \PairwiseN{}, with the significance rule of Section~\ref{sec:protocol-exploratory}.
+
+In most comparisons the hybrid had the lower point error, and the averages were below both of their components at
+both horizons except for xLSTM+Mamba against Mamba at 1~h, where the two were virtually equal and the average was marginally
+worse. The differences were small,
+however, and only \PairwiseSig{} of the \PairwiseN{} comparisons met the significance rule: the Mamba+TimeXer average
+against TimeXer, the weaker of its two components at 1~h. Several other average-versus-component differences had
+an upper bound below zero -- for the xLSTM+TimeXer average at 1~h, against both of its components -- but none of
+them survived the correction. No hybrid was significantly better than both of its components, and no two-branch
+TRG-Net was significantly better than either of its components. In these data, combining two of the experts lowered
+the error significantly only relative to the weaker component, in one case, and never relative to the stronger one.
+
+\input{generated/tab_pairwise}
+
+\subsection{The best hybrid against the references}\label{sec:exploratory}
+Table~\ref{tab:exploratory} lists the exploratory comparisons. The best hybrid on validation was the equal-weight
+xLSTM+Mamba average at both horizons. It was significantly better than smart persistence (by
+\ExHybSpOneDiff{} percentage points at 1~h and \ExHybSpFourDiff{} at 4~h; Holm-adjusted p = \ExHybSpOneHolm{} and
+\ExHybSpFourHolm{}) and than Chronos-2 (\ExHybChronosOneDiff{} and \ExHybChronosFourDiff{}; p = \ExHybChronosOneHolm{}
+and \ExHybChronosFourHolm{}), but not significantly better than the best single model chosen on validation
+(\ExHybSingleOneDiff{} and \ExHybSingleFourDiff{}; p = \ExHybSingleOneHolm{} and \ExHybSingleFourHolm{}).
+
+\input{generated/tab_exploratory}
+
+\subsection{The planned test: TRG-Net against its components}\label{sec:planned}
+The one test whose rules were fixed before the test split was opened asked whether TRG-Net lowers the
+transition-window nRMSE of the strongest of its own components and their simple combinations
+(Section~\ref{sec:protocol}). It did not pass (Table~\ref{tab:planned}, Fig.~\ref{fig:differences}). On the transition windows its nRMSE
 was \MainOneA{} against \MainOneB{} for the comparator (\MainOneComparator{}) at 1~h and \MainFourA{} against
 \MainFourB{} (\MainFourComparator{}) at 4~h: differences of \MainOneDiff{} and \MainFourDiff{} percentage points in
 favour of the comparator, with one-sided 95\% upper bounds of \MainOneUpper{} and \MainFourUpper{} (p =
@@ -16,44 +81,16 @@ label therefore made no measurable difference to the forecast. Against each memb
 separately (Table~\ref{tab:components}), TRG-Net was significantly better than B2 at 1~h after Holm's correction
 and not significantly better than any other member.
 
-Table~\ref{tab:dkasc-scores} and Fig.~\ref{fig:dkasc-scores} show all models, each as the mean of its per-seed
-values, the quantity used in every test. The deep models, their averages and LightGBM form a tight group: at 1~h the
-transition-window nRMSE of the best eighteen models, TRG-Net included, lies within about half a percentage point,
-and TRG-Net is eighteenth. The learned combinations B1a, B1b, B2, C and
-C-ramp are clearly worse than the simple averages, and smart persistence and Chronos-2 are worse than every deep
-model at 4~h. The two-branch versions of TRG-Net, which were not chosen on validation, scored slightly better than
-the chosen three-branch version on the test split; this is reported only descriptively.
+In the exploratory comparisons (Table~\ref{tab:exploratory}), TRG-Net was significantly better than smart
+persistence and Chronos-2 at 4~h only, and the Oracle, whose gate saw the true labels, differed from TRG-Net by \ExOracleOneDiff{} and \ExOracleFourDiff{} percentage points (upper bounds
+\ExOracleOneUpper{} and \ExOracleFourUpper{}).
 
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=\linewidth]{F1_dkasc_test_nrmse.pdf}
-\caption{DKASC test split: transition-window nRMSE of each model at 1~h and 4~h, mean of the per-seed values.
-TRG-Net in blue, the comparator of each horizon in orange.}
-\label{fig:dkasc-scores}
-\end{figure}
-
-\input{generated/tab_planned}
-\input{generated/tab_dkasc_scores}
-\input{generated/tab_components}
-
-\subsection{The risk head}\label{sec:risk}
+\paragraph{The risk head}\label{sec:risk}
 As a classifier of the future regime change, TRG-Net's risk head reached a ROC-AUC of \RiskOneTrgAuc{} at 1~h and
 \RiskFourTrgAuc{} at 4~h on the test split, below the stand-alone LightGBM transition classifier
 (\RiskOneLgbAuc{} and \RiskFourLgbAuc{}; Table~\ref{tab:risk}). The risk signal that reached the gate was thus
 weaker than what a separate classifier extracts from the same history.
 
-\input{generated/tab_risk}
-
-\subsection{Exploratory comparisons}\label{sec:exploratory}
-Table~\ref{tab:exploratory} lists the exploratory comparisons. The best hybrid on validation was the equal-weight
-xLSTM+Mamba average at both horizons. It was significantly better than smart persistence (by
-\ExHybSpOneDiff{} percentage points at 1~h and \ExHybSpFourDiff{} at 4~h; Holm-adjusted p = \ExHybSpOneHolm{} and
-\ExHybSpFourHolm{}) and than Chronos-2 (\ExHybChronosOneDiff{} and \ExHybChronosFourDiff{}; p = \ExHybChronosOneHolm{}
-and \ExHybChronosFourHolm{}), but not significantly better than the best single model chosen on validation
-(\ExHybSingleOneDiff{} and \ExHybSingleFourDiff{}; p = \ExHybSingleOneHolm{} and \ExHybSingleFourHolm{}). TRG-Net was
-significantly better than smart persistence and Chronos-2 at 4~h only. The Oracle, whose gate saw the true labels,
-differed from TRG-Net by \ExOracleOneDiff{} and \ExOracleFourDiff{} percentage points (upper bounds
-\ExOracleOneUpper{} and \ExOracleFourUpper{}).
 
 \begin{figure}[!htbp]
 \centering
@@ -63,27 +100,9 @@ intervals. Circles: planned comparisons; diamonds: exploratory comparisons. Nega
 \label{fig:differences}
 \end{figure}
 
-\input{generated/tab_exploratory}
-
-\subsection{Two-model hybrids against their components}\label{sec:pairwise}
-A hybrid of two models is useful only if it is more accurate than each model it combines. We therefore compared each
-of the six two-model hybrids -- the three equal-weight averages and the three two-branch TRG-Nets -- with each of its
-two components alone, at both horizons (Table~\ref{tab:pairwise}). This analysis is exploratory: it was defined
-after the test split had been scored and after the point values in Table~\ref{tab:dkasc-scores} had been seen; its
-family of \PairwiseN{} comparisons was fixed before any of them was computed, and all of them are reported. Holm's
-correction is applied over all \PairwiseN{}, with the significance rule of Section~\ref{sec:exploratory}.
-
-In most comparisons the hybrid had the lower point error, and the averages were below both of their components at
-both horizons except for xLSTM+Mamba against Mamba at 1~h, where the two were virtually equal and the average was marginally
-worse. The differences were small,
-however, and only \PairwiseSig{} of the \PairwiseN{} comparisons met the significance rule: the Mamba+TimeXer average
-against TimeXer, the weaker of its two components at 1~h. Several other average-versus-component differences had
-an upper bound below zero -- for the xLSTM+TimeXer average at 1~h, against both of its components -- but none of
-them survived the correction. No hybrid was significantly better than both of its components, and no two-branch
-TRG-Net was significantly better than either of its components. In these data, combining two of the experts lowered
-the error significantly only relative to the weaker component, in one case, and never relative to the stronger one.
-
-\input{generated/tab_pairwise}
+\input{generated/tab_planned}
+\input{generated/tab_components}
+\input{generated/tab_risk}
 
 \subsection{A larger risk-loss weight}\label{sec:lambda}
 The weight $\lambda$ of the auxiliary loss was chosen at the edge of its grid (Section~\ref{sec:methods}), and the

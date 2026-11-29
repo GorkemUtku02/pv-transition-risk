@@ -1,22 +1,22 @@
 {
   "output": "results/paper/tables/T2_dkasc_test_planned_tests.csv",
   "output_sha256": "f4f5953486b607e658e5b4d27ac58d5ea57a944856c092f5e2ce09da8bd1cd34",
-  "created_utc": "2026-11-28T16:22:20+00:00",
+  "created_utc": "2026-11-28T17:34:28+00:00",
   "command": [
     "scripts/make_paper_tables.py"
   ],
-  "git_head": "36acf0fb22223ec26099693367b872bb12dfd1bc",
+  "git_head": "0c36c5f890cc244320fe7fd44986a06c37c51a62",
   "worktree": "clean",
   "differing": [],
-  "code_sha256": "478425da98ddb2639d277f85b11b9ce5391da1d959d270aec76cb93d4dee6de3",
+  "code_sha256": "90aa62052f975fc951f2ee8510f9582ee943a5b91ca49449375f0b56b7692d22",
   "code_files": {
     "pvtr/__init__.py": "bd7d39ea0fe1745770fddef5096e15449ae85618b5ed15e3b80804ea3ef2e157",
     "pvtr/provenance.py": "62eee31f8b6653e6e82fe0080779f5225ebd66800d10664e764de044b22bc847",
     "requirements-gpu.txt": "dd94dabf503e64dcd0638a6e165a80555b602a52800b4068d02675969792ce8b",
     "requirements.txt": "50a8c744e557264b13933a87e0e64797ffc71961c8e45ffa2309777aa9d64ffa",
-    "scripts/make_paper_tables.py": "154f5fa422e5efccc1784da4c1a91616f02b989f8f3701fd96ce9b497d996793"
+    "scripts/make_paper_tables.py": "d440e0c44150bebcb104e34332f3a9accdc72186b0cf8a1524d12962fd8a5095"
   },
-  "code_scope_sha256": "69f511d48138e3b9692416eebb7bf1bce02ef1286f05b7219954278b5f4baab4",
+  "code_scope_sha256": "8b88f4e7db207762c33ca45f301e8fedff08170a7a16d51bc27c06b9bca02de5",
   "inputs": [
     {
       "role": "test scores",
@@ -59,6 +59,12 @@
       "name": "exploratory_lambda.json",
       "path": "results/exploratory_lambda.json",
       "sha256": "c06a58797ad6b6d7c734d7da256ea2276fd1015e1f9c3c459b742037fb5a4bdf"
+    },
+    {
+      "role": "mcs",
+      "name": "exploratory_mcs.json",
+      "path": "results/exploratory_mcs.json",
+      "sha256": "9cecd1b4517ec541cd1dedd05d3c68c742b4eaa18ed5a39248522c92760ad016"
     }
   ],
   "python": "3.13.18",

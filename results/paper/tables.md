@@ -212,3 +212,182 @@
 | 4 h | lambda 1 vs xlstm | 14.88 | 14.67 | 0.215 | -1.49 | 1.02 | -0.919 | 1.19 | 0.698 | False | 1.09 | False | 1 | 7.44 | True | 1.00 | False | True |
 | 4 h | lambda 0 vs xlstm | 14.78 | 14.67 | 0.114 | -0.782 | 0.846 | -0.919 | 1.01 | 0.599 | False | 1.05 | False | 0 |  | False |  | None | True |
 
+## T10_model_confidence_set: EXPLORATORY (decision 14): model confidence set
+
+| horizon | bootstrap | model | nRMSE % | MCS p-value | in the MCS (alpha 0.10) | exploratory |
+|---|---|---|---|---|---|---|
+| 1 h | 3-day blocks | static ensemble | 11.15 | 1.00 | True | True |
+| 1 h | 3-day blocks | mamba+timexer | 11.17 | 0.97 | True | True |
+| 1 h | 3-day blocks | trgnet-mamba+timexer-l0 | 11.18 | 0.97 | True | True |
+| 1 h | 3-day blocks | xlstm+timexer | 11.22 | 0.97 | True | True |
+| 1 h | 3-day blocks | trgnet-mamba+timexer-l0.1 | 11.25 | 0.97 | True | True |
+| 1 h | 3-day blocks | mamba | 11.28 | 0.97 | True | True |
+| 1 h | 3-day blocks | xlstm+mamba | 11.28 | 0.97 | True | True |
+| 1 h | 3-day blocks | trgnet-xlstm+mamba-l0.1 | 11.33 | 0.97 | True | True |
+| 1 h | 3-day blocks | trgnet-xlstm+mamba-l0 | 11.36 | 0.97 | True | True |
+| 1 h | 3-day blocks | trgnet-xlstm+timexer-l0.1 | 11.36 | 0.97 | True | True |
+| 1 h | 3-day blocks | tcn_bilstm | 11.38 | 0.97 | True | True |
+| 1 h | 3-day blocks | trgnet-xlstm+timexer-l0 | 11.41 | 0.97 | True | True |
+| 1 h | 3-day blocks | LightGBM | 11.47 | 0.97 | True | True |
+| 1 h | 3-day blocks | timexer | 11.50 | 0.97 | True | True |
+| 1 h | 3-day blocks | trgnet-l0 | 11.53 | 0.95 | True | True |
+| 1 h | 3-day blocks | xlstm | 11.56 | 0.97 | True | True |
+| 1 h | 3-day blocks | itransformer | 11.60 | 0.97 | True | True |
+| 1 h | 3-day blocks | trgnet-l0.1 | 11.66 | 0.97 | True | True |
+| 1 h | 3-day blocks | cnn_bilstm_att | 11.73 | 0.97 | True | True |
+| 1 h | 3-day blocks | patchtst | 11.79 | 0.821 | True | True |
+| 1 h | 3-day blocks | dlinear | 11.87 | 0.0945 | False | True |
+| 1 h | 3-day blocks | B1b | 12.12 | 0.0647 | False | True |
+| 1 h | 3-day blocks | smart persistence | 12.13 | 0.0497 | False | True |
+| 1 h | 3-day blocks | B1a | 12.14 | 0.0168 | False | True |
+| 1 h | 3-day blocks | Chronos-2 | 12.40 | 0.0027 | False | True |
+| 1 h | 3-day blocks | B2 | 13.23 | 0.0008 | False | True |
+| 1 h | 3-day blocks | C | 13.56 | 0.0011 | False | True |
+| 1 h | 3-day blocks | C-ramp | 13.80 | 0.0002 | False | True |
+| 1 h | 3-day blocks | persistence | 20.68 | 0 | False | True |
+| 1 h | days | static ensemble | 11.15 | 1.00 | True | True |
+| 1 h | days | mamba+timexer | 11.17 | 0.973 | True | True |
+| 1 h | days | trgnet-mamba+timexer-l0 | 11.18 | 0.973 | True | True |
+| 1 h | days | xlstm+timexer | 11.22 | 0.973 | True | True |
+| 1 h | days | trgnet-mamba+timexer-l0.1 | 11.25 | 0.973 | True | True |
+| 1 h | days | mamba | 11.28 | 0.973 | True | True |
+| 1 h | days | xlstm+mamba | 11.28 | 0.973 | True | True |
+| 1 h | days | trgnet-xlstm+mamba-l0.1 | 11.33 | 0.973 | True | True |
+| 1 h | days | trgnet-xlstm+mamba-l0 | 11.36 | 0.973 | True | True |
+| 1 h | days | trgnet-xlstm+timexer-l0.1 | 11.36 | 0.973 | True | True |
+| 1 h | days | tcn_bilstm | 11.38 | 0.973 | True | True |
+| 1 h | days | trgnet-xlstm+timexer-l0 | 11.41 | 0.973 | True | True |
+| 1 h | days | LightGBM | 11.47 | 0.973 | True | True |
+| 1 h | days | timexer | 11.50 | 0.973 | True | True |
+| 1 h | days | trgnet-l0 | 11.53 | 0.94 | True | True |
+| 1 h | days | xlstm | 11.56 | 0.973 | True | True |
+| 1 h | days | itransformer | 11.60 | 0.973 | True | True |
+| 1 h | days | trgnet-l0.1 | 11.66 | 0.973 | True | True |
+| 1 h | days | cnn_bilstm_att | 11.73 | 0.973 | True | True |
+| 1 h | days | patchtst | 11.79 | 0.839 | True | True |
+| 1 h | days | dlinear | 11.87 | 0.0883 | False | True |
+| 1 h | days | B1b | 12.12 | 0.08 | False | True |
+| 1 h | days | smart persistence | 12.13 | 0.0782 | False | True |
+| 1 h | days | B1a | 12.14 | 0.02 | False | True |
+| 1 h | days | Chronos-2 | 12.40 | 0.0045 | False | True |
+| 1 h | days | B2 | 13.23 | 0.0005 | False | True |
+| 1 h | days | C | 13.56 | 0.0005 | False | True |
+| 1 h | days | C-ramp | 13.80 | 0.0001 | False | True |
+| 1 h | days | persistence | 20.68 | 0 | False | True |
+| 1 h | days, independent seed indices | static ensemble | 11.15 | 1.00 | True | True |
+| 1 h | days, independent seed indices | mamba+timexer | 11.17 | 0.99 | True | True |
+| 1 h | days, independent seed indices | trgnet-mamba+timexer-l0 | 11.18 | 0.99 | True | True |
+| 1 h | days, independent seed indices | xlstm+timexer | 11.22 | 0.99 | True | True |
+| 1 h | days, independent seed indices | trgnet-mamba+timexer-l0.1 | 11.25 | 0.99 | True | True |
+| 1 h | days, independent seed indices | mamba | 11.28 | 0.99 | True | True |
+| 1 h | days, independent seed indices | xlstm+mamba | 11.28 | 0.99 | True | True |
+| 1 h | days, independent seed indices | trgnet-xlstm+mamba-l0.1 | 11.33 | 0.983 | True | True |
+| 1 h | days, independent seed indices | trgnet-xlstm+mamba-l0 | 11.36 | 0.983 | True | True |
+| 1 h | days, independent seed indices | trgnet-xlstm+timexer-l0.1 | 11.36 | 0.983 | True | True |
+| 1 h | days, independent seed indices | tcn_bilstm | 11.38 | 0.983 | True | True |
+| 1 h | days, independent seed indices | trgnet-xlstm+timexer-l0 | 11.41 | 0.983 | True | True |
+| 1 h | days, independent seed indices | LightGBM | 11.47 | 0.983 | True | True |
+| 1 h | days, independent seed indices | timexer | 11.50 | 0.983 | True | True |
+| 1 h | days, independent seed indices | trgnet-l0 | 11.53 | 0.983 | True | True |
+| 1 h | days, independent seed indices | xlstm | 11.56 | 0.972 | True | True |
+| 1 h | days, independent seed indices | itransformer | 11.60 | 0.943 | True | True |
+| 1 h | days, independent seed indices | trgnet-l0.1 | 11.66 | 0.983 | True | True |
+| 1 h | days, independent seed indices | cnn_bilstm_att | 11.73 | 0.983 | True | True |
+| 1 h | days, independent seed indices | patchtst | 11.79 | 0.775 | True | True |
+| 1 h | days, independent seed indices | dlinear | 11.87 | 0.0578 | False | True |
+| 1 h | days, independent seed indices | B1b | 12.12 | 0.0566 | False | True |
+| 1 h | days, independent seed indices | smart persistence | 12.13 | 0.0578 | False | True |
+| 1 h | days, independent seed indices | B1a | 12.14 | 0.0259 | False | True |
+| 1 h | days, independent seed indices | Chronos-2 | 12.40 | 0.0035 | False | True |
+| 1 h | days, independent seed indices | B2 | 13.23 | 0.0012 | False | True |
+| 1 h | days, independent seed indices | C | 13.56 | 0.0013 | False | True |
+| 1 h | days, independent seed indices | C-ramp | 13.80 | 0.0005 | False | True |
+| 1 h | days, independent seed indices | persistence | 20.68 | 0 | False | True |
+| 4 h | 3-day blocks | static ensemble | 14.27 | 1.00 | True | True |
+| 4 h | 3-day blocks | xlstm+mamba | 14.35 | 0.999 | True | True |
+| 4 h | 3-day blocks | mamba+timexer | 14.37 | 0.999 | True | True |
+| 4 h | 3-day blocks | tcn_bilstm | 14.40 | 0.999 | True | True |
+| 4 h | 3-day blocks | xlstm+timexer | 14.46 | 0.999 | True | True |
+| 4 h | 3-day blocks | trgnet-xlstm+mamba-l0 | 14.49 | 0.999 | True | True |
+| 4 h | 3-day blocks | mamba | 14.50 | 0.999 | True | True |
+| 4 h | 3-day blocks | trgnet-xlstm+timexer-l0.1 | 14.54 | 0.999 | True | True |
+| 4 h | 3-day blocks | trgnet-xlstm+timexer-l0 | 14.59 | 0.999 | True | True |
+| 4 h | 3-day blocks | xlstm | 14.67 | 0.999 | True | True |
+| 4 h | 3-day blocks | trgnet-xlstm+mamba-l0.1 | 14.68 | 0.999 | True | True |
+| 4 h | 3-day blocks | trgnet-mamba+timexer-l0.1 | 14.69 | 0.999 | True | True |
+| 4 h | 3-day blocks | trgnet-mamba+timexer-l0 | 14.76 | 0.999 | True | True |
+| 4 h | 3-day blocks | trgnet-l0 | 14.78 | 0.999 | True | True |
+| 4 h | 3-day blocks | trgnet-l0.1 | 14.90 | 0.999 | True | True |
+| 4 h | 3-day blocks | timexer | 15.00 | 0.959 | True | True |
+| 4 h | 3-day blocks | itransformer | 15.04 | 0.994 | True | True |
+| 4 h | 3-day blocks | LightGBM | 15.15 | 0.739 | True | True |
+| 4 h | 3-day blocks | cnn_bilstm_att | 15.18 | 0.999 | True | True |
+| 4 h | 3-day blocks | dlinear | 15.75 | 0.168 | True | True |
+| 4 h | 3-day blocks | patchtst | 15.77 | 0.311 | True | True |
+| 4 h | 3-day blocks | B1b | 16.51 | 0.0986 | False | True |
+| 4 h | 3-day blocks | B1a | 16.53 | 0.0986 | False | True |
+| 4 h | 3-day blocks | B2 | 16.62 | 0.0735 | False | True |
+| 4 h | 3-day blocks | C-ramp | 16.72 | 0.0651 | False | True |
+| 4 h | 3-day blocks | C | 16.83 | 0.063 | False | True |
+| 4 h | 3-day blocks | smart persistence | 17.02 | 0.063 | False | True |
+| 4 h | 3-day blocks | Chronos-2 | 19.28 | 0 | False | True |
+| 4 h | 3-day blocks | persistence | 50.58 | 0 | False | True |
+| 4 h | days | static ensemble | 14.27 | 1.00 | True | True |
+| 4 h | days | xlstm+mamba | 14.35 | 0.998 | True | True |
+| 4 h | days | mamba+timexer | 14.37 | 0.998 | True | True |
+| 4 h | days | tcn_bilstm | 14.40 | 0.998 | True | True |
+| 4 h | days | xlstm+timexer | 14.46 | 0.998 | True | True |
+| 4 h | days | trgnet-xlstm+mamba-l0 | 14.49 | 0.998 | True | True |
+| 4 h | days | mamba | 14.50 | 0.998 | True | True |
+| 4 h | days | trgnet-xlstm+timexer-l0.1 | 14.54 | 0.998 | True | True |
+| 4 h | days | trgnet-xlstm+timexer-l0 | 14.59 | 0.998 | True | True |
+| 4 h | days | xlstm | 14.67 | 0.998 | True | True |
+| 4 h | days | trgnet-xlstm+mamba-l0.1 | 14.68 | 0.998 | True | True |
+| 4 h | days | trgnet-mamba+timexer-l0.1 | 14.69 | 0.998 | True | True |
+| 4 h | days | trgnet-mamba+timexer-l0 | 14.76 | 0.998 | True | True |
+| 4 h | days | trgnet-l0 | 14.78 | 0.998 | True | True |
+| 4 h | days | trgnet-l0.1 | 14.90 | 0.998 | True | True |
+| 4 h | days | timexer | 15.00 | 0.945 | True | True |
+| 4 h | days | itransformer | 15.04 | 0.992 | True | True |
+| 4 h | days | LightGBM | 15.15 | 0.701 | True | True |
+| 4 h | days | cnn_bilstm_att | 15.18 | 0.998 | True | True |
+| 4 h | days | dlinear | 15.75 | 0.0935 | False | True |
+| 4 h | days | patchtst | 15.77 | 0.278 | True | True |
+| 4 h | days | B1b | 16.51 | 0.0935 | False | True |
+| 4 h | days | B1a | 16.53 | 0.0866 | False | True |
+| 4 h | days | B2 | 16.62 | 0.0295 | False | True |
+| 4 h | days | C-ramp | 16.72 | 0.0264 | False | True |
+| 4 h | days | C | 16.83 | 0.0188 | False | True |
+| 4 h | days | smart persistence | 17.02 | 0.031 | False | True |
+| 4 h | days | Chronos-2 | 19.28 | 0 | False | True |
+| 4 h | days | persistence | 50.58 | 0 | False | True |
+| 4 h | days, independent seed indices | static ensemble | 14.27 | 1.00 | True | True |
+| 4 h | days, independent seed indices | xlstm+mamba | 14.35 | 1.00 | True | True |
+| 4 h | days, independent seed indices | mamba+timexer | 14.37 | 1.00 | True | True |
+| 4 h | days, independent seed indices | tcn_bilstm | 14.40 | 1.00 | True | True |
+| 4 h | days, independent seed indices | xlstm+timexer | 14.46 | 1.00 | True | True |
+| 4 h | days, independent seed indices | trgnet-xlstm+mamba-l0 | 14.49 | 1.00 | True | True |
+| 4 h | days, independent seed indices | mamba | 14.50 | 1.00 | True | True |
+| 4 h | days, independent seed indices | trgnet-xlstm+timexer-l0.1 | 14.54 | 1.00 | True | True |
+| 4 h | days, independent seed indices | trgnet-xlstm+timexer-l0 | 14.59 | 1.00 | True | True |
+| 4 h | days, independent seed indices | xlstm | 14.67 | 1.00 | True | True |
+| 4 h | days, independent seed indices | trgnet-xlstm+mamba-l0.1 | 14.68 | 1.00 | True | True |
+| 4 h | days, independent seed indices | trgnet-mamba+timexer-l0.1 | 14.69 | 1.00 | True | True |
+| 4 h | days, independent seed indices | trgnet-mamba+timexer-l0 | 14.76 | 1.00 | True | True |
+| 4 h | days, independent seed indices | trgnet-l0 | 14.78 | 1.00 | True | True |
+| 4 h | days, independent seed indices | trgnet-l0.1 | 14.90 | 1.00 | True | True |
+| 4 h | days, independent seed indices | timexer | 15.00 | 0.983 | True | True |
+| 4 h | days, independent seed indices | itransformer | 15.04 | 0.988 | True | True |
+| 4 h | days, independent seed indices | LightGBM | 15.15 | 0.618 | True | True |
+| 4 h | days, independent seed indices | cnn_bilstm_att | 15.18 | 1.00 | True | True |
+| 4 h | days, independent seed indices | dlinear | 15.75 | 0.128 | True | True |
+| 4 h | days, independent seed indices | patchtst | 15.77 | 0.204 | True | True |
+| 4 h | days, independent seed indices | B1b | 16.51 | 0.128 | True | True |
+| 4 h | days, independent seed indices | B1a | 16.53 | 0.128 | True | True |
+| 4 h | days, independent seed indices | B2 | 16.62 | 0.0509 | False | True |
+| 4 h | days, independent seed indices | C-ramp | 16.72 | 0.0509 | False | True |
+| 4 h | days, independent seed indices | C | 16.83 | 0.0311 | False | True |
+| 4 h | days, independent seed indices | smart persistence | 17.02 | 0.0509 | False | True |
+| 4 h | days, independent seed indices | Chronos-2 | 19.28 | 0 | False | True |
+| 4 h | days, independent seed indices | persistence | 50.58 | 0 | False | True |
+

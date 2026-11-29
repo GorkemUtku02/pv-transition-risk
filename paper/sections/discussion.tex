@@ -1,5 +1,22 @@
 \section{Discussion}\label{sec:discussion}
 
+\subsection{What the comparison shows}
+Inside the transitions of this test period, the recent deep architectures, their simple combinations and LightGBM
+could not be told apart: the model confidence set kept \McsOneN{} and \McsFourN{} of the \McsModels{} forecasters,
+including every TRG-Net version, and the ranking within it is not supported by the data. The clear differences lay
+elsewhere -- between all of these and persistence, the zero-shot Chronos-2 and the learned combinations. For a
+practitioner at a site with its own training history, this means that a well-trained recent model or a simple
+average of several of them is a sound choice, and that the effort of designing a more elaborate combination is not
+repaid in these data.
+
+Averaging experts of different architectures gave the lowest point errors in-domain: in the exploratory analysis,
+the best hybrid chosen on validation beat smart persistence and Chronos-2 at both horizons, but its margin over the
+best single deep model was small and not significant. Compared with their own components, the averages had a lower
+point error in almost every case, yet only one of these differences was significant, against the weaker of the two combined experts
+(Section~\ref{sec:pairwise}). The learned combinations (B1a, B1b, B2, C, C-ramp), which
+have to learn their weights or switching rules from 74 validation days, were consistently worse than the plain
+averages; with this little data, simple combinations are hard to beat.
+
 \subsection{Why the transition-risk gate did not help}
 Three observations point to the same explanation. First, the experts form a tight group on the transition windows
 (Table~\ref{tab:dkasc-scores}); when they err in the same direction, no convex combination of their forecasts can
@@ -32,15 +49,6 @@ significantly beat their own components either (Section~\ref{sec:pairwise}), nor
 does explain is the size of the errors, and why choices made on small validation differences, such as the version of
 the network, did not carry over to the test split.
 
-\subsection{What did help}
-Averaging experts of different architectures was the most reliable choice in-domain: in the exploratory analysis,
-the best hybrid chosen on validation beat smart persistence and Chronos-2 at both horizons, but its margin over the
-best single deep model was small and not significant. Compared with their own components, the averages had a lower
-point error in almost every case, yet only one of these differences was significant, against the weaker of the two combined experts
-(Section~\ref{sec:pairwise}). The learned combinations (B1a, B1b, B2, C, C-ramp), which
-have to learn their weights or switching rules from 74 validation days, were consistently worse than the plain
-averages; with this little data, simple combinations are hard to beat.
-
 \subsection{Transfer to other plants}
 Models trained on one desert site lost much of their accuracy at three Chinese plants, to the point that none beat
 smart persistence at 1~h, while the zero-shot Chronos-2, trained on neither dataset, was the most accurate in four of
@@ -71,5 +79,10 @@ these input differences.
 \item Chronos-2 receives its inputs in its own format, not the fixed 96-step window of the trained models.
 \item No numerical weather prediction was used; with NWP, the risk of a regime change could be anticipated further
 ahead.
-\item The exploratory analyses and their reporting rule were defined after the test split had been opened.
+\item The exploratory analyses and their reporting rule were defined after the test split had been opened. The model
+confidence set adapts the procedure of \citet{hansen2011mcs} to a nonlinear error measure and a day and seed
+bootstrap; with \MainOneDays{} (1~h) and \MainFourDays{} (4~h) test days that contain transition windows and three
+seeds, it can separate only large differences.
+\item The paper was first written around TRG-Net and was reframed around the comparison of all forecasters after
+all test results had been seen; no analysis or result changed (Section~\ref{sec:protocol}).
 \end{itemize}

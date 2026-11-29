@@ -11,6 +11,11 @@ components and their simple combinations''. The main analysis is therefore not a
 in the strict sense; it is a test whose rules were fixed on validation data before the test split was opened. The
 original claim is reported with the same method (Table~\ref{tab:planned}, strongest rival).
 
+The presentation of the study changed once more after all test results had been seen (28 November 2026): the paper
+now opens with the comparison of all forecasters, which was the starting question of the study, rather than with
+TRG-Net. No analysis, choice or result was changed by this; the planned test of TRG-Net is reported in full in
+Section~\ref{sec:planned}, and no superiority among all forecasters was planned or is claimed.
+
 \subsection{Metric, comparator and pass criterion}
 The error measure is $\text{nRMSE} = 100 \cdot \text{RMSE}$ of per-unit power, i.e.\ in percent of capacity. The
 primary metric is the nRMSE on the transition windows at 1~h and 4~h on the DKASC test split. The comparator is
@@ -76,9 +81,9 @@ on each station, on that station's common rows with its own smart persistence as
 statistics above but are descriptive: no success criterion applies to State Grid. Chronos-2 is run zero-shot on the
 same stations.
 
-\subsection{Exploratory analyses}
-The analyses in Section~\ref{sec:exploratory} were defined after the test split had been opened and are labelled
-exploratory. To keep the test result from choosing what is compared, the ``best hybrid'' (from the three pairwise
+\subsection{Exploratory analyses}\label{sec:protocol-exploratory}
+The analyses in Sections~\ref{sec:all} (the model confidence set), \ref{sec:pairwise}, \ref{sec:exploratory} and
+\ref{sec:lambda} were defined after the test split had been opened and are labelled exploratory. To keep the test result from choosing what is compared, the ``best hybrid'' (from the three pairwise
 averages and the six combinations of Section~\ref{sec:combiners}) and the ``best single model'' (from the eight deep
 models and LightGBM) are chosen on the validation split with the rule above. Holm's correction is applied over the
 eight comparisons of each horizon, and an exploratory difference is called significant only if both the percentile
@@ -86,3 +91,15 @@ bound is below zero and the Holm-adjusted basic p-value is below 0.05; this repo
 results were seen. The comparison of each two-model hybrid with each of its components (Section~\ref{sec:pairwise})
 was added later, after the point values of the test split had been seen; its family of 24 comparisons was fixed
 before any of them was computed, and Holm's correction is applied over all of them.
+
+The model confidence set \citep{hansen2011mcs} of Section~\ref{sec:all} was defined, in the same way, after the point
+values had been seen and before it was computed. It contains every forecaster of Table~\ref{tab:dkasc-scores} except
+the Oracle, which sees the future label (\McsModels{} forecasters), at 1~h and 4~h separately. We use the $T_{\max}$
+elimination of \citet{hansen2011mcs} with the loss and the bootstrap of the planned test: the loss of a model is the
+mean of its per-seed transition-window nRMSE, and each replicate draws days with replacement and one seed index, the
+same for every model ($B = 10\,000$). The model whose loss lies furthest above the mean of the remaining set,
+relative to its bootstrap standard deviation, is removed while the hypothesis of equal accuracy is rejected; the MCS
+p-value of a model is the largest p-value of the tests up to its removal. The set at the 10\% level, our choice for
+this exploratory analysis, contains the models with an MCS p-value of at least 0.10. This is an adaptation: Hansen et
+al.\ work with mean losses of a time series, not with a nonlinear error measure under a day and seed bootstrap. As
+sensitivity checks, the set is recomputed with three-day blocks and with an independent seed index for each model.

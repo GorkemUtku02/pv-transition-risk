@@ -1,56 +1,110 @@
 ﻿# pv-transition-risk
 
-Code, results and paper source for a short-term PV power forecasting study: **can a weather-regime transition be
-anticipated from past measurements only (no NWP), and does using that estimate improve PV power forecasts where errors
-are largest?** The proposed model, TRG-Net, combines xLSTM, Mamba and TimeXer through a gate fed by the predicted
-probability of a regime change within the horizon.
+Code, results and paper source for a short-term PV power forecasting study: **which forecasters stay accurate when
+the weather regime changes, and does that hold at other sites?** 29 forecasters are compared inside weather-regime
+transitions: eight deep models (xLSTM, Mamba, TimeXer, PatchTST, iTransformer, DLinear, CNN-BiLSTM-Attention,
+TCN-BiLSTM), the pairwise averages and a static ensemble of the three experts, five learned combinations, versions
+of TRG-Net (a new network that gates the three experts by a predicted risk of a regime change), LightGBM, the
+zero-shot Chronos-2 foundation model, persistence and smart persistence. No numerical weather prediction is used.
 
 - **Data.** DKASC Alice Springs (2019–2020, 15 min) is the only training set: every model, setting and choice is made
   on it. State Grid stations 1, 2 and 6 (Chen & Xu, 2022) are test sets only: models trained on DKASC are applied to
   them without retraining (decision 10).
 - **Protocol.** Chronological 70 / 10 / 20 split. Every rule is in a dated decision log (`docs/kararlar.md`). The
-  planned test was fixed on validation and scored once (decision 9), and every result file carries a provenance record.
-- **Paper.** LaTeX draft in `paper/`; its tables and number macros are generated from the result files.
+  one planned test (TRG-Net against its own components) was fixed on validation and scored once (decision 9); the
+  comparison of all forecasters, the model confidence set and the other analyses were made after it and are
+  labelled exploratory. Every result file carries a provenance record.
+- **Paper.** LaTeX draft in `paper/`; its tables and number macros are generated from the result files. The study
+  was first written up around TRG-Net and was reframed around the comparison of all forecasters after all test
+  results had been seen (decision 14); no analysis or result changed.
 
 ## Status (28 November 2026)
 
-All planned experiments are done and the paper draft is written. **The main claim was not supported.**
+All experiments are done and the paper draft is written.
 
 ## Main results
 
-DKASC test split (7 Aug – 31 Dec 2020), transition windows. nRMSE is in % of capacity, as the mean of the per-seed
-values over 3 seeds. Full tables: `results/paper/tables.md`.
+### All forecasters on the DKASC test split
 
-| Result | 1 h | 4 h | File |
+7 Aug – 31 Dec 2020, transition windows (origins where the weather regime changes within the horizon). nRMSE in % of
+capacity, mean of the per-seed values (3 seeds); lower is better. **Bold / yes:** in the 90% model confidence set,
+i.e. not distinguishable from the best at the 10% level (exploratory, day bootstrap; decision 14,
+`results/exploratory_mcs.json`). Full tables: `results/paper/tables.md`.
+
+| # | Model | Type | 1 h | in MCS (1 h) | 4 h | in MCS (4 h) |
+|---|---|---|---|---|---|---|
+| 1 | Static ensemble of the 3 experts | fixed combination | **11.15** | yes | **14.27** | yes |
+| 2 | Mamba+TimeXer average | average of two | **11.17** | yes | **14.37** | yes |
+| 3 | TRG-Net 2 branches, Mamba+TimeXer, no risk loss | gated hybrid | **11.18** | yes | **14.76** | yes |
+| 4 | xLSTM+TimeXer average | average of two | **11.22** | yes | **14.46** | yes |
+| 5 | TRG-Net 2 branches, Mamba+TimeXer | gated hybrid | **11.25** | yes | **14.69** | yes |
+| 6 | Mamba | deep model | **11.28** | yes | **14.50** | yes |
+| 7 | xLSTM+Mamba average | average of two | **11.28** | yes | **14.35** | yes |
+| 8 | TRG-Net 2 branches, xLSTM+Mamba | gated hybrid | **11.33** | yes | **14.68** | yes |
+| 9 | TRG-Net 2 branches, xLSTM+Mamba, no risk loss | gated hybrid | **11.36** | yes | **14.49** | yes |
+| 10 | TRG-Net 2 branches, xLSTM+TimeXer | gated hybrid | **11.36** | yes | **14.54** | yes |
+| 11 | TCN-BiLSTM | deep model | **11.38** | yes | **14.40** | yes |
+| 12 | TRG-Net 2 branches, xLSTM+TimeXer, no risk loss | gated hybrid | **11.41** | yes | **14.59** | yes |
+| 13 | LightGBM | gradient boosting | **11.47** | yes | **15.15** | yes |
+| 14 | TimeXer | deep model | **11.50** | yes | **15.00** | yes |
+| 15 | TRG-Net (3 branches), no risk loss | gated hybrid | **11.53** | yes | **14.78** | yes |
+| 16 | xLSTM | deep model | **11.56** | yes | **14.67** | yes |
+| 17 | iTransformer | deep model | **11.60** | yes | **15.04** | yes |
+| 18 | TRG-Net (3 branches) | gated hybrid | **11.66** | yes | **14.90** | yes |
+| 19 | TRG-Net, Oracle gate (sees the future label) | diagnostic | 11.70 | — | 14.87 | — |
+| 20 | CNN-BiLSTM-Attention | deep model | **11.73** | yes | **15.18** | yes |
+| 21 | PatchTST | deep model | **11.79** | yes | **15.77** | yes |
+| 22 | DLinear | deep model | 11.87 | no | 15.75 | no |
+| 23 | B1b | learned combination | 12.12 | no | 16.51 | no |
+| 24 | Smart persistence | reference | 12.13 | no | 17.02 | no |
+| 25 | B1a | learned combination | 12.14 | no | 16.53 | no |
+| 26 | Chronos-2 (zero-shot) | foundation model | 12.40 | no | 19.28 | no |
+| 27 | B2 | learned combination | 13.23 | no | 16.62 | no |
+| 28 | C | learned combination | 13.56 | no | 16.83 | no |
+| 29 | C-ramp | learned combination | 13.80 | no | 16.72 | no |
+| 30 | Persistence | reference | 20.68 | no | 50.58 | no |
+
+- **Model confidence set.** 20 of the 29 forecasters cannot be told apart from the best at either horizon: every
+  trained deep model except DLinear, the averages, the static ensemble, every TRG-Net version and LightGBM. Outside
+  the set at both horizons: smart persistence, Chronos-2, persistence, DLinear and the learned combinations.
+  Sensitivity checks: with 3-day blocks 20 / 21 models, with independent seed indices 20 / 23.
+- **Combining.** Each two-model hybrid against each of its two components (24 comparisons): 1 significant (the
+  Mamba+TimeXer average against TimeXer at 1 h); no hybrid beat both of its components
+  (`results/exploratory_pairwise.json`). The best hybrid chosen on validation (xLSTM+Mamba average) beat smart
+  persistence (Δ −0.85 / −2.67; Holm p 0.027 / 0.002) and Chronos-2 (Holm p 0.004 / < 0.001), but not the best
+  single model (Holm p 0.40 / 0.99).
+- **Planned test (decision 9): TRG-Net against the strongest of its own components** (1 h: xLSTM+Mamba average;
+  4 h: xLSTM). Not supported: 11.66 vs 11.28 (Δ +0.38, upper bound 0.92) and 14.90 vs 14.67 (Δ +0.23, upper bound
+  0.97); the all-daytime guard failed (1.066, 1.081). The risk loss gave no gain (Δ +0.13 / +0.12 against the same
+  network without it), its risk head was a weaker classifier than a stand-alone LightGBM (ROC-AUC 0.72 / 0.74 vs
+  0.86 / 0.85), a gate given the true future label (Oracle) did not help, and larger risk-loss weights (λ = 0.3 and
+  1.0) did not change the result (`results/test_inference.json`, `results/exploratory_lambda.json`).
+
+### Transfer to State Grid, without retraining
+
+Transition windows, nRMSE % at 1 h / 4 h (`results/transfer_inference.json`, `results/paper/tables.md`):
+
+| Model | Station 1 | Station 2 | Station 6 |
 |---|---|---|---|
-| **Planned test (decision 9):** TRG-Net vs its comparator (1 h: xLSTM+Mamba average; 4 h: xLSTM) | 11.66 vs 11.28 (Δ +0.38, upper bound 0.92) | 14.90 vs 14.67 (Δ +0.23, upper bound 0.97) | `results/test_inference.json` |
-| All-daytime guard (upper bound of the ratio, must be < 1.02) | 1.066, fails | 1.081, fails | same |
-| TRG-Net vs the same network without the risk loss | Δ +0.13 | Δ +0.12 | same |
-| Risk head ROC-AUC vs a stand-alone LightGBM classifier | 0.72 vs 0.86 | 0.74 vs 0.85 | same |
-| Oracle (gate given the true future label) vs TRG-Net | Δ +0.05 | Δ −0.03 | `results/exploratory_test.json` |
+| Chronos-2 (zero-shot) | **10.96** / 20.46 | **9.34** / **14.12** | 10.11 / **16.84** |
+| Smart persistence | 11.04 / **18.92** | 10.14 / 17.01 | **10.09** / 18.13 |
+| Mamba+TimeXer average | 15.79 / 19.03 | 12.36 / 19.00 | 10.55 / 18.78 |
+| xLSTM+TimeXer average | 17.58 / 20.30 | 13.70 / 20.21 | 10.98 / 17.63 |
+| TimeXer | 16.88 / 21.85 | 13.04 / 17.55 | 11.44 / 18.41 |
+| TRG-Net (3 branches) | 20.71 / 21.18 | 14.13 / 22.21 | 11.46 / 19.89 |
+| TRG-Net, no risk loss | 20.86 / 21.52 | 14.41 / 22.96 | 11.87 / 20.22 |
+| Mamba | 23.01 / 23.36 | 13.56 / 22.75 | 10.86 / 20.87 |
+| xLSTM+Mamba average | 24.58 / 24.23 | 14.87 / 23.30 | 11.26 / 19.22 |
+| xLSTM | 27.16 / 26.88 | 16.95 / 25.96 | 13.54 / 18.90 |
 
-Exploratory analyses (made after the test split had been scored; decisions 11 and 12):
+- No DKASC-trained model beat smart persistence at 1 h, at any station; Chronos-2 had the lowest error in 4 of the
+  6 station–horizon cases. Among the trained models, TimeXer and the averages containing it transferred best; xLSTM
+  was the worst in 5 of 6 cases.
 
-- **Best hybrid chosen on validation (xLSTM+Mamba average):**
-  - better than smart persistence (Δ −0.85 at 1 h and −2.67 at 4 h; Holm p 0.027 and 0.002);
-  - better than Chronos-2 (Holm p 0.004 and < 0.001);
-  - not significantly better than the best single model (Holm p 0.40 and 0.99).
-- **Each two-model hybrid against each of its two components (24 comparisons):** 1 significant (the Mamba+TimeXer
-  average against TimeXer at 1 h). No hybrid beat both of its components (`results/exploratory_pairwise.json`).
-- **Larger risk-loss weights (λ = 0.3 and 1.0):** none better than the comparator, 0 of 4 significant
-  (`results/exploratory_lambda.json`).
-
-Transfer to State Grid, without retraining (`results/transfer_inference.json`):
-
-- No DKASC-trained model beat smart persistence at 1 h, at any station.
-- Zero-shot Chronos-2 had the lowest error in 4 of the 6 station–horizon cases.
-- Among the trained models, TimeXer and the averages containing it transferred best; xLSTM was the worst in 5 of 6
-  cases.
-- TRG-Net had a lower point error than its comparator at stations 1 and 2 and a higher one at station 6, with mixed
-  statistical support.
-
-In short: transitions can be predicted from past data (phase 1 below), but this did not improve the forecasts.
-Simple averages of the experts were the most reliable hybrid.
+**In short:** in-domain, the recent deep models, their simple combinations and LightGBM are statistically one group
+inside the transitions, and combining (simple, learned or gated) adds little; at a new site without training
+history, a zero-shot foundation model or persistence is the safer start. Transitions themselves can be predicted
+from past data (phase 1 below), but that did not improve the forecasts.
 
 ## Protocol history
 
@@ -93,7 +147,8 @@ requires `scripts/check_transfer_weights.py` to have tied every applied run to i
 After both test splits were opened: exploratory comparisons (`scripts/exploratory_comparisons.py` and
 `scripts/pairwise_hybrids.py`, each two-model hybrid against its two components; decision 11, always labelled exploratory)
 and the exploratory extension of TRG-Net's lambda grid to 0.3 and 1.0 (decision 12: new files only,
-`pvtr/deep/trg_extra.py`, `scripts/train_trgnet_extra.py` on the project computer, `scripts/lambda_extension.py`) and the paper's tables and figures (`scripts/make_paper_tables.py`,
+`pvtr/deep/trg_extra.py`, `scripts/train_trgnet_extra.py` on the project computer, `scripts/lambda_extension.py`)
+and the model confidence set of every forecaster (decision 14: `pvtr/mcs.py`, `scripts/model_confidence_set.py`) and the paper's tables and figures (`scripts/make_paper_tables.py`,
 `scripts/make_paper_figures.py`; they only read the result files). The paper's LaTeX source is in `paper/`; its
 tables and number macros are written by `scripts/make_latex.py` from the result files, so no number is typed by hand. The State Grid runs of the
 standalone models (the former replication) are kept in the repository but not used.

@@ -1,28 +1,24 @@
 \begin{abstract}
-Short-term photovoltaic (PV) forecast errors concentrate in changing weather, which suggests that a forecaster
-should know when the weather regime is about to change. We test this idea under a locked protocol. TRG-Net, a
-transition-risk-gated network, combines xLSTM, Mamba and TimeXer branches through a gate that receives the
-predicted probability of a weather-regime change within the horizon, learned jointly from an auxiliary
-binary cross-entropy loss on the future regime label; no numerical weather prediction is used. On the
-DKASC Alice Springs data (15-min resolution, 2019--2020), every setting, the weight of the auxiliary loss, the
-network version and the comparator were fixed on the validation split before the planned test was scored, and the
-planned test was scored once.
-The planned claim was that TRG-Net lowers the transition-window nRMSE of the strongest of its own components and
-their simple combinations at both 1~h and 4~h. It was not supported: TRG-Net was \MainOneDiff{} and
-\MainFourDiff{} percentage points worse than the comparators (one-sided 95\% upper bounds \MainOneUpper{} and
-\MainFourUpper{}), its auxiliary loss gave no measurable gain over the same network trained without it, and a
-retrospective diagnostic whose gate saw the true labels did not improve either. In exploratory analyses made after
-the planned test had been scored, larger auxiliary-loss weights did not change this, and the best hybrid chosen on validation (an equal-weight xLSTM+Mamba average) was clearly better
-than smart persistence and the Chronos-2 foundation model, but not than the best single deep model, and no two-model hybrid was significantly better than both of its
-components. When the
-DKASC-trained models were applied unchanged to three State Grid plants in China, none of them beat smart
-persistence at 1~h, and the zero-shot Chronos-2 had the lowest error in four of the six station--horizon cases.
-TRG-Net had a lower point error than its comparator at two of the three plants and a higher one at the third; these
-comparisons are descriptive. We release the
-code, the dated decision log and a provenance record for every result.
+Short-term photovoltaic (PV) forecast errors are largest when the weather regime changes, yet new forecasters are
+usually proposed one at a time and tested at one site. We compare \McsModels{} forecasters inside weather-regime
+transitions under one locked protocol: eight deep models including xLSTM, Mamba and TimeXer, their pairwise averages
+and a static ensemble, five learned combinations, versions of TRG-Net (a network that gates the three experts by a
+predicted risk of a regime change), LightGBM, the zero-shot Chronos-2 foundation model and persistence baselines.
+All models were trained on DKASC Alice Springs (15-min data, 2019--2020); every setting was fixed on validation data
+and recorded with its date, and the planned test was scored once. On the DKASC test split, the trained deep models,
+their simple combinations and LightGBM formed a tight group: a model confidence set at the 10\% level, computed
+after the test, kept \McsOneN{} of the \McsModels{} forecasters at 1~h and \McsFourN{} at 4~h and excluded smart
+persistence, Chronos-2, the learned combinations and DLinear. The planned test, that TRG-Net beats the strongest of
+its own components, was not supported (\MainOneDiff{} and \MainFourDiff{} percentage points of capacity worse than
+the comparator at 1~h and 4~h); larger risk-loss weights did not change this, and no two-model hybrid was
+significantly better than both of its components. Applied without retraining to three State Grid plants in China,
+no DKASC-trained model beat smart persistence at 1~h, and Chronos-2 had the lowest error in four of six cases.
+In-domain, the choice among recent deep architectures and their simple combinations mattered little; at a new site,
+a zero-shot or persistence model was the safer start. We release the code, the dated decision log and a provenance
+record for every result.
 \end{abstract}
 
 \begin{keyword}
-photovoltaic power forecasting \sep weather-regime transitions \sep mixture of experts \sep
-locked evaluation protocol \sep negative result \sep transfer learning
+photovoltaic power forecasting \sep weather-regime transitions \sep model comparison \sep
+model confidence set \sep hybrid forecasting \sep locked evaluation protocol \sep transfer
 \end{keyword}

@@ -1,0 +1,175 @@
+horizon,bootstrap,model,nRMSE %,MCS p-value,in the MCS (alpha 0.10),exploratory
+1 h,3-day blocks,static ensemble,11.148149519119173,1.0,True,True
+1 h,3-day blocks,mamba+timexer,11.166064466731035,0.97,True,True
+1 h,3-day blocks,trgnet-mamba+timexer-l0,11.17699595621142,0.97,True,True
+1 h,3-day blocks,xlstm+timexer,11.217780750082257,0.97,True,True
+1 h,3-day blocks,trgnet-mamba+timexer-l0.1,11.25163940236964,0.97,True,True
+1 h,3-day blocks,mamba,11.278709777597806,0.97,True,True
+1 h,3-day blocks,xlstm+mamba,11.27996126620166,0.97,True,True
+1 h,3-day blocks,trgnet-xlstm+mamba-l0.1,11.330380724377802,0.97,True,True
+1 h,3-day blocks,trgnet-xlstm+mamba-l0,11.3564549881283,0.97,True,True
+1 h,3-day blocks,trgnet-xlstm+timexer-l0.1,11.359946033295907,0.97,True,True
+1 h,3-day blocks,tcn_bilstm,11.378731366918752,0.97,True,True
+1 h,3-day blocks,trgnet-xlstm+timexer-l0,11.410649234568373,0.97,True,True
+1 h,3-day blocks,LightGBM,11.469995240330036,0.97,True,True
+1 h,3-day blocks,timexer,11.50163338858592,0.97,True,True
+1 h,3-day blocks,trgnet-l0,11.52528398235337,0.95,True,True
+1 h,3-day blocks,xlstm,11.562430295064681,0.97,True,True
+1 h,3-day blocks,itransformer,11.602855983085618,0.97,True,True
+1 h,3-day blocks,trgnet-l0.1,11.655106662973779,0.97,True,True
+1 h,3-day blocks,cnn_bilstm_att,11.733248165198878,0.97,True,True
+1 h,3-day blocks,patchtst,11.793222102696845,0.8212,True,True
+1 h,3-day blocks,dlinear,11.871087456537934,0.0945,False,True
+1 h,3-day blocks,B1b,12.118815193680376,0.0647,False,True
+1 h,3-day blocks,smart persistence,12.129587696037158,0.0497,False,True
+1 h,3-day blocks,B1a,12.144545085867497,0.0168,False,True
+1 h,3-day blocks,Chronos-2,12.39723300983303,0.0027,False,True
+1 h,3-day blocks,B2,13.225896184065656,0.0008,False,True
+1 h,3-day blocks,C,13.556730654335164,0.0011,False,True
+1 h,3-day blocks,C-ramp,13.803800794727133,0.0002,False,True
+1 h,3-day blocks,persistence,20.68410533577557,0.0,False,True
+1 h,days,static ensemble,11.148149519119173,1.0,True,True
+1 h,days,mamba+timexer,11.166064466731035,0.9727,True,True
+1 h,days,trgnet-mamba+timexer-l0,11.17699595621142,0.9727,True,True
+1 h,days,xlstm+timexer,11.217780750082257,0.9727,True,True
+1 h,days,trgnet-mamba+timexer-l0.1,11.25163940236964,0.9727,True,True
+1 h,days,mamba,11.278709777597806,0.9727,True,True
+1 h,days,xlstm+mamba,11.27996126620166,0.9727,True,True
+1 h,days,trgnet-xlstm+mamba-l0.1,11.330380724377802,0.9727,True,True
+1 h,days,trgnet-xlstm+mamba-l0,11.3564549881283,0.9727,True,True
+1 h,days,trgnet-xlstm+timexer-l0.1,11.359946033295907,0.9727,True,True
+1 h,days,tcn_bilstm,11.378731366918752,0.9727,True,True
+1 h,days,trgnet-xlstm+timexer-l0,11.410649234568373,0.9727,True,True
+1 h,days,LightGBM,11.469995240330036,0.9727,True,True
+1 h,days,timexer,11.50163338858592,0.9727,True,True
+1 h,days,trgnet-l0,11.52528398235337,0.9402,True,True
+1 h,days,xlstm,11.562430295064681,0.9727,True,True
+1 h,days,itransformer,11.602855983085618,0.9727,True,True
+1 h,days,trgnet-l0.1,11.655106662973779,0.9727,True,True
+1 h,days,cnn_bilstm_att,11.733248165198878,0.9727,True,True
+1 h,days,patchtst,11.793222102696845,0.8389,True,True
+1 h,days,dlinear,11.871087456537934,0.0883,False,True
+1 h,days,B1b,12.118815193680376,0.08,False,True
+1 h,days,smart persistence,12.129587696037158,0.0782,False,True
+1 h,days,B1a,12.144545085867497,0.02,False,True
+1 h,days,Chronos-2,12.39723300983303,0.0045,False,True
+1 h,days,B2,13.225896184065656,0.0005,False,True
+1 h,days,C,13.556730654335164,0.0005,False,True
+1 h,days,C-ramp,13.803800794727133,0.0001,False,True
+1 h,days,persistence,20.68410533577557,0.0,False,True
+1 h,"days, independent seed indices",static ensemble,11.148149519119173,1.0,True,True
+1 h,"days, independent seed indices",mamba+timexer,11.166064466731035,0.9895,True,True
+1 h,"days, independent seed indices",trgnet-mamba+timexer-l0,11.17699595621142,0.9895,True,True
+1 h,"days, independent seed indices",xlstm+timexer,11.217780750082257,0.9895,True,True
+1 h,"days, independent seed indices",trgnet-mamba+timexer-l0.1,11.25163940236964,0.9895,True,True
+1 h,"days, independent seed indices",mamba,11.278709777597806,0.9895,True,True
+1 h,"days, independent seed indices",xlstm+mamba,11.27996126620166,0.9895,True,True
+1 h,"days, independent seed indices",trgnet-xlstm+mamba-l0.1,11.330380724377802,0.9831,True,True
+1 h,"days, independent seed indices",trgnet-xlstm+mamba-l0,11.3564549881283,0.9831,True,True
+1 h,"days, independent seed indices",trgnet-xlstm+timexer-l0.1,11.359946033295907,0.9831,True,True
+1 h,"days, independent seed indices",tcn_bilstm,11.378731366918752,0.9831,True,True
+1 h,"days, independent seed indices",trgnet-xlstm+timexer-l0,11.410649234568373,0.9831,True,True
+1 h,"days, independent seed indices",LightGBM,11.469995240330036,0.9831,True,True
+1 h,"days, independent seed indices",timexer,11.50163338858592,0.9831,True,True
+1 h,"days, independent seed indices",trgnet-l0,11.52528398235337,0.9831,True,True
+1 h,"days, independent seed indices",xlstm,11.562430295064681,0.9721,True,True
+1 h,"days, independent seed indices",itransformer,11.602855983085618,0.9427,True,True
+1 h,"days, independent seed indices",trgnet-l0.1,11.655106662973779,0.9831,True,True
+1 h,"days, independent seed indices",cnn_bilstm_att,11.733248165198878,0.9831,True,True
+1 h,"days, independent seed indices",patchtst,11.793222102696845,0.7751,True,True
+1 h,"days, independent seed indices",dlinear,11.871087456537934,0.0578,False,True
+1 h,"days, independent seed indices",B1b,12.118815193680376,0.0566,False,True
+1 h,"days, independent seed indices",smart persistence,12.129587696037158,0.0578,False,True
+1 h,"days, independent seed indices",B1a,12.144545085867497,0.0259,False,True
+1 h,"days, independent seed indices",Chronos-2,12.39723300983303,0.0035,False,True
+1 h,"days, independent seed indices",B2,13.225896184065656,0.0012,False,True
+1 h,"days, independent seed indices",C,13.556730654335164,0.0013,False,True
+1 h,"days, independent seed indices",C-ramp,13.803800794727133,0.0005,False,True
+1 h,"days, independent seed indices",persistence,20.68410533577557,0.0,False,True
+4 h,3-day blocks,static ensemble,14.274242271525639,1.0,True,True
+4 h,3-day blocks,xlstm+mamba,14.350463387672336,0.9994,True,True
+4 h,3-day blocks,mamba+timexer,14.372874563784407,0.9994,True,True
+4 h,3-day blocks,tcn_bilstm,14.39749578987656,0.9994,True,True
+4 h,3-day blocks,xlstm+timexer,14.45843049335734,0.9994,True,True
+4 h,3-day blocks,trgnet-xlstm+mamba-l0,14.493444515995064,0.9994,True,True
+4 h,3-day blocks,mamba,14.500787178572502,0.9994,True,True
+4 h,3-day blocks,trgnet-xlstm+timexer-l0.1,14.536818337266276,0.9994,True,True
+4 h,3-day blocks,trgnet-xlstm+timexer-l0,14.592761641707616,0.9994,True,True
+4 h,3-day blocks,xlstm,14.66503717490591,0.9994,True,True
+4 h,3-day blocks,trgnet-xlstm+mamba-l0.1,14.675204504605324,0.9994,True,True
+4 h,3-day blocks,trgnet-mamba+timexer-l0.1,14.69005241144899,0.9994,True,True
+4 h,3-day blocks,trgnet-mamba+timexer-l0,14.759736252825576,0.9994,True,True
+4 h,3-day blocks,trgnet-l0,14.779284839721123,0.9994,True,True
+4 h,3-day blocks,trgnet-l0.1,14.895735085974058,0.9994,True,True
+4 h,3-day blocks,timexer,15.001753608904844,0.9585,True,True
+4 h,3-day blocks,itransformer,15.039255689551887,0.994,True,True
+4 h,3-day blocks,LightGBM,15.14651609243599,0.7387,True,True
+4 h,3-day blocks,cnn_bilstm_att,15.179596906551026,0.9994,True,True
+4 h,3-day blocks,dlinear,15.754839572425025,0.1678,True,True
+4 h,3-day blocks,patchtst,15.769333295262138,0.3106,True,True
+4 h,3-day blocks,B1b,16.51318029503412,0.0986,False,True
+4 h,3-day blocks,B1a,16.53418064776323,0.0986,False,True
+4 h,3-day blocks,B2,16.62467271878511,0.0735,False,True
+4 h,3-day blocks,C-ramp,16.72423182647782,0.0651,False,True
+4 h,3-day blocks,C,16.826840953748064,0.063,False,True
+4 h,3-day blocks,smart persistence,17.018716571192545,0.063,False,True
+4 h,3-day blocks,Chronos-2,19.283350971137377,0.0,False,True
+4 h,3-day blocks,persistence,50.57623118607333,0.0,False,True
+4 h,days,static ensemble,14.274242271525639,1.0,True,True
+4 h,days,xlstm+mamba,14.350463387672336,0.9983,True,True
+4 h,days,mamba+timexer,14.372874563784407,0.9983,True,True
+4 h,days,tcn_bilstm,14.39749578987656,0.9983,True,True
+4 h,days,xlstm+timexer,14.45843049335734,0.9983,True,True
+4 h,days,trgnet-xlstm+mamba-l0,14.493444515995064,0.9983,True,True
+4 h,days,mamba,14.500787178572502,0.9983,True,True
+4 h,days,trgnet-xlstm+timexer-l0.1,14.536818337266276,0.9983,True,True
+4 h,days,trgnet-xlstm+timexer-l0,14.592761641707616,0.9979,True,True
+4 h,days,xlstm,14.66503717490591,0.9979,True,True
+4 h,days,trgnet-xlstm+mamba-l0.1,14.675204504605324,0.9979,True,True
+4 h,days,trgnet-mamba+timexer-l0.1,14.69005241144899,0.9979,True,True
+4 h,days,trgnet-mamba+timexer-l0,14.759736252825576,0.9979,True,True
+4 h,days,trgnet-l0,14.779284839721123,0.9979,True,True
+4 h,days,trgnet-l0.1,14.895735085974058,0.9979,True,True
+4 h,days,timexer,15.001753608904844,0.9454,True,True
+4 h,days,itransformer,15.039255689551887,0.992,True,True
+4 h,days,LightGBM,15.14651609243599,0.7012,True,True
+4 h,days,cnn_bilstm_att,15.179596906551026,0.9979,True,True
+4 h,days,dlinear,15.754839572425025,0.0935,False,True
+4 h,days,patchtst,15.769333295262138,0.2783,True,True
+4 h,days,B1b,16.51318029503412,0.0935,False,True
+4 h,days,B1a,16.53418064776323,0.0866,False,True
+4 h,days,B2,16.62467271878511,0.0295,False,True
+4 h,days,C-ramp,16.72423182647782,0.0264,False,True
+4 h,days,C,16.826840953748064,0.0188,False,True
+4 h,days,smart persistence,17.018716571192545,0.031,False,True
+4 h,days,Chronos-2,19.283350971137377,0.0,False,True
+4 h,days,persistence,50.57623118607333,0.0,False,True
+4 h,"days, independent seed indices",static ensemble,14.274242271525639,1.0,True,True
+4 h,"days, independent seed indices",xlstm+mamba,14.350463387672336,1.0,True,True
+4 h,"days, independent seed indices",mamba+timexer,14.372874563784407,1.0,True,True
+4 h,"days, independent seed indices",tcn_bilstm,14.39749578987656,1.0,True,True
+4 h,"days, independent seed indices",xlstm+timexer,14.45843049335734,1.0,True,True
+4 h,"days, independent seed indices",trgnet-xlstm+mamba-l0,14.493444515995064,1.0,True,True
+4 h,"days, independent seed indices",mamba,14.500787178572502,1.0,True,True
+4 h,"days, independent seed indices",trgnet-xlstm+timexer-l0.1,14.536818337266276,1.0,True,True
+4 h,"days, independent seed indices",trgnet-xlstm+timexer-l0,14.592761641707616,1.0,True,True
+4 h,"days, independent seed indices",xlstm,14.66503717490591,1.0,True,True
+4 h,"days, independent seed indices",trgnet-xlstm+mamba-l0.1,14.675204504605324,1.0,True,True
+4 h,"days, independent seed indices",trgnet-mamba+timexer-l0.1,14.69005241144899,1.0,True,True
+4 h,"days, independent seed indices",trgnet-mamba+timexer-l0,14.759736252825576,1.0,True,True
+4 h,"days, independent seed indices",trgnet-l0,14.779284839721123,1.0,True,True
+4 h,"days, independent seed indices",trgnet-l0.1,14.895735085974058,1.0,True,True
+4 h,"days, independent seed indices",timexer,15.001753608904844,0.9834,True,True
+4 h,"days, independent seed indices",itransformer,15.039255689551887,0.988,True,True
+4 h,"days, independent seed indices",LightGBM,15.14651609243599,0.6183,True,True
+4 h,"days, independent seed indices",cnn_bilstm_att,15.179596906551026,1.0,True,True
+4 h,"days, independent seed indices",dlinear,15.754839572425025,0.1281,True,True
+4 h,"days, independent seed indices",patchtst,15.769333295262138,0.2045,True,True
+4 h,"days, independent seed indices",B1b,16.51318029503412,0.1281,True,True
+4 h,"days, independent seed indices",B1a,16.53418064776323,0.1281,True,True
+4 h,"days, independent seed indices",B2,16.62467271878511,0.0509,False,True
+4 h,"days, independent seed indices",C-ramp,16.72423182647782,0.0509,False,True
+4 h,"days, independent seed indices",C,16.826840953748064,0.0311,False,True
+4 h,"days, independent seed indices",smart persistence,17.018716571192545,0.0509,False,True
+4 h,"days, independent seed indices",Chronos-2,19.283350971137377,0.0,False,True
+4 h,"days, independent seed indices",persistence,50.57623118607333,0.0,False,True

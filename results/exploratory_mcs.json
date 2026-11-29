@@ -1,0 +1,1600 @@
+{
+  "exploratory": true,
+  "made after the test splits were scored": true,
+  "decision": 14,
+  "alpha": 0.1,
+  "B": 10000,
+  "rng seed": 20261121,
+  "models": [
+    "B1a",
+    "B1b",
+    "B2",
+    "C",
+    "C-ramp",
+    "Chronos-2",
+    "LightGBM",
+    "cnn_bilstm_att",
+    "dlinear",
+    "itransformer",
+    "mamba",
+    "mamba+timexer",
+    "patchtst",
+    "persistence",
+    "smart persistence",
+    "static ensemble",
+    "tcn_bilstm",
+    "timexer",
+    "trgnet-l0",
+    "trgnet-l0.1",
+    "trgnet-mamba+timexer-l0",
+    "trgnet-mamba+timexer-l0.1",
+    "trgnet-xlstm+mamba-l0",
+    "trgnet-xlstm+mamba-l0.1",
+    "trgnet-xlstm+timexer-l0",
+    "trgnet-xlstm+timexer-l0.1",
+    "xlstm",
+    "xlstm+mamba",
+    "xlstm+timexer"
+  ],
+  "number of models": 29,
+  "left out": {
+    "trgnet-oracle-l0.1": "the Oracle sees the future regime label"
+  },
+  "subset": "transition window",
+  "horizons": {
+    "1 h": {
+      "rows": 1661,
+      "number of days": 135,
+      "days": {
+        "alpha": 0.1,
+        "MCS p-value": {
+          "persistence": 0.0,
+          "C-ramp": 0.0001,
+          "B2": 0.0005,
+          "C": 0.0005,
+          "Chronos-2": 0.0045,
+          "B1a": 0.02,
+          "smart persistence": 0.0782,
+          "B1b": 0.08,
+          "dlinear": 0.0883,
+          "patchtst": 0.8389,
+          "trgnet-l0": 0.9402,
+          "cnn_bilstm_att": 0.9727,
+          "itransformer": 0.9727,
+          "xlstm": 0.9727,
+          "timexer": 0.9727,
+          "trgnet-l0.1": 0.9727,
+          "LightGBM": 0.9727,
+          "trgnet-xlstm+mamba-l0": 0.9727,
+          "tcn_bilstm": 0.9727,
+          "trgnet-xlstm+timexer-l0": 0.9727,
+          "trgnet-xlstm+timexer-l0.1": 0.9727,
+          "trgnet-xlstm+mamba-l0.1": 0.9727,
+          "xlstm+mamba": 0.9727,
+          "mamba": 0.9727,
+          "trgnet-mamba+timexer-l0.1": 0.9727,
+          "xlstm+timexer": 0.9727,
+          "trgnet-mamba+timexer-l0": 0.9727,
+          "mamba+timexer": 0.9727,
+          "static ensemble": 1.0
+        },
+        "in the MCS": [
+          "static ensemble",
+          "mamba+timexer",
+          "trgnet-mamba+timexer-l0",
+          "xlstm+timexer",
+          "trgnet-mamba+timexer-l0.1",
+          "mamba",
+          "xlstm+mamba",
+          "trgnet-xlstm+mamba-l0.1",
+          "trgnet-xlstm+mamba-l0",
+          "trgnet-xlstm+timexer-l0.1",
+          "tcn_bilstm",
+          "trgnet-xlstm+timexer-l0",
+          "LightGBM",
+          "timexer",
+          "trgnet-l0",
+          "xlstm",
+          "itransformer",
+          "trgnet-l0.1",
+          "cnn_bilstm_att",
+          "patchtst"
+        ],
+        "nRMSE % (mean of the per-seed values)": {
+          "xlstm": 11.562430295064681,
+          "mamba": 11.278709777597806,
+          "timexer": 11.50163338858592,
+          "patchtst": 11.793222102696845,
+          "itransformer": 11.602855983085618,
+          "dlinear": 11.871087456537934,
+          "cnn_bilstm_att": 11.733248165198878,
+          "tcn_bilstm": 11.378731366918752,
+          "trgnet-l0": 11.52528398235337,
+          "trgnet-l0.1": 11.655106662973779,
+          "trgnet-mamba+timexer-l0": 11.17699595621142,
+          "trgnet-mamba+timexer-l0.1": 11.25163940236964,
+          "trgnet-xlstm+mamba-l0": 11.3564549881283,
+          "trgnet-xlstm+mamba-l0.1": 11.330380724377802,
+          "trgnet-xlstm+timexer-l0": 11.410649234568373,
+          "trgnet-xlstm+timexer-l0.1": 11.359946033295907,
+          "Chronos-2": 12.39723300983303,
+          "xlstm+mamba": 11.27996126620166,
+          "xlstm+timexer": 11.217780750082257,
+          "mamba+timexer": 11.166064466731035,
+          "smart persistence": 12.129587696037158,
+          "persistence": 20.68410533577557,
+          "LightGBM": 11.469995240330036,
+          "static ensemble": 11.148149519119173,
+          "B1a": 12.144545085867497,
+          "B1b": 12.118815193680376,
+          "B2": 13.225896184065656,
+          "C": 13.556730654335164,
+          "C-ramp": 13.803800794727133
+        },
+        "elimination": [
+          {
+            "models left": 29,
+            "T max": 16.67701113945209,
+            "p": 0.0,
+            "removed": "persistence"
+          },
+          {
+            "models left": 28,
+            "T max": 5.559353059816742,
+            "p": 0.0001,
+            "removed": "C-ramp"
+          },
+          {
+            "models left": 27,
+            "T max": 4.93674130851951,
+            "p": 0.0005,
+            "removed": "B2"
+          },
+          {
+            "models left": 26,
+            "T max": 4.86630485207949,
+            "p": 0.0005,
+            "removed": "C"
+          },
+          {
+            "models left": 25,
+            "T max": 3.77687464327528,
+            "p": 0.0045,
+            "removed": "Chronos-2"
+          },
+          {
+            "models left": 24,
+            "T max": 3.2200663490083357,
+            "p": 0.02,
+            "removed": "B1a"
+          },
+          {
+            "models left": 23,
+            "T max": 2.6568886316156877,
+            "p": 0.0782,
+            "removed": "smart persistence"
+          },
+          {
+            "models left": 22,
+            "T max": 2.6320271485903217,
+            "p": 0.08,
+            "removed": "B1b"
+          },
+          {
+            "models left": 21,
+            "T max": 2.58113282375786,
+            "p": 0.0883,
+            "removed": "dlinear"
+          },
+          {
+            "models left": 20,
+            "T max": 1.3490368934246282,
+            "p": 0.8389,
+            "removed": "patchtst"
+          },
+          {
+            "models left": 19,
+            "T max": 1.0985883037160098,
+            "p": 0.9402,
+            "removed": "trgnet-l0"
+          },
+          {
+            "models left": 18,
+            "T max": 0.9591984434555072,
+            "p": 0.9727,
+            "removed": "cnn_bilstm_att"
+          },
+          {
+            "models left": 17,
+            "T max": 1.069719047584394,
+            "p": 0.9269,
+            "removed": "itransformer"
+          },
+          {
+            "models left": 16,
+            "T max": 1.1277510642522843,
+            "p": 0.8869,
+            "removed": "xlstm"
+          },
+          {
+            "models left": 15,
+            "T max": 1.0628534121853974,
+            "p": 0.9093,
+            "removed": "timexer"
+          },
+          {
+            "models left": 14,
+            "T max": 1.11060268542518,
+            "p": 0.8829,
+            "removed": "trgnet-l0.1"
+          },
+          {
+            "models left": 13,
+            "T max": 0.7779602009546532,
+            "p": 0.9596,
+            "removed": "LightGBM"
+          },
+          {
+            "models left": 12,
+            "T max": 0.8212639995449935,
+            "p": 0.925,
+            "removed": "trgnet-xlstm+mamba-l0"
+          },
+          {
+            "models left": 11,
+            "T max": 0.8210556709111173,
+            "p": 0.9077,
+            "removed": "tcn_bilstm"
+          },
+          {
+            "models left": 10,
+            "T max": 0.8298644281285202,
+            "p": 0.8777,
+            "removed": "trgnet-xlstm+timexer-l0"
+          },
+          {
+            "models left": 9,
+            "T max": 0.7553960025033316,
+            "p": 0.9079,
+            "removed": "trgnet-xlstm+timexer-l0.1"
+          },
+          {
+            "models left": 8,
+            "T max": 0.6026102855116815,
+            "p": 0.958,
+            "removed": "trgnet-xlstm+mamba-l0.1"
+          },
+          {
+            "models left": 7,
+            "T max": 0.7364851512758624,
+            "p": 0.8582,
+            "removed": "xlstm+mamba"
+          },
+          {
+            "models left": 6,
+            "T max": 0.6576262256150122,
+            "p": 0.8867,
+            "removed": "mamba"
+          },
+          {
+            "models left": 5,
+            "T max": 0.5217058225110551,
+            "p": 0.9401,
+            "removed": "trgnet-mamba+timexer-l0.1"
+          },
+          {
+            "models left": 4,
+            "T max": 0.537218103352621,
+            "p": 0.8633,
+            "removed": "xlstm+timexer"
+          },
+          {
+            "models left": 3,
+            "T max": 0.20283995433187577,
+            "p": 0.9624,
+            "removed": "trgnet-mamba+timexer-l0"
+          },
+          {
+            "models left": 2,
+            "T max": 0.23211620005881586,
+            "p": 0.8073,
+            "removed": "mamba+timexer"
+          }
+        ]
+      },
+      "3-day blocks": {
+        "alpha": 0.1,
+        "MCS p-value": {
+          "persistence": 0.0,
+          "C-ramp": 0.0002,
+          "B2": 0.0008,
+          "C": 0.0011,
+          "Chronos-2": 0.0027,
+          "B1a": 0.0168,
+          "smart persistence": 0.0497,
+          "B1b": 0.0647,
+          "dlinear": 0.0945,
+          "patchtst": 0.8212,
+          "trgnet-l0": 0.95,
+          "cnn_bilstm_att": 0.97,
+          "xlstm": 0.97,
+          "itransformer": 0.97,
+          "trgnet-l0.1": 0.97,
+          "timexer": 0.97,
+          "LightGBM": 0.97,
+          "tcn_bilstm": 0.97,
+          "trgnet-xlstm+mamba-l0": 0.97,
+          "trgnet-xlstm+timexer-l0": 0.97,
+          "trgnet-xlstm+timexer-l0.1": 0.97,
+          "trgnet-xlstm+mamba-l0.1": 0.97,
+          "xlstm+mamba": 0.97,
+          "mamba": 0.97,
+          "trgnet-mamba+timexer-l0.1": 0.97,
+          "xlstm+timexer": 0.97,
+          "trgnet-mamba+timexer-l0": 0.97,
+          "mamba+timexer": 0.97,
+          "static ensemble": 1.0
+        },
+        "in the MCS": [
+          "static ensemble",
+          "mamba+timexer",
+          "trgnet-mamba+timexer-l0",
+          "xlstm+timexer",
+          "trgnet-mamba+timexer-l0.1",
+          "mamba",
+          "xlstm+mamba",
+          "trgnet-xlstm+mamba-l0.1",
+          "trgnet-xlstm+mamba-l0",
+          "trgnet-xlstm+timexer-l0.1",
+          "tcn_bilstm",
+          "trgnet-xlstm+timexer-l0",
+          "LightGBM",
+          "timexer",
+          "trgnet-l0",
+          "xlstm",
+          "itransformer",
+          "trgnet-l0.1",
+          "cnn_bilstm_att",
+          "patchtst"
+        ],
+        "nRMSE % (mean of the per-seed values)": {
+          "xlstm": 11.562430295064681,
+          "mamba": 11.278709777597806,
+          "timexer": 11.50163338858592,
+          "patchtst": 11.793222102696845,
+          "itransformer": 11.602855983085618,
+          "dlinear": 11.871087456537934,
+          "cnn_bilstm_att": 11.733248165198878,
+          "tcn_bilstm": 11.378731366918752,
+          "trgnet-l0": 11.52528398235337,
+          "trgnet-l0.1": 11.655106662973779,
+          "trgnet-mamba+timexer-l0": 11.17699595621142,
+          "trgnet-mamba+timexer-l0.1": 11.25163940236964,
+          "trgnet-xlstm+mamba-l0": 11.3564549881283,
+          "trgnet-xlstm+mamba-l0.1": 11.330380724377802,
+          "trgnet-xlstm+timexer-l0": 11.410649234568373,
+          "trgnet-xlstm+timexer-l0.1": 11.359946033295907,
+          "Chronos-2": 12.39723300983303,
+          "xlstm+mamba": 11.27996126620166,
+          "xlstm+timexer": 11.217780750082257,
+          "mamba+timexer": 11.166064466731035,
+          "smart persistence": 12.129587696037158,
+          "persistence": 20.68410533577557,
+          "LightGBM": 11.469995240330036,
+          "static ensemble": 11.148149519119173,
+          "B1a": 12.144545085867497,
+          "B1b": 12.118815193680376,
+          "B2": 13.225896184065656,
+          "C": 13.556730654335164,
+          "C-ramp": 13.803800794727133
+        },
+        "elimination": [
+          {
+            "models left": 29,
+            "T max": 14.459561033626999,
+            "p": 0.0,
+            "removed": "persistence"
+          },
+          {
+            "models left": 28,
+            "T max": 5.14374996745909,
+            "p": 0.0002,
+            "removed": "C-ramp"
+          },
+          {
+            "models left": 27,
+            "T max": 4.628240922955624,
+            "p": 0.0008,
+            "removed": "B2"
+          },
+          {
+            "models left": 26,
+            "T max": 4.554557213008876,
+            "p": 0.0011,
+            "removed": "C"
+          },
+          {
+            "models left": 25,
+            "T max": 4.1677200908237095,
+            "p": 0.0027,
+            "removed": "Chronos-2"
+          },
+          {
+            "models left": 24,
+            "T max": 3.364958362555296,
+            "p": 0.0168,
+            "removed": "B1a"
+          },
+          {
+            "models left": 23,
+            "T max": 2.9196547268077793,
+            "p": 0.0497,
+            "removed": "smart persistence"
+          },
+          {
+            "models left": 22,
+            "T max": 2.799218870058159,
+            "p": 0.0647,
+            "removed": "B1b"
+          },
+          {
+            "models left": 21,
+            "T max": 2.610722062737537,
+            "p": 0.0945,
+            "removed": "dlinear"
+          },
+          {
+            "models left": 20,
+            "T max": 1.3475062836287581,
+            "p": 0.8212,
+            "removed": "patchtst"
+          },
+          {
+            "models left": 19,
+            "T max": 1.0453866534223022,
+            "p": 0.95,
+            "removed": "trgnet-l0"
+          },
+          {
+            "models left": 18,
+            "T max": 0.947269587494582,
+            "p": 0.97,
+            "removed": "cnn_bilstm_att"
+          },
+          {
+            "models left": 17,
+            "T max": 1.0675959873425362,
+            "p": 0.921,
+            "removed": "xlstm"
+          },
+          {
+            "models left": 16,
+            "T max": 1.0877029090728143,
+            "p": 0.9043,
+            "removed": "itransformer"
+          },
+          {
+            "models left": 15,
+            "T max": 1.0269272470028288,
+            "p": 0.9145,
+            "removed": "trgnet-l0.1"
+          },
+          {
+            "models left": 14,
+            "T max": 1.2321042586114868,
+            "p": 0.7365,
+            "removed": "timexer"
+          },
+          {
+            "models left": 13,
+            "T max": 0.7758193239202948,
+            "p": 0.9518,
+            "removed": "LightGBM"
+          },
+          {
+            "models left": 12,
+            "T max": 0.8097705061537189,
+            "p": 0.9225,
+            "removed": "tcn_bilstm"
+          },
+          {
+            "models left": 11,
+            "T max": 0.8469175734645594,
+            "p": 0.8805,
+            "removed": "trgnet-xlstm+mamba-l0"
+          },
+          {
+            "models left": 10,
+            "T max": 0.8000159931961716,
+            "p": 0.8837,
+            "removed": "trgnet-xlstm+timexer-l0"
+          },
+          {
+            "models left": 9,
+            "T max": 0.7307773320330607,
+            "p": 0.9129,
+            "removed": "trgnet-xlstm+timexer-l0.1"
+          },
+          {
+            "models left": 8,
+            "T max": 0.6043631040205756,
+            "p": 0.9508,
+            "removed": "trgnet-xlstm+mamba-l0.1"
+          },
+          {
+            "models left": 7,
+            "T max": 0.7334449707073245,
+            "p": 0.8413,
+            "removed": "xlstm+mamba"
+          },
+          {
+            "models left": 6,
+            "T max": 0.6388984075369268,
+            "p": 0.8853,
+            "removed": "mamba"
+          },
+          {
+            "models left": 5,
+            "T max": 0.501117350674241,
+            "p": 0.9402,
+            "removed": "trgnet-mamba+timexer-l0.1"
+          },
+          {
+            "models left": 4,
+            "T max": 0.5319074999186915,
+            "p": 0.8572,
+            "removed": "xlstm+timexer"
+          },
+          {
+            "models left": 3,
+            "T max": 0.1949983044088275,
+            "p": 0.9614,
+            "removed": "trgnet-mamba+timexer-l0"
+          },
+          {
+            "models left": 2,
+            "T max": 0.232828035974526,
+            "p": 0.8043,
+            "removed": "mamba+timexer"
+          }
+        ]
+      },
+      "days, independent seed indices": {
+        "alpha": 0.1,
+        "MCS p-value": {
+          "persistence": 0.0,
+          "C-ramp": 0.0005,
+          "B2": 0.0012,
+          "C": 0.0013,
+          "Chronos-2": 0.0035,
+          "B1a": 0.0259,
+          "B1b": 0.0566,
+          "smart persistence": 0.0578,
+          "dlinear": 0.0578,
+          "patchtst": 0.7751,
+          "itransformer": 0.9427,
+          "xlstm": 0.9721,
+          "timexer": 0.9831,
+          "trgnet-l0": 0.9831,
+          "cnn_bilstm_att": 0.9831,
+          "trgnet-l0.1": 0.9831,
+          "LightGBM": 0.9831,
+          "tcn_bilstm": 0.9831,
+          "trgnet-xlstm+timexer-l0": 0.9831,
+          "trgnet-xlstm+mamba-l0": 0.9831,
+          "trgnet-xlstm+timexer-l0.1": 0.9831,
+          "trgnet-xlstm+mamba-l0.1": 0.9831,
+          "xlstm+mamba": 0.9895,
+          "mamba": 0.9895,
+          "trgnet-mamba+timexer-l0.1": 0.9895,
+          "xlstm+timexer": 0.9895,
+          "trgnet-mamba+timexer-l0": 0.9895,
+          "mamba+timexer": 0.9895,
+          "static ensemble": 1.0
+        },
+        "in the MCS": [
+          "static ensemble",
+          "mamba+timexer",
+          "trgnet-mamba+timexer-l0",
+          "xlstm+timexer",
+          "trgnet-mamba+timexer-l0.1",
+          "mamba",
+          "xlstm+mamba",
+          "trgnet-xlstm+mamba-l0.1",
+          "trgnet-xlstm+mamba-l0",
+          "trgnet-xlstm+timexer-l0.1",
+          "tcn_bilstm",
+          "trgnet-xlstm+timexer-l0",
+          "LightGBM",
+          "timexer",
+          "trgnet-l0",
+          "xlstm",
+          "itransformer",
+          "trgnet-l0.1",
+          "cnn_bilstm_att",
+          "patchtst"
+        ],
+        "nRMSE % (mean of the per-seed values)": {
+          "xlstm": 11.562430295064681,
+          "mamba": 11.278709777597806,
+          "timexer": 11.50163338858592,
+          "patchtst": 11.793222102696845,
+          "itransformer": 11.602855983085618,
+          "dlinear": 11.871087456537934,
+          "cnn_bilstm_att": 11.733248165198878,
+          "tcn_bilstm": 11.378731366918752,
+          "trgnet-l0": 11.52528398235337,
+          "trgnet-l0.1": 11.655106662973779,
+          "trgnet-mamba+timexer-l0": 11.17699595621142,
+          "trgnet-mamba+timexer-l0.1": 11.25163940236964,
+          "trgnet-xlstm+mamba-l0": 11.3564549881283,
+          "trgnet-xlstm+mamba-l0.1": 11.330380724377802,
+          "trgnet-xlstm+timexer-l0": 11.410649234568373,
+          "trgnet-xlstm+timexer-l0.1": 11.359946033295907,
+          "Chronos-2": 12.39723300983303,
+          "xlstm+mamba": 11.27996126620166,
+          "xlstm+timexer": 11.217780750082257,
+          "mamba+timexer": 11.166064466731035,
+          "smart persistence": 12.129587696037158,
+          "persistence": 20.68410533577557,
+          "LightGBM": 11.469995240330036,
+          "static ensemble": 11.148149519119173,
+          "B1a": 12.144545085867497,
+          "B1b": 12.118815193680376,
+          "B2": 13.225896184065656,
+          "C": 13.556730654335164,
+          "C-ramp": 13.803800794727133
+        },
+        "elimination": [
+          {
+            "models left": 29,
+            "T max": 16.8731353484714,
+            "p": 0.0,
+            "removed": "persistence"
+          },
+          {
+            "models left": 28,
+            "T max": 5.109634137925796,
+            "p": 0.0005,
+            "removed": "C-ramp"
+          },
+          {
+            "models left": 27,
+            "T max": 4.53773283408669,
+            "p": 0.0012,
+            "removed": "B2"
+          },
+          {
+            "models left": 26,
+            "T max": 4.488875437496799,
+            "p": 0.0013,
+            "removed": "C"
+          },
+          {
+            "models left": 25,
+            "T max": 3.9427148013784072,
+            "p": 0.0035,
+            "removed": "Chronos-2"
+          },
+          {
+            "models left": 24,
+            "T max": 3.0706268380810595,
+            "p": 0.0259,
+            "removed": "B1a"
+          },
+          {
+            "models left": 23,
+            "T max": 2.763342860947771,
+            "p": 0.0566,
+            "removed": "B1b"
+          },
+          {
+            "models left": 22,
+            "T max": 2.754484164962773,
+            "p": 0.0578,
+            "removed": "smart persistence"
+          },
+          {
+            "models left": 21,
+            "T max": 2.8594565768139337,
+            "p": 0.0434,
+            "removed": "dlinear"
+          },
+          {
+            "models left": 20,
+            "T max": 1.4355642772335822,
+            "p": 0.7751,
+            "removed": "patchtst"
+          },
+          {
+            "models left": 19,
+            "T max": 1.1110850041083284,
+            "p": 0.9427,
+            "removed": "itransformer"
+          },
+          {
+            "models left": 18,
+            "T max": 0.9745450899954257,
+            "p": 0.9721,
+            "removed": "xlstm"
+          },
+          {
+            "models left": 17,
+            "T max": 0.8898305177332396,
+            "p": 0.9831,
+            "removed": "timexer"
+          },
+          {
+            "models left": 16,
+            "T max": 0.9451649934716972,
+            "p": 0.9713,
+            "removed": "trgnet-l0"
+          },
+          {
+            "models left": 15,
+            "T max": 0.9336962419049388,
+            "p": 0.9692,
+            "removed": "cnn_bilstm_att"
+          },
+          {
+            "models left": 14,
+            "T max": 0.920215230885785,
+            "p": 0.9556,
+            "removed": "trgnet-l0.1"
+          },
+          {
+            "models left": 13,
+            "T max": 0.9387123458331362,
+            "p": 0.9179,
+            "removed": "LightGBM"
+          },
+          {
+            "models left": 12,
+            "T max": 0.8360811162614992,
+            "p": 0.9398,
+            "removed": "tcn_bilstm"
+          },
+          {
+            "models left": 11,
+            "T max": 0.8132756865996076,
+            "p": 0.9342,
+            "removed": "trgnet-xlstm+timexer-l0"
+          },
+          {
+            "models left": 10,
+            "T max": 0.863112873615667,
+            "p": 0.8971,
+            "removed": "trgnet-xlstm+mamba-l0"
+          },
+          {
+            "models left": 9,
+            "T max": 0.6410232539704354,
+            "p": 0.9646,
+            "removed": "trgnet-xlstm+timexer-l0.1"
+          },
+          {
+            "models left": 8,
+            "T max": 0.690379163458715,
+            "p": 0.9314,
+            "removed": "trgnet-xlstm+mamba-l0.1"
+          },
+          {
+            "models left": 7,
+            "T max": 0.41210566511336666,
+            "p": 0.9895,
+            "removed": "xlstm+mamba"
+          },
+          {
+            "models left": 6,
+            "T max": 0.4128309219230793,
+            "p": 0.9843,
+            "removed": "mamba"
+          },
+          {
+            "models left": 5,
+            "T max": 0.45437368457571836,
+            "p": 0.9609,
+            "removed": "trgnet-mamba+timexer-l0.1"
+          },
+          {
+            "models left": 4,
+            "T max": 0.40298666604518624,
+            "p": 0.9366,
+            "removed": "xlstm+timexer"
+          },
+          {
+            "models left": 3,
+            "T max": 0.11730144980884342,
+            "p": 0.9846,
+            "removed": "trgnet-mamba+timexer-l0"
+          },
+          {
+            "models left": 2,
+            "T max": 0.11043498596788871,
+            "p": 0.8966,
+            "removed": "mamba+timexer"
+          }
+        ]
+      }
+    },
+    "4 h": {
+      "rows": 1707,
+      "number of days": 134,
+      "days": {
+        "alpha": 0.1,
+        "MCS p-value": {
+          "persistence": 0.0,
+          "Chronos-2": 0.0,
+          "C": 0.0188,
+          "C-ramp": 0.0264,
+          "B2": 0.0295,
+          "smart persistence": 0.031,
+          "B1a": 0.0866,
+          "B1b": 0.0935,
+          "dlinear": 0.0935,
+          "patchtst": 0.2783,
+          "LightGBM": 0.7012,
+          "timexer": 0.9454,
+          "itransformer": 0.992,
+          "trgnet-l0.1": 0.9979,
+          "trgnet-mamba+timexer-l0": 0.9979,
+          "cnn_bilstm_att": 0.9979,
+          "trgnet-xlstm+mamba-l0.1": 0.9979,
+          "trgnet-l0": 0.9979,
+          "trgnet-mamba+timexer-l0.1": 0.9979,
+          "xlstm": 0.9979,
+          "trgnet-xlstm+timexer-l0": 0.9979,
+          "trgnet-xlstm+timexer-l0.1": 0.9983,
+          "mamba": 0.9983,
+          "trgnet-xlstm+mamba-l0": 0.9983,
+          "xlstm+timexer": 0.9983,
+          "mamba+timexer": 0.9983,
+          "tcn_bilstm": 0.9983,
+          "xlstm+mamba": 0.9983,
+          "static ensemble": 1.0
+        },
+        "in the MCS": [
+          "static ensemble",
+          "xlstm+mamba",
+          "mamba+timexer",
+          "tcn_bilstm",
+          "xlstm+timexer",
+          "trgnet-xlstm+mamba-l0",
+          "mamba",
+          "trgnet-xlstm+timexer-l0.1",
+          "trgnet-xlstm+timexer-l0",
+          "xlstm",
+          "trgnet-xlstm+mamba-l0.1",
+          "trgnet-mamba+timexer-l0.1",
+          "trgnet-mamba+timexer-l0",
+          "trgnet-l0",
+          "trgnet-l0.1",
+          "timexer",
+          "itransformer",
+          "LightGBM",
+          "cnn_bilstm_att",
+          "patchtst"
+        ],
+        "nRMSE % (mean of the per-seed values)": {
+          "xlstm": 14.66503717490591,
+          "mamba": 14.500787178572502,
+          "timexer": 15.001753608904844,
+          "patchtst": 15.769333295262138,
+          "itransformer": 15.039255689551887,
+          "dlinear": 15.754839572425025,
+          "cnn_bilstm_att": 15.179596906551026,
+          "tcn_bilstm": 14.39749578987656,
+          "trgnet-l0": 14.779284839721123,
+          "trgnet-l0.1": 14.895735085974058,
+          "trgnet-mamba+timexer-l0": 14.759736252825576,
+          "trgnet-mamba+timexer-l0.1": 14.69005241144899,
+          "trgnet-xlstm+mamba-l0": 14.493444515995064,
+          "trgnet-xlstm+mamba-l0.1": 14.675204504605324,
+          "trgnet-xlstm+timexer-l0": 14.592761641707616,
+          "trgnet-xlstm+timexer-l0.1": 14.536818337266276,
+          "Chronos-2": 19.283350971137377,
+          "xlstm+mamba": 14.350463387672336,
+          "xlstm+timexer": 14.45843049335734,
+          "mamba+timexer": 14.372874563784407,
+          "smart persistence": 17.018716571192545,
+          "persistence": 50.57623118607333,
+          "LightGBM": 15.14651609243599,
+          "static ensemble": 14.274242271525639,
+          "B1a": 16.53418064776323,
+          "B1b": 16.51318029503412,
+          "B2": 16.62467271878511,
+          "C": 16.826840953748064,
+          "C-ramp": 16.72423182647782
+        },
+        "elimination": [
+          {
+            "models left": 29,
+            "T max": 22.644102638735138,
+            "p": 0.0,
+            "removed": "persistence"
+          },
+          {
+            "models left": 28,
+            "T max": 6.054563506168153,
+            "p": 0.0,
+            "removed": "Chronos-2"
+          },
+          {
+            "models left": 27,
+            "T max": 3.3620744691751234,
+            "p": 0.0188,
+            "removed": "C"
+          },
+          {
+            "models left": 26,
+            "T max": 3.2527599177601583,
+            "p": 0.0264,
+            "removed": "C-ramp"
+          },
+          {
+            "models left": 25,
+            "T max": 3.200872740533021,
+            "p": 0.0295,
+            "removed": "B2"
+          },
+          {
+            "models left": 24,
+            "T max": 3.1663755016013297,
+            "p": 0.031,
+            "removed": "smart persistence"
+          },
+          {
+            "models left": 23,
+            "T max": 2.69473880498287,
+            "p": 0.0866,
+            "removed": "B1a"
+          },
+          {
+            "models left": 22,
+            "T max": 2.6392708688355087,
+            "p": 0.0935,
+            "removed": "B1b"
+          },
+          {
+            "models left": 21,
+            "T max": 2.6414392860701197,
+            "p": 0.0874,
+            "removed": "dlinear"
+          },
+          {
+            "models left": 20,
+            "T max": 2.11959223973081,
+            "p": 0.2783,
+            "removed": "patchtst"
+          },
+          {
+            "models left": 19,
+            "T max": 1.4753081729740782,
+            "p": 0.7012,
+            "removed": "LightGBM"
+          },
+          {
+            "models left": 18,
+            "T max": 1.0302034769312072,
+            "p": 0.9454,
+            "removed": "timexer"
+          },
+          {
+            "models left": 17,
+            "T max": 0.7808928305756168,
+            "p": 0.992,
+            "removed": "itransformer"
+          },
+          {
+            "models left": 16,
+            "T max": 0.6320680268786407,
+            "p": 0.9979,
+            "removed": "trgnet-l0.1"
+          },
+          {
+            "models left": 15,
+            "T max": 0.6652523220378975,
+            "p": 0.9948,
+            "removed": "trgnet-mamba+timexer-l0"
+          },
+          {
+            "models left": 14,
+            "T max": 0.610041048551902,
+            "p": 0.9967,
+            "removed": "cnn_bilstm_att"
+          },
+          {
+            "models left": 13,
+            "T max": 0.7155228535505777,
+            "p": 0.9812,
+            "removed": "trgnet-xlstm+mamba-l0.1"
+          },
+          {
+            "models left": 12,
+            "T max": 0.6862072520237704,
+            "p": 0.9829,
+            "removed": "trgnet-l0"
+          },
+          {
+            "models left": 11,
+            "T max": 0.7164587182770669,
+            "p": 0.9654,
+            "removed": "trgnet-mamba+timexer-l0.1"
+          },
+          {
+            "models left": 10,
+            "T max": 0.4592491183854162,
+            "p": 0.9932,
+            "removed": "xlstm"
+          },
+          {
+            "models left": 9,
+            "T max": 0.44223203402263084,
+            "p": 0.9929,
+            "removed": "trgnet-xlstm+timexer-l0"
+          },
+          {
+            "models left": 8,
+            "T max": 0.32763870950377294,
+            "p": 0.9983,
+            "removed": "trgnet-xlstm+timexer-l0.1"
+          },
+          {
+            "models left": 7,
+            "T max": 0.3643819049064976,
+            "p": 0.995,
+            "removed": "mamba"
+          },
+          {
+            "models left": 6,
+            "T max": 0.3781489511670382,
+            "p": 0.9747,
+            "removed": "trgnet-xlstm+mamba-l0"
+          },
+          {
+            "models left": 5,
+            "T max": 0.42097658922401054,
+            "p": 0.9345,
+            "removed": "xlstm+timexer"
+          },
+          {
+            "models left": 4,
+            "T max": 0.20586211695852458,
+            "p": 0.971,
+            "removed": "mamba+timexer"
+          },
+          {
+            "models left": 3,
+            "T max": 0.222343719561592,
+            "p": 0.9182,
+            "removed": "tcn_bilstm"
+          },
+          {
+            "models left": 2,
+            "T max": 0.6023011555702086,
+            "p": 0.5267,
+            "removed": "xlstm+mamba"
+          }
+        ]
+      },
+      "3-day blocks": {
+        "alpha": 0.1,
+        "MCS p-value": {
+          "persistence": 0.0,
+          "Chronos-2": 0.0,
+          "smart persistence": 0.063,
+          "C": 0.063,
+          "C-ramp": 0.0651,
+          "B2": 0.0735,
+          "B1a": 0.0986,
+          "B1b": 0.0986,
+          "dlinear": 0.1678,
+          "patchtst": 0.3106,
+          "LightGBM": 0.7387,
+          "timexer": 0.9585,
+          "itransformer": 0.994,
+          "trgnet-l0.1": 0.9994,
+          "trgnet-mamba+timexer-l0": 0.9994,
+          "cnn_bilstm_att": 0.9994,
+          "trgnet-xlstm+mamba-l0.1": 0.9994,
+          "trgnet-l0": 0.9994,
+          "trgnet-mamba+timexer-l0.1": 0.9994,
+          "xlstm": 0.9994,
+          "trgnet-xlstm+timexer-l0": 0.9994,
+          "trgnet-xlstm+timexer-l0.1": 0.9994,
+          "mamba": 0.9994,
+          "trgnet-xlstm+mamba-l0": 0.9994,
+          "xlstm+timexer": 0.9994,
+          "mamba+timexer": 0.9994,
+          "tcn_bilstm": 0.9994,
+          "xlstm+mamba": 0.9994,
+          "static ensemble": 1.0
+        },
+        "in the MCS": [
+          "static ensemble",
+          "xlstm+mamba",
+          "mamba+timexer",
+          "tcn_bilstm",
+          "xlstm+timexer",
+          "trgnet-xlstm+mamba-l0",
+          "mamba",
+          "trgnet-xlstm+timexer-l0.1",
+          "trgnet-xlstm+timexer-l0",
+          "xlstm",
+          "trgnet-xlstm+mamba-l0.1",
+          "trgnet-mamba+timexer-l0.1",
+          "trgnet-mamba+timexer-l0",
+          "trgnet-l0",
+          "trgnet-l0.1",
+          "timexer",
+          "itransformer",
+          "LightGBM",
+          "cnn_bilstm_att",
+          "dlinear",
+          "patchtst"
+        ],
+        "nRMSE % (mean of the per-seed values)": {
+          "xlstm": 14.66503717490591,
+          "mamba": 14.500787178572502,
+          "timexer": 15.001753608904844,
+          "patchtst": 15.769333295262138,
+          "itransformer": 15.039255689551887,
+          "dlinear": 15.754839572425025,
+          "cnn_bilstm_att": 15.179596906551026,
+          "tcn_bilstm": 14.39749578987656,
+          "trgnet-l0": 14.779284839721123,
+          "trgnet-l0.1": 14.895735085974058,
+          "trgnet-mamba+timexer-l0": 14.759736252825576,
+          "trgnet-mamba+timexer-l0.1": 14.69005241144899,
+          "trgnet-xlstm+mamba-l0": 14.493444515995064,
+          "trgnet-xlstm+mamba-l0.1": 14.675204504605324,
+          "trgnet-xlstm+timexer-l0": 14.592761641707616,
+          "trgnet-xlstm+timexer-l0.1": 14.536818337266276,
+          "Chronos-2": 19.283350971137377,
+          "xlstm+mamba": 14.350463387672336,
+          "xlstm+timexer": 14.45843049335734,
+          "mamba+timexer": 14.372874563784407,
+          "smart persistence": 17.018716571192545,
+          "persistence": 50.57623118607333,
+          "LightGBM": 15.14651609243599,
+          "static ensemble": 14.274242271525639,
+          "B1a": 16.53418064776323,
+          "B1b": 16.51318029503412,
+          "B2": 16.62467271878511,
+          "C": 16.826840953748064,
+          "C-ramp": 16.72423182647782
+        },
+        "elimination": [
+          {
+            "models left": 29,
+            "T max": 20.023945672339625,
+            "p": 0.0,
+            "removed": "persistence"
+          },
+          {
+            "models left": 28,
+            "T max": 7.557128012625881,
+            "p": 0.0,
+            "removed": "Chronos-2"
+          },
+          {
+            "models left": 27,
+            "T max": 2.9752438524775373,
+            "p": 0.063,
+            "removed": "smart persistence"
+          },
+          {
+            "models left": 26,
+            "T max": 3.0450141646808513,
+            "p": 0.0539,
+            "removed": "C"
+          },
+          {
+            "models left": 25,
+            "T max": 2.9611331393176274,
+            "p": 0.0651,
+            "removed": "C-ramp"
+          },
+          {
+            "models left": 24,
+            "T max": 2.8978875058654645,
+            "p": 0.0735,
+            "removed": "B2"
+          },
+          {
+            "models left": 23,
+            "T max": 2.731267928563254,
+            "p": 0.0986,
+            "removed": "B1a"
+          },
+          {
+            "models left": 22,
+            "T max": 2.7425509521147764,
+            "p": 0.0919,
+            "removed": "B1b"
+          },
+          {
+            "models left": 21,
+            "T max": 2.4237612142997182,
+            "p": 0.1678,
+            "removed": "dlinear"
+          },
+          {
+            "models left": 20,
+            "T max": 2.0987984427804434,
+            "p": 0.3106,
+            "removed": "patchtst"
+          },
+          {
+            "models left": 19,
+            "T max": 1.458532238041461,
+            "p": 0.7387,
+            "removed": "LightGBM"
+          },
+          {
+            "models left": 18,
+            "T max": 1.0111562112133856,
+            "p": 0.9585,
+            "removed": "timexer"
+          },
+          {
+            "models left": 17,
+            "T max": 0.7869913644714072,
+            "p": 0.994,
+            "removed": "itransformer"
+          },
+          {
+            "models left": 16,
+            "T max": 0.6217004105200478,
+            "p": 0.9994,
+            "removed": "trgnet-l0.1"
+          },
+          {
+            "models left": 15,
+            "T max": 0.6594576965466353,
+            "p": 0.9957,
+            "removed": "trgnet-mamba+timexer-l0"
+          },
+          {
+            "models left": 14,
+            "T max": 0.6304766258461423,
+            "p": 0.9968,
+            "removed": "cnn_bilstm_att"
+          },
+          {
+            "models left": 13,
+            "T max": 0.7195367688408628,
+            "p": 0.9822,
+            "removed": "trgnet-xlstm+mamba-l0.1"
+          },
+          {
+            "models left": 12,
+            "T max": 0.6751762571007257,
+            "p": 0.9848,
+            "removed": "trgnet-l0"
+          },
+          {
+            "models left": 11,
+            "T max": 0.724086089677274,
+            "p": 0.971,
+            "removed": "trgnet-mamba+timexer-l0.1"
+          },
+          {
+            "models left": 10,
+            "T max": 0.4852910164582638,
+            "p": 0.9927,
+            "removed": "xlstm"
+          },
+          {
+            "models left": 9,
+            "T max": 0.4360061639514341,
+            "p": 0.9944,
+            "removed": "trgnet-xlstm+timexer-l0"
+          },
+          {
+            "models left": 8,
+            "T max": 0.3373314517138443,
+            "p": 0.9993,
+            "removed": "trgnet-xlstm+timexer-l0.1"
+          },
+          {
+            "models left": 7,
+            "T max": 0.3675929967119652,
+            "p": 0.9949,
+            "removed": "mamba"
+          },
+          {
+            "models left": 6,
+            "T max": 0.38987756495198445,
+            "p": 0.9771,
+            "removed": "trgnet-xlstm+mamba-l0"
+          },
+          {
+            "models left": 5,
+            "T max": 0.43445387297202454,
+            "p": 0.9361,
+            "removed": "xlstm+timexer"
+          },
+          {
+            "models left": 4,
+            "T max": 0.20484472726969177,
+            "p": 0.9758,
+            "removed": "mamba+timexer"
+          },
+          {
+            "models left": 3,
+            "T max": 0.23426802786205161,
+            "p": 0.9272,
+            "removed": "tcn_bilstm"
+          },
+          {
+            "models left": 2,
+            "T max": 0.5778966983918314,
+            "p": 0.5476,
+            "removed": "xlstm+mamba"
+          }
+        ]
+      },
+      "days, independent seed indices": {
+        "alpha": 0.1,
+        "MCS p-value": {
+          "persistence": 0.0,
+          "Chronos-2": 0.0,
+          "C": 0.0311,
+          "C-ramp": 0.0509,
+          "smart persistence": 0.0509,
+          "B2": 0.0509,
+          "B1a": 0.1281,
+          "B1b": 0.1281,
+          "dlinear": 0.1281,
+          "patchtst": 0.2045,
+          "LightGBM": 0.6183,
+          "timexer": 0.9834,
+          "itransformer": 0.988,
+          "cnn_bilstm_att": 1.0,
+          "trgnet-l0.1": 1.0,
+          "trgnet-mamba+timexer-l0": 1.0,
+          "trgnet-l0": 1.0,
+          "trgnet-xlstm+mamba-l0.1": 1.0,
+          "trgnet-mamba+timexer-l0.1": 1.0,
+          "xlstm": 1.0,
+          "trgnet-xlstm+timexer-l0": 1.0,
+          "trgnet-xlstm+timexer-l0.1": 1.0,
+          "trgnet-xlstm+mamba-l0": 1.0,
+          "mamba": 1.0,
+          "xlstm+timexer": 1.0,
+          "tcn_bilstm": 1.0,
+          "mamba+timexer": 1.0,
+          "xlstm+mamba": 1.0,
+          "static ensemble": 1.0
+        },
+        "in the MCS": [
+          "static ensemble",
+          "xlstm+mamba",
+          "mamba+timexer",
+          "tcn_bilstm",
+          "xlstm+timexer",
+          "trgnet-xlstm+mamba-l0",
+          "mamba",
+          "trgnet-xlstm+timexer-l0.1",
+          "trgnet-xlstm+timexer-l0",
+          "xlstm",
+          "trgnet-xlstm+mamba-l0.1",
+          "trgnet-mamba+timexer-l0.1",
+          "trgnet-mamba+timexer-l0",
+          "trgnet-l0",
+          "trgnet-l0.1",
+          "timexer",
+          "itransformer",
+          "LightGBM",
+          "cnn_bilstm_att",
+          "dlinear",
+          "patchtst",
+          "B1b",
+          "B1a"
+        ],
+        "nRMSE % (mean of the per-seed values)": {
+          "xlstm": 14.66503717490591,
+          "mamba": 14.500787178572502,
+          "timexer": 15.001753608904844,
+          "patchtst": 15.769333295262138,
+          "itransformer": 15.039255689551887,
+          "dlinear": 15.754839572425025,
+          "cnn_bilstm_att": 15.179596906551026,
+          "tcn_bilstm": 14.39749578987656,
+          "trgnet-l0": 14.779284839721123,
+          "trgnet-l0.1": 14.895735085974058,
+          "trgnet-mamba+timexer-l0": 14.759736252825576,
+          "trgnet-mamba+timexer-l0.1": 14.69005241144899,
+          "trgnet-xlstm+mamba-l0": 14.493444515995064,
+          "trgnet-xlstm+mamba-l0.1": 14.675204504605324,
+          "trgnet-xlstm+timexer-l0": 14.592761641707616,
+          "trgnet-xlstm+timexer-l0.1": 14.536818337266276,
+          "Chronos-2": 19.283350971137377,
+          "xlstm+mamba": 14.350463387672336,
+          "xlstm+timexer": 14.45843049335734,
+          "mamba+timexer": 14.372874563784407,
+          "smart persistence": 17.018716571192545,
+          "persistence": 50.57623118607333,
+          "LightGBM": 15.14651609243599,
+          "static ensemble": 14.274242271525639,
+          "B1a": 16.53418064776323,
+          "B1b": 16.51318029503412,
+          "B2": 16.62467271878511,
+          "C": 16.826840953748064,
+          "C-ramp": 16.72423182647782
+        },
+        "elimination": [
+          {
+            "models left": 29,
+            "T max": 22.708898652109497,
+            "p": 0.0,
+            "removed": "persistence"
+          },
+          {
+            "models left": 28,
+            "T max": 6.136793617351192,
+            "p": 0.0,
+            "removed": "Chronos-2"
+          },
+          {
+            "models left": 27,
+            "T max": 3.3103548594056127,
+            "p": 0.0311,
+            "removed": "C"
+          },
+          {
+            "models left": 26,
+            "T max": 3.116406887455105,
+            "p": 0.0509,
+            "removed": "C-ramp"
+          },
+          {
+            "models left": 25,
+            "T max": 3.1145300032314815,
+            "p": 0.0497,
+            "removed": "smart persistence"
+          },
+          {
+            "models left": 24,
+            "T max": 3.188133657004104,
+            "p": 0.0404,
+            "removed": "B2"
+          },
+          {
+            "models left": 23,
+            "T max": 2.6663232267083,
+            "p": 0.1281,
+            "removed": "B1a"
+          },
+          {
+            "models left": 22,
+            "T max": 2.681557903671496,
+            "p": 0.1215,
+            "removed": "B1b"
+          },
+          {
+            "models left": 21,
+            "T max": 2.8098263658003613,
+            "p": 0.0872,
+            "removed": "dlinear"
+          },
+          {
+            "models left": 20,
+            "T max": 2.4058546999702486,
+            "p": 0.2045,
+            "removed": "patchtst"
+          },
+          {
+            "models left": 19,
+            "T max": 1.7275879584127782,
+            "p": 0.6183,
+            "removed": "LightGBM"
+          },
+          {
+            "models left": 18,
+            "T max": 0.9748605974169199,
+            "p": 0.9834,
+            "removed": "timexer"
+          },
+          {
+            "models left": 17,
+            "T max": 0.9243762598461653,
+            "p": 0.988,
+            "removed": "itransformer"
+          },
+          {
+            "models left": 16,
+            "T max": 0.5788469218065937,
+            "p": 1.0,
+            "removed": "cnn_bilstm_att"
+          },
+          {
+            "models left": 15,
+            "T max": 0.5974461017001464,
+            "p": 0.9997,
+            "removed": "trgnet-l0.1"
+          },
+          {
+            "models left": 14,
+            "T max": 0.5935906809418088,
+            "p": 0.9991,
+            "removed": "trgnet-mamba+timexer-l0"
+          },
+          {
+            "models left": 13,
+            "T max": 0.5468869516737637,
+            "p": 0.999,
+            "removed": "trgnet-l0"
+          },
+          {
+            "models left": 12,
+            "T max": 0.5287119801957346,
+            "p": 0.9986,
+            "removed": "trgnet-xlstm+mamba-l0.1"
+          },
+          {
+            "models left": 11,
+            "T max": 0.5369821119672296,
+            "p": 0.9973,
+            "removed": "trgnet-mamba+timexer-l0.1"
+          },
+          {
+            "models left": 10,
+            "T max": 0.41199931760930736,
+            "p": 0.9988,
+            "removed": "xlstm"
+          },
+          {
+            "models left": 9,
+            "T max": 0.43036158249011236,
+            "p": 0.9973,
+            "removed": "trgnet-xlstm+timexer-l0"
+          },
+          {
+            "models left": 8,
+            "T max": 0.36094805558943716,
+            "p": 0.9985,
+            "removed": "trgnet-xlstm+timexer-l0.1"
+          },
+          {
+            "models left": 7,
+            "T max": 0.3093242732505486,
+            "p": 0.9977,
+            "removed": "trgnet-xlstm+mamba-l0"
+          },
+          {
+            "models left": 6,
+            "T max": 0.3142110229774269,
+            "p": 0.9935,
+            "removed": "mamba"
+          },
+          {
+            "models left": 5,
+            "T max": 0.34308526705872516,
+            "p": 0.977,
+            "removed": "xlstm+timexer"
+          },
+          {
+            "models left": 4,
+            "T max": 0.18975302714405695,
+            "p": 0.9882,
+            "removed": "tcn_bilstm"
+          },
+          {
+            "models left": 3,
+            "T max": 0.24867431254464933,
+            "p": 0.9065,
+            "removed": "mamba+timexer"
+          },
+          {
+            "models left": 2,
+            "T max": 0.24412956617310164,
+            "p": 0.7374,
+            "removed": "xlstm+mamba"
+          }
+        ]
+      }
+    }
+  }
+}

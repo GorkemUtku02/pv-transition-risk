@@ -8,54 +8,55 @@ the DKASC data, and \citet{hathat2026regime} find higher errors during regime tr
 model--condition cells across two datasets. If the error is concentrated around changes of the weather regime, a
 forecaster that knows when such a change is likely should be able to direct its capacity there.
 
-Combining several forecasters is the usual way to do that. Gated and mixture-of-experts models are spreading in
-PV forecasting \citep{chen2026decompose,ding2026moe,wang2026adrift}, and regime-aware stacking has been proposed
-for hourly data \citep{sarmas2023meta,abdellatif2026tagmm}. These models route their inputs by what the weather is
-now, or by weather prototypes learned from the input window. Only one study we found anticipates a future event
-from measured history alone: \citet{iqbal2026ramp} fit a logistic gate on realised future ramps, but use it as a
-secondary, hard-switching diagnostic and not in their deployed forecaster. The authors of ADrift name the lack of
-anticipatory signals for approaching transitions as a limitation of their weather-pattern experts
-\citep{wang2026adrift}. Whether a learned estimate of the risk of a regime change, used inside the combination,
-actually lowers the error where it matters has, to our knowledge, not been tested.
+Many architectures have been proposed for this task, from recurrent and convolutional hybrids to transformers,
+state-space models and pretrained foundation models, and most studies propose one model and test it on one dataset.
+Which forecaster is best depends on the weather condition, and a pattern seen on one dataset can reverse on another
+\citep{hathat2026regime}. Whether the newest architectures and the usual ways of combining them stay accurate inside
+weather-regime transitions, which of them can actually be told apart there, and whether their ranking survives a
+move to another climate has, to our knowledge, not been examined under one protocol.
 
-We test it with TRG-Net, a transition-risk-gated network. Three recent sequence models, xLSTM \citep{beck2024xlstm},
-Mamba \citep{gu2023mamba} and TimeXer \citep{wang2024timexer}, are branches of one network; a shared encoder feeds a
-risk head that predicts the probability of a weather-regime change within the forecast horizon, and a gate that
-weights the branches from the encoder state and that probability. The risk head is supervised with an auxiliary
-binary cross-entropy (BCE) loss on the future regime label, which is never an input. No numerical weather
-prediction (NWP) is used.
+One way to combine forecasters is to let a gate weight them by the weather. Gated and mixture-of-experts models are
+spreading in PV forecasting \citep{chen2026decompose,ding2026moe,wang2026adrift}, and regime-aware stacking has been
+proposed for hourly data \citep{sarmas2023meta,abdellatif2026tagmm}. These models route their inputs by what the
+weather is now, or by weather prototypes learned from the input window; \citet{iqbal2026ramp} fit a logistic gate on
+realised future ramps, but only as a hard-switching diagnostic. Whether a learned estimate of the risk of a regime
+change, used inside the combination, lowers the error where it matters had not been tested. We therefore added one
+new model to the comparison, TRG-Net: xLSTM \citep{beck2024xlstm}, Mamba \citep{gu2023mamba} and TimeXer
+\citep{wang2024timexer} are branches of one network, a risk head predicts the probability of a regime change within
+the horizon from past measurements only (supervised with an auxiliary binary cross-entropy loss on the future
+label), and a gate weights the branches from that probability. No numerical weather prediction (NWP) is used.
 
-The second aim of this study is the way the claim is tested. Comparisons of new hybrid forecasters are easy to
-bias: the comparator, the metric, the horizon and the network version can each be chosen after the test results are
-known. We fixed the rules on the validation split, recorded every decision with its date and with what had been
-seen at that time, and scored the planned test once, with a scoring script that recomputed every choice from its
-inputs before reading any test forecast (an earlier run loaded the test forecasts but stopped on a programming error
-before computing any score; Section~\ref{sec:protocol}). The exploratory analyses on the test split were defined
-and run after that scoring and are labelled as such. Every result file carries a provenance record that ties it to the code
-commit and to the hashes of its inputs. One change to the main claim was made after the validation scores of the
-stand-alone models had been seen and before any test score existed; we report it as such
-(Section~\ref{sec:protocol}).
+Comparisons of many forecasters are easy to bias: the comparator, the metric, the horizon and the model version can
+each be chosen after the test results are known. We fixed the rules on the validation split, recorded every
+decision with its date and with what had been seen at that time, and scored the planned test once, with a scoring
+script that recomputed every choice from its inputs before reading any test forecast (an earlier run loaded the
+test forecasts but stopped on a programming error before computing any score; Section~\ref{sec:protocol}). Every
+result file carries a provenance record that ties it to the code commit and to the hashes of its inputs. The one
+planned test concerned TRG-Net; the comparison of all forecasters, the model confidence set and the other analyses
+were made after that test had been scored and are labelled exploratory. The study was first written up around
+TRG-Net; after all test results had been seen, its presentation was changed to open with the comparison, which had
+been its starting question (Section~\ref{sec:protocol}).
 
 The study asks three questions:
 \begin{itemize}
-\item[RQ1] Does TRG-Net lower the transition-window nRMSE of the strongest of its own components and their simple
-combinations at 1~h and 4~h on the DKASC test split, without a loss of more than 2\% over all daytime steps? Does
-the auxiliary BCE loss contribute, compared with the same network trained without it?
-\item[RQ2] How do recent deep forecasters, simple and learned combinations, gradient boosting and a time-series
-foundation model rank inside transition windows?
+\item[RQ1] How do recent deep forecasters, their simple and learned combinations, a transition-risk-gated network,
+gradient boosting and a zero-shot foundation model compare inside transition windows at 1~h and 4~h, and which of
+them can be distinguished from the best?
+\item[RQ2] Does combining forecasters help? Do two-model hybrids beat their components, and does TRG-Net (the planned
+test) lower the transition-window nRMSE of the strongest of its own components and their simple combinations?
 \item[RQ3] What is kept when the DKASC-trained models are applied, without any retraining, to three plants in a
 different climate?
 \end{itemize}
 
-The answer to RQ1 is negative. TRG-Net did not beat its comparator at either horizon, its auxiliary loss gave no
-measurable gain, and a retrospective diagnostic whose gate received the true future labels did not improve
-either. We report this result in full, together with the exploratory and transfer analyses that help to explain
-it. The contributions are: (i) a transition-risk-gated hybrid with a jointly trained, label-supervised risk head,
-evaluated against its own experts, their pairwise and static averages, and gated and stacking combinations with
-identical inputs; (ii) a locked, fully recorded evaluation protocol with a day-level paired-seed bootstrap; (iii)
-an evaluation of xLSTM, Mamba and TimeXer inside transition windows on DKASC; and (iv) a transfer test to three
-State Grid plants \citep{chen2022stategrid} with every setting fixed on DKASC, including a zero-shot foundation
-model \citep{ansari2025chronos2}.
+In short: the trained deep models, their simple combinations and LightGBM could not be told apart inside the
+transitions, while persistence, the zero-shot foundation model and the learned combinations fell behind (RQ1);
+combining helped little, and TRG-Net did not beat its components (RQ2); and at the new plants the zero-shot
+foundation model or persistence was the safer choice (RQ3). The contributions are: (i) a comparison of
+\McsModels{} forecasters inside weather-regime transitions with a model confidence set; (ii) a test of combinations
+against their own components, including a transition-risk-gated hybrid with a jointly trained, label-supervised
+risk head, whose negative result we report in full; (iii) a locked, fully recorded evaluation protocol with a
+day-level paired-seed bootstrap; and (iv) a transfer test to three State Grid plants \citep{chen2022stategrid} with
+every setting fixed on DKASC, including a zero-shot foundation model \citep{ansari2025chronos2}.
 
 Section~\ref{sec:related} reviews related work. Section~\ref{sec:data} describes the data, the regime labels and
 the transition windows; Section~\ref{sec:methods} the models; Section~\ref{sec:protocol} the protocol and the

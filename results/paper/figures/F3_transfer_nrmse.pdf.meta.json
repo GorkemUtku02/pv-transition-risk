@@ -1,23 +1,23 @@
 {
   "output": "results/paper/figures/F3_transfer_nrmse.pdf",
-  "output_sha256": "188f5997cfe1d0f19286d46c90f7721781ac997795678591942d1d5a4b65ae35",
-  "created_utc": "2026-11-28T16:22:26+00:00",
+  "output_sha256": "0d04f3f3b926b0af53a4c7ceaee92cfc046e8b1cd08f4726511ad38b02dd271c",
+  "created_utc": "2026-11-28T17:34:34+00:00",
   "command": [
     "scripts/make_paper_figures.py"
   ],
-  "git_head": "36acf0fb22223ec26099693367b872bb12dfd1bc",
+  "git_head": "0c36c5f890cc244320fe7fd44986a06c37c51a62",
   "worktree": "clean",
   "differing": [],
-  "code_sha256": "35fec081f41f3450f78fda9f672760b8c8325c7ef43bc8e2c98eeafe205ba59d",
+  "code_sha256": "6bfa805249f948429df32476b3d1adf6a0a06938725f223feed8f6810b11a7f3",
   "code_files": {
     "pvtr/__init__.py": "bd7d39ea0fe1745770fddef5096e15449ae85618b5ed15e3b80804ea3ef2e157",
     "pvtr/provenance.py": "62eee31f8b6653e6e82fe0080779f5225ebd66800d10664e764de044b22bc847",
     "requirements-gpu.txt": "dd94dabf503e64dcd0638a6e165a80555b602a52800b4068d02675969792ce8b",
     "requirements.txt": "50a8c744e557264b13933a87e0e64797ffc71961c8e45ffa2309777aa9d64ffa",
-    "scripts/make_paper_figures.py": "b4d67d36620870a735e97604ca3cf36a549247c834fead3eee3e1557148532a4",
-    "scripts/make_paper_tables.py": "154f5fa422e5efccc1784da4c1a91616f02b989f8f3701fd96ce9b497d996793"
+    "scripts/make_paper_figures.py": "7b0f7bfa968a01eb4df4a709d4c2cdbb31574a857eef6f334e45736ea8c2d7f1",
+    "scripts/make_paper_tables.py": "d440e0c44150bebcb104e34332f3a9accdc72186b0cf8a1524d12962fd8a5095"
   },
-  "code_scope_sha256": "69f511d48138e3b9692416eebb7bf1bce02ef1286f05b7219954278b5f4baab4",
+  "code_scope_sha256": "8b88f4e7db207762c33ca45f301e8fedff08170a7a16d51bc27c06b9bca02de5",
   "inputs": [
     {
       "role": "test scores",
@@ -42,6 +42,12 @@
       "name": "exploratory_test.json",
       "path": "results/exploratory_test.json",
       "sha256": "dc416720e0a023eff2269c6615837747de48b6f469fc501e55a2d8fca801fbe8"
+    },
+    {
+      "role": "model confidence set",
+      "name": "exploratory_mcs.json",
+      "path": "results/exploratory_mcs.json",
+      "sha256": "9cecd1b4517ec541cd1dedd05d3c68c742b4eaa18ed5a39248522c92760ad016"
     }
   ],
   "python": "3.13.18",

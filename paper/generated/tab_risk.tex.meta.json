@@ -1,23 +1,29 @@
 {
   "output": "paper/generated/tab_risk.tex",
   "output_sha256": "3140c29d6a1de435831490dc4cff7947167fee0c68cbf7e8b1d5d006fdd91272",
-  "created_utc": "2026-11-28T16:22:29+00:00",
+  "created_utc": "2026-11-28T17:34:36+00:00",
   "command": [
     "scripts/make_latex.py"
   ],
-  "git_head": "36acf0fb22223ec26099693367b872bb12dfd1bc",
+  "git_head": "0c36c5f890cc244320fe7fd44986a06c37c51a62",
   "worktree": "clean",
   "differing": [],
-  "code_sha256": "f231cfad9cce958714e795a054353c113e77d229d955b561999b41a0d3f658ac",
+  "code_sha256": "160bb87f239b348e07e6c7eced28d9dacdcb5665b2df6a09f16d8b0975c3d250",
   "code_files": {
     "pvtr/__init__.py": "bd7d39ea0fe1745770fddef5096e15449ae85618b5ed15e3b80804ea3ef2e157",
     "pvtr/provenance.py": "62eee31f8b6653e6e82fe0080779f5225ebd66800d10664e764de044b22bc847",
     "requirements-gpu.txt": "dd94dabf503e64dcd0638a6e165a80555b602a52800b4068d02675969792ce8b",
     "requirements.txt": "50a8c744e557264b13933a87e0e64797ffc71961c8e45ffa2309777aa9d64ffa",
-    "scripts/make_latex.py": "9f111c1fca690e91d4b54b4b8276a8df142ab88aaf5ce6bed909da24f108716e"
+    "scripts/make_latex.py": "592490a410375dce6b5a4747c20b0f0162305e9b83fc7262af2b3a9606297cac"
   },
-  "code_scope_sha256": "69f511d48138e3b9692416eebb7bf1bce02ef1286f05b7219954278b5f4baab4",
+  "code_scope_sha256": "8b88f4e7db207762c33ca45f301e8fedff08170a7a16d51bc27c06b9bca02de5",
   "inputs": [
+    {
+      "role": "T10_model_confidence_set.csv",
+      "name": "T10_model_confidence_set.csv",
+      "path": "results/paper/tables/T10_model_confidence_set.csv",
+      "sha256": "74576d9dc2526a56c8ee7072421cf83f3bb7ebc828bb1fa80707399a1b9ae7e0"
+    },
     {
       "role": "T1_dkasc_test_scores.csv",
       "name": "T1_dkasc_test_scores.csv",
@@ -107,6 +113,12 @@
       "name": "exploratory_lambda.json",
       "path": "results/exploratory_lambda.json",
       "sha256": "c06a58797ad6b6d7c734d7da256ea2276fd1015e1f9c3c459b742037fb5a4bdf"
+    },
+    {
+      "role": "exploratory_mcs.json",
+      "name": "exploratory_mcs.json",
+      "path": "results/exploratory_mcs.json",
+      "sha256": "9cecd1b4517ec541cd1dedd05d3c68c742b4eaa18ed5a39248522c92760ad016"
     },
     {
       "role": "selection lambda.json",
