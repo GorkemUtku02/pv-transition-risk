@@ -9,13 +9,15 @@ a cross-dataset experiment reverses the in-domain pattern without an explanation
 does not propose one that uses the transition signal.
 
 \paragraph{Regime-aware and gated combinations}
-\citet{sarmas2023meta} cluster the last six hours of irradiance into three profiles and feed them, with four LSTM
-forecasts, to a support-vector meta-learner at hourly resolution. \citet{abdellatif2026tagmm} compute soft regime
-memberships at forecast time with a sticky hidden Markov model. \citet{dai2025credibility} predict a weather type
-for the next day from NWP and combine several models dynamically. ADrift \citep{wang2026adrift} routes input
+\citet{sarmas2023meta} blend four LSTM forecasters that use no NWP with a meta-learner that learns which of them
+works best under which conditions, one hour ahead. \citet{abdellatif2026tagmm} derive soft regime probabilities with
+a time-aware Gaussian-mixture hidden Markov model with sticky transitions and use them as inputs to a regressor.
+\citet{dai2025credibility} combine several models dynamically according to a predicted weather type and its
+credibility. ADrift \citep{wang2026adrift} routes input
 patches to weather-pattern experts learned from the forecast loss and adapts online; it is tested on DKASC, Uluru
-and a Chinese dataset with NWP inputs, with hyperparameters tuned on each. Mixture-of-experts and decomposition
-ensembles are also used for distributed and multi-scale PV forecasting \citep{ding2026moe,chen2026decompose}.
+and a Chinese dataset with NWP inputs, with hyperparameters tuned on each. A mixture of experts is used for distributed PV
+forecasting with incomplete data \citep{ding2026moe}, and a decomposition ensemble fuses two parallel networks with
+cross-attention for multi-scale forecasting \citep{chen2026decompose}.
 \citet{iqbal2026ramp} build a physics-anchored, ramp-aware forecaster on DKASC: their deployed gate reacts to the
 ramp that ends at the forecast origin and hands the forecast to a specialist, and a secondary logistic gate fitted
 on realised future-ramp labels switches hard to one specialist as a diagnostic. Two of our baselines (B1a, B1b)

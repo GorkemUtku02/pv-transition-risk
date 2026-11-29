@@ -1,20 +1,50 @@
 ﻿# Source audit
 
-Rule (decision 3, `docs/kararlar.md`): every source in the related-work section comes from a Q1 or Q2 journal
-(SCImago), and no review or arXiv paper is used there. Original architecture papers are exempt, but are cited only as
-the source of an architecture.
+Rule (`incelemeler/KURALLAR.md` 1–2; `docs/kararlar.md`, decisions 3 and 15):
+- Every source of the related-work section and of a literature-based claim comes from a Q1 or Q2 journal (SCImago). No review or arXiv paper is used there.
+- The original sources of the models and of the statistical methods used in this study are cited wherever they appeared, only as the source of that model or method (decision 15, owner's decision of 29 November 2026).
 
-Status (22 November 2026): started with the sources the code cites. The full table, one row for every source of the
-related-work section, is to be completed before the first draft (target 15 December 2026). A source without a checked
-row is not cited.
+Status (29 November 2026): every source is listed. Three journal quartiles are still open (Advanced Engineering Informatics, Stochastic Environmental Research and Risk Assessment, IEEE Transactions on Industry Applications); they are marked **open** and must be checked before submission. SCImago asks for a human verification on every page, which an automated check must not pass.
 
-| Source | DOI | Journal | Quartile and how it was checked | Read | Used for |
+How the quartiles were checked: SCImago journal profiles, latest year shown there. 2026 papers are checked against the latest SCImago year available (2025); the 2026 values are not published yet. The cloud environment cannot open SCImago, so the values come from:
+- Codex's live web search (inspections 30 and 32, with links), or
+- the project owner's check in a browser (marked as such).
+
+## Journal sources of the related work, the introduction and the data
+
+| Source | DOI | Journal | Quartile (year, category) and how it was checked | Content check | Used for |
 | --- | --- | --- | --- | --- | --- |
-| Zhang, M., Han, Y., Wang, C., Yang, P., Wang, C., Zalhaf, A. S. (2024). Ultra-short-term photovoltaic power prediction based on similar day clustering and temporal convolutional network with bidirectional long short-term memory model: A case study using DKASC data | 10.1016/j.apenergy.2024.124085 | Applied Energy 375, 124085 | Q1. SCImago 2024: Q1 in all five categories; SJR 2025: 2.864, Q1. Read from journal-metrics pages that copy SCImago data (22 Nov 2026), not from the SCImago page itself | Full text (project file `1-s2.0-S0306261924014685-main.pdf`); Fig. 3 and Section 2.3 compared with our code on 22 Nov 2026 | TCN-BiLSTM network (`pvtr/deep/references.py`); related work (DKASC, weather types) |
-| Nadour, M., et al. (2026). Deep hybrid CNN–biLSTM model for accurate solar photovoltaic power forecasting | 10.1016/j.egyr.2026.109119 | Energy Reports | Q1, SCImago 2025 (checked in review 13) | Abstract only | CNN-BiLSTM part of the CNN-BiLSTM-Attention reference |
-| Lei, M., et al. (2026) | 10.3390/en19071747 | Energies | Not checked yet | Abstract only | Not used for the code (squeeze-and-excitation attention, not ours). Related work only after the quartile check |
+| Zhang, M. et al. (2024) | 10.1016/j.apenergy.2024.124085 | Applied Energy 375, 124085 | Q1 (2024, Renewable Energy, Sustainability and the Environment; Codex inspection 32). SJR 2025: Q1 (SCImago profile opened in the browser, 29 Nov 2026) | Full text (project PDF), Table 5: TCN-BiLSTM MAPE 3.219% sunny, 10.589% intermittent; matches introduction and related work | Introduction, related work, TCN-BiLSTM reference |
+| Hathat, A. et al. (2026) | 10.3390/en19225404 | Energies 19(22), 5404 | Q1 (2025, Control and Optimization; SCImago, Codex inspection 32) | Abstract (MDPI page, 29 Nov 2026): higher error inside transition windows in 43 of 50 cells; cross-dataset reversal of one degradation pattern; matches the text | Introduction, related work |
+| Iqbal, A. et al. (2026) | 10.32604/cmes.2026.087379 | Computer Modeling in Engineering & Sciences 149(2), 26 | Q2 (2025, Computer Science Applications; SCImago, Codex inspection 32) | Full text (inspection 11): deployed gate on the ramp ending at the origin, diagnostic logistic gate on realised future ramps | Introduction, related work, baselines B1a/B1b |
+| Wang, W. et al. (2026), ADrift | 10.1016/j.aei.2026.104781 | Advanced Engineering Informatics 74, 104781 | **open** | Full text (project PDF; inspection 11): weather-pattern experts, online adaptation, DKASC/Uluru/Chinese data with NWP, tuned per dataset | Introduction, related work |
+| Abdellatif, A. et al. (2026) | 10.1007/s00477-026-03216-z | Stochastic Environmental Research and Risk Assessment 40(5), 101 | **open** | Abstract and method (Springer page, 29 Nov 2026): TA-GMM-HMM soft regime probabilities as inputs to a regressor. Whether they are causal at forecast time is not shown, so the text no longer says "at forecast time" | Introduction, related work |
+| Chen, F. (2026) | 10.1038/s41598-026-53170-7 | Scientific Reports 16, 22372 | Q1 (2025 SCImago ranking, Codex inspection 32) | Abstract (Nature page, 29 Nov 2026): decomposition, TimesNet and Mamba branches fused by cross-attention; no gate or mixture of experts, so the text now says "attention-based fusion of parallel branches" | Introduction, related work |
+| Ding, Z. et al. (2026) | 10.1109/tia.2026.3723390 | IEEE Transactions on Industry Applications | **open** | Title and abstract (Codex inspection 32): mixture of experts for distributed PV with incomplete data | Introduction, related work |
+| Sarmas, E. et al. (2023) | 10.1016/j.renene.2023.118997 | Renewable Energy 216, 118997 | Q1 (2023, Renewable Energy, Sustainability and the Environment; SCImago, Codex inspection 32) | Abstract (OpenAlex, 29 Nov 2026): four NWP-free LSTMs blended by a meta-learner, one hour ahead, three plants in Lisbon. Details not in the abstract (profiles, six hours, SVM) were removed from the text | Introduction, related work, baseline B2 |
+| Dai, H. et al. (2025) | 10.1016/j.enconman.2025.119501 | Energy Conversion and Management 326, 119501 | Q1 (2025, Energy Engineering and Power Technology; SCImago, Codex inspection 32) | Title only (no abstract in OpenAlex; publisher page not readable here). The text now says only what the title states | Related work |
+| Nadour, M. et al. (2026) | 10.1016/j.egyr.2026.109119 | Energy Reports | Q1 (SCImago profile; inspections 13 and 32) | Abstract (inspection 13) | Related work, CNN-BiLSTM-Attention reference |
+| Chen, Y., Xu, J. (2022) | 10.1038/s41597-022-01696-6 | Scientific Data | Q1 (SJR 2025; #9 of 296 in Library and Information Sciences; SCImago profile opened in the browser on 29 Nov 2026 after the owner's human verification) | Data descriptor of the State Grid dataset | Data |
 
-Architecture papers (exempt; architecture source only, not related work): Beck et al. 2024, xLSTM (NeurIPS 2024);
-Gu and Dao 2023, Mamba (arXiv:2312.00752; no published venue found, 22 Nov 2026); Wang et al. 2024, TimeXer (NeurIPS
-2024); Nie et al. 2023, PatchTST (ICLR 2023); Liu et al. 2024, iTransformer (ICLR 2024); Zeng et al. 2023, DLinear
-(AAAI 2023); Bai, Kolter and Koltun 2018, TCN (arXiv:1803.01271).
+## Sources of models and methods (decision 15; quartile rule does not apply)
+
+| Source | Venue | Used for |
+| --- | --- | --- |
+| Beck et al. 2024 | NeurIPS 2024 | xLSTM |
+| Gu and Dao 2023 | arXiv:2312.00752 (no published venue found, 22 Nov 2026) | Mamba |
+| Wang et al. 2024 | NeurIPS 2024 | TimeXer |
+| Nie et al. 2023 | ICLR 2023 | PatchTST |
+| Liu et al. 2024 | ICLR 2024 | iTransformer |
+| Zeng et al. 2023 | AAAI 2023, 10.1609/aaai.v37i9.26317 | DLinear |
+| Ke et al. 2017 | NeurIPS 2017 | LightGBM |
+| Ansari et al. 2025 | arXiv:2510.15821 | Chronos-2 |
+| Yang 2020 | Solar Energy, 10.1016/j.solener.2020.04.019 | Smart persistence |
+| Künsch 1989 | The Annals of Statistics, 10.1214/aos/1176347265 | Block bootstrap |
+| Davison and Hinkley 1997 | Book, Cambridge University Press | Bootstrap |
+| Diebold and Mariano 1995 | Journal of Business & Economic Statistics | Diebold–Mariano test |
+| Harvey, Leybourne and Newbold 1997 | International Journal of Forecasting | HLN correction |
+| Newey and West 1994 | The Review of Economic Studies | Lag selection |
+| Holm 1979 | Scandinavian Journal of Statistics | Holm correction |
+| Hansen, Lunde and Nason 2011 | Econometrica, 10.3982/ECTA5771 (Q1; inspection 30) | Model confidence set |
+
+Not cited: Lei, M. et al. (2026), Energies, 10.3390/en19071747. Its quartile was not checked, and it is not used.

@@ -1,0 +1,55 @@
+## 1. Kritik hatalar
+
+**K1. Kaynakların önemli bir bölümü için istenen denetim tamamlanamıyor.** Makale içindeki her atıf cümlesini kaynak özetiyle tek tek eşleştirmek ve her derginin makale yılına ait SCImago çeyrekliğini doğrulamak için yeterli doğrulanabilir kayıt bulamadım. Aşağıdaki “doğrulanamadı” kayıtları Q1/Q2 şartının karşılandığı anlamına gelmez. İddialar kaynaklarına bağlanıp doğrulanana kadar makale için onay veremem.
+
+## 2. Yanlış veya doğrulanamayan iddialar
+
+Her satır istenen sıradadır: **anahtar | DOI açılıyor mu | künye doğru mu | SCImago en iyi çeyrek (yıl, kategori) | bağlantı | ifade uyumu**. “En iyi” çeyrek, SCImago’nun erişilebilen güncel profilinde görünen kategori bilgisidir; bu, atıf yapılan makalenin yayın yılı çeyreğiyle aynı olmayabilir.
+
+- `zhang2024tcn` | Evet | Bib kaydı tutarlı; [DOI](https://doi.org/10.1016/j.apenergy.2024.124085) | Q1, 2024, Renewable Energy, Sustainability and the Environment ([SCImago](https://www.scimagojr.com/journalsearch.php?q=28801&tip=sid)) | Girişte verilen güneşli gün MAPE %3,219 / aralıklı gün %10,589 iddiası ve ilgili çalışmalardaki “üç kat” özeti, bu taramada kaynak metninden bağımsız doğrulanamadı. “Benzer gün kümeleme ve TCN-BiLSTM” başlık/yöntemle uyumlu.
+- `hathat2026regime` | Evet | DOI kaydı ve Bib künyesi eşleşiyor gibi; [DOI](https://doi.org/10.3390/en19225404) | Q1, 2025, Control and Optimization ([SCImago](https://www.scimagojr.com/journalsearch.php?q=62932&tip=sid)); Energies’in diğer kategorilerinin 2025 çeyrekleri de profilinde listeleniyor | “50 model-koşul hücresinin 43’ünde geçişlerde daha yüksek hata” iddiası ve yöntem özeti makale özeti/metninden doğrulanamadı.
+- `iqbal2026ramp` | Evet | **DOI açılıyor; fakat Bib’de sayfa/numara `26` olmalı, 26 sayfa değil makale numarası gibi duruyor.** Yayınevi kaydı 149(2), article 26 gösteriyor. [Makale/DOI](https://www.techscience.com/CMES/v149n2/69803) | Q2, 2025, Computer Science Applications; ayrıca Software ve Modeling and Simulation kategorileri ([SCImago](https://www.scimagojr.com/journalsearch.php?q=28642&tip=sid)) | Makalenin “ramp-aware” model/gate özeti destekleniyor. B1a/B1b ve C-ramp’ın kurallarını aynen izlediği iddiası, bu makalenin kurallarıyla yöntem kodu karşılaştırılmadan doğrulanamaz.
+- `wang2026adrift` | Evet | Künye/DOI uyumlu; [makale PDF](https://pure.tudelft.nl/ws/portalfiles/portal/289575465/1-s2.0-S1474034626004738-main.pdf) | **Doğrulanamadı:** derginin SCImago 2025/2026 kategori çeyreği bu taramada bulunamadı | Özet, drift ve hava örüntüsü uzmanları iddiasını destekliyor. DKASC/Uluru/Çin, NWP ve istasyon bazlı hiperparametre ayarının ayrıntıları tam metinle kontrol edilmeli.
+- `abdellatif2026tagmm` | DOI erişimi doğrulanamadı | Künye doğrulanamadı | **Doğrulanamadı** | TA-GMM-HMM ve “forecast time’da soft regime memberships” iddiası doğrulanamadı.
+- `chen2026decompose` | Evet | Başlık, yazar, yıl ve dergi doğrulandı ([PubMed](https://pubmed.ncbi.nlm.nih.gov/42151295/)); Bib künyesi büyük ölçüde uyumlu | Q1, 2025, ilgili kategori profilinde doğrulanamadı; derginin Q1 olduğu SCImago 2025 sıralamasında görülüyor ([SCImago](https://www.scimagojr.com/journalrank.php?ord=desc&order=cd&type=j&year=2025)) | “Decomposition/ensemble” yöntemi genel olarak başlıkla uyumlu; ancak metindeki “gated/MoE” ifadesi makalenin yöntemine göre fazla geniş olabilir. Makale özetiyle yeniden eşleştirilmeli.
+- `ding2026moe` | Evet olduğu görünüyor; [DOI](https://doi.org/10.1109/tia.2026.3723390) | Yazar/başlık/dergi arama kaydında uyumlu; cilt/sayfa Bib’de yok ve çevrimiçi bibliyografik kayıtla tamamlanmalı ([kayıt](https://eurekamag.com/research/110/064/110064728.php)) | **Doğrulanamadı:** ilgili yıl/kategori SCImago sonucu bulunamadı | “Distributed PV ve mixture-of-experts” başlık/özetle uyumlu; kaynakta “gated models PV forecasting” kapsamının ne ölçüde karşılandığı tam metinden kontrol edilmeli.
+- `sarmas2023meta` | Evet olduğu görünüyor; [DOI](https://doi.org/10.1016/j.renene.2023.118997) | Bib künyesi tutarlı görünüyor | Q1, 2023, Renewable Energy, Sustainability and the Environment ([SCImago](https://www.scimagojr.com/journalsearch.php?q=27569&tip=sid)) | Üç profil, son altı saat, dört LSTM ve SVM meta-öğrenici ayrıntılarını makale özetiyle bu taramada doğrulayamadım.
+- `dai2025credibility` | DOI açılıyor/künye bağımsız doğrulanamadı; arama sonuçlarında başlık ve DOI eşleşmesi var ([kayıt](https://www.researchgate.net/publication/388683773_A_short-term_PV_power_forecasting_method_based_on_weather_type_credibility_prediction_and_multi-model_dynamic_combination)) | Bib bilgisi tutarlı görünse de hakemli yayınevi kaydıyla teyit edilmedi | Q1, 2025, Energy Engineering and Power Technology ([SCImago](https://www.scimagojr.com/journalsearch.php?q=29372&tip=sid)) | NWP ile ertesi gün hava türü tahmini ve dinamik kombinasyon iddiası doğrulanamadı.
+- `chen2022stategrid` | Evet | Künye DOI kaydıyla uyumlu ([Crossmark](https://crossmark.crossref.org/dialog/?doi=10.1038%2Fs41597-022-01696-6)) | Q1/Q2 olduğu bu taramada doğrulanamadı | Veri seti tanımlayıcı atfı olarak uygun görünüyor; makaledeki istasyon sayıları, değişken tanımları ve kapasite bilgilerinin veri makalesiyle ayrıca eşleştirilmesi gerekir.
+- `nadour2026cnnbilstm` | DOI’nin hedef kaydı bu taramada doğrulanamadı; arama sonuçları tutarlı bibliyografik kanıt vermedi | **Doğrulanamadı** | Energy Reports profili Q1 gösteriyor ([SCImago](https://www.scimagojr.com/journalsearch.php?q=21100389511&tip=sid)); makale/yayın yılına ait kategori çeyreği doğrulanamadı | CNN-BiLSTM ve dikkat mimarisi atfı doğrulanamadı.
+- `yang2020verification` | DOI açılıyor/künye doğrulanamadı | Doğrulanamadı | Q1/Q2 yıl-kategori bilgisi bu taramada doğrulanamadı | “Smart persistence” yönteminin kaynağı olarak kullanımı özet üzerinden teyit edilemedi. Ayrıca bir genel “deterministic solar forecasts verification” kaynağı, açıkça smart-persistence tanımını sağlamayabilir.
+- `kunsch1989jackknife` | DOI açılıyor; künyeyle eşleşiyor | Evet | Q1/Q2, 1989 kategori bilgisi doğrulanamadı | Makale bağımlı gözlemler için jackknife/bootstrap üzerinedir; **üç ardışık günlük blok önyüklemesini doğrudan desteklediği** ifadesi doğrulanamadı. Atıf, kullanılan blok şemasının kaynağı olarak tek başına yeterli olmayabilir.
+- `diebold1995comparing` | DOI açılıyor/künye doğrulanamadı | Doğrulanamadı | Q1/Q2, 1995 kategori bilgisi doğrulanamadı | DM testi atfı başlıkla uyumlu; uygulamadaki kayıp tanımı ve gecikme seçimi bu makaleden otomatik olarak çıkmaz.
+- `harvey1997testing` | DOI açılıyor/künye doğrulanamadı | Doğrulanamadı | Q1/Q2, 1997 kategori bilgisi doğrulanamadı | HLN düzeltmesi atfı başlıkla uyumlu; uygulanan sürüm/istatistik ayrıntısı doğrulanamadı.
+- `newey1994automatic` | DOI açılıyor/künye doğrulanamadı | Doğrulanamadı | Q1/Q2, 1994 kategori bilgisi doğrulanamadı | Otomatik gecikme seçimi atfı başlıkla uyumlu; fakat metindeki “bandwidth” kullanımı bu makaledeki belirli yönteme denk mi doğrulanamadı.
+- `holm1979simple` | DOI yok | Künye bilinen bibliyografik biçime uyuyor; bu denetimde birincil kaynaktan doğrulanmadı | Q1/Q2, 1979 kategori bilgisi doğrulanamadı | Holm çoklu test düzeltmesi atfı başlıkla uyumlu.
+- `hansen2011mcs` | DOI açılıyor/künye doğrulanamadı | Doğrulanamadı | Q1/Q2, 2011 kategori bilgisi doğrulanamadı | MCS yöntemi atfı genel olarak uygun; makalenizin özel kayıp, gün/seed bootstrap ve doğrusal olmayan ölçü uyarlaması **Hansen et al.’ın özgün yöntemi değil**, metin bunu uyarlama olarak belirtmiş.
+- `davison1997bootstrap` | DOI açılıyor/künye doğrulanamadı | Doğrulanamadı | Kitap; SCImago dergi çeyreği uygulanamaz | Blok bootstrap protokolüne hangi özel yöntemi desteklediği doğrulanamadı.
+
+### Q1/Q2 olmayan veya doğrulanamayanlar
+
+- **Q1/Q2 doğrulanamadı:** `abdellatif2026tagmm`, `wang2026adrift`, `ding2026moe`, `chen2022stategrid`, `yang2020verification`, `kunsch1989jackknife`, `diebold1995comparing`, `harvey1997testing`, `newey1994automatic`, `holm1979simple`, `hansen2011mcs`, `davison1997bootstrap`.
+- **Q1/Q2 uygunluğu makale yılı/kategorisiyle doğrulanamadı:** `iqbal2026ramp` (profilde 2025 Q2 var, fakat 2026 yılı sonucu henüz doğrulanmış değil), `chen2026decompose`, `nadour2026cnnbilstm`.
+- Bu kaynakların SCImago’da gerçekten Q3/Q4 olduğunu **iddia etmiyorum**; denetim çıktısı “doğrulanamadı”. 2026 yayınları için SCImago’nun 2026 yılı verisi henüz bulunmayabileceğinden, 2025 verisini yayın yılıymış gibi göstermeyin.
+
+## 3. Eksikler
+
+**E1.** Kaynak denetimi tablosu şu an tamamlanmış denetim izlenimi veriyor: örneğin Zhang için 2025 SJR’ı, 2024 çeyreği gibi aynı hücrede yazılmış. Yayın yılı çeyreği ile güncel SJR yılı ayrı sütunlarda tutulmalı.
+
+**E2.** Giriş/ilgili çalışmalar ifadelerindeki sayısal iddialar — Zhang’in yüzde değerleri, Hathat’ın 43/50 hücresi ve yöntemlerin ayrıntıları — özet veya tam metinle eşleştirilmeden kaynak uyumu doğrulanmış sayılmaz.
+
+**E3.** İstatistik kaynaklarının dergi çeyrekleri ve Holm makalesinin DOI’siz bibliyografik kaydı denetim belgesinde kaynak/link ve açık durumla gösterilmeli. Davison & Hinkley için dergi çeyreği alanı “uygulanamaz: kitap” olmalı.
+
+## 4. Somut öneriler
+
+**Ö1.** Her kaynak için DOI hedefi ve yayınevinin birincil kayıt sayfasını kaydedin; DOI yönlendirmesi tek başına başlık, özet veya yöntem iddiasını doğrulamaz. Özellikle **Iqbal kaydındaki `pages={26}` değerini** yayınevinin makale numarası biçimiyle düzeltin.
+
+**Ö2.** SCImago tablosuna “makale yılı çeyreği” ve “son erişilebilir SJR yılı/çeyreği” alanlarını ayırın. Henüz yayımlanmamış yıl sonucu için “doğrulanamadı / SCImago verisi yok” yazın; önceki yıl değerini ikame etmeyin.
+
+**Ö3.** Özetle doğrulanamayan sayı ve yöntem cümlelerini kaynakların tam metinleriyle karşılaştırın. Tam metin erişilemiyorsa iddiayı “doğrulanamadı” olarak bırakın veya kaynağa dayanıyormuş gibi yazmayın.
+
+**Ö4. Kural notu.** KURALLAR madde 2 tüm “atıf yapılan kaynakları” Q1/Q2 dergilerle sınırlıyor; karar 3 ise mimari kaynakları yayımlandıkları yere göre kullanmaya izin veriyor. Bu iki kural arasında gerçek kapsam çelişkisi var: NeurIPS/ICLR/AAAI kaynakları dergi değil, Mamba ve Chronos-2 arXiv ön baskısı; karar 3’ün istisnası madde 2’yi otomatik olarak karşılamaz. İstisnanın kapsamını proje sahibi açıkça belirlemeli. Davison & Hinkley bir kitap olduğundan dergi çeyreği uygulanamaz; Kunsch/Diebold/Harvey/Newey/Holm/Hansen ise dergi makaleleridir ve madde 2’nin sözcük anlamına göre Q1/Q2 şartına girer. Ancak bunlar protokolün temel istatistik kaynaklarıdır; projeye uygulanacak istisna olup olmadığı yine proje sahibinin kararına bağlıdır. Hangi yorumu seçerse seçsin, bunu karar günlüğünde açıkça kaydedin.
+
+**Bağlantı notu:** SCImago bağlantıları yukarıda verilen dergi profilleridir; bazı arama sonuçları yalnızca 2025 SJR bilgisini sundu. DOI bağlantıları da her zaman tam bibliyografik doğrulama anlamına gelmez.
+
+ONAY: hayır

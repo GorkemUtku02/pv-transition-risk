@@ -301,3 +301,13 @@ Proje sahibinin kararı: iki dallı ve üç dallı sürümlerin hepsi eğitilip 
   - **Kod:** `pvtr/mcs.py` (yeni dosya; `pvtr/stats.py` değişmez, çünkü eski kayıtlar onu içeriyor) ve `scripts/model_confidence_set.py` → `results/exploratory_mcs.json`.
   - **Sıra:** önce doğrulama bölümünde prova, sonra temiz commit'te test bölümünde bir kez. Sonuç ne çıkarsa çıksın raporlanır; kümeye giren bir model "en iyi" diye ayrıca seçilmez.
 
+## 15. Kaynak kuralının kapsamı (29 Kasım 2026, proje sahibinin kararı)
+
+- **Çelişki:** `incelemeler/KURALLAR.md` madde 2 atıf yapılan bütün kaynakların Q1/Q2 dergi olmasını istiyordu; karar 3 ise kullanılan modellerin orijinal makalelerine, nerede yayımlandılarsa, izin veriyordu. Bu çelişki inceleme 27, 31 ve 32'de işaretlendi.
+- **Karar (Görkem, 29 Kasım):** Q1/Q2 dergi şartı ilgili çalışmalar bölümü ve literatüre dayanan iddialar için geçerlidir. Çalışmada kullanılan **modellerin** ve **istatistik yöntemlerinin** orijinal kaynaklarına, nerede yayımlandılarsa (konferans, arXiv, kitap, eski dergi makalesi) atıf yapılır.
+  - Modeller: xLSTM, Mamba, TimeXer, PatchTST, iTransformer, DLinear, LightGBM, Chronos-2.
+  - Yöntemler: blok önyükleme, Diebold–Mariano ve HLN, Newey–West gecikmesi, Holm, model güven kümesi.
+  - Bu kaynaklar yalnızca o model ya da yöntemin kaynağı olarak kullanılır; ilgili çalışmalar bölümünde yer almaz.
+- **Kayıt:** KURALLAR madde 2'ye aynı gün, proje sahibinin açık kararıyla işlendi.
+- **Kalan iş:** ilgili çalışmalar ve giriş bölümündeki dergi kaynaklarının SCImago çeyrekleri `docs/kaynak-denetimi.md`'de, yılı ve bağlantısıyla, tek tek doğrulanır. Doğrulanamayan ya da Q1/Q2 olmayan bir kaynak çıkarılır.
+

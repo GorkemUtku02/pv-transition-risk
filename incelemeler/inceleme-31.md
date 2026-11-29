@@ -1,4 +1,4 @@
-## Kritik hatalar
+﻿## Kritik hatalar
 
 K1. **Kaynak denetimi tamamlanmamış.** [Kaynak denetimi notu](docs/kaynak-denetimi.md) ilgili çalışmalar bölümündeki her kaynak için Q1/Q2 kontrolünün henüz bitmediğini söylüyor. Bu, “atıf yapılan tüm kaynaklar Q1 veya Q2 olmalı” kuralını doğrulamayı engelliyor. Gönderimden önce ilgili çalışmalardaki her kaynak için DOI, dergi ve SCImago çeyreklik bilgisini doğrulayın; kontrol edilmeyen kaynakları kullanmayın.
 

@@ -15,10 +15,11 @@ Which forecaster is best depends on the weather condition, and a pattern seen on
 weather-regime transitions, which of them can actually be told apart there, and whether their ranking survives a
 move to another climate has, to our knowledge, not been examined under one protocol.
 
-One way to combine forecasters is to let a gate weight them by the weather. Gated and mixture-of-experts models are
-spreading in PV forecasting \citep{chen2026decompose,ding2026moe,wang2026adrift}, and regime-aware stacking has been
-proposed for hourly data \citep{sarmas2023meta,abdellatif2026tagmm}. These models route their inputs by what the
-weather is now, or by weather prototypes learned from the input window; \citet{iqbal2026ramp} fit a logistic gate on
+One way to combine forecasters is to let a gate weight them by the weather. Models that weight several experts or
+branches by their input are spreading in PV forecasting, from mixtures of experts \citep{ding2026moe} and
+weather-pattern experts \citep{wang2026adrift} to attention-based fusion of parallel branches \citep{chen2026decompose},
+and regime-aware combinations and regime features have been proposed \citep{sarmas2023meta,abdellatif2026tagmm}.
+These models weight their inputs by what the weather is now, or by weather prototypes learned from the input window; \citet{iqbal2026ramp} fit a logistic gate on
 realised future ramps, but only as a hard-switching diagnostic. Whether a learned estimate of the risk of a regime
 change, used inside the combination, lowers the error where it matters had not been tested. We therefore added one
 new model to the comparison, TRG-Net: xLSTM \citep{beck2024xlstm}, Mamba \citep{gu2023mamba} and TimeXer
