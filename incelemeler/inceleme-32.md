@@ -1,4 +1,4 @@
-## 1. Kritik hatalar
+﻿## 1. Kritik hatalar
 
 **K1. Kaynakların önemli bir bölümü için istenen denetim tamamlanamıyor.** Makale içindeki her atıf cümlesini kaynak özetiyle tek tek eşleştirmek ve her derginin makale yılına ait SCImago çeyrekliğini doğrulamak için yeterli doğrulanabilir kayıt bulamadım. Aşağıdaki “doğrulanamadı” kayıtları Q1/Q2 şartının karşılandığı anlamına gelmez. İddialar kaynaklarına bağlanıp doğrulanana kadar makale için onay veremem.
 
