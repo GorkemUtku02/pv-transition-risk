@@ -1,23 +1,23 @@
 {
   "output": "results/paper/figures/F1_dkasc_test_nrmse.png",
-  "output_sha256": "9b02b0f64d7b7b2a0cbc99edaaa077b17e17fb7494133bdfe431910e13d1a193",
-  "created_utc": "2026-11-28T17:34:31+00:00",
+  "output_sha256": "902749e490e190168d20c2e3aae6be91099828bc44cfced2d4fca56b4df98234",
+  "created_utc": "2026-11-29T13:13:56+00:00",
   "command": [
     "scripts/make_paper_figures.py"
   ],
-  "git_head": "0c36c5f890cc244320fe7fd44986a06c37c51a62",
+  "git_head": "c6870e4b49a8db1937f8ddadfef6fdfbf862a8bc",
   "worktree": "clean",
   "differing": [],
-  "code_sha256": "6bfa805249f948429df32476b3d1adf6a0a06938725f223feed8f6810b11a7f3",
+  "code_sha256": "c79dc91079dc93378c11d901c167245b6ee31863e85a709a55d34a339b695134",
   "code_files": {
     "pvtr/__init__.py": "bd7d39ea0fe1745770fddef5096e15449ae85618b5ed15e3b80804ea3ef2e157",
     "pvtr/provenance.py": "62eee31f8b6653e6e82fe0080779f5225ebd66800d10664e764de044b22bc847",
     "requirements-gpu.txt": "dd94dabf503e64dcd0638a6e165a80555b602a52800b4068d02675969792ce8b",
     "requirements.txt": "50a8c744e557264b13933a87e0e64797ffc71961c8e45ffa2309777aa9d64ffa",
-    "scripts/make_paper_figures.py": "7b0f7bfa968a01eb4df4a709d4c2cdbb31574a857eef6f334e45736ea8c2d7f1",
+    "scripts/make_paper_figures.py": "91bcfd071a9956d9f18a98e376ed10857815228fd9f5bb5b8f10ce740d5cb112",
     "scripts/make_paper_tables.py": "d440e0c44150bebcb104e34332f3a9accdc72186b0cf8a1524d12962fd8a5095"
   },
-  "code_scope_sha256": "8b88f4e7db207762c33ca45f301e8fedff08170a7a16d51bc27c06b9bca02de5",
+  "code_scope_sha256": "a5c1777a03666dd29b977bcdb1887a065dc4830dc89fb0fa574b1f846684c9b4",
   "inputs": [
     {
       "role": "test scores",
@@ -48,6 +48,12 @@
       "name": "exploratory_mcs.json",
       "path": "results/exploratory_mcs.json",
       "sha256": "9cecd1b4517ec541cd1dedd05d3c68c742b4eaa18ed5a39248522c92760ad016"
+    },
+    {
+      "role": "metric robustness",
+      "name": "exploratory_metric.json",
+      "path": "results/exploratory_metric.json",
+      "sha256": "8f287a7f5c9f543113ed2405a66602f3dadc4263006d69ca05bafe905e461404"
     }
   ],
   "python": "3.13.18",

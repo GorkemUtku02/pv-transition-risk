@@ -1,0 +1,265 @@
+{
+  "exploratory": true,
+  "made after the test splits were scored": true,
+  "decision": 16,
+  "experts": [
+    "xlstm",
+    "mamba",
+    "timexer"
+  ],
+  "subset": "transition window",
+  "splits": {
+    "validation": {
+      "1 h": {
+        "rows": 670,
+        "error correlation": {
+          "xlstm vs mamba": 0.914641679366336,
+          "xlstm vs timexer": 0.8831087438501628,
+          "mamba vs timexer": 0.8969713311243268
+        },
+        "share of rows with the same sign": 0.5756218905472636,
+        "nRMSE %": {
+          "xlstm": 6.413581600788455,
+          "mamba": 6.621907543193504,
+          "timexer": 6.867525508527315
+        },
+        "hindsight best expert nRMSE %": 5.221348343216595,
+        "best single expert": "xlstm",
+        "hindsight gain over the best single expert, % of its nRMSE": 18.58919604960344,
+        "mean error correlation": 0.8982405847802752,
+        "per seed": {
+          "seed 0": {
+            "error correlation": {
+              "xlstm vs mamba": 0.8897553331218628,
+              "xlstm vs timexer": 0.8951282898967267,
+              "mamba vs timexer": 0.8764356840948563
+            },
+            "share of rows with the same sign": 0.5537313432835821,
+            "nRMSE %": {
+              "xlstm": 6.479267279444589,
+              "mamba": 6.847806400572316,
+              "timexer": 6.905376462992139
+            },
+            "hindsight best expert nRMSE %": 5.358623383279842
+          },
+          "seed 1": {
+            "error correlation": {
+              "xlstm vs mamba": 0.95026587812384,
+              "xlstm vs timexer": 0.888380422005389,
+              "mamba vs timexer": 0.9056934185401428
+            },
+            "share of rows with the same sign": 0.5059701492537313,
+            "nRMSE %": {
+              "xlstm": 6.263086662593863,
+              "mamba": 6.3863565870662455,
+              "timexer": 6.8907858764343715
+            },
+            "hindsight best expert nRMSE %": 5.136044681545317
+          },
+          "seed 2": {
+            "error correlation": {
+              "xlstm vs mamba": 0.9039038268533051,
+              "xlstm vs timexer": 0.8658175196483727,
+              "mamba vs timexer": 0.9087848907379813
+            },
+            "share of rows with the same sign": 0.6671641791044776,
+            "nRMSE %": {
+              "xlstm": 6.498390860326913,
+              "mamba": 6.631559641941949,
+              "timexer": 6.806414186155435
+            },
+            "hindsight best expert nRMSE %": 5.1693769648246235
+          }
+        }
+      },
+      "4 h": {
+        "rows": 708,
+        "error correlation": {
+          "xlstm vs mamba": 0.8977805046971521,
+          "xlstm vs timexer": 0.8777290233748835,
+          "mamba vs timexer": 0.8527828727766242
+        },
+        "share of rows with the same sign": 0.5734463276836158,
+        "nRMSE %": {
+          "xlstm": 7.813655431971006,
+          "mamba": 8.015733679855293,
+          "timexer": 8.762931385577632
+        },
+        "hindsight best expert nRMSE %": 6.334292481894223,
+        "best single expert": "xlstm",
+        "hindsight gain over the best single expert, % of its nRMSE": 18.933045652662106,
+        "mean error correlation": 0.8760974669495533,
+        "per seed": {
+          "seed 0": {
+            "error correlation": {
+              "xlstm vs mamba": 0.8858726443269836,
+              "xlstm vs timexer": 0.8631083969478229,
+              "mamba vs timexer": 0.874031808999002
+            },
+            "share of rows with the same sign": 0.5240112994350282,
+            "nRMSE %": {
+              "xlstm": 7.855283823626745,
+              "mamba": 8.005500141527188,
+              "timexer": 8.43994452156751
+            },
+            "hindsight best expert nRMSE %": 6.268895736246052
+          },
+          "seed 1": {
+            "error correlation": {
+              "xlstm vs mamba": 0.9476071689243881,
+              "xlstm vs timexer": 0.886018820542619,
+              "mamba vs timexer": 0.8595169448069037
+            },
+            "share of rows with the same sign": 0.6214689265536724,
+            "nRMSE %": {
+              "xlstm": 7.98832297890935,
+              "mamba": 8.178602476178973,
+              "timexer": 8.930936301482678
+            },
+            "hindsight best expert nRMSE %": 6.779029131261945
+          },
+          "seed 2": {
+            "error correlation": {
+              "xlstm vs mamba": 0.8598617008400846,
+              "xlstm vs timexer": 0.8840598526342084,
+              "mamba vs timexer": 0.824799864523967
+            },
+            "share of rows with the same sign": 0.5748587570621468,
+            "nRMSE %": {
+              "xlstm": 7.597359493376925,
+              "mamba": 7.863098421859722,
+              "timexer": 8.917913333682712
+            },
+            "hindsight best expert nRMSE %": 5.9549525781746695
+          }
+        }
+      }
+    },
+    "test": {
+      "1 h": {
+        "rows": 1661,
+        "error correlation": {
+          "xlstm vs mamba": 0.9502986181709812,
+          "xlstm vs timexer": 0.9014395744726335,
+          "mamba vs timexer": 0.9305436746971001
+        },
+        "share of rows with the same sign": 0.7461368653421635,
+        "nRMSE %": {
+          "xlstm": 11.562430295064681,
+          "mamba": 11.278709777597806,
+          "timexer": 11.50163338858592
+        },
+        "hindsight best expert nRMSE %": 9.528173733361067,
+        "best single expert": "mamba",
+        "hindsight gain over the best single expert, % of its nRMSE": 15.520711843421298,
+        "mean error correlation": 0.9274272891135715,
+        "per seed": {
+          "seed 0": {
+            "error correlation": {
+              "xlstm vs mamba": 0.9571739916483032,
+              "xlstm vs timexer": 0.886345502931193,
+              "mamba vs timexer": 0.9066433673482379
+            },
+            "share of rows with the same sign": 0.650210716435882,
+            "nRMSE %": {
+              "xlstm": 11.612476491946948,
+              "mamba": 11.346906609985998,
+              "timexer": 11.4682261898599
+            },
+            "hindsight best expert nRMSE %": 9.56150735461709
+          },
+          "seed 1": {
+            "error correlation": {
+              "xlstm vs mamba": 0.963232766942963,
+              "xlstm vs timexer": 0.9369116587989328,
+              "mamba vs timexer": 0.9487028633353853
+            },
+            "share of rows with the same sign": 0.8308248043347382,
+            "nRMSE %": {
+              "xlstm": 11.521730433037888,
+              "mamba": 11.453985104794185,
+              "timexer": 11.527818714308161
+            },
+            "hindsight best expert nRMSE %": 9.64986404255
+          },
+          "seed 2": {
+            "error correlation": {
+              "xlstm vs mamba": 0.9304890959216775,
+              "xlstm vs timexer": 0.8810615616877746,
+              "mamba vs timexer": 0.936284793407677
+            },
+            "share of rows with the same sign": 0.75737507525587,
+            "nRMSE %": {
+              "xlstm": 11.553083960209207,
+              "mamba": 11.035237618013236,
+              "timexer": 11.508855261589705
+            },
+            "hindsight best expert nRMSE %": 9.37314980291611
+          }
+        }
+      },
+      "4 h": {
+        "rows": 1707,
+        "error correlation": {
+          "xlstm vs mamba": 0.9414618785389924,
+          "xlstm vs timexer": 0.910035211596503,
+          "mamba vs timexer": 0.9103451007947091
+        },
+        "share of rows with the same sign": 0.7596172622534662,
+        "nRMSE %": {
+          "xlstm": 14.665037174905907,
+          "mamba": 14.500787178572503,
+          "timexer": 15.001753608904844
+        },
+        "hindsight best expert nRMSE %": 11.906133980633674,
+        "best single expert": "mamba",
+        "hindsight gain over the best single expert, % of its nRMSE": 17.893188597187958,
+        "mean error correlation": 0.9206140636434016,
+        "per seed": {
+          "seed 0": {
+            "error correlation": {
+              "xlstm vs mamba": 0.9616866551110993,
+              "xlstm vs timexer": 0.9236278993686676,
+              "mamba vs timexer": 0.9472958963194147
+            },
+            "share of rows with the same sign": 0.7504393673110721,
+            "nRMSE %": {
+              "xlstm": 14.381965013804718,
+              "mamba": 14.267545571459436,
+              "timexer": 14.750881091250118
+            },
+            "hindsight best expert nRMSE %": 12.387749372488095
+          },
+          "seed 1": {
+            "error correlation": {
+              "xlstm vs mamba": 0.9508782677380231,
+              "xlstm vs timexer": 0.9396407845076516,
+              "mamba vs timexer": 0.8775151273094107
+            },
+            "share of rows with the same sign": 0.8160515524311658,
+            "nRMSE %": {
+              "xlstm": 14.381389135959404,
+              "mamba": 14.900020105402973,
+              "timexer": 15.119996590621342
+            },
+            "hindsight best expert nRMSE %": 11.932171610234219
+          },
+          "seed 2": {
+            "error correlation": {
+              "xlstm vs mamba": 0.9118207127678546,
+              "xlstm vs timexer": 0.8668369509131897,
+              "mamba vs timexer": 0.9062242787553019
+            },
+            "share of rows with the same sign": 0.7123608670181605,
+            "nRMSE %": {
+              "xlstm": 15.2317573749536,
+              "mamba": 14.334795858855099,
+              "timexer": 15.134383144843069
+            },
+            "hindsight best expert nRMSE %": 11.398480959178709
+          }
+        }
+      }
+    }
+  }
+}

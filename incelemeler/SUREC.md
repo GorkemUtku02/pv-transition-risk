@@ -48,3 +48,4 @@ Claude'un yaptığı her iş paketi, makaleye girmeden önce GPT'ye (Codex) kont
 | 31 | 23. paketin ikinci (son) turu: model güven kümesinin sonucu, makale ve README'nin yeni çerçevesi | ONAY: hayır (yalnızca K1, kaynak denetimi) → `yanit-31.md`; paket iki turla kapatıldı, kaynak denetimi 24. pakete taşındı |
 | 32 | 24. paket, birinci tur: kaynak denetimi | ONAY: hayır → `yanit-32.md`; karar 15 (model ve istatistik yöntemi kaynakları istisna); üç derginin çeyreği proje sahibine bırakıldı |
 | 33 | 24. paketin ikinci (son) turu: kaynak denetiminin düzeltmeleri | **ONAY: evet** → `yanit-33.md`; üç dergi 2025'te Q1 (canlı arama); paket kapandı |
+| 34 | 25. paket, birinci tur: Solar Energy'ye gönderim hazırlığı (metin, karar 16, şekiller, yeni kaynaklar) | (bekleniyor) |

@@ -1,0 +1,44 @@
+\begin{table}[!htbp]
+\centering
+\caption{DKASC test split, transition windows: every forecaster by nRMSE and by nMAE (mean of the per-seed values, \% of capacity) with its rank under each measure (exploratory, decision 16).}
+\label{tab:metric}
+\footnotesize
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+Model & nRMSE 1 h & Rank & nMAE 1 h & Rank & nMBE 1 h & nRMSE 4 h & Rank & nMAE 4 h & Rank & nMBE 4 h \\
+\midrule
+Static ensemble (A) & 11.15 & 1 & 7.38 & 9 & $-$1.33 & 14.27 & 1 & 9.89 & 3 & 0.13 \\
+Mamba+TimeXer (avg.) & 11.17 & 2 & 7.26 & 7 & $-$1.06 & 14.37 & 3 & 9.93 & 5 & 0.05 \\
+TRG-Net 2-branch Mamba+TimeXer, no BCE & 11.18 & 3 & 7.22 & 4 & $-$0.77 & 14.76 & 13 & 10.81 & 24 & $-$2.06 \\
+xLSTM+TimeXer (avg.) & 11.22 & 4 & 7.39 & 10 & $-$1.14 & 14.46 & 5 & 9.89 & 4 & 0.57 \\
+TRG-Net 2-branch Mamba+TimeXer & 11.25 & 5 & 7.46 & 12 & $-$1.21 & 14.69 & 12 & 10.27 & 15 & $-$0.58 \\
+Mamba & 11.28 & 6 & 7.61 & 16 & $-$1.63 & 14.50 & 7 & 10.15 & 11 & $-$0.56 \\
+xLSTM+Mamba (avg.) & 11.28 & 7 & 7.69 & 21 & $-$1.70 & 14.35 & 2 & 10.05 & 8 & $-$0.04 \\
+TRG-Net 2-branch xLSTM+Mamba & 11.33 & 8 & 7.71 & 22 & $-$1.51 & 14.68 & 11 & 10.02 & 7 & 0.93 \\
+TRG-Net 2-branch xLSTM+Mamba, no BCE & 11.36 & 9 & 7.68 & 19 & $-$1.54 & 14.49 & 6 & 9.86 & 2 & 0.88 \\
+TRG-Net 2-branch xLSTM+TimeXer & 11.36 & 10 & 7.55 & 15 & $-$0.69 & 14.54 & 8 & 10.26 & 14 & $-$0.67 \\
+TCN-BiLSTM & 11.38 & 11 & 7.54 & 13 & $-$1.23 & 14.40 & 4 & 10.48 & 20 & $-$1.63 \\
+TRG-Net 2-branch xLSTM+TimeXer, no BCE & 11.41 & 12 & 7.54 & 14 & $-$0.85 & 14.59 & 9 & 10.30 & 17 & $-$0.57 \\
+LightGBM & 11.47 & 13 & 7.23 & 5 & $-$0.30 & 15.15 & 18 & 10.39 & 19 & 0.79 \\
+TimeXer & 11.50 & 14 & 7.45 & 11 & $-$0.50 & 15.00 & 16 & 10.26 & 13 & 0.66 \\
+TRG-Net, no BCE & 11.53 & 15 & 7.95 & 23 & $-$2.22 & 14.78 & 14 & 9.94 & 6 & 1.29 \\
+xLSTM & 11.56 & 16 & 7.97 & 24 & $-$1.78 & 14.67 & 10 & 10.27 & 16 & 0.48 \\
+iTransformer & 11.60 & 17 & 7.28 & 8 & 0.22 & 15.04 & 17 & 9.78 & 1 & 1.44 \\
+TRG-Net & 11.66 & 18 & 8.13 & 25 & $-$2.32 & 14.90 & 15 & 10.10 & 10 & 1.09 \\
+CNN-BiLSTM-Att & 11.73 & 19 & 7.63 & 17 & $-$0.14 & 15.18 & 19 & 10.56 & 22 & $-$0.28 \\
+PatchTST & 11.79 & 20 & 7.65 & 18 & 0.73 & 15.77 & 21 & 10.07 & 9 & 3.33 \\
+DLinear & 11.87 & 21 & 7.68 & 20 & 0.49 & 15.75 & 20 & 10.60 & 23 & 1.84 \\
+B1b & 12.12 & 22 & 6.80 & 2 & $-$0.15 & 16.51 & 22 & 10.23 & 12 & 2.02 \\
+Smart persistence & 12.13 & 23 & 6.61 & 1 & 0.22 & 17.02 & 27 & 10.49 & 21 & 1.60 \\
+B1a & 12.14 & 24 & 7.12 & 3 & $-$0.29 & 16.53 & 23 & 10.34 & 18 & 0.13 \\
+Chronos-2 (zero-shot) & 12.40 & 25 & 7.25 & 6 & 0.55 & 19.28 & 28 & 12.90 & 25 & 7.36 \\
+B2 & 13.23 & 26 & 9.87 & 26 & $-$4.45 & 16.62 & 24 & 13.51 & 26 & $-$6.01 \\
+C & 13.56 & 27 & 10.17 & 27 & $-$5.05 & 16.83 & 26 & 13.81 & 28 & $-$6.61 \\
+C-ramp & 13.80 & 28 & 10.53 & 28 & $-$5.76 & 16.72 & 25 & 13.67 & 27 & $-$6.35 \\
+Persistence & 20.68 & 29 & 17.27 & 29 & $-$1.09 & 50.58 & 29 & 43.91 & 29 & 3.11 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip\parbox{\linewidth}{\scriptsize Spearman rank correlation of the two rankings: 0.30 at 1 h and 0.68 at 4 h. nMBE: mean bias (forecast minus observation); negative values are under-forecasts. The Oracle is left out because it sees the future label.}
+\end{table}

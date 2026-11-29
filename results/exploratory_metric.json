@@ -1,0 +1,888 @@
+{
+  "exploratory": true,
+  "made after the test splits were scored": true,
+  "decision": 16,
+  "source": "test_scores.csv",
+  "models": [
+    "B1a",
+    "B1b",
+    "B2",
+    "C",
+    "C-ramp",
+    "Chronos-2",
+    "LightGBM",
+    "cnn_bilstm_att",
+    "dlinear",
+    "itransformer",
+    "mamba",
+    "mamba+timexer",
+    "patchtst",
+    "persistence",
+    "smart persistence",
+    "static ensemble",
+    "tcn_bilstm",
+    "timexer",
+    "trgnet-l0",
+    "trgnet-l0.1",
+    "trgnet-mamba+timexer-l0",
+    "trgnet-mamba+timexer-l0.1",
+    "trgnet-xlstm+mamba-l0",
+    "trgnet-xlstm+mamba-l0.1",
+    "trgnet-xlstm+timexer-l0",
+    "trgnet-xlstm+timexer-l0.1",
+    "xlstm",
+    "xlstm+mamba",
+    "xlstm+timexer"
+  ],
+  "quantity": "mean of the per-seed values",
+  "horizons": {
+    "1 h": {
+      "transition window": {
+        "number of models": 29,
+        "Spearman rank correlation (nRMSE vs nMAE)": 0.3039408866995073,
+        "lowest nRMSE": "static ensemble",
+        "lowest nMAE": "smart persistence",
+        "models": {
+          "static ensemble": {
+            "nRMSE %": 11.148149519119173,
+            "nMAE %": 7.383845741344856,
+            "nMBE %": -1.3332220120396017,
+            "rank by nRMSE": 1.0,
+            "rank by nMAE": 9.0
+          },
+          "mamba+timexer": {
+            "nRMSE %": 11.166064466731035,
+            "nMAE %": 7.260042123018583,
+            "nMBE %": -1.0631573665940852,
+            "rank by nRMSE": 2.0,
+            "rank by nMAE": 7.0
+          },
+          "trgnet-mamba+timexer-l0": {
+            "nRMSE %": 11.17699595621142,
+            "nMAE %": 7.220046780679905,
+            "nMBE %": -0.7682479127357782,
+            "rank by nRMSE": 3.0,
+            "rank by nMAE": 4.0
+          },
+          "xlstm+timexer": {
+            "nRMSE %": 11.217780750082257,
+            "nMAE %": 7.386549217781346,
+            "nMBE %": -1.1408115040038316,
+            "rank by nRMSE": 4.0,
+            "rank by nMAE": 10.0
+          },
+          "trgnet-mamba+timexer-l0.1": {
+            "nRMSE %": 11.251639402369642,
+            "nMAE %": 7.461419500100397,
+            "nMBE %": -1.2091042036379398,
+            "rank by nRMSE": 5.0,
+            "rank by nMAE": 12.0
+          },
+          "mamba": {
+            "nRMSE %": 11.278709777597806,
+            "nMAE %": 7.609312618016038,
+            "nMBE %": -1.6250469344771352,
+            "rank by nRMSE": 6.0,
+            "rank by nMAE": 16.0
+          },
+          "xlstm+mamba": {
+            "nRMSE %": 11.27996126620166,
+            "nMAE %": 7.690295508873986,
+            "nMBE %": -1.7027010718868816,
+            "rank by nRMSE": 7.0,
+            "rank by nMAE": 21.0
+          },
+          "trgnet-xlstm+mamba-l0.1": {
+            "nRMSE %": 11.330380724377802,
+            "nMAE %": 7.712063379656999,
+            "nMBE %": -1.5055847471104158,
+            "rank by nRMSE": 8.0,
+            "rank by nMAE": 22.0
+          },
+          "trgnet-xlstm+mamba-l0": {
+            "nRMSE %": 11.3564549881283,
+            "nMAE %": 7.682352551762001,
+            "nMBE %": -1.53870092946437,
+            "rank by nRMSE": 9.0,
+            "rank by nMAE": 19.0
+          },
+          "trgnet-xlstm+timexer-l0.1": {
+            "nRMSE %": 11.359946033295907,
+            "nMAE %": 7.551927870327922,
+            "nMBE %": -0.6941278548741602,
+            "rank by nRMSE": 10.0,
+            "rank by nMAE": 15.0
+          },
+          "tcn_bilstm": {
+            "nRMSE %": 11.378731366918752,
+            "nMAE %": 7.538889321031463,
+            "nMBE %": -1.2327738767864993,
+            "rank by nRMSE": 11.0,
+            "rank by nMAE": 13.0
+          },
+          "trgnet-xlstm+timexer-l0": {
+            "nRMSE %": 11.410649234568373,
+            "nMAE %": 7.5427722527491605,
+            "nMBE %": -0.850903218612402,
+            "rank by nRMSE": 12.0,
+            "rank by nMAE": 14.0
+          },
+          "LightGBM": {
+            "nRMSE %": 11.469995240330036,
+            "nMAE %": 7.23270350026511,
+            "nMBE %": -0.29555951547731296,
+            "rank by nRMSE": 13.0,
+            "rank by nMAE": 5.0
+          },
+          "timexer": {
+            "nRMSE %": 11.50163338858592,
+            "nMAE %": 7.454694908183264,
+            "nMBE %": -0.501267798711035,
+            "rank by nRMSE": 14.0,
+            "rank by nMAE": 11.0
+          },
+          "trgnet-l0": {
+            "nRMSE %": 11.52528398235337,
+            "nMAE %": 7.951172106974688,
+            "nMBE %": -2.216596295831657,
+            "rank by nRMSE": 15.0,
+            "rank by nMAE": 23.0
+          },
+          "xlstm": {
+            "nRMSE %": 11.562430295064681,
+            "nMAE %": 7.974056650766189,
+            "nMBE %": -1.7803552092966282,
+            "rank by nRMSE": 16.0,
+            "rank by nMAE": 24.0
+          },
+          "itransformer": {
+            "nRMSE %": 11.602855983085618,
+            "nMAE %": 7.284046729864047,
+            "nMBE %": 0.22300574178702773,
+            "rank by nRMSE": 17.0,
+            "rank by nMAE": 8.0
+          },
+          "trgnet-l0.1": {
+            "nRMSE %": 11.655106662973779,
+            "nMAE %": 8.130812158786105,
+            "nMBE %": -2.324556035591987,
+            "rank by nRMSE": 18.0,
+            "rank by nMAE": 25.0
+          },
+          "cnn_bilstm_att": {
+            "nRMSE %": 11.733248165198878,
+            "nMAE %": 7.627557154663141,
+            "nMBE %": -0.1359096027845949,
+            "rank by nRMSE": 19.0,
+            "rank by nMAE": 17.0
+          },
+          "patchtst": {
+            "nRMSE %": 11.793222102696845,
+            "nMAE %": 7.6501504120894195,
+            "nMBE %": 0.7349578898651729,
+            "rank by nRMSE": 20.0,
+            "rank by nMAE": 18.0
+          },
+          "dlinear": {
+            "nRMSE %": 11.871087456537934,
+            "nMAE %": 7.683087164496075,
+            "nMBE %": 0.4912438899527311,
+            "rank by nRMSE": 21.0,
+            "rank by nMAE": 20.0
+          },
+          "B1b": {
+            "nRMSE %": 12.118815193680376,
+            "nMAE %": 6.796880483714102,
+            "nMBE %": -0.14725218571400558,
+            "rank by nRMSE": 22.0,
+            "rank by nMAE": 2.0
+          },
+          "smart persistence": {
+            "nRMSE %": 12.129587696037156,
+            "nMAE %": 6.6091048803370285,
+            "nMBE %": 0.2215906830959171,
+            "rank by nRMSE": 23.0,
+            "rank by nMAE": 1.0
+          },
+          "B1a": {
+            "nRMSE %": 12.144545085867497,
+            "nMAE %": 7.122608324583091,
+            "nMBE %": -0.2908919013360957,
+            "rank by nRMSE": 24.0,
+            "rank by nMAE": 3.0
+          },
+          "Chronos-2": {
+            "nRMSE %": 12.39723300983303,
+            "nMAE %": 7.254567753291879,
+            "nMBE %": 0.5541246549333156,
+            "rank by nRMSE": 25.0,
+            "rank by nMAE": 6.0
+          },
+          "B2": {
+            "nRMSE %": 13.225896184065656,
+            "nMAE %": 9.870153604288923,
+            "nMBE %": -4.448336176686603,
+            "rank by nRMSE": 26.0,
+            "rank by nMAE": 26.0
+          },
+          "C": {
+            "nRMSE %": 13.556730654335164,
+            "nMAE %": 10.16809170056355,
+            "nMBE %": -5.045181137226056,
+            "rank by nRMSE": 27.0,
+            "rank by nMAE": 27.0
+          },
+          "C-ramp": {
+            "nRMSE %": 13.803800794727133,
+            "nMAE %": 10.528694020774076,
+            "nMBE %": -5.763764397501895,
+            "rank by nRMSE": 28.0,
+            "rank by nMAE": 28.0
+          },
+          "persistence": {
+            "nRMSE %": 20.68410533577557,
+            "nMAE %": 17.27054025782884,
+            "nMBE %": -1.087426266365538,
+            "rank by nRMSE": 29.0,
+            "rank by nMAE": 29.0
+          }
+        }
+      },
+      "all daytime": {
+        "number of models": 29,
+        "Spearman rank correlation (nRMSE vs nMAE)": 0.3305418719211822,
+        "lowest nRMSE": "trgnet-mamba+timexer-l0",
+        "lowest nMAE": "smart persistence",
+        "models": {
+          "trgnet-mamba+timexer-l0": {
+            "nRMSE %": 9.555600396952196,
+            "nMAE %": 5.641335686156737,
+            "nMBE %": -0.9568307427803767,
+            "rank by nRMSE": 1.0,
+            "rank by nMAE": 4.0
+          },
+          "static ensemble": {
+            "nRMSE %": 9.586866236039546,
+            "nMAE %": 5.9327625309131635,
+            "nMBE %": -1.4901860765641315,
+            "rank by nRMSE": 2.0,
+            "rank by nMAE": 13.0
+          },
+          "tcn_bilstm": {
+            "nRMSE %": 9.590586404113543,
+            "nMAE %": 5.708993949297871,
+            "nMBE %": -1.127659176237504,
+            "rank by nRMSE": 3.0,
+            "rank by nMAE": 7.0
+          },
+          "mamba+timexer": {
+            "nRMSE %": 9.604002687647718,
+            "nMAE %": 5.79990738126835,
+            "nMBE %": -1.230372283519796,
+            "rank by nRMSE": 4.0,
+            "rank by nMAE": 9.0
+          },
+          "xlstm+timexer": {
+            "nRMSE %": 9.612739547695867,
+            "nMAE %": 5.898010358116511,
+            "nMBE %": -1.3090538441646329,
+            "rank by nRMSE": 5.0,
+            "rank by nMAE": 10.0
+          },
+          "trgnet-xlstm+timexer-l0.1": {
+            "nRMSE %": 9.674826789922056,
+            "nMAE %": 5.974084359470595,
+            "nMBE %": -1.0450181799813631,
+            "rank by nRMSE": 6.0,
+            "rank by nMAE": 14.0
+          },
+          "trgnet-mamba+timexer-l0.1": {
+            "nRMSE %": 9.716566830035996,
+            "nMAE %": 5.98757958757831,
+            "nMBE %": -1.3793457150806017,
+            "rank by nRMSE": 7.0,
+            "rank by nMAE": 15.0
+          },
+          "xlstm+mamba": {
+            "nRMSE %": 9.747712772680572,
+            "nMAE %": 6.2620609121064446,
+            "nMBE %": -1.8426977932962811,
+            "rank by nRMSE": 8.0,
+            "rank by nMAE": 21.0
+          },
+          "trgnet-xlstm+timexer-l0": {
+            "nRMSE %": 9.75094852270239,
+            "nMAE %": 6.0257689696624155,
+            "nMBE %": -1.2198336851707416,
+            "rank by nRMSE": 9.0,
+            "rank by nMAE": 16.0
+          },
+          "LightGBM": {
+            "nRMSE %": 9.769046182373302,
+            "nMAE %": 5.6739959121031225,
+            "nMBE %": -0.43924758828948135,
+            "rank by nRMSE": 10.0,
+            "rank by nMAE": 6.0
+          },
+          "trgnet-xlstm+mamba-l0.1": {
+            "nRMSE %": 9.769798040387217,
+            "nMAE %": 6.345623316646751,
+            "nMBE %": -1.8500767009594874,
+            "rank by nRMSE": 11.0,
+            "rank by nMAE": 22.0
+          },
+          "trgnet-xlstm+mamba-l0": {
+            "nRMSE %": 9.776060861152052,
+            "nMAE %": 6.2289248135372475,
+            "nMBE %": -1.6952372929342923,
+            "rank by nRMSE": 12.0,
+            "rank by nMAE": 20.0
+          },
+          "mamba": {
+            "nRMSE %": 9.789547101269596,
+            "nMAE %": 6.198464556279213,
+            "nMBE %": -1.7640162326514446,
+            "rank by nRMSE": 13.0,
+            "rank by nMAE": 19.0
+          },
+          "timexer": {
+            "nRMSE %": 9.864743203813669,
+            "nMAE %": 5.901409599507573,
+            "nMBE %": -0.6967283343881481,
+            "rank by nRMSE": 14.0,
+            "rank by nMAE": 11.0
+          },
+          "itransformer": {
+            "nRMSE %": 9.903855630386799,
+            "nMAE %": 5.70973182433088,
+            "nMBE %": 0.14418181612776224,
+            "rank by nRMSE": 15.0,
+            "rank by nMAE": 8.0
+          },
+          "trgnet-l0": {
+            "nRMSE %": 9.917431040781583,
+            "nMAE %": 6.535924672187833,
+            "nMBE %": -2.4400642069424117,
+            "rank by nRMSE": 16.0,
+            "rank by nMAE": 24.0
+          },
+          "cnn_bilstm_att": {
+            "nRMSE %": 9.950662556983485,
+            "nMAE %": 5.909106222988043,
+            "nMBE %": -0.3318984487760974,
+            "rank by nRMSE": 17.0,
+            "rank by nMAE": 12.0
+          },
+          "xlstm": {
+            "nRMSE %": 9.951100868177152,
+            "nMAE %": 6.493937261550184,
+            "nMBE %": -1.921379353941118,
+            "rank by nRMSE": 18.0,
+            "rank by nMAE": 23.0
+          },
+          "trgnet-l0.1": {
+            "nRMSE %": 10.062767061853128,
+            "nMAE %": 6.717612353741786,
+            "nMBE %": -2.513188376399438,
+            "rank by nRMSE": 19.0,
+            "rank by nMAE": 25.0
+          },
+          "patchtst": {
+            "nRMSE %": 10.298476055669079,
+            "nMAE %": 6.197365503909498,
+            "nMBE %": 0.40891151689185606,
+            "rank by nRMSE": 20.0,
+            "rank by nMAE": 18.0
+          },
+          "B1a": {
+            "nRMSE %": 10.315421584805234,
+            "nMAE %": 5.343778304525454,
+            "nMBE %": -0.2945164256872876,
+            "rank by nRMSE": 21.0,
+            "rank by nMAE": 3.0
+          },
+          "dlinear": {
+            "nRMSE %": 10.371513669102724,
+            "nMAE %": 6.064214998047959,
+            "nMBE %": 0.3036200928366697,
+            "rank by nRMSE": 22.0,
+            "rank by nMAE": 17.0
+          },
+          "B1b": {
+            "nRMSE %": 10.62051481525857,
+            "nMAE %": 5.3377744104151015,
+            "nMBE %": -0.317371022518186,
+            "rank by nRMSE": 23.0,
+            "rank by nMAE": 2.0
+          },
+          "Chronos-2": {
+            "nRMSE %": 10.747610499988294,
+            "nMAE %": 5.644928384640308,
+            "nMBE %": 0.5897088420830497,
+            "rank by nRMSE": 24.0,
+            "rank by nMAE": 5.0
+          },
+          "smart persistence": {
+            "nRMSE %": 10.871545798012958,
+            "nMAE %": 5.305301655958522,
+            "nMBE %": 0.1287737860972894,
+            "rank by nRMSE": 25.0,
+            "rank by nMAE": 1.0
+          },
+          "B2": {
+            "nRMSE %": 12.178310535350072,
+            "nMAE %": 8.889552530562286,
+            "nMBE %": -4.983412744812248,
+            "rank by nRMSE": 26.0,
+            "rank by nMAE": 26.0
+          },
+          "C": {
+            "nRMSE %": 12.22883725978357,
+            "nMAE %": 8.910759008183364,
+            "nMBE %": -5.123177907877011,
+            "rank by nRMSE": 27.0,
+            "rank by nMAE": 27.0
+          },
+          "C-ramp": {
+            "nRMSE %": 12.401560788942286,
+            "nMAE %": 9.120654740696567,
+            "nMBE %": -5.666050349135081,
+            "rank by nRMSE": 28.0,
+            "rank by nMAE": 28.0
+          },
+          "persistence": {
+            "nRMSE %": 19.29414580199033,
+            "nMAE %": 15.912732536731935,
+            "nMBE %": -0.059176713837105,
+            "rank by nRMSE": 29.0,
+            "rank by nMAE": 29.0
+          }
+        }
+      }
+    },
+    "4 h": {
+      "transition window": {
+        "number of models": 29,
+        "Spearman rank correlation (nRMSE vs nMAE)": 0.6763546798029555,
+        "lowest nRMSE": "static ensemble",
+        "lowest nMAE": "itransformer",
+        "models": {
+          "static ensemble": {
+            "nRMSE %": 14.274242271525639,
+            "nMAE %": 9.885061597999409,
+            "nMBE %": 0.13311865501397563,
+            "rank by nRMSE": 1.0,
+            "rank by nMAE": 3.0
+          },
+          "xlstm+mamba": {
+            "nRMSE %": 14.35046338767234,
+            "nMAE %": 10.048000288386275,
+            "nMBE %": -0.03850765569964648,
+            "rank by nRMSE": 2.0,
+            "rank by nMAE": 8.0
+          },
+          "mamba+timexer": {
+            "nRMSE %": 14.372874563784407,
+            "nMAE %": 9.934516462218117,
+            "nMBE %": 0.053900309754106236,
+            "rank by nRMSE": 3.0,
+            "rank by nMAE": 5.0
+          },
+          "tcn_bilstm": {
+            "nRMSE %": 14.39749578987656,
+            "nMAE %": 10.475271080209438,
+            "nMBE %": -1.6312613763085448,
+            "rank by nRMSE": 4.0,
+            "rank by nMAE": 20.0
+          },
+          "xlstm+timexer": {
+            "nRMSE %": 14.45843049335734,
+            "nMAE %": 9.892404193028012,
+            "nMBE %": 0.5714921009481034,
+            "rank by nRMSE": 5.0,
+            "rank by nMAE": 4.0
+          },
+          "trgnet-xlstm+mamba-l0": {
+            "nRMSE %": 14.493444515995064,
+            "nMAE %": 9.858196093917016,
+            "nMBE %": 0.8834526486471758,
+            "rank by nRMSE": 6.0,
+            "rank by nMAE": 2.0
+          },
+          "mamba": {
+            "nRMSE %": 14.500787178572503,
+            "nMAE %": 10.146811397128916,
+            "nMBE %": -0.5560994468936435,
+            "rank by nRMSE": 7.0,
+            "rank by nMAE": 11.0
+          },
+          "trgnet-xlstm+timexer-l0.1": {
+            "nRMSE %": 14.536818337266274,
+            "nMAE %": 10.25923428312567,
+            "nMBE %": -0.6710743567468667,
+            "rank by nRMSE": 8.0,
+            "rank by nMAE": 14.0
+          },
+          "trgnet-xlstm+timexer-l0": {
+            "nRMSE %": 14.592761641707616,
+            "nMAE %": 10.302162499138518,
+            "nMBE %": -0.5721485471997914,
+            "rank by nRMSE": 9.0,
+            "rank by nMAE": 17.0
+          },
+          "xlstm": {
+            "nRMSE %": 14.665037174905907,
+            "nMAE %": 10.269702098593003,
+            "nMBE %": 0.4790841354943504,
+            "rank by nRMSE": 10.0,
+            "rank by nMAE": 16.0
+          },
+          "trgnet-xlstm+mamba-l0.1": {
+            "nRMSE %": 14.67520450460532,
+            "nMAE %": 10.021055321499158,
+            "nMBE %": 0.9318779710322612,
+            "rank by nRMSE": 11.0,
+            "rank by nMAE": 7.0
+          },
+          "trgnet-mamba+timexer-l0.1": {
+            "nRMSE %": 14.69005241144899,
+            "nMAE %": 10.26760179952533,
+            "nMBE %": -0.5764824330130293,
+            "rank by nRMSE": 12.0,
+            "rank by nMAE": 15.0
+          },
+          "trgnet-mamba+timexer-l0": {
+            "nRMSE %": 14.759736252825578,
+            "nMAE %": 10.805271360459637,
+            "nMBE %": -2.0602519011885247,
+            "rank by nRMSE": 13.0,
+            "rank by nMAE": 24.0
+          },
+          "trgnet-l0": {
+            "nRMSE %": 14.779284839721127,
+            "nMAE %": 9.936798432799115,
+            "nMBE %": 1.2865234236708056,
+            "rank by nRMSE": 14.0,
+            "rank by nMAE": 6.0
+          },
+          "trgnet-l0.1": {
+            "nRMSE %": 14.895735085974055,
+            "nMAE %": 10.098628733900497,
+            "nMBE %": 1.094736104992367,
+            "rank by nRMSE": 15.0,
+            "rank by nMAE": 10.0
+          },
+          "timexer": {
+            "nRMSE %": 15.001753608904844,
+            "nMAE %": 10.25733761669095,
+            "nMBE %": 0.6639000664018564,
+            "rank by nRMSE": 16.0,
+            "rank by nMAE": 13.0
+          },
+          "itransformer": {
+            "nRMSE %": 15.039255689551885,
+            "nMAE %": 9.781006554653723,
+            "nMBE %": 1.4414043605432267,
+            "rank by nRMSE": 17.0,
+            "rank by nMAE": 1.0
+          },
+          "LightGBM": {
+            "nRMSE %": 15.146516092435993,
+            "nMAE %": 10.391374867723922,
+            "nMBE %": 0.7901770882919935,
+            "rank by nRMSE": 18.0,
+            "rank by nMAE": 19.0
+          },
+          "cnn_bilstm_att": {
+            "nRMSE %": 15.179596906551025,
+            "nMAE %": 10.557875786473998,
+            "nMBE %": -0.28225092101138194,
+            "rank by nRMSE": 19.0,
+            "rank by nMAE": 22.0
+          },
+          "dlinear": {
+            "nRMSE %": 15.754839572425025,
+            "nMAE %": 10.600448915807133,
+            "nMBE %": 1.8424695952498737,
+            "rank by nRMSE": 20.0,
+            "rank by nMAE": 23.0
+          },
+          "patchtst": {
+            "nRMSE %": 15.769333295262141,
+            "nMAE %": 10.069960705005768,
+            "nMBE %": 3.333452314182196,
+            "rank by nRMSE": 21.0,
+            "rank by nMAE": 9.0
+          },
+          "B1b": {
+            "nRMSE %": 16.51318029503412,
+            "nMAE %": 10.233450343876436,
+            "nMBE %": 2.0206741304518245,
+            "rank by nRMSE": 22.0,
+            "rank by nMAE": 12.0
+          },
+          "B1a": {
+            "nRMSE %": 16.53418064776323,
+            "nMAE %": 10.340722156925718,
+            "nMBE %": 0.12991019343257423,
+            "rank by nRMSE": 23.0,
+            "rank by nMAE": 18.0
+          },
+          "B2": {
+            "nRMSE %": 16.62467271878511,
+            "nMAE %": 13.508958938001735,
+            "nMBE %": -6.008576921756717,
+            "rank by nRMSE": 24.0,
+            "rank by nMAE": 26.0
+          },
+          "C-ramp": {
+            "nRMSE %": 16.72423182647782,
+            "nMAE %": 13.668221542566911,
+            "nMBE %": -6.346480176922032,
+            "rank by nRMSE": 25.0,
+            "rank by nMAE": 27.0
+          },
+          "C": {
+            "nRMSE %": 16.826840953748064,
+            "nMAE %": 13.813534545019122,
+            "nMBE %": -6.612034087301396,
+            "rank by nRMSE": 26.0,
+            "rank by nMAE": 28.0
+          },
+          "smart persistence": {
+            "nRMSE %": 17.018716571192545,
+            "nMAE %": 10.488226874214895,
+            "nMBE %": 1.6030395491525382,
+            "rank by nRMSE": 27.0,
+            "rank by nMAE": 21.0
+          },
+          "Chronos-2": {
+            "nRMSE %": 19.283350971137377,
+            "nMAE %": 12.89707105631687,
+            "nMBE %": 7.356814211772539,
+            "rank by nRMSE": 28.0,
+            "rank by nMAE": 25.0
+          },
+          "persistence": {
+            "nRMSE %": 50.57623118607333,
+            "nMAE %": 43.90946140113336,
+            "nMBE %": 3.108256416622436,
+            "rank by nRMSE": 29.0,
+            "rank by nMAE": 29.0
+          }
+        }
+      },
+      "all daytime": {
+        "number of models": 29,
+        "Spearman rank correlation (nRMSE vs nMAE)": 0.6320197044334973,
+        "lowest nRMSE": "static ensemble",
+        "lowest nMAE": "trgnet-l0",
+        "models": {
+          "static ensemble": {
+            "nRMSE %": 13.030519520836506,
+            "nMAE %": 8.198144517183456,
+            "nMBE %": -0.26761114462716,
+            "rank by nRMSE": 1.0,
+            "rank by nMAE": 5.0
+          },
+          "xlstm+mamba": {
+            "nRMSE %": 13.063434842373468,
+            "nMAE %": 8.320137154445915,
+            "nMBE %": -0.3137125842791901,
+            "rank by nRMSE": 2.0,
+            "rank by nMAE": 9.0
+          },
+          "trgnet-xlstm+mamba-l0": {
+            "nRMSE %": 13.150761891961233,
+            "nMAE %": 8.063663903311516,
+            "nMBE %": 0.529092303705086,
+            "rank by nRMSE": 3.0,
+            "rank by nMAE": 2.0
+          },
+          "mamba+timexer": {
+            "nRMSE %": 13.156872481098157,
+            "nMAE %": 8.351181599188896,
+            "nMBE %": -0.44450279434118123,
+            "rank by nRMSE": 4.0,
+            "rank by nMAE": 10.0
+          },
+          "mamba": {
+            "nRMSE %": 13.204730472125513,
+            "nMAE %": 8.409855203282888,
+            "nMBE %": -0.853755743321897,
+            "rank by nRMSE": 5.0,
+            "rank by nMAE": 11.0
+          },
+          "tcn_bilstm": {
+            "nRMSE %": 13.243174821052449,
+            "nMAE %": 8.930880120387785,
+            "nMBE %": -1.6611862330190226,
+            "rank by nRMSE": 6.0,
+            "rank by nMAE": 22.0
+          },
+          "xlstm+timexer": {
+            "nRMSE %": 13.250954278420515,
+            "nMAE %": 8.263942351660265,
+            "nMBE %": 0.0955403647015257,
+            "rank by nRMSE": 7.0,
+            "rank by nMAE": 7.0
+          },
+          "trgnet-xlstm+mamba-l0.1": {
+            "nRMSE %": 13.364324042555213,
+            "nMAE %": 8.285975845640039,
+            "nMBE %": 0.49514614388893935,
+            "rank by nRMSE": 8.0,
+            "rank by nMAE": 8.0
+          },
+          "trgnet-xlstm+timexer-l0.1": {
+            "nRMSE %": 13.380941529140562,
+            "nMAE %": 8.636248763874924,
+            "nMBE %": -1.1735785960063587,
+            "rank by nRMSE": 9.0,
+            "rank by nMAE": 15.0
+          },
+          "trgnet-mamba+timexer-l0.1": {
+            "nRMSE %": 13.3847336240826,
+            "nMAE %": 8.539223676710607,
+            "nMBE %": -0.7810534068662855,
+            "rank by nRMSE": 10.0,
+            "rank by nMAE": 13.0
+          },
+          "xlstm": {
+            "nRMSE %": 13.403160300788123,
+            "nMAE %": 8.559558305050949,
+            "nMBE %": 0.22633057476351673,
+            "rank by nRMSE": 11.0,
+            "rank by nMAE": 14.0
+          },
+          "trgnet-l0": {
+            "nRMSE %": 13.44043983993395,
+            "nMAE %": 8.05082486288405,
+            "nMBE %": 0.6535369600486328,
+            "rank by nRMSE": 12.0,
+            "rank by nMAE": 1.0
+          },
+          "trgnet-xlstm+timexer-l0": {
+            "nRMSE %": 13.49161581762858,
+            "nMAE %": 8.729463396177428,
+            "nMBE %": -1.2221375015747882,
+            "rank by nRMSE": 13.0,
+            "rank by nMAE": 17.0
+          },
+          "trgnet-l0.1": {
+            "nRMSE %": 13.527594170630948,
+            "nMAE %": 8.237027015190614,
+            "nMBE %": 0.4994602281998268,
+            "rank by nRMSE": 14.0,
+            "rank by nMAE": 6.0
+          },
+          "trgnet-mamba+timexer-l0": {
+            "nRMSE %": 13.536053580822395,
+            "nMAE %": 9.246174710288905,
+            "nMBE %": -2.3568002840466766,
+            "rank by nRMSE": 15.0,
+            "rank by nMAE": 24.0
+          },
+          "itransformer": {
+            "nRMSE %": 13.731858387371465,
+            "nMAE %": 8.166062417736665,
+            "nMBE %": 1.1311144657815206,
+            "rank by nRMSE": 16.0,
+            "rank by nMAE": 3.0
+          },
+          "timexer": {
+            "nRMSE %": 13.851258376436656,
+            "nMAE %": 8.835683083403412,
+            "nMBE %": -0.03524984536046527,
+            "rank by nRMSE": 17.0,
+            "rank by nMAE": 19.0
+          },
+          "LightGBM": {
+            "nRMSE %": 13.861900498071668,
+            "nMAE %": 8.927926053236382,
+            "nMBE %": 0.018332436466090365,
+            "rank by nRMSE": 18.0,
+            "rank by nMAE": 20.0
+          },
+          "cnn_bilstm_att": {
+            "nRMSE %": 13.865539611471661,
+            "nMAE %": 8.818408700547009,
+            "nMBE %": -0.4233339313167277,
+            "rank by nRMSE": 19.0,
+            "rank by nMAE": 18.0
+          },
+          "dlinear": {
+            "nRMSE %": 14.478555961401595,
+            "nMAE %": 8.990382741256196,
+            "nMBE %": 0.9654554157430466,
+            "rank by nRMSE": 20.0,
+            "rank by nMAE": 23.0
+          },
+          "patchtst": {
+            "nRMSE %": 14.570153025131347,
+            "nMAE %": 8.489203494881979,
+            "nMBE %": 2.611215718455569,
+            "rank by nRMSE": 21.0,
+            "rank by nMAE": 12.0
+          },
+          "B1b": {
+            "nRMSE %": 14.986493136198154,
+            "nMAE %": 8.19583147791907,
+            "nMBE %": 1.0612780090344043,
+            "rank by nRMSE": 22.0,
+            "rank by nMAE": 4.0
+          },
+          "B2": {
+            "nRMSE %": 15.020668563235809,
+            "nMAE %": 11.40552872463325,
+            "nMBE %": -5.375350128738584,
+            "rank by nRMSE": 23.0,
+            "rank by nMAE": 26.0
+          },
+          "C": {
+            "nRMSE %": 15.200022988138672,
+            "nMAE %": 11.656744137447928,
+            "nMBE %": -5.834001382038749,
+            "rank by nRMSE": 24.0,
+            "rank by nMAE": 27.0
+          },
+          "C-ramp": {
+            "nRMSE %": 15.205868777461035,
+            "nMAE %": 11.707571267750291,
+            "nMBE %": -5.780009148921291,
+            "rank by nRMSE": 25.0,
+            "rank by nMAE": 28.0
+          },
+          "B1a": {
+            "nRMSE %": 15.835350613022554,
+            "nMAE %": 8.713766286937627,
+            "nMBE %": -0.899453971075737,
+            "rank by nRMSE": 26.0,
+            "rank by nMAE": 16.0
+          },
+          "smart persistence": {
+            "nRMSE %": 16.44706725774984,
+            "nMAE %": 8.930324143326207,
+            "nMBE %": 0.0927435508250363,
+            "rank by nRMSE": 27.0,
+            "rank by nMAE": 21.0
+          },
+          "Chronos-2": {
+            "nRMSE %": 17.179305226105132,
+            "nMAE %": 10.85061817515695,
+            "nMBE %": 5.473925778141213,
+            "rank by nRMSE": 28.0,
+            "rank by nMAE": 25.0
+          },
+          "persistence": {
+            "nRMSE %": 49.65092342023212,
+            "nMAE %": 42.315057487525046,
+            "nMBE %": 0.1723718656162617,
+            "rank by nRMSE": 29.0,
+            "rank by nMAE": 29.0
+          }
+        }
+      }
+    }
+  }
+}

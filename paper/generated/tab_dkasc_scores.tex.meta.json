@@ -1,22 +1,22 @@
 {
   "output": "paper/generated/tab_dkasc_scores.tex",
   "output_sha256": "410b2e08399c87a7e3f0ef4f171ef0ae257919ebbcf1831c3cea08a1e4878d69",
-  "created_utc": "2026-11-28T17:34:35+00:00",
+  "created_utc": "2026-11-29T13:14:07+00:00",
   "command": [
     "scripts/make_latex.py"
   ],
-  "git_head": "0c36c5f890cc244320fe7fd44986a06c37c51a62",
+  "git_head": "c6870e4b49a8db1937f8ddadfef6fdfbf862a8bc",
   "worktree": "clean",
   "differing": [],
-  "code_sha256": "160bb87f239b348e07e6c7eced28d9dacdcb5665b2df6a09f16d8b0975c3d250",
+  "code_sha256": "eff15eaaea71651c08fc47ad5bd113fcdc5d0999da6575f9f8d19b8ed62b7071",
   "code_files": {
     "pvtr/__init__.py": "bd7d39ea0fe1745770fddef5096e15449ae85618b5ed15e3b80804ea3ef2e157",
     "pvtr/provenance.py": "62eee31f8b6653e6e82fe0080779f5225ebd66800d10664e764de044b22bc847",
     "requirements-gpu.txt": "dd94dabf503e64dcd0638a6e165a80555b602a52800b4068d02675969792ce8b",
     "requirements.txt": "50a8c744e557264b13933a87e0e64797ffc71961c8e45ffa2309777aa9d64ffa",
-    "scripts/make_latex.py": "592490a410375dce6b5a4747c20b0f0162305e9b83fc7262af2b3a9606297cac"
+    "scripts/make_latex.py": "41ac16f660dc6623198b4caf8550230517a6fa2c2b5e0390ec7aaeedc7b3ef3a"
   },
-  "code_scope_sha256": "8b88f4e7db207762c33ca45f301e8fedff08170a7a16d51bc27c06b9bca02de5",
+  "code_scope_sha256": "a5c1777a03666dd29b977bcdb1887a065dc4830dc89fb0fa574b1f846684c9b4",
   "inputs": [
     {
       "role": "T10_model_confidence_set.csv",
@@ -119,6 +119,24 @@
       "name": "exploratory_mcs.json",
       "path": "results/exploratory_mcs.json",
       "sha256": "9cecd1b4517ec541cd1dedd05d3c68c742b4eaa18ed5a39248522c92760ad016"
+    },
+    {
+      "role": "exploratory_metric.json",
+      "name": "exploratory_metric.json",
+      "path": "results/exploratory_metric.json",
+      "sha256": "8f287a7f5c9f543113ed2405a66602f3dadc4263006d69ca05bafe905e461404"
+    },
+    {
+      "role": "exploratory_diversity.json",
+      "name": "exploratory_diversity.json",
+      "path": "results/exploratory_diversity.json",
+      "sha256": "e76bbcf65a3604b8ae6900c5c78ed37c6a638d9a2c241f0803ad968b452c9853"
+    },
+    {
+      "role": "feasibility_dkasc_locked.csv",
+      "name": "feasibility_dkasc_locked.csv",
+      "path": "results/feasibility_dkasc_locked.csv",
+      "sha256": "0324b81c4ffc605dbb8a5afbb8a4070b8e11408d459f017908320f6cea187c85"
     },
     {
       "role": "selection lambda.json",

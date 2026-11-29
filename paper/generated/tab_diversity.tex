@@ -1,0 +1,19 @@
+\begin{table}[!htbp]
+\centering
+\caption{How alike the errors of the three experts are on the transition windows (stand-alone runs, mean over the three seed indices; exploratory, decision 16).}
+\label{tab:diversity}
+\footnotesize
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llrrrrrlr}
+\toprule
+Split & Horizon & Rows & $r$ xL--Ma & $r$ xL--TX & $r$ Ma--TX & Same sign (\%) & Best expert, nRMSE & Hindsight, nRMSE \\
+\midrule
+Validation & 1 h & 670 & 0.91 & 0.88 & 0.90 & 58 & xLSTM 6.41 & 5.22 \\
+Validation & 4 h & 708 & 0.90 & 0.88 & 0.85 & 57 & xLSTM 7.81 & 6.33 \\
+Test & 1 h & 1661 & 0.95 & 0.90 & 0.93 & 75 & Mamba 11.28 & 9.53 \\
+Test & 4 h & 1707 & 0.94 & 0.91 & 0.91 & 76 & Mamba 14.50 & 11.91 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip\parbox{\linewidth}{\scriptsize $r$: Pearson correlation of the forecast errors of two experts (xL: xLSTM, Ma: Mamba, TX: TimeXer). Same sign: share of rows on which all three experts over- or all three under-forecast. Hindsight: on every row, the expert whose forecast turned out closest to the realised power; it uses the realised value and is not a forecaster, only an upper bound for any rule that picks one expert per row. nRMSE in \% of capacity.}
+\end{table}

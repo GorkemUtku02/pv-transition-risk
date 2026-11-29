@@ -1,4 +1,4 @@
-# Solar Energy gönderim listesi
+﻿# Solar Energy gönderim listesi
 
 Dergi: Solar Energy (Elsevier, ISES). Gönderim: https://www.editorialmanager.com/SEJ/ — makale türü "Regular Paper".
 Kurallar 29 Kasım 2026'da derginin "Guide for authors" sayfasından okundu.

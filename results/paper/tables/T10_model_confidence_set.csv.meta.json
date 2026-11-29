@@ -1,11 +1,11 @@
 {
   "output": "results/paper/tables/T10_model_confidence_set.csv",
   "output_sha256": "74576d9dc2526a56c8ee7072421cf83f3bb7ebc828bb1fa80707399a1b9ae7e0",
-  "created_utc": "2026-11-28T17:34:29+00:00",
+  "created_utc": "2026-11-29T13:13:55+00:00",
   "command": [
     "scripts/make_paper_tables.py"
   ],
-  "git_head": "0c36c5f890cc244320fe7fd44986a06c37c51a62",
+  "git_head": "c6870e4b49a8db1937f8ddadfef6fdfbf862a8bc",
   "worktree": "clean",
   "differing": [],
   "code_sha256": "90aa62052f975fc951f2ee8510f9582ee943a5b91ca49449375f0b56b7692d22",
@@ -16,7 +16,7 @@
     "requirements.txt": "50a8c744e557264b13933a87e0e64797ffc71961c8e45ffa2309777aa9d64ffa",
     "scripts/make_paper_tables.py": "d440e0c44150bebcb104e34332f3a9accdc72186b0cf8a1524d12962fd8a5095"
   },
-  "code_scope_sha256": "8b88f4e7db207762c33ca45f301e8fedff08170a7a16d51bc27c06b9bca02de5",
+  "code_scope_sha256": "a5c1777a03666dd29b977bcdb1887a065dc4830dc89fb0fa574b1f846684c9b4",
   "inputs": [
     {
       "role": "test scores",

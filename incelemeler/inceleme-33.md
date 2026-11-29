@@ -1,4 +1,4 @@
-## Kritik hatalar
+﻿## Kritik hatalar
 
 Yok. Yanıt 32’de kayda alınan düzeltmeler ilgili dosyalarda uygulanmış; incelediğim kullanımda karar 15 ve KURALLAR madde 2 ile çelişki görmedim.
 
