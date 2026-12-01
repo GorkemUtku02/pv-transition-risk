@@ -1,0 +1,26 @@
+[16:15:22] [sg1-4w/xlstm/seed1 seed 1] epoch   1/60  train 0.10862  val 0.05603 * best@1  val nRMSE % 15m/1h/4h 17.39 / 27.97 / 24.42  8.3s/epoch  at most 8.2 min left  GPU 0.98 GB
+[16:15:36] [sg1-4w/xlstm/seed1 seed 1] epoch   2/60  train 0.03968  val 0.04835 * best@2  val nRMSE % 15m/1h/4h 19.44 / 23.58 / 22.73  8.3s/epoch  at most 8.0 min left  GPU 0.98 GB
+[16:15:48] [sg1-4w/xlstm/seed1 seed 1] epoch   3/60  train 0.03053  val 0.04449 * best@3  val nRMSE % 15m/1h/4h 19.14 / 23.25 / 20.69  8.1s/epoch  at most 7.8 min left  GPU 0.98 GB
+[16:16:01] [sg1-4w/xlstm/seed1 seed 1] epoch   4/60  train 0.02696  val 0.03503 * best@4  val nRMSE % 15m/1h/4h 14.87 / 19.72 / 21.00  8.1s/epoch  at most 7.7 min left  GPU 0.98 GB
+[16:16:14] [sg1-4w/xlstm/seed1 seed 1] epoch   5/60  train 0.02243  val 0.03458 * best@5  val nRMSE % 15m/1h/4h 16.67 / 19.52 / 19.45  8.1s/epoch  at most 7.5 min left  GPU 0.98 GB
+[16:16:27] [sg1-4w/xlstm/seed1 seed 1] epoch   6/60  train 0.02088  val 0.03280 * best@6  val nRMSE % 15m/1h/4h 15.76 / 18.60 / 19.74  7.9s/epoch  at most 7.3 min left  GPU 0.98 GB
+[16:16:39] [sg1-4w/xlstm/seed1 seed 1] epoch   7/60  train 0.01958  val 0.03483   best@6  val nRMSE % 15m/1h/4h 16.65 / 19.50 / 19.68  8.0s/epoch  at most 7.2 min left  GPU 0.98 GB
+[16:16:47] [sg1-4w/xlstm/seed1 seed 1] epoch   8/60  train 0.01836  val 0.03139 * best@8  val nRMSE % 15m/1h/4h 15.29 / 17.41 / 20.13  8.2s/epoch  at most 7.1 min left  GPU 0.98 GB
+[16:17:00] [sg1-4w/xlstm/seed1 seed 1] epoch   9/60  train 0.01827  val 0.03015 * best@9  val nRMSE % 15m/1h/4h 14.77 / 17.43 / 19.56  7.9s/epoch  at most 6.9 min left  GPU 0.98 GB
+[16:17:13] [sg1-4w/xlstm/seed1 seed 1] epoch  10/60  train 0.01577  val 0.02879 * best@10  val nRMSE % 15m/1h/4h 14.56 / 17.31 / 18.77  8.3s/epoch  at most 6.8 min left  GPU 0.98 GB
+[16:17:26] [sg1-4w/xlstm/seed1 seed 1] epoch  11/60  train 0.01447  val 0.02952   best@10  val nRMSE % 15m/1h/4h 14.71 / 17.71 / 18.86  8.1s/epoch  at most 6.6 min left  GPU 0.98 GB
+[16:17:34] [sg1-4w/xlstm/seed1 seed 1] epoch  12/60  train 0.01495  val 0.03140   best@10  val nRMSE % 15m/1h/4h 15.76 / 17.64 / 19.56  8.3s/epoch  at most 6.5 min left  GPU 0.98 GB
+[16:17:43] [sg1-4w/xlstm/seed1 seed 1] epoch  13/60  train 0.01530  val 0.03009   best@10  val nRMSE % 15m/1h/4h 14.69 / 17.61 / 19.41  8.4s/epoch  at most 6.4 min left  GPU 0.98 GB
+[16:17:51] [sg1-4w/xlstm/seed1 seed 1] epoch  14/60  train 0.01336  val 0.02980   best@10  val nRMSE % 15m/1h/4h 14.16 / 17.00 / 20.11  8.0s/epoch  at most 6.2 min left  GPU 0.98 GB
+[16:17:59] [sg1-4w/xlstm/seed1 seed 1] epoch  15/60  train 0.01313  val 0.02793 * best@15  val nRMSE % 15m/1h/4h 13.43 / 16.58 / 19.56  8.5s/epoch  at most 6.1 min left  GPU 0.98 GB
+[16:18:12] [sg1-4w/xlstm/seed1 seed 1] epoch  16/60  train 0.01191  val 0.02778 * best@16  val nRMSE % 15m/1h/4h 13.59 / 16.88 / 19.08  8.2s/epoch  at most 6.0 min left  GPU 0.98 GB
+[16:18:25] [sg1-4w/xlstm/seed1 seed 1] epoch  17/60  train 0.01051  val 0.03075   best@16  val nRMSE % 15m/1h/4h 14.08 / 17.42 / 20.51  8.1s/epoch  at most 5.8 min left  GPU 0.98 GB
+[16:18:33] [sg1-4w/xlstm/seed1 seed 1] epoch  18/60  train 0.01075  val 0.02852   best@16  val nRMSE % 15m/1h/4h 13.33 / 18.14 / 18.67  8.0s/epoch  at most 5.7 min left  GPU 0.98 GB
+[16:18:41] [sg1-4w/xlstm/seed1 seed 1] epoch  19/60  train 0.00958  val 0.03094   best@16  val nRMSE % 15m/1h/4h 13.42 / 17.98 / 20.61  7.9s/epoch  at most 5.6 min left  GPU 0.98 GB
+[16:18:49] [sg1-4w/xlstm/seed1 seed 1] epoch  20/60  train 0.00896  val 0.03437   best@16  val nRMSE % 15m/1h/4h 14.01 / 20.84 / 20.01  7.9s/epoch  at most 5.4 min left  GPU 0.98 GB
+[16:19:02] [sg1-4w/xlstm/seed1 seed 1] epoch  21/60  train 0.00860  val 0.03943   best@16  val nRMSE % 15m/1h/4h 13.54 / 23.54 / 21.11  8.5s/epoch  at most 5.3 min left  GPU 0.98 GB
+[16:19:10] [sg1-4w/xlstm/seed1 seed 1] epoch  22/60  train 0.00866  val 0.03241   best@16  val nRMSE % 15m/1h/4h 13.24 / 21.30 / 18.53  8.1s/epoch  at most 5.2 min left  GPU 0.98 GB
+[16:19:19] [sg1-4w/xlstm/seed1 seed 1] epoch  23/60  train 0.00810  val 0.02824   best@16  val nRMSE % 15m/1h/4h 12.72 / 18.59 / 18.43  8.5s/epoch  at most 5.0 min left  GPU 0.98 GB
+[16:19:27] [sg1-4w/xlstm/seed1 seed 1] epoch  24/60  train 0.00821  val 0.03159   best@16  val nRMSE % 15m/1h/4h 12.23 / 21.31 / 18.54  8.7s/epoch  at most 4.9 min left  GPU 0.98 GB
+[16:19:27] [sg1-4w/xlstm/seed1 seed 1] early stop: no improvement for 8 epochs; best epoch 16
+[16:19:36] done: best epoch 16, validation nRMSE 15 min 13.59, nRMSE transition 15 min 12.40, nRMSE 1 h 16.88, nRMSE transition 1 h 16.12, nRMSE 4 h 19.08, nRMSE transition 4 h 18.91

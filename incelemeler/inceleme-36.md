@@ -1,4 +1,4 @@
-## 1. Kritik hatalar
+﻿## 1. Kritik hatalar
 
 **K1 — Puanlama betiği, karar 19’daki eğitim ayarlarının tamamını doğrulamıyor.** `check_training()` ince ayar için öğrenme hızını ve başlangıç kaydının yolunu; sıfırdan eğitim için öğrenme hızını ve başlangıç kaydı olmadığını kontrol ediyor. Ancak yığın boyutu, ağırlık azaltma, dönem sınırı, sabır ve tohum gibi ayarları doğrulamıyor. Ayrıca `run_finetune.py`, `--max-epochs` ve `--patience` değerlerinin değiştirilmesine izin veriyor. Dolayısıyla karar 19’dan farklı ayarlarla eğitim yapılırsa, betik bunları doğru ailede puanlayabilir. Bu, “diğer bütün ayarlar aynı” ve sabit deney protokolü iddialarını zayıflatır. Her aile ve model için beklenen tam eğitim yapılandırması puanlama sırasında doğrulanmalı; karar dışı CLI ayarları reddedilmeli ya da sonuç kaydı üzerinden tespit edilmelidir. Dosyalar: [run_finetune.py](C:/Users/gutku_zfmr6br/Desktop/pv-transition-risk/scripts/run_finetune.py:115), [score_finetune.py](C:/Users/gutku_zfmr6br/Desktop/pv-transition-risk/scripts/score_finetune.py:60).
 

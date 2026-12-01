@@ -1,0 +1,47 @@
+{
+  "dataset": "sg1-ft4w",
+  "model": "mamba",
+  "seed": 1,
+  "parameters": 131998,
+  "best epoch": 35,
+  "epochs run": 43,
+  "best validation loss": 0.01983023714274168,
+  "validation": {
+    "nRMSE 15 min": 11.5263,
+    "nRMSE transition 15 min": 10.2139,
+    "nRMSE 1 h": 11.9861,
+    "nRMSE transition 1 h": 11.6919,
+    "nRMSE 4 h": 17.8433,
+    "nRMSE transition 4 h": 18.351,
+    "loss": 0.0198
+  },
+  "epoch seconds": {
+    "median": 6.297073800000362,
+    "p10": 6.287641519936733,
+    "p90": 6.305225920071825,
+    "first": 6.745869400096126
+  },
+  "wall seconds": 419.8,
+  "device": "cuda:0",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "runs sharing the GPU": 1,
+  "peak GPU GB": 2.599672317504883,
+  "train config": {
+    "max_epochs": 60,
+    "patience": 8,
+    "batch_size": 128,
+    "lr": 0.0001,
+    "weight_decay": 0.0001,
+    "grad_clip": 1.0,
+    "seed": 1,
+    "eval_batch": 256,
+    "plot_every": 5,
+    "limit_batches": 0
+  },
+  "data sha256": "117cdd36f9f2bc6293fb1c7dfe69d0f4d4464be4cc44fdf2b504fcad811be3dd",
+  "files": {
+    "history.csv": "e6d186167ca64147289270e19228bd9d5d29e94f5c2e17581b488d93a02b29eb",
+    "val_predictions.npz": "c65cc4b13cb4fbea7eb4fa925f036aacd33930db4ef6df12ea215a5003ad0086",
+    "test_forecasts.npz": "2c26d31764595a1123641c3b8592b5b43248d7b4856f5afb02b963287c22b884"
+  }
+}

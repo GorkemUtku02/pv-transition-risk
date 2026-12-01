@@ -1,0 +1,114 @@
+{
+  "dataset": "sg1-ft4w",
+  "model": "trgnet-l0.1",
+  "seed": 1,
+  "lambda": 0.1,
+  "oracle": false,
+  "branches": [
+    "xlstm",
+    "mamba",
+    "timexer"
+  ],
+  "parameters": 393693,
+  "best epoch": 20,
+  "epochs run": 28,
+  "best validation loss": 0.023017122099796932,
+  "validation": {
+    "nRMSE 15 min": 9.6518,
+    "nRMSE transition 15 min": 8.6972,
+    "nRMSE 1 h": 13.9441,
+    "nRMSE transition 1 h": 13.0339,
+    "nRMSE 4 h": 20.0728,
+    "nRMSE transition 4 h": 20.5087,
+    "loss": 0.023
+  },
+  "gate (validation)": {
+    "15 min": {
+      "mean weight": {
+        "xlstm": 0.39227029622301984,
+        "mamba": 0.4438332536159708,
+        "timexer": 0.1638964499140236
+      },
+      "mean entropy": 0.9902400015959235,
+      "share above 0.9": {
+        "xlstm": 0.0,
+        "mamba": 0.0,
+        "timexer": 0.0
+      },
+      "collapsed": false
+    },
+    "1 h": {
+      "mean weight": {
+        "xlstm": 0.37259737022495104,
+        "mamba": 0.40884754626504,
+        "timexer": 0.2185550837169178
+      },
+      "mean entropy": 1.0314985930424707,
+      "share above 0.9": {
+        "xlstm": 0.0,
+        "mamba": 0.0,
+        "timexer": 0.0
+      },
+      "collapsed": false
+    },
+    "4 h": {
+      "mean weight": {
+        "xlstm": 0.38184405535586274,
+        "mamba": 0.3781058562824897,
+        "timexer": 0.2400500889469571
+      },
+      "mean entropy": 1.049103057310114,
+      "share above 0.9": {
+        "xlstm": 0.0,
+        "mamba": 0.0,
+        "timexer": 0.0
+      },
+      "collapsed": false
+    }
+  },
+  "risk head (validation)": {
+    "1 h": {
+      "ROC-AUC": 0.5158205725592416,
+      "PR-AUC": 0.4530397861787327,
+      "Brier": 0.24760417640209198,
+      "positive rate": 0.443757027387619,
+      "n": 3556
+    },
+    "4 h": {
+      "ROC-AUC": 0.5017416257526162,
+      "PR-AUC": 0.6317153254124008,
+      "Brier": 0.24475914239883423,
+      "positive rate": 0.6243445873260498,
+      "n": 2670
+    }
+  },
+  "epoch seconds": {
+    "median": 14.100124200049322,
+    "p10": 13.450647740077693,
+    "p90": 14.49313579001464,
+    "first": 14.26478099997621
+  },
+  "wall seconds": 591.3,
+  "device": "cuda:0",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "runs sharing the GPU": 1,
+  "peak GPU GB": 3.4215197563171387,
+  "train config": {
+    "max_epochs": 60,
+    "patience": 8,
+    "batch_size": 128,
+    "lr": 0.0001,
+    "weight_decay": 0.0001,
+    "grad_clip": 1.0,
+    "seed": 1,
+    "eval_batch": 256,
+    "plot_every": 5,
+    "limit_batches": 0
+  },
+  "data sha256": "117cdd36f9f2bc6293fb1c7dfe69d0f4d4464be4cc44fdf2b504fcad811be3dd",
+  "files": {
+    "history.csv": "7b5f32e7b30cae000fd974568d417119d8897d323cc562c453a197db4158c86b",
+    "val_predictions.npz": "b972ec25ffc6163f7fee33aed0e95947944f122619f2b23f32d9b34c43fa019d",
+    "test_forecasts.npz": "44a92a8b80000d32cc4be23455d2b72d9470c557bd7135327d995d60648706a0"
+  }
+}

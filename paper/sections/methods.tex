@@ -25,7 +25,11 @@ CNN-BiLSTM-Att is our implementation of the CNN-BiLSTM hybrid of \citet{nadour20
 over time, and TCN-BiLSTM is the network part of \citet{zhang2024tcn} without its decomposition and clustering.
 LightGBM \citep{ke2017lightgbm} is trained per horizon on lagged power, irradiance and weather features and the
 target-time clear-sky power. Persistence repeats the last power value; smart persistence repeats the last clear-sky
-index and multiplies it by $P_{cs}$ at the target time \citep{yang2020verification}. The pretrained Chronos-2
+index and multiplies it by the clear-sky power at the target time \citep{yang2020verification},
+\begin{equation}
+\hat P_{\mathrm{SP}}(t+h) = k(t)\, P_{cs}(t+h).
+\label{eq:sp}
+\end{equation} The pretrained Chronos-2
 \citep{ansari2025chronos2} is used zero-shot: power as the target, the measured series as past covariates and $P_{cs}$
 as a known future covariate; its 0.5 quantile is the point forecast.
 
@@ -34,8 +38,9 @@ The stand-alone xLSTM, Mamba and TimeXer are combined seed by seed. Because thei
 in-sample, everything that uses expert forecasts is learned on the validation split, with out-of-fold validation
 forecasts from five blocks of consecutive days.
 \begin{itemize}
-\item \emph{Pairwise averages} of two experts, with equal weights, and a \emph{static ensemble} of all three with
-weights proportional to the inverse validation mean squared error.
+\item \emph{Pairwise averages} of two experts, with equal weights, and a \emph{static ensemble} of all three,
+$\hat P = \sum_i w_i \hat P_i$ with $w_i = \mathrm{MSE}_i^{-1} / \sum_j \mathrm{MSE}_j^{-1}$, where $\mathrm{MSE}_i$ is
+expert $i$'s validation mean squared error.
 \item \emph{B1a} and \emph{B1b}: the ramp-gated rules of \citet{iqbal2026ramp} with our experts. B1a switches from smart
 persistence to the best expert when the 45-min ramp ending at $t$ exceeds a training-split threshold; B1b uses their
 logistic gate on a realised-ramp label instead.
@@ -52,9 +57,25 @@ their 5-min original. Supplementary Section S2 gives the thresholds and settings
 (Supplementary Fig.~S1). xLSTM, Mamba and TimeXer are branches of one network, trained together from random weights.
 A one-layer GRU with 64 units encodes the same 96-step window; its last state, joined with the known-future vector, is
 the encoder state $e$. A risk head maps $e$ to $\hat p(t,h)$, the probability that the regime changes within $h$, for
-$h \in \{1\,\text{h}, 4\,\text{h}\}$, and a gate per horizon maps $[e, \hat p(t,h)]$ (only $e$ at 15~min) to softmax
-weights over the branches. The loss is the mean squared error over the three horizons plus $\lambda$ times the binary
-cross-entropy (BCE) of $\hat p$ against the label $y(t,h)$, which is a training target only. TRG-Net has about 394
+$h \in \{1\,\text{h}, 4\,\text{h}\}$, and a gate per horizon maps $[e, \hat p(t,h)]$ (only $e$ at 15~min) to weights
+over the branches $i$:
+\begin{equation}
+g_i(t,h) = \operatorname{softmax}_i\!\bigl( f_h(e, \hat p(t,h)) \bigr), \qquad
+\hat P(t+h) = \sum_i g_i(t,h)\, \hat P_i(t+h).
+\label{eq:gate}
+\end{equation}
+The loss is the mean squared error over the three horizons plus $\lambda$ times the binary cross-entropy (BCE) of
+$\hat p$ against the label $y(t,h)$, which is a training target only:
+\begin{equation}
+\mathcal{L} = \frac{1}{3} \sum_{h} \mathrm{MSE}_h + \frac{\lambda}{2} \sum_{h \in \{1\,\text{h},\, 4\,\text{h}\}}
+\mathrm{BCE}_h,
+\label{eq:loss}
+\end{equation}
+\begin{equation}
+\mathrm{BCE}_h = -\frac{1}{N_h} \sum_{t} \Bigl[ y(t,h) \log \hat p(t,h) + \bigl(1-y(t,h)\bigr) \log\bigl(1-\hat p(t,h)\bigr) \Bigr],
+\label{eq:bce}
+\end{equation}
+where $N_h$ is the number of training origins with a defined label. TRG-Net has about 394
 thousand parameters. $\lambda = \ValLambda{}$ was chosen from $\{0.001, 0.01, 0.1\}$ on DKASC validation, at the edge
 of the grid. Three two-branch versions (one per pair of experts) were added after the three-branch validation results
 had been seen; the three-branch version had the lowest validation error and is ``TRG-Net'' below, the others are

@@ -25,7 +25,9 @@ The experiments of the paper draft are done; the paper is being prepared for sub
 experiment is running (decision 19 and its addendum, rules fixed before any run): the transferred models fine-tuned
 on each State Grid station's last 28 days of data (a new plant with little history). Primary comparison: each
 fine-tuned model against smart persistence; secondary: zero-shot transfer, training from scratch on the same 28 days
-and Chronos-2 (`scripts/run_finetune.py`, `scripts/score_finetune.py`).
+and Chronos-2 (`scripts/run_finetune.py`, `scripts/score_finetune.py`). A learning-rate sensitivity check is planned (decision 20,
+exploratory, validation split only): the eight standalone deep models on DKASC at 3e-4 and 3e-3 besides the 1e-3 of
+every run (`scripts/run_lr_check.py` on Kaggle, `scripts/score_lr_check.py`).
 
 ## Main results
 

@@ -134,6 +134,7 @@ Genel düzen:
 | [`kaggle/launch.py`](kaggle/launch.py) | Notebook'un çalıştırdığı başlatıcı |
 | [`scripts/make_kaggle_package.py`](scripts/make_kaggle_package.py) | Son commit'ten Kaggle'a yüklenecek kod ve veri paketini kurar |
 | [`scripts/kaggle_session.py`](scripts/kaggle_session.py) | Bir Kaggle oturumu: veri kontrolü, testler, eğitim, katı kontrol |
+| [`scripts/kaggle_lr_session.py`](scripts/kaggle_lr_session.py) | 7. oturum (karar 20): `kaggle_session.py`, planı `lrcheck` olan öğrenme hızı eğitimleriyle |
 | [`scripts/import_kaggle_results.py`](scripts/import_kaggle_results.py) | Kaggle sonuçlarını repoya alır ve bilgisayarda yeniden kontrol eder |
 
 ## 9. Doğrulama puanlaması ve seçimler (test açılmadan önce)
@@ -191,6 +192,8 @@ Genel düzen:
 | [`pvtr/mcs.py`](pvtr/mcs.py), [`scripts/model_confidence_set.py`](scripts/model_confidence_set.py) | Model güven kümesi (karar 14) | [`results/exploratory_mcs.json`](results/exploratory_mcs.json) |
 | [`scripts/metric_robustness.py`](scripts/metric_robustness.py) | nRMSE ile nMAE sıralamalarının karşılaştırılması (karar 16) | `results/exploratory_metric.json` |
 | [`scripts/expert_diversity.py`](scripts/expert_diversity.py) | Üç uzmanın hata benzerliği ve sonradan bakınca en iyi uzman sınırı (karar 16) | `results/exploratory_diversity.json` |
+| [`pvtr/deep/lr_check.py`](pvtr/deep/lr_check.py), [`scripts/run_lr_check.py`](scripts/run_lr_check.py), [`scripts/kaggle_lr_session.py`](scripts/kaggle_lr_session.py) | Sekiz derin modelin DKASC'de 3×10⁻⁴ ve 3×10⁻³ öğrenme hızıyla eğitimi, Kaggle 7. oturum (karar 20) | `results/deep/dkasc-lr3e-4/`, `dkasc-lr3e-3/` |
+| [`scripts/score_lr_check.py`](scripts/score_lr_check.py) | Öğrenme hızı duyarlılığı, yalnız doğrulama bölümünde (karar 20) | `results/lr_check_scores.csv`, `results/lr_check_summary.json` |
 
 ## 15. Makale
 
@@ -222,7 +225,7 @@ Genel düzen:
 | Modeller ve eğitim | [`test_deep.py`](tests/test_deep.py), [`test_trgnet.py`](tests/test_trgnet.py), [`test_third_party.py`](tests/test_third_party.py), [`test_chronos.py`](tests/test_chronos.py), [`test_combiners.py`](tests/test_combiners.py) |
 | Transfer | [`test_transfer.py`](tests/test_transfer.py), [`test_score_transfer.py`](tests/test_score_transfer.py), [`test_finetune.py`](tests/test_finetune.py) |
 | Kaggle ve kanıt kayıtları | [`test_kaggle.py`](tests/test_kaggle.py), [`test_provenance.py`](tests/test_provenance.py) |
-| Keşifsel analizler ve makale | [`test_pairwise_hybrids.py`](tests/test_pairwise_hybrids.py), [`test_lambda_extension.py`](tests/test_lambda_extension.py), [`test_supplementary_checks.py`](tests/test_supplementary_checks.py), [`test_paper_outputs.py`](tests/test_paper_outputs.py) |
+| Keşifsel analizler ve makale | [`test_pairwise_hybrids.py`](tests/test_pairwise_hybrids.py), [`test_lr_check.py`](tests/test_lr_check.py), [`test_lambda_extension.py`](tests/test_lambda_extension.py), [`test_supplementary_checks.py`](tests/test_supplementary_checks.py), [`test_paper_outputs.py`](tests/test_paper_outputs.py) |
 | Genel | [`test_experiments_smoke.py`](tests/test_experiments_smoke.py) (Faz 1 betiklerinin uçtan uca denemesi), [`conftest.py`](tests/conftest.py) (ortak sentetik veri) |
 
 ## 18. Belgeler ve kayıtlar

@@ -26,18 +26,44 @@ winter to summer, the State Grid test period from late boreal summer to winter.
 \subsection{Preparation}
 The same preparation is applied to every dataset. Power above 1.3 times the capacity is treated as missing, and power
 is divided by the capacity, so that errors are in per-unit terms and comparable across sites. Missing values are not
-interpolated. The clear-sky power $P_{cs}$ of a 15-min slot on day $d$ is a causal empirical envelope: the 95th
-percentile of the power in that slot over days $d-30$ to $d-1$, smoothed across neighbouring slots. A step is
-daytime when $P_{cs}$ exceeds 2\% of the capacity and irradiance is present; night steps are never scored. The
-clear-sky index is $k = P / P_{cs}$, clipped to $[0, 1.5]$. Every fitted quantity uses the training split only, and
-every rolling window looks back.
+interpolated. The clear-sky power of 15-min slot $s$ on day $d$ is a causal empirical envelope, the 95th percentile
+of the power in that slot over the previous 30 days,
+\begin{equation}
+P_{cs}(d,s) = Q_{0.95}\bigl\{\,P(d',s) : d-30 \le d' \le d-1 \,\bigr\},
+\label{eq:envelope}
+\end{equation}
+smoothed across neighbouring slots. A step is daytime when $P_{cs}$ exceeds 2\% of the capacity and irradiance is
+present; night steps are never scored. The clear-sky index is
+\begin{equation}
+k(t) = \min\!\left\{ \frac{P(t)}{P_{cs}(t)},\; 1.5 \right\}.
+\label{eq:k}
+\end{equation}
+Every fitted quantity uses the training split only, and every rolling window looks back.
 
 \subsection{Weather regimes and transitions}
-Variability is the standard deviation of $k$ over the trailing 60~min (four values). Three regimes, stable, variable
-and highly variable, are separated by the 50th and 75th percentiles of daytime variability in the DKASC training split
-(0.014 and 0.073), applied unchanged to every dataset. A new regime counts only after it has persisted for 30~min (two
-steps). For a forecast origin $t$ and horizon $h$, the transition label is $y(t,h) = 1$ if the regime at $t+h$
-differs from the regime at $t$, and 0 otherwise. The label is a target only; no model receives it as an input.
+Variability is the standard deviation of the clear-sky index over the trailing 60~min (four values),
+\begin{equation}
+\sigma_k(t) = \operatorname{sd}\bigl\{\,k(t-3), k(t-2), k(t-1), k(t)\,\bigr\}.
+\label{eq:sigma}
+\end{equation}
+Three regimes are separated by the 50th and 75th percentiles of daytime $\sigma_k$ in the DKASC training split,
+$q_{50} = 0.014$ and $q_{75} = 0.073$, applied unchanged to every dataset:
+\begin{equation}
+r(t) =
+\begin{cases}
+0 \ \text{(stable)}, & \sigma_k(t) < q_{50},\\
+1 \ \text{(variable)}, & q_{50} \le \sigma_k(t) < q_{75},\\
+2 \ \text{(highly variable)}, & \sigma_k(t) \ge q_{75}.
+\end{cases}
+\label{eq:regime}
+\end{equation}
+A new regime counts only after it has persisted for 30~min (two steps). For a forecast origin $t$ and horizon $h$,
+the transition label is
+\begin{equation}
+y(t,h) = \mathbf{1}\bigl[\, r(t+h) \ne r(t) \,\bigr].
+\label{eq:label}
+\end{equation}
+The label is a target only; no model receives it as an input.
 Fig.~\ref{fig:regimes} shows the power, the envelope, the variability and the transitions on three days of the
 training split.
 

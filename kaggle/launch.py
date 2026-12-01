@@ -3,7 +3,8 @@
 Kept in the code package, where scripts/kaggle_session.py checks it against the commit like every other file, so
 that the notebook itself holds only the plan and the few lines that find this file. Copies the uploaded code package
 to /kaggle/working/pv-transition-risk, writes the notebook cells as the kernel ran them (IPython's input history, when
-the kernel keeps one) to /kaggle/working/notebook_cells.json, and starts scripts/kaggle_session.py with the plan.
+the kernel keeps one) to /kaggle/working/notebook_cells.json, and starts scripts/kaggle_session.py with the plan
+(scripts/kaggle_lr_session.py when the plan is MODELS = ["lrcheck"], decision 20).
 
 Globals passed in by the notebook: PACKAGE (the package folder), MODELS, DATASETS, SEEDS, WORKERS, HOURS, CELLS."""
 import json
@@ -24,7 +25,8 @@ try:
     import einops  # noqa: F401
 except ImportError:
     ip.system(f"{sys.executable} -m pip install -q einops")
-ip.system(f"cd {REPO} && {sys.executable} scripts/kaggle_session.py --input {INP} --cells {cells} "
+session = "scripts/kaggle_lr_session.py" if list(g["MODELS"]) == ["lrcheck"] else "scripts/kaggle_session.py"
+ip.system(f"cd {REPO} && {sys.executable} {session} --input {INP} --cells {cells} "
           f"--models {' '.join(g['MODELS'])} --datasets {' '.join(g['DATASETS'])} "
           f"--seeds {' '.join(map(str, g['SEEDS']))} --workers {g['WORKERS']} --hours {g['HOURS']}")
 code = ip.user_ns.get("_exit_code", 0)

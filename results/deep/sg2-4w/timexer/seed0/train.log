@@ -1,0 +1,36 @@
+[17:34:06] [sg2-4w/timexer/seed0 seed 0] epoch   1/60  train 0.31933  val 0.06124 * best@1  val nRMSE % 15m/1h/4h 30.58 / 24.45 / 17.44  1.0s/epoch  at most 1.0 min left  GPU 0.09 GB
+[17:34:07] [sg2-4w/timexer/seed0 seed 0] epoch   2/60  train 0.07002  val 0.03049 * best@2  val nRMSE % 15m/1h/4h 15.89 / 19.36 / 16.95  0.4s/epoch  at most 0.7 min left  GPU 0.09 GB
+[17:34:08] [sg2-4w/timexer/seed0 seed 0] epoch   3/60  train 0.04665  val 0.02879 * best@3  val nRMSE % 15m/1h/4h 16.96 / 17.18 / 16.76  0.4s/epoch  at most 0.6 min left  GPU 0.09 GB
+[17:34:09] [sg2-4w/timexer/seed0 seed 0] epoch   4/60  train 0.03618  val 0.01970 * best@4  val nRMSE % 15m/1h/4h 11.71 / 13.78 / 16.25  0.4s/epoch  at most 0.5 min left  GPU 0.09 GB
+[17:34:09] [sg2-4w/timexer/seed0 seed 0] epoch   5/60  train 0.02949  val 0.01630 * best@5  val nRMSE % 15m/1h/4h 10.03 / 12.23 / 15.46  0.4s/epoch  at most 0.5 min left  GPU 0.09 GB
+[17:34:10] [sg2-4w/timexer/seed0 seed 0] epoch   6/60  train 0.02572  val 0.01693   best@5  val nRMSE % 15m/1h/4h 10.36 / 11.71 / 16.23  0.4s/epoch  at most 0.5 min left  GPU 0.09 GB
+[17:34:11] [sg2-4w/timexer/seed0 seed 0] epoch   7/60  train 0.02328  val 0.01499 * best@7  val nRMSE % 15m/1h/4h 9.18 / 11.36 / 15.37  0.5s/epoch  at most 0.4 min left  GPU 0.09 GB
+[17:34:11] [sg2-4w/timexer/seed0 seed 0] epoch   8/60  train 0.02168  val 0.01468 * best@8  val nRMSE % 15m/1h/4h 8.90 / 11.18 / 15.36  0.4s/epoch  at most 0.4 min left  GPU 0.09 GB
+[17:34:12] [sg2-4w/timexer/seed0 seed 0] epoch   9/60  train 0.02082  val 0.01552   best@8  val nRMSE % 15m/1h/4h 8.39 / 12.45 / 15.50  0.4s/epoch  at most 0.4 min left  GPU 0.09 GB
+[17:34:13] [sg2-4w/timexer/seed0 seed 0] epoch  10/60  train 0.02042  val 0.01694   best@8  val nRMSE % 15m/1h/4h 12.25 / 11.64 / 14.92  0.5s/epoch  at most 0.4 min left  GPU 0.09 GB
+[17:34:14] [sg2-4w/timexer/seed0 seed 0] epoch  11/60  train 0.02065  val 0.01789   best@8  val nRMSE % 15m/1h/4h 11.78 / 13.15 / 15.00  0.5s/epoch  at most 0.4 min left  GPU 0.09 GB
+[17:34:14] [sg2-4w/timexer/seed0 seed 0] epoch  12/60  train 0.02074  val 0.01567   best@8  val nRMSE % 15m/1h/4h 9.68 / 13.14 / 14.27  0.4s/epoch  at most 0.4 min left  GPU 0.09 GB
+[17:34:15] [sg2-4w/timexer/seed0 seed 0] epoch  13/60  train 0.01733  val 0.01312 * best@13  val nRMSE % 15m/1h/4h 8.28 / 10.76 / 14.46  0.4s/epoch  at most 0.4 min left  GPU 0.09 GB
+[17:34:15] [sg2-4w/timexer/seed0 seed 0] epoch  14/60  train 0.01721  val 0.01305 * best@14  val nRMSE % 15m/1h/4h 7.80 / 11.31 / 14.23  0.4s/epoch  at most 0.4 min left  GPU 0.09 GB
+[17:34:16] [sg2-4w/timexer/seed0 seed 0] epoch  15/60  train 0.01666  val 0.01276 * best@15  val nRMSE % 15m/1h/4h 7.64 / 10.85 / 14.37  0.4s/epoch  at most 0.3 min left  GPU 0.09 GB
+[17:34:17] [sg2-4w/timexer/seed0 seed 0] epoch  16/60  train 0.01661  val 0.01420   best@15  val nRMSE % 15m/1h/4h 8.79 / 10.54 / 15.42  0.4s/epoch  at most 0.3 min left  GPU 0.09 GB
+[17:34:17] [sg2-4w/timexer/seed0 seed 0] epoch  17/60  train 0.01732  val 0.01386   best@15  val nRMSE % 15m/1h/4h 7.41 / 12.92 / 13.93  0.5s/epoch  at most 0.3 min left  GPU 0.09 GB
+[17:34:18] [sg2-4w/timexer/seed0 seed 0] epoch  18/60  train 0.01638  val 0.01442   best@15  val nRMSE % 15m/1h/4h 7.59 / 12.02 / 15.18  0.4s/epoch  at most 0.3 min left  GPU 0.09 GB
+[17:34:18] [sg2-4w/timexer/seed0 seed 0] epoch  19/60  train 0.01532  val 0.01342   best@15  val nRMSE % 15m/1h/4h 9.20 / 10.73 / 14.24  0.4s/epoch  at most 0.3 min left  GPU 0.09 GB
+[17:34:19] [sg2-4w/timexer/seed0 seed 0] epoch  20/60  train 0.01467  val 0.01440   best@15  val nRMSE % 15m/1h/4h 9.50 / 10.84 / 14.97  0.4s/epoch  at most 0.3 min left  GPU 0.09 GB
+[17:34:20] [sg2-4w/timexer/seed0 seed 0] epoch  21/60  train 0.01468  val 0.01379   best@15  val nRMSE % 15m/1h/4h 7.24 / 10.66 / 15.73  0.4s/epoch  at most 0.3 min left  GPU 0.09 GB
+[17:34:20] [sg2-4w/timexer/seed0 seed 0] epoch  22/60  train 0.01445  val 0.01267 * best@22  val nRMSE % 15m/1h/4h 7.11 / 10.48 / 14.82  0.4s/epoch  at most 0.3 min left  GPU 0.09 GB
+[17:34:21] [sg2-4w/timexer/seed0 seed 0] epoch  23/60  train 0.01465  val 0.01256 * best@23  val nRMSE % 15m/1h/4h 7.22 / 10.39 / 14.72  0.4s/epoch  at most 0.3 min left  GPU 0.09 GB
+[17:34:22] [sg2-4w/timexer/seed0 seed 0] epoch  24/60  train 0.01348  val 0.01228 * best@24  val nRMSE % 15m/1h/4h 7.34 / 10.25 / 14.47  0.4s/epoch  at most 0.3 min left  GPU 0.09 GB
+[17:34:22] [sg2-4w/timexer/seed0 seed 0] epoch  25/60  train 0.01353  val 0.01284   best@24  val nRMSE % 15m/1h/4h 6.96 / 10.73 / 14.89  0.4s/epoch  at most 0.3 min left  GPU 0.09 GB
+[17:34:23] [sg2-4w/timexer/seed0 seed 0] epoch  26/60  train 0.01312  val 0.01177 * best@26  val nRMSE % 15m/1h/4h 7.05 / 10.31 / 14.04  0.4s/epoch  at most 0.3 min left  GPU 0.09 GB
+[17:34:24] [sg2-4w/timexer/seed0 seed 0] epoch  27/60  train 0.01328  val 0.01265   best@26  val nRMSE % 15m/1h/4h 7.03 / 10.67 / 14.71  0.4s/epoch  at most 0.2 min left  GPU 0.09 GB
+[17:34:25] [sg2-4w/timexer/seed0 seed 0] epoch  28/60  train 0.01266  val 0.01198   best@26  val nRMSE % 15m/1h/4h 6.74 / 10.27 / 14.44  0.5s/epoch  at most 0.2 min left  GPU 0.09 GB
+[17:34:25] [sg2-4w/timexer/seed0 seed 0] epoch  29/60  train 0.01160  val 0.01182   best@26  val nRMSE % 15m/1h/4h 6.99 / 10.25 / 14.17  0.4s/epoch  at most 0.2 min left  GPU 0.09 GB
+[17:34:25] [sg2-4w/timexer/seed0 seed 0] epoch  30/60  train 0.01172  val 0.01202   best@26  val nRMSE % 15m/1h/4h 6.94 / 10.01 / 14.57  0.4s/epoch  at most 0.2 min left  GPU 0.09 GB
+[17:34:26] [sg2-4w/timexer/seed0 seed 0] epoch  31/60  train 0.01202  val 0.01457   best@26  val nRMSE % 15m/1h/4h 7.68 / 10.23 / 16.54  0.4s/epoch  at most 0.2 min left  GPU 0.09 GB
+[17:34:27] [sg2-4w/timexer/seed0 seed 0] epoch  32/60  train 0.01187  val 0.01193   best@26  val nRMSE % 15m/1h/4h 6.56 / 10.03 / 14.63  0.4s/epoch  at most 0.2 min left  GPU 0.09 GB
+[17:34:27] [sg2-4w/timexer/seed0 seed 0] epoch  33/60  train 0.01159  val 0.01240   best@26  val nRMSE % 15m/1h/4h 6.64 / 10.33 / 14.87  0.4s/epoch  at most 0.2 min left  GPU 0.09 GB
+[17:34:28] [sg2-4w/timexer/seed0 seed 0] epoch  34/60  train 0.01071  val 0.01184   best@26  val nRMSE % 15m/1h/4h 6.95 / 10.05 / 14.35  0.4s/epoch  at most 0.2 min left  GPU 0.09 GB
+[17:34:28] [sg2-4w/timexer/seed0 seed 0] early stop: no improvement for 8 epochs; best epoch 26
+[17:34:29] done: best epoch 26, validation nRMSE 15 min 7.05, nRMSE transition 15 min 6.85, nRMSE 1 h 10.31, nRMSE transition 1 h 10.39, nRMSE 4 h 14.04, nRMSE transition 4 h 13.75

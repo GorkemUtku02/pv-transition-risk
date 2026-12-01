@@ -51,4 +51,5 @@ Claude'un yaptığı her iş paketi, makaleye girmeden önce GPT'ye (Codex) kont
 | 34 | 25. paket, birinci tur: Solar Energy'ye gönderim hazırlığı (metin, karar 16, şekiller, yeni kaynaklar) | ONAY: hayır → `yanit-34.md`; karar 17 (TRG-Net karşılaştırılan modellerden biri) ve karar 18 (veri kaynakları) |
 | 35 | 25. paketin ikinci (son) turu: TRG-Net'in sunuşu (karar 17), veri kaynakları (karar 18), inceleme 34'ün düzeltmeleri | ONAY: hayır (Şekil 1 açıklaması ve ön yazıdaki öneri) → `yanit-35.md`; ikisi düzeltildi, paket iki turla kapatıldı |
 | 36 | 26. paket, birinci tur: yeni tesiste ince ayarın tasarımı (karar 19), eğitimden önce | ONAY: hayır → `yanit-36.md`; karar 19'a ek |
-| 37 | 26. paketin ikinci (son) turu: inceleme 36'nın düzeltmeleri, karar 19'un eki; eğitimler bu turla aynı anda | (bekleniyor) |
+| 37 | 26. paketin ikinci (son) turu: inceleme 36'nın düzeltmeleri, karar 19'un eki; eğitimler bu turla aynı anda | **ONAY: evet** → `yanit-37.md`; hiçbir eğitim yeniden yapılmadı; paket kapandı |
+| 38 | 27. paket, birinci tur: öğrenme hızı duyarlılığı (karar 20), eğitimden önce | (bekleniyor) |

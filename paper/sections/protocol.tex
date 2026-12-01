@@ -16,8 +16,13 @@ written by hand or by an AI tool: each is computed by the scripts from the input
 record of the code version and the hashes of its inputs.
 
 \subsection{Error measure and the planned test}
-The error measure is $\text{nRMSE} = 100 \cdot \text{RMSE}$ of per-unit power, in percent of capacity, computed for
-each seed and averaged over the three seeds. nRMSE was chosen before any deep model was trained because squared errors
+The error measure is the root mean squared error of per-unit power in percent of capacity,
+\begin{equation}
+\mathrm{nRMSE} = 100 \sqrt{\frac{1}{|W|} \sum_{t \in W} \bigl( \hat P(t+h) - P(t+h) \bigr)^2 },
+\label{eq:nrmse}
+\end{equation}
+over a set of rows $W$ (for example the transition windows), computed for each seed and averaged over the three
+seeds. nRMSE was chosen before any deep model was trained because squared errors
 weight the large misses of a ramp most heavily; the mean absolute error is reported as a check
 (Section~\ref{sec:metric}). All forecasters are compared by the nRMSE on the transition windows at 1~h and 4~h on the
 DKASC test split. In the planned test, TRG-Net is compared at each horizon with the member of its \emph{component
@@ -30,9 +35,13 @@ Section~S1).
 \subsection{Statistics}
 Errors within a day are strongly dependent, so the resampling unit is the calendar day. In each of 10\,000 bootstrap
 replicates the test days are drawn with replacement and one seed index (0, 1 or 2) is drawn and applied to every
-model, so that seeds are paired; a model with a single forecast uses it for every seed index. The null hypothesis
-that a model is not better is rejected when the 95th percentile of the bootstrapped difference in nRMSE is below
-zero; a bootstrap p-value \citep{davison1997bootstrap} is used for Holm's correction \citep{holm1979simple}. Moving
+model, so that seeds are paired; a model with a single forecast uses it for every seed index. For two forecasters $A$ and $B$ the statistic is
+\begin{equation}
+\Delta = \mathrm{nRMSE}_A - \mathrm{nRMSE}_B,
+\label{eq:delta}
+\end{equation}
+so that $\Delta < 0$ favours $A$. The null hypothesis $\Delta \ge 0$ (A is not better) is rejected when the 95th
+percentile of the bootstrapped $\Delta^{*}$ is below zero, $Q_{0.95}(\Delta^{*}) < 0$; a bootstrap p-value \citep{davison1997bootstrap} is used for Holm's correction \citep{holm1979simple}. Moving
 blocks of three days \citep{kunsch1989jackknife} and a Diebold--Mariano test \citep{diebold1995comparing} with the
 correction of \citet{harvey1997testing} serve as sensitivity checks (Supplementary Section S1). The confidence
 statements are conditional on the three observed seeds and the test days.

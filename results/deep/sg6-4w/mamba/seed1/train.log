@@ -1,0 +1,12 @@
+[18:25:48] [sg6-4w/mamba/seed1 seed 1] epoch   1/60  train 0.18786  val 0.03279 * best@1  val nRMSE % 15m/1h/4h 13.63 / 21.17 / 18.70  6.1s/epoch  at most 6.0 min left  GPU 2.60 GB
+[18:25:59] [sg6-4w/mamba/seed1 seed 1] epoch   2/60  train 0.02436  val 0.02789 * best@2  val nRMSE % 15m/1h/4h 16.16 / 12.06 / 20.74  5.8s/epoch  at most 5.7 min left  GPU 2.60 GB
+[18:26:11] [sg6-4w/mamba/seed1 seed 1] epoch   3/60  train 0.01435  val 0.03578   best@2  val nRMSE % 15m/1h/4h 12.39 / 16.64 / 25.36  5.8s/epoch  at most 5.6 min left  GPU 2.60 GB
+[18:26:17] [sg6-4w/mamba/seed1 seed 1] epoch   4/60  train 0.01198  val 0.04595   best@2  val nRMSE % 15m/1h/4h 8.90 / 18.35 / 31.03  5.8s/epoch  at most 5.5 min left  GPU 2.60 GB
+[18:26:23] [sg6-4w/mamba/seed1 seed 1] epoch   5/60  train 0.01093  val 0.03930   best@2  val nRMSE % 15m/1h/4h 8.78 / 15.50 / 29.35  5.8s/epoch  at most 5.4 min left  GPU 2.60 GB
+[18:26:34] [sg6-4w/mamba/seed1 seed 1] epoch   6/60  train 0.01021  val 0.04559   best@2  val nRMSE % 15m/1h/4h 8.73 / 16.23 / 32.06  5.8s/epoch  at most 5.3 min left  GPU 2.60 GB
+[18:26:40] [sg6-4w/mamba/seed1 seed 1] epoch   7/60  train 0.01019  val 0.04756   best@2  val nRMSE % 15m/1h/4h 8.66 / 16.70 / 32.76  5.8s/epoch  at most 5.1 min left  GPU 2.60 GB
+[18:26:46] [sg6-4w/mamba/seed1 seed 1] epoch   8/60  train 0.01031  val 0.04776   best@2  val nRMSE % 15m/1h/4h 8.63 / 17.52 / 32.43  5.8s/epoch  at most 5.0 min left  GPU 2.60 GB
+[18:26:51] [sg6-4w/mamba/seed1 seed 1] epoch   9/60  train 0.01022  val 0.05671   best@2  val nRMSE % 15m/1h/4h 8.48 / 17.48 / 36.38  5.8s/epoch  at most 4.9 min left  GPU 2.60 GB
+[18:26:57] [sg6-4w/mamba/seed1 seed 1] epoch  10/60  train 0.00977  val 0.07073   best@2  val nRMSE % 15m/1h/4h 8.48 / 17.34 / 41.82  5.8s/epoch  at most 4.8 min left  GPU 2.60 GB
+[18:27:03] [sg6-4w/mamba/seed1 seed 1] early stop: no improvement for 8 epochs; best epoch 2
+[18:27:11] done: best epoch 2, validation nRMSE 15 min 16.16, nRMSE transition 15 min 14.45, nRMSE 1 h 12.06, nRMSE transition 1 h 11.82, nRMSE 4 h 20.74, nRMSE transition 4 h 20.97
