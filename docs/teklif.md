@@ -1,5 +1,7 @@
 ﻿# Research Proposal — Transition-Risk-Aware Hybrid Solar PV Forecasting
 
+> **Note (29 November 2026, decision 17):** This is the record of the research proposal of 18–25 November and is kept as it was. The paper and the README now present the comparison of all forecasters; TRG-Net is one of them, not the focus of the study. No analysis or result changed.
+
 > Snapshot of the claude.ai doc (https://claude.ai/artifact/LDagzZdFzMwvZpRSsf2jSQ), revision 75, 25 November 2026, after GPT review 11 (last round for the proposal); compute plan updated with the GPU pilot. The doc is the working copy. The four-week timeline chart in the doc is not included here.
 
 2026-11-18 · Görkem Utku Kaymaz · Supervisor: Dr. Alireza Souri, Haliç University

@@ -8,7 +8,7 @@
 \usepackage{xcolor}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[hidelinks]{hyperref}
-\graphicspath{{figures/}}
+\graphicspath{{figures/}{figures_src/}{../results/paper/figures/}}
 \renewcommand{\thesection}{S\arabic{section}}
 \renewcommand{\thetable}{S\arabic{table}}
 \renewcommand{\thefigure}{S\arabic{figure}}
@@ -18,7 +18,6 @@ comparison of deep models, hybrids and a foundation model in regime transitions,
 China}
 \author{G\"orkem Utku Kaymaz, Alireza Souri}
 \date{}
-\makeatletter\newlabel{tab:planned}{{4 of the main text}{}{}{}{}}\makeatother
 \begin{document}
 \maketitle
 
@@ -46,11 +45,19 @@ stand-alone deep models had been seen and before any combination or TRG-Net exis
 \item Presentation around the comparison of all forecasters; model confidence set (28 November).
 \item Scope of the rule for literature sources (29 November).
 \item Checks before submission: error measure, similarity of the experts' errors, data figure (29 November).
+\item Presentation of TRG-Net as one of the compared forecasters rather than the focus of the paper; no analysis or
+result changed (29 November).
+\item Data sources cited as the source of the data, outside the rule for literature sources (29 November).
 \end{enumerate}
 
-\paragraph{Comparator and strongest rival} The comparator of the planned test was \MainOneComparator{} at 1~h
-(validation transition-window nRMSE of its seed-mean forecast \ValCompOne{} against \ValTrgOne{} for TRG-Net) and
-\MainFourComparator{} at 4~h (\ValCompFour{} against \ValTrgFour{}). The strongest rival among all models, the original
+\paragraph{Planned test} TRG-Net is compared at each horizon with the member of its component pool (xLSTM, Mamba and
+TimeXer alone, their three pairwise averages, the static ensemble, B1a, B1b and B2) that has the lowest
+transition-window nRMSE of its seed-mean forecast on DKASC validation: \MainOneComparator{} at 1~h (\ValCompOne{}
+against \ValTrgOne{} for TRG-Net) and \MainFourComparator{} at 4~h (\ValCompFour{} against \ValTrgFour{}). TRG-Net
+passes only if, at both horizons, (1) its transition-window nRMSE is lower than the comparator's in a one-sided test at
+$\alpha = 0.05$, and (2) the one-sided 95\% upper bound of the all-daytime nRMSE ratio TRG-Net/comparator is below
+1.02, so that a gain in transitions does not cost more than 2\% elsewhere. Requiring both horizons is an
+intersection--union test, which needs no multiplicity correction. The strongest rival among all models, the original
 claim, was \MainOneRival{} at 1~h and \MainFourRival{} at 4~h. Both were chosen without tolerance; ties would have been
 broken by the all-daytime nRMSE and then by the order of the pool.
 
@@ -111,14 +118,25 @@ for the transition label (C) or the realised-ramp label (C-ramp). Validation for
 out-of-fold over five blocks of consecutive days; test forecasts come from the combination learned on the whole
 validation split.
 
-\section{Additional tables and figure}\label{sec:s-tables}
-\input{generated/tab_components}
-\input{generated/tab_exploratory}
-\input{generated/tab_risk}
-\input{generated/tab_lambda}
-\input{generated/tab_transfer_tests}
-\input{generated/tab_dhi}
-\input{generated/tab_metric}
+\section{Additional figures and tables}\label{sec:s-tables}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_trgnet.pdf}
+\caption{TRG-Net. Three expert branches forecast power at the three horizons; a GRU encoder feeds a risk head that
+predicts the probability $\hat p(t,h)$ of a regime change by $t+h$, and a gate per horizon turns the encoder state and
+$\hat p(t,h)$ into weights over the branches. The realised label $y(t,h)$ enters only the training loss (dashed).}
+\label{fig:s-trgnet}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{F2_dkasc_test_differences.pdf}
+\caption{DKASC test split: TRG-Net minus each compared model on the transition windows at (a) 1~h and (b) 4~h, with
+95\% day-bootstrap intervals. Circles: planned comparisons; diamonds and asterisks: exploratory comparisons. Negative
+values favour TRG-Net.}
+\label{fig:s-differences}
+\end{figure}
 
 \begin{figure}[!htbp]
 \centering
@@ -127,5 +145,14 @@ validation split.
 the per-seed values; persistence not shown; exploratory). Colour: model family as in the main text.}
 \label{fig:s-metric}
 \end{figure}
+
+\input{generated/tab_exploratory}
+\input{generated/tab_planned}
+\input{generated/tab_components}
+\input{generated/tab_risk}
+\input{generated/tab_lambda}
+\input{generated/tab_transfer_tests}
+\input{generated/tab_dhi}
+\input{generated/tab_metric}
 
 \end{document}

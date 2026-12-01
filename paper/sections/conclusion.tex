@@ -4,16 +4,16 @@ We compared \McsModels{} PV power forecasters inside weather-regime transitions 
 which of them stay accurate and whether that holds at other plants. On DKASC, the recent deep models, their simple
 combinations and LightGBM formed one group that the test period could not separate, while persistence, a zero-shot
 foundation model and learned combinations fell behind. Combining helped little: no two-model hybrid was significantly
-better than both of its components, and TRG-Net, which gates three experts by a learned risk of a regime change, did not
-beat the strongest of its components in the one planned test. The experts' errors were so alike that a gate had
-little to choose from, and a gate told the true future regime did not improve either. Applied unchanged to three
+better than both of its components, learned combinations were worse than plain averages, and a network that gates
+three experts by a learned risk of a regime change did not beat its strongest component. The experts' errors were so
+alike that a combination had little to work with; even a gate told the true future regime did not improve. Applied unchanged to three
 plants in another climate, the DKASC-trained models fell behind smart persistence at 1~h, while the zero-shot Chronos-2
 held up best.
 
 For practice, these results favour a well-trained recent model or a simple average of a few strong, different
 forecasters at a site with its own history, and a pretrained or persistence model at a new site; the error measure
-should match the cost of an error, because the ranking can change with it. For research, they show that a plausible
-regime-aware gate can fail once the comparator, the horizon and the network version are fixed before the test, and that
-diversity among the combined forecasters is a precondition for any gate. Future work should build experts whose errors
+should match the cost of an error, because the ranking can change with it. For research, they show that claims of
+superiority need strong, equally trained references and a test of significance, and that diversity among the combined
+forecasters is a precondition for any combination to pay off. Future work should build experts whose errors
 differ in changing weather, test the risk signal with NWP inputs and sky or satellite images, adapt transferred models
 to the target site, and repeat the protocol at more sites and test periods.

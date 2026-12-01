@@ -19,8 +19,10 @@ double-diode model \citep{liu2026physgated} and a dilated multi-scale Transforme
 \citep{liu2025winflash}. Newer sequence models follow the same pattern: xLSTM \citep{beck2024xlstm} with a
 contrastively pre-trained TCN encoder at eight plants and 1--4~h ahead \citep{zheng2026xlstm}, and Mamba
 \citep{gu2023mamba} in parallel with TimesNet, fused by cross-attention, on DKASC \citep{chen2026decompose}. Each of
-these studies reports gains of its proposed model over its baselines. Most use a single site or retrain at each
-site, and few ask whether the gains exceed what the choice of test days alone could produce.
+these studies reports gains of its proposed model over its baselines. Of the four we read in full,
+three are evaluated at one plant or site and one at two plants, and none tests whether the gains exceed what the
+choice of test days alone could produce
+\citep{zhu2025lstmxgb,yan2026fusion,liu2026physgated,liu2025winflash}.
 
 A second line of work makes the combination itself depend on the weather. \citet{sarmas2023meta} blend four LSTM
 forecasters that use no numerical weather prediction (NWP) through a meta-learner, one hour ahead;
@@ -45,11 +47,11 @@ plants of one region \citep{zheng2026xlstm}.
 
 \subsection{Gaps and contributions}\label{sec:gap}
 Three gaps follow. First, the newest architectures, their simple and learned combinations, gradient boosting and a
-zero-shot foundation model have not been compared inside weather-regime transitions under one protocol that fixes
-the comparator, the metric and the model versions before the test and asks which of them can be told apart
-statistically. Second, whether a gate that anticipates a regime change from past measurements improves on its own
-components, rather than on weaker baselines, has not been tested; none of the gated models above trains a soft gate
-jointly with its experts while supervising a risk estimate with the future regime-change label. Third, it is not
+zero-shot foundation model have not been compared inside weather-regime transitions with the same data, inputs and
+error measure, asking which of them can be told apart statistically. Second, whether combining forecasters -- by averaging, by learned weights or by a gate -- improves on the
+combined forecasters themselves, rather than on weaker baselines, is rarely tested; in particular, none of the gated
+models above trains a soft gate jointly with its experts while supervising a risk estimate with the future
+regime-change label, so we include such a network among the candidates. Third, it is not
 known whether a ranking found at one site survives at plants in another climate when nothing is refitted there.
 These statements rest on our searches of the literature (OpenAlex, November 2026) and on the full texts cited above,
 not on an exhaustive review.
@@ -71,13 +73,12 @@ Its contributions are:
 \begin{enumerate}
 \item a comparison of \McsModels{} forecasters inside regime transitions at 1~h and 4~h, with a model confidence set
 \citep{hansen2011mcs} that identifies the forecasters that cannot be told apart from the best;
-\item a test of combination against its own components: every two-model hybrid against both of its components, and
-a new transition-risk-gated network (TRG-Net) whose planned test was fixed on validation data. The negative result is
-reported in full, together with an analysis of how alike the experts' errors are;
+\item a test of whether combining helps: averages, learned combinations and a jointly trained risk-gated network
+(TRG-Net) against their own components, with an analysis of how alike the experts' errors are;
 \item a transfer test without retraining to three plants of the State Grid dataset \citep{chen2022stategrid} in China,
 including Chronos-2 zero-shot;
 \item a recorded protocol: dated decisions, a day-level paired-seed bootstrap, a single scoring of the test split and
 a provenance record for every result.
 \end{enumerate}
-The one planned test concerned TRG-Net. The comparison of all forecasters, the model confidence set and the other
-analyses were made after that test had been scored and are labelled exploratory (Section~\ref{sec:protocol}).
+The comparison of all forecasters, the model confidence set and most other analyses were defined after the test split
+had been scored and are labelled exploratory; Section~\ref{sec:protocol} states which rules were fixed before.

@@ -37,9 +37,19 @@ components at 1~h. No hybrid was significantly better than both of its component
 significantly better than either of its components. The best hybrid chosen on validation, the xLSTM+Mamba average, was
 significantly better than smart persistence (by \ExHybSpOneDiff{} and \ExHybSpFourDiff{} percentage points at 1~h and
 4~h) and than Chronos-2, but not than the best single model chosen on validation (Holm-adjusted p = \ExHybSingleOneHolm{}
-and \ExHybSingleFourHolm{}; Supplementary Table S2).
+and \ExHybSingleFourHolm{}; Supplementary Table S1).
 
 \input{generated/tab_pairwise}
+
+The risk-gated network fared no better. In the planned test, TRG-Net did not beat the strongest of its components
+(\MainOneComparator{} at 1~h, \MainFourComparator{} at 4~h): its transition-window nRMSE was \MainOneA{} against
+\MainOneB{} and \MainFourA{} against \MainFourB{}, and its all-daytime error exceeded the 2\% margin (Supplementary
+Tables S2 and S3, Fig.~S2). Its risk signal did not help either: TRG-Net was not better than its no-BCE control
+(\NoBceOneDiff{} and \NoBceFourDiff{} percentage points), its risk head was a weaker classifier of the coming regime
+change than a stand-alone LightGBM (ROC-AUC \RiskOneTrgAuc{} and \RiskFourTrgAuc{} against \RiskOneLgbAuc{} and
+\RiskFourLgbAuc{}; Supplementary Table S4), and the Oracle, whose gate was given the true label, did not improve on it
+(\ExOracleOneDiff{} and \ExOracleFourDiff{} percentage points). Larger weights $\lambda$, trained after the test had
+been scored, changed nothing (Supplementary Table S5).
 
 Table~\ref{tab:diversity} shows why there was little to gain. On the transition windows of the test split, the errors
 of the three experts were correlated at \DivCorrTestOne{} (1~h) and \DivCorrTestFour{} (4~h) on average, and on
@@ -52,45 +62,15 @@ a forecast; the best combination, the static ensemble, closed less than a tenth 
 
 \input{generated/tab_diversity}
 
-\subsection{The planned test: TRG-Net against its components}\label{sec:planned}
-The one test whose rules were fixed before the test split was opened did not pass (Table~\ref{tab:planned},
-Fig.~\ref{fig:differences}). On the transition windows, TRG-Net's nRMSE was \MainOneA{} against \MainOneB{} for the
-comparator at 1~h and \MainFourA{} against \MainFourB{} at 4~h: differences of \MainOneDiff{} and \MainFourDiff{}
-percentage points in favour of the comparator, with one-sided 95\% upper bounds of \MainOneUpper{} and
-\MainFourUpper{}. The three-day blocks and the Diebold--Mariano test gave the same answer, and the guard failed at both
-horizons (upper bounds of the all-daytime ratio \MainOneGuard{} and \MainFourGuard{}, against 1.02). Against the
-strongest rival among all models, the original claim, TRG-Net was not better either, and against the members of the
-component pool separately it was significantly better only than B2 at 1~h (Supplementary Table S1).
-
-The risk signal did not help the forecast. TRG-Net was not better than its no-BCE control (differences
-\NoBceOneDiff{} and \NoBceFourDiff{} percentage points), so supervising the risk head with the future label made no
-measurable difference. As a classifier of the coming regime change, the risk head reached a ROC-AUC of
-\RiskOneTrgAuc{} and \RiskFourTrgAuc{}, below a stand-alone LightGBM classifier (\RiskOneLgbAuc{} and \RiskFourLgbAuc{};
-Supplementary Table S3). Yet the Oracle, whose gate was given the true label, did not improve on TRG-Net either (Oracle
-minus TRG-Net: \ExOracleOneDiff{} and \ExOracleFourDiff{} percentage points). Because $\lambda$ had been chosen at the edge of its
-grid, the network was trained again with $\lambda = 0.3$ and $1.0$ after the test had been scored; neither made
-TRG-Net better than its comparator, and the test errors did not fall with $\lambda$ (Supplementary Table S4).
-
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=\linewidth]{F2_dkasc_test_differences.pdf}
-\caption{DKASC test split: TRG-Net minus each compared model on the transition windows at (a) 1~h and (b) 4~h, with
-95\% day-bootstrap intervals. Circles: planned comparisons; diamonds and asterisks: exploratory comparisons.
-Negative values favour TRG-Net.}
-\label{fig:differences}
-\end{figure}
-
-\input{generated/tab_planned}
-
 \subsection{Transfer to three plants in China}\label{sec:transfer}
 Applied without retraining, the DKASC-trained models lost much of their accuracy (Table~\ref{tab:transfer},
 Fig.~\ref{fig:transfer}). At 1~h none of them beat smart persistence at any station, and Chronos-2, trained on neither
 dataset, had the lowest transition-window nRMSE in four of the six station--horizon cases. Among the trained models,
-TimeXer and the averages that contain it transferred best, and xLSTM was the worst in five of the six cases. The
+TimeXer and the averages that contain it transferred best, and xLSTM had the highest error of the DKASC-trained models
+in five of the six cases. The
 seed-to-seed spread was large: the same model could differ by several percentage points between seeds at one station.
-TRG-Net had a lower point error than its comparator at stations 1 and 2 and a higher one at station 6, with mixed
-statistical support (Supplementary Table S5). On DKASC, the models trained without diffuse irradiance scored within
-about 0.2 percentage points of those trained with it (Supplementary Table S6).
+The transfer tests of TRG-Net against its comparator gave mixed results (Supplementary Table S6). On DKASC, the models trained without diffuse irradiance scored within
+about 0.2 percentage points of those trained with it (Supplementary Table S7).
 
 \begin{figure}[!htbp]
 \centering
@@ -104,10 +84,10 @@ persistence.}
 \input{generated/tab_transfer}
 
 \subsection{Sensitivity to the error measure}\label{sec:metric}
-Under the mean absolute error the ranking changed (Supplementary Table S7 and Fig.~S1). At 1~h the rank correlation
+Under the mean absolute error the ranking changed (Supplementary Table S8 and Fig.~S3). At 1~h the rank correlation
 between the two rankings was \MetricRhoOne{}: smart persistence, at rank \MetricSpRankRmseOne{} of \MetricModels{} by
 nRMSE, was first by nMAE (\MetricSpMaeOne{}\% against \MetricBestRmseMaeOne{}\% for the static ensemble, the best by
 nRMSE). At 4~h the two rankings agreed more (\MetricRhoFour{}), and smart persistence was at rank
 \MetricSpRankMaeFour{} by nMAE. The deep models and their combinations thus avoided the large misses that nRMSE
 penalises, but at 1~h they did not lower the typical error below that of smart persistence; most of them were also
-biased low in the transitions at 1~h (Supplementary Table S7).
+biased low in the transitions at 1~h (Supplementary Table S8).

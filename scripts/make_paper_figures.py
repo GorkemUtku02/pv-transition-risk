@@ -9,6 +9,7 @@ F2  DKASC test: TRG-Net minus each model it was compared with, with the 95% day-
     (The exploratory "best single model" is left out of F2 when it is the planned strongest rival: same pair.)
 F3  Transfer: transition-window nRMSE % (mean of the per-seed values) per station and horizon for the transferred
     models, with Chronos-2 and smart persistence as references (small multiples) - results/transfer_scores.csv.
+GA  Graphical abstract: the 1-h DKASC result (as F1) and the 1-h transfer result (as F3), 13 x 5.2 cm.
 S1  DKASC test: nRMSE against nMAE of every forecaster on the transition windows (decision 16, exploratory) -
     results/exploratory_metric.json.
 Static figures for print (29 Nov 2026, Solar Energy): sized to the journal's column widths (90 / 190 mm), Arial-like
@@ -39,7 +40,7 @@ DOUBLE, SINGLE = 190 * MM, 90 * MM
 TEXT, TEXT2, GRID = "#191919", "#666666", "#e6e6e6"
 PLANNED, EXPLORATORY = "#257de0", "#9a9a9a"
 # model families, in the fixed order of the categorical palette (blue, orange, aqua, yellow, magenta)
-FAMILIES = {"Deep model": "#257de0", "Simple combination": "#f47230", "TRG-Net version": "#00b894",
+FAMILIES = {"Deep model": "#257de0", "Simple combination": "#f47230", "Risk-gated network (TRG-Net)": "#00b894",
             "Learned combination": "#f2a600", "LightGBM, Chronos-2, persistence": "#ee7fac"}
 DEEP = ("xlstm", "mamba", "timexer", "patchtst", "itransformer", "cnn_bilstm_att", "tcn_bilstm", "dlinear")
 SIMPLE = ("xlstm+mamba", "xlstm+timexer", "mamba+timexer", "static ensemble")
@@ -55,7 +56,7 @@ NAMES = {"trgnet-l0.1": "TRG-Net", "trgnet-l0": "TRG-Net, no BCE", "trgnet-oracl
 
 def family(m: str) -> str:
     if m.startswith("trgnet-"):
-        return "TRG-Net version"
+        return "Risk-gated network (TRG-Net)"
     if m in DEEP:
         return "Deep model"
     if m in SIMPLE:
@@ -173,7 +174,7 @@ def f2(inf, ex, inputs):
 def f3(scores, inputs):
     s = per_seed_mean(scores)
     s = s[s["subset"] == "transition window"]
-    models = ["trgnet-l0.1", "trgnet-l0", "xlstm", "mamba", "timexer", "xlstm+mamba", "mamba+timexer",
+    models = ["xlstm", "mamba", "timexer", "xlstm+mamba", "mamba+timexer", "trgnet-l0.1", "trgnet-l0",
               "Chronos-2", "smart persistence"]
     stations = [("sg1-transfer", "Station 1"), ("sg2-transfer", "Station 2"), ("sg6-transfer", "Station 6")]
     fig, axes = plt.subplots(2, 3, figsize=(DOUBLE, 100 * MM), sharey=True)
@@ -197,8 +198,8 @@ def f3(scores, inputs):
                 ax.set_xlabel("nRMSE in transition windows (% of capacity)", color=TEXT2, fontsize=7)
             style(ax)
     fig.tight_layout(rect=(0, 0.05, 1, 1), w_pad=1.2, h_pad=0.8)
-    family_legend(fig, ["Deep model", "Simple combination", "TRG-Net version", "LightGBM, Chronos-2, persistence"],
-                  y=0.0)
+    family_legend(fig, ["Deep model", "Simple combination", "Risk-gated network (TRG-Net)",
+                        "LightGBM, Chronos-2, persistence"], y=0.0)
     save(fig, "F3_transfer_nrmse", inputs)
 
 
@@ -227,6 +228,56 @@ def s1(metric, inputs):
     save(fig, "S1_metric_robustness", inputs)
 
 
+def graphical_abstract(scores, mcsj, transfer, inputs):
+    """Graphical abstract for Solar Energy (13 x 5.2 cm, at least 1328 x 531 px): the 1-h DKASC result and the 1-h
+    transfer result, from the same files as F1 and F3."""
+    s = per_seed_mean(scores)
+    s = s[(s["subset"] == "transition window") & s["model"].isin(mcsj["models"]) & (s["model"] != "persistence")
+          & (s["horizon"] == "1 h")].set_index("model")["nRMSE %"].sort_values()
+    inside = set(mcsj["horizons"]["1 h"]["days"]["in the MCS"])
+    fig = plt.figure(figsize=(130 * MM, 52 * MM))
+    a = fig.add_axes((0.06, 0.24, 0.42, 0.56))
+    for m, v in s.items():
+        c = FAMILIES[family(m)]
+        a.scatter([v], [0], s=26, linewidths=1.0, edgecolors=c, facecolors=c if m in inside else "white", zorder=3,
+                  alpha=0.9)
+    lo_in, hi_in = min(s[m] for m in inside), max(s[m] for m in inside)
+    a.axvspan(lo_in - 0.03, hi_in + 0.03, color="#eaf3fd", zorder=0)
+    a.set_yticks([])
+    a.set_ylim(-1, 1)
+    for side in ("top", "right", "left"):
+        a.spines[side].set_visible(False)
+    a.tick_params(colors=TEXT2, labelsize=6.5, length=2, width=0.6)
+    a.set_xlabel("nRMSE in transition windows, 1 h (% of capacity)", color=TEXT2, fontsize=6.5)
+    a.set_title(f"DKASC: {len(inside)} of {len(mcsj['models'])} forecasters cannot be told apart", color=TEXT,
+                fontsize=7.5, loc="left")
+    a.text(lo_in, 0.55, "deep models, averages,\nTRG-Net, LightGBM", fontsize=6.2, color=TEXT2, va="bottom")
+    a.text(s["smart persistence"], -0.45, "smart\npersistence", fontsize=6.2, color=TEXT2, va="top", ha="center")
+    t = per_seed_mean(transfer)
+    t = t[(t["subset"] == "transition window") & (t["horizon"] == "1 h")]
+    b = fig.add_axes((0.6, 0.24, 0.38, 0.56))
+    trained = ["xlstm", "mamba", "timexer", "xlstm+mamba", "mamba+timexer", "trgnet-l0.1", "trgnet-l0"]
+    groups = [("best model trained\nat Alice Springs", trained, FAMILIES["Simple combination"]),
+              ("Chronos-2\n(zero-shot)", ["Chronos-2"], FAMILIES["LightGBM, Chronos-2, persistence"]),
+              ("smart\npersistence", ["smart persistence"], TEXT2)]
+    stations = [("sg1-transfer", "1"), ("sg2-transfer", "2"), ("sg6-transfer", "6")]
+    width = 0.26
+    for k, (lab, ms, col) in enumerate(groups):
+        vals = [float(t[(t["dataset"] == ds) & t["model"].isin(ms)]["nRMSE %"].min()) for ds, _ in stations]
+        b.bar([i + (k - 1) * width for i in range(3)], vals, width=width * 0.92, color=col, label=lab)
+    b.set_xticks(range(3), [f"station {n}" for _, n in stations])
+    b.set_ylabel("nRMSE, 1 h (%)", color=TEXT2, fontsize=6.5)
+    style(b, grid="y")
+    b.set_title("Three plants in China, no retraining", color=TEXT, fontsize=7.5, loc="left")
+    b.legend(frameon=False, fontsize=5.8, ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.16), handlelength=1.0,
+             columnspacing=0.8)
+    for ext in ("png", "pdf"):
+        path = OUT / f"GA_graphical_abstract.{ext}"
+        fig.savefig(path, dpi=300 if ext == "png" else None)
+        write_manifest(path, inputs, {"figure": "graphical abstract"})
+    plt.close(fig)
+
+
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     src = {"test scores": RES / "test_scores.csv", "test inference": RES / "test_inference.json",
@@ -237,10 +288,12 @@ def main() -> int:
     ex = json.loads(src["exploratory"].read_text(encoding="utf-8"))
     plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Arial", "Liberation Sans", "DejaVu Sans"],
                          "font.size": 7, "pdf.fonttype": 42, "ps.fonttype": 42, "axes.linewidth": 0.6})
-    f1(pd.read_csv(src["test scores"]), json.loads(src["model confidence set"].read_text(encoding="utf-8")), inputs)
+    mcs = json.loads(src["model confidence set"].read_text(encoding="utf-8"))
+    f1(pd.read_csv(src["test scores"]), mcs, inputs)
     f2(inf, ex, inputs)
     f3(pd.read_csv(src["transfer scores"]), inputs)
     s1(json.loads(src["metric robustness"].read_text(encoding="utf-8")), inputs)
+    graphical_abstract(pd.read_csv(src["test scores"]), mcs, pd.read_csv(src["transfer scores"]), inputs)
     print(f"figures written to {OUT}")
     return 0
 

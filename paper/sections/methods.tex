@@ -47,30 +47,17 @@ classifier trained on the training split -- a two-stage version of the risk idea
 Iqbal et al.'s windows are kept in steps, not minutes, so at our 15-min resolution they are three times longer than in
 their 5-min original. Supplementary Section S2 gives the thresholds and settings.
 
-\subsection{TRG-Net}\label{sec:trgnet}
-TRG-Net (transition-risk-gated network; Fig.~\ref{fig:trgnet}) is a network in which the three experts are branches,
-trained together from random weights, and a gate weights them by a predicted risk of a regime change.
-A one-layer GRU with 64 units encodes the same 96-step window; its last state, joined with the known-future vector,
-is the encoder state $e$. A risk head maps $e$ to $\hat p(t,h)$, the probability that the regime changes within $h$,
-for $h \in \{1\,\text{h}, 4\,\text{h}\}$ (not at 15~min, where the label overlaps the input window). For each horizon,
-a gate maps $[e, \hat p(t,h)]$ (only $e$ at 15~min) to softmax weights over the branches, and the forecast is the
-weighted sum of the branch forecasts. The loss is the mean squared error over the three horizons plus $\lambda$ times
-the binary cross-entropy (BCE) of $\hat p$ against $y(t,h)$. The label is a training target only; the gate never sees
-it. No gradient is stopped, and early stopping uses the forecast loss only. TRG-Net has about 394 thousand parameters.
 
-$\lambda$ was chosen from $\{0.001, 0.01, 0.1\}$ on DKASC validation; $\lambda = \ValLambda{}$ was chosen, at the edge
-of the grid. After the three-branch results had been seen on validation, three two-branch versions (one per pair of
-experts) were added with the same $\lambda$; the three-branch version had the lowest validation error and is
-``TRG-Net'' in what follows. Two ablations isolate the risk idea: the \emph{no-BCE control} is the same network with
-$\lambda = 0$, whose risk head still learns from the forecast loss through the gate but receives no label; the
-\emph{Oracle} is TRG-Net whose gate receives the realised label $y(t,h)$ instead of $\hat p(t,h)$. The Oracle is not a
-usable forecaster; it shows what this gate does when it is told the truth.
-
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=\linewidth]{fig_trgnet.pdf}
-\caption{TRG-Net. Three expert branches forecast power at the three horizons; a GRU encoder feeds a risk head that
-predicts the probability $\hat p(t,h)$ of a regime change by $t+h$, and a gate per horizon turns the encoder state and
-$\hat p(t,h)$ into weights over the branches. The realised label $y(t,h)$ enters only the training loss (dashed).}
-\label{fig:trgnet}
-\end{figure}
+\paragraph{Risk-gated network (TRG-Net)} The last candidate learns the combination jointly with the experts
+(Supplementary Fig.~S1). xLSTM, Mamba and TimeXer are branches of one network, trained together from random weights.
+A one-layer GRU with 64 units encodes the same 96-step window; its last state, joined with the known-future vector, is
+the encoder state $e$. A risk head maps $e$ to $\hat p(t,h)$, the probability that the regime changes within $h$, for
+$h \in \{1\,\text{h}, 4\,\text{h}\}$, and a gate per horizon maps $[e, \hat p(t,h)]$ (only $e$ at 15~min) to softmax
+weights over the branches. The loss is the mean squared error over the three horizons plus $\lambda$ times the binary
+cross-entropy (BCE) of $\hat p$ against the label $y(t,h)$, which is a training target only. TRG-Net has about 394
+thousand parameters. $\lambda = \ValLambda{}$ was chosen from $\{0.001, 0.01, 0.1\}$ on DKASC validation, at the edge
+of the grid. Three two-branch versions (one per pair of experts) were added after the three-branch validation results
+had been seen; the three-branch version had the lowest validation error and is ``TRG-Net'' below, the others are
+reported alongside. Two ablations isolate the risk signal: the \emph{no-BCE control} ($\lambda = 0$) and the
+\emph{Oracle}, whose gate receives the realised label instead of $\hat p(t,h)$ and which is therefore not a usable
+forecaster.

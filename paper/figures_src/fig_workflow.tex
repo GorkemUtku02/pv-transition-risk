@@ -17,12 +17,12 @@
   chronological split\\70\,/\,10\,/\,20\,\% (train, val., test)\\[1pt]
   regimes: 60-min variability\\of the clear-sky index\\transition windows: 1 h, 4 h};
 \node[box=blue, right=4mm of data] (models) {\textbf{29 forecasters}, same inputs\\[1pt]
-  8 deep models\\averages, static ensemble\\5 learned combinations\\TRG-Net versions (risk gate)\\
+  8 deep models\\averages, static ensemble\\5 learned combinations\\risk-gated network (TRG-Net)\\
   LightGBM, Chronos-2\\(zero-shot), persistence,\\smart persistence};
 \node[box=blue, right=4mm of models] (val) {\textbf{Choices on validation}\\written with their date\\
-  before the test is opened\\[1pt]$\lambda$ and version of TRG-Net\\comparator: strongest of\\its components};
-\node[box=blue, right=4mm of val] (test) {\textbf{DKASC test, scored once}\\[1pt]planned test: TRG-Net vs\\
-  strongest component\\day-level paired-seed\\bootstrap, Holm,\\Diebold--Mariano};
+  before the test is opened\\[1pt]settings, $\lambda$, versions\\one planned test\\(TRG-Net vs its components)};
+\node[box=blue, right=4mm of val] (test) {\textbf{DKASC test, scored once}\\[1pt]all forecasters\\
+  day-level paired-seed\\bootstrap, Holm,\\Diebold--Mariano};
 \node[box=orange, right=4mm of test] (expl) {\textbf{Exploratory, after}\\\textbf{the test}\\[1pt]
   model confidence set\\hybrids vs components\\error measure, error\\similarity of experts};
 \node[box=ink2, below=5mm of models, text width=72mm, minimum height=9mm] (sg) {\textbf{Transfer test:} State Grid

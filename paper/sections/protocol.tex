@@ -2,27 +2,30 @@
 
 \subsection{Decision record}
 Every rule was written down with its date and with what had been seen at that time, in a decision log kept with the
-code (Supplementary Section S1). The primary metric, the pass criterion and the statistics were fixed on 21 November
-2026, when only persistence, smart persistence and LightGBM had been run. On 25 November 2026, after the validation
-scores of the stand-alone deep models had been seen and before any combination or TRG-Net existed, the main claim was
-changed from ``TRG-Net beats the strongest of all models'' to ``TRG-Net beats the strongest of its own components and
-their simple combinations''. The planned test is therefore not pre-registered in the strict sense: its rules were fixed
-on validation data before the test split was opened. The original claim is reported with the same method. After all
-test results had been seen, the presentation was changed to open with the comparison of all forecasters, which had
-been the starting question of the study; no analysis, choice or result changed.
+code (Supplementary Section S1). The error measure, the pass criterion and the statistics were fixed on 21 November
+2026, when only persistence, smart persistence and LightGBM had been run. One test had its rules fixed on validation
+data before the test split was opened: whether TRG-Net beats the strongest of its own components. Its comparator pool
+was set after the validation scores of the stand-alone deep models had been seen; the stronger original form of the
+test, against the strongest of all models, is reported as well. Every other analysis, including the comparison of all
+forecasters, was defined after the test split had been scored and is labelled exploratory.
 
-\subsection{Metric and planned test}
+The code was written, tested and run with the help of an AI coding assistant (Claude, Anthropic), and the code, the
+decisions and the drafts were reviewed in repeated rounds by a second AI system (Codex, OpenAI) whose reports are
+kept with the decision log; the first author directed and checked every step. No value in the tables and figures was
+written by hand or by an AI tool: each is computed by the scripts from the input files, and each result file carries a
+record of the code version and the hashes of its inputs.
+
+\subsection{Error measure and the planned test}
 The error measure is $\text{nRMSE} = 100 \cdot \text{RMSE}$ of per-unit power, in percent of capacity, computed for
 each seed and averaged over the three seeds. nRMSE was chosen before any deep model was trained because squared errors
 weight the large misses of a ramp most heavily; the mean absolute error is reported as a check
-(Section~\ref{sec:metric}). The primary metric is the nRMSE on the transition windows at 1~h and 4~h on the DKASC test
-split. The comparator of TRG-Net is chosen per horizon on DKASC validation, without tolerance, as the member with the
-lowest transition-window nRMSE of its seed-mean forecast in a \emph{component pool}: xLSTM, Mamba and TimeXer alone, their three pairwise
-averages, the static ensemble, B1a, B1b and B2. The comparator was \MainOneComparator{} at 1~h and
-\MainFourComparator{} at 4~h. TRG-Net passes only if, at both horizons, (1) its transition-window nRMSE is lower than
-the comparator's in a one-sided test at $\alpha = 0.05$, and (2) the one-sided 95\% upper bound of the all-daytime
-nRMSE ratio TRG-Net/comparator is below 1.02, so that a gain in transitions does not cost more than 2\% elsewhere.
-Requiring both horizons is an intersection--union test, which needs no multiplicity correction.
+(Section~\ref{sec:metric}). All forecasters are compared by the nRMSE on the transition windows at 1~h and 4~h on the
+DKASC test split. In the planned test, TRG-Net is compared at each horizon with the member of its \emph{component
+pool} (xLSTM, Mamba and TimeXer alone, their pairwise averages, the static ensemble, B1a, B1b and B2) that had the
+lowest transition-window nRMSE on DKASC validation: \MainOneComparator{} at 1~h and \MainFourComparator{} at 4~h. It
+passes only if, at both horizons, its transition-window nRMSE is significantly lower (one-sided, $\alpha = 0.05$) and
+the one-sided 95\% upper bound of its all-daytime nRMSE ratio to the comparator is below 1.02 (Supplementary
+Section~S1).
 
 \subsection{Statistics}
 Errors within a day are strongly dependent, so the resampling unit is the calendar day. In each of 10\,000 bootstrap
@@ -53,7 +56,7 @@ Holm-adjusted p-value is below 0.05. Two descriptive checks were added before su
 absolute error, and the similarity of the three experts' errors.
 
 \subsection{Transfer}\label{sec:transfer-protocol}
-For the transfer, TRG-Net, its no-BCE control, xLSTM, Mamba and TimeXer were trained once more on DKASC without
+For the transfer, xLSTM, Mamba, TimeXer, TRG-Net and its no-BCE control were trained once more on DKASC without
 diffuse irradiance, with the same code, settings and seeds, and applied unchanged to the validation and test periods of
 State Grid stations 1, 2 and 6. Nothing is learned on the targets: no scaler, threshold or weight. That each applied
 run used the weights of its source run was checked independently. Each station is scored on its own common rows with

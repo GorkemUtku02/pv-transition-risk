@@ -14,27 +14,22 @@ of them is therefore a sound choice; the effort of a more elaborate combination 
 combinations, which had to learn their weights or switching rules from 74 validation days, were consistently worse
 than the plain averages.
 
-\subsection{Why the transition-risk gate did not help}
+\subsection{Why combining added little}
 Three observations point to the same explanation. First, the experts were too alike: their errors in the transitions
 were correlated at about \DivCorrTestOne{}, and on about three quarters of the rows all three erred in the same
-direction (Table~\ref{tab:diversity}). A gate can only help where the experts disagree and one of them is right, and
-such rows were few. Second, the Oracle, whose gate was told whether a regime change was coming, was not better than
-TRG-Net. Knowing that a transition is coming did not tell this gate which branch to trust; for these experts and this
-label, the regime-change signal carried little information about \emph{which} forecaster is right, rather than the
-signal being poorly estimated. Third, the risk head was a weaker classifier than a stand-alone LightGBM, its
-supervision by the label made no measurable difference, and larger weights $\lambda$ did not help. The hindsight
-selector shows that a per-row choice of expert could in principle have lowered the error by about \DivGainTestOne{}\%
-at 1~h, but that bound uses the realised power; the best combination that used only the past, the static ensemble,
-closed less than a tenth of that gap. Joint
-training may also have reduced the branches' diversity: the simple averages, which combine separately trained
-experts, were consistently better than TRG-Net on the test split.
-
-The change of season between the splits does not explain the negative result. The validation period (late May to early
-August, austral winter) was calmer than the test period, and every model's error was higher on the test split; but
-TRG-Net was already behind its 1-h comparator on validation (\ValPsTrgOne{} against \ValPsCompOne{}, mean of the
-per-seed values) and about level with its 4-h comparator (\ValPsTrgFour{} against \ValPsCompFour{}). The versions that
-were best on the test split in hindsight, the two-branch networks, did not beat their own components either, and the
-Oracle does not depend on the validation split.
+direction (Table~\ref{tab:diversity}). A combination can only help where the experts disagree and one of them is
+right, and such rows were few. The hindsight selector shows that a per-row choice of expert could in principle have
+lowered the error by about \DivGainTestOne{}\% at 1~h, but that bound uses the realised power; the best combination
+that used only the past, the static ensemble, closed less than a tenth of that gap. Second, learning the combination
+did not help. The learned combinations had to fit their weights or switching rules on 74 validation days and were
+consistently worse than plain averages, and the risk-gated network, whose branches are trained jointly, was not better
+than separately trained experts averaged with equal weights. Third, anticipating the weather was not the missing
+piece. The risk head of TRG-Net was a weaker classifier than a stand-alone LightGBM, its supervision by the label made
+no measurable difference, and the Oracle, whose gate was told whether a regime change was coming, was not better than
+TRG-Net. For these experts, knowing that a transition is coming said little about \emph{which} of them would be right.
+The change of season between the splits does not explain this: the calmer validation period already showed TRG-Net
+behind its 1-h comparator (\ValPsTrgOne{} against \ValPsCompOne{}, mean of the per-seed values), and the Oracle does
+not depend on the validation split.
 
 \subsection{Transfer and the choice of error measure}
 Models trained at one desert site lost much of their accuracy at three plants in another climate, to the point that
@@ -52,14 +47,11 @@ the measure should be chosen for the decision the forecast serves.
 
 \subsection{Limitations}
 The main results rest on one site and one test period of five months, with three seeds per model and no hyperparameter
-search; the uncertainty statements are conditional on these seeds and days. The main claim was redefined after the
-stand-alone validation scores had been seen, the two-branch versions were added after the three-branch validation
-results, and the comparison of all forecasters, the model confidence set and the checks of Section~\ref{sec:metric} and
-Table~\ref{tab:diversity} were made after the test had been scored; the paper was first written around TRG-Net and
-reframed after all results were known. The model confidence set adapts the procedure of \citet{hansen2011mcs} to a
-nonlinear error measure, and with \MainOneDays{} test days that contain transition windows it can separate only large
-differences. Validation and test fell
-in different seasons. The DKASC capacity is a training-split proxy, which scales all DKASC errors alike. On State Grid
-the irradiance input is a column whose plane of measurement is not documented, and the transferred models do without
-diffuse irradiance. Chronos-2 receives its inputs in its own format. No numerical weather prediction was used; with it,
-regime changes could be anticipated further ahead.
+search; the uncertainty statements are conditional on these seeds and days. The comparison of all forecasters and most
+other analyses were defined after the test split had been scored (Section~\ref{sec:protocol}) and are exploratory. The
+model confidence set adapts the procedure of \citet{hansen2011mcs} to a nonlinear error measure, and
+with \MainOneDays{} test days that contain transition windows it can separate only large differences. Validation and
+test fell in different seasons. The DKASC capacity is a training-split proxy, which scales all DKASC errors alike. On
+State Grid the irradiance input is a column whose plane of measurement is not documented, and the transferred models
+do without diffuse irradiance. Chronos-2 receives its inputs in its own format. No numerical weather prediction was
+used; with it, regime changes could be anticipated further ahead.

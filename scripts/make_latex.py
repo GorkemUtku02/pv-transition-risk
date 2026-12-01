@@ -29,7 +29,6 @@ NAMES = {"trgnet-l0.1": "TRG-Net", "trgnet-l0": "TRG-Net, no BCE", "trgnet-oracl
          "mamba+timexer": "Mamba+TimeXer (avg.)", "static ensemble": "Static ensemble (A)",
          "smart persistence": "Smart persistence", "persistence": "Persistence", "LightGBM": "LightGBM",
          "Chronos-2": "Chronos-2 (zero-shot)", "B1a": "B1a", "B1b": "B1b", "B2": "B2", "C": "C", "C-ramp": "C-ramp"}
-ROLE = {"trgnet-l0.1": "proposed", "trgnet-l0": "ablation", "trgnet-oracle-l0.1": "diagnostic"}
 
 
 def name(m: str) -> str:

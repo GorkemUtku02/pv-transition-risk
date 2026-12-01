@@ -323,3 +323,19 @@ Proje sahibinin kararı: iki dallı ve üç dallı sürümlerin hepsi eğitilip 
   - Çalışma akışı ve TRG-Net mimarisi: LaTeX/TikZ ile çizilir, veri kullanmaz.
 - **Makalede:** (a) ve (b) "keşifsel, test açıldıktan sonra" diye geçer. (b) tartışmadaki "uzmanlar aynı yönde yanılıyor" açıklamasının sayısal dayanağıdır, bir nedensellik kanıtı olarak sunulmaz.
 
+## 17. Sunuş: TRG-Net karşılaştırılan modellerden biri (29 Kasım 2026, bütün sonuçlar görüldükten sonra; proje sahibinin kararı)
+
+**Ne zaman, neyi görmüşken:** bütün test, transfer ve keşifsel sonuçlar (karar 9–16) görülmüş. Proje sahibi, çalışmanın başlangıç sorusunun (18 Kasım'da seçilen boşluk) modellerin karşılaştırılması olduğunu ve TRG-Net'in makalede, README'de ve raporlarda ana odak olarak değil, diğer modellerle yan yana bir aday olarak sunulmasını istediğini belirtti.
+
+- **Makalede:** TRG-Net, uzmanları birleştirmenin yollarından biri olarak "Combinations of the experts" altında anlatılır; mimari şeması ve TRG-Net'e özgü fark şekli ile planlı test tablosu ek materyale taşınır.
+- **Değişmeyenler:** hiçbir analiz, seçim ya da sonuç değişmez. Planlı test (karar 4 ve 9) eksiksiz raporlanmaya devam eder: ana metinde, test bölümü açılmadan kuralları sabitlenmiş tek test olduğu ve karşılaştırılan modelin havuzunun tek başına modellerin doğrulama sonuçları görüldükten sonra belirlendiği yazılır; sayılar ana metinde, tablo ve şekil ek materyalde. Bütün modellerin karşılaştırması ve diğer analizler keşifsel olarak etiketli kalır.
+- **Kod ve kayıtlar:** betik ve modül adları (`train_trgnet.py`, `pvtr/deep/trgnet.py` vb.), geçmiş kararlar ve incelemeler değiştirilmez; kanıt kayıtları bunlara dosya yoluyla bağlıdır ve kayıtlar tarihlidir. Sunuşu belirleyen belgeler (README, kod haritası) bu karara göre düzenlenir.
+
+## 18. Veri kaynaklarının atfı (29 Kasım 2026; proje sahibinin kararı)
+
+**Ne zaman, neyi görmüşken:** İnceleme 34 (Y2), DKASC veri sayfasının kaynakçada durmasının kaynak kuralına (karar 3 ve 15) uymadığını belirtti: istisna yalnız modellerin ve istatistik yöntemlerinin orijinal kaynaklarını kapsıyordu. DKASC'nin bir dergi makalesi yoktur.
+
+- **Karar:** Kullanılan verilerin kaynakları (DKASC veri sayfası; State Grid veri makalesi) verinin kaynağı olarak atıf alır; çeyreklik kuralı bir veri sayfasına uygulanmaz. Veri kaynağı yalnız "bu veri buradan alındı" için atıf alır, bir literatür iddiasının dayanağı olarak kullanılmaz.
+- **Gerekçe:** Veri sağlayıcıya atıf beklenir; Solar Energy'de yayımlanmış DKASC çalışmaları da (ör. Liu ve Wang 2025, kaynak [42]) veriyi web sayfasıyla anar.
+- **Değişmeyenler:** Literatür kaynakları için Q1/Q2 kuralı aynen geçerlidir.
+

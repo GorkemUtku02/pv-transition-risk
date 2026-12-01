@@ -1,5 +1,7 @@
 ﻿# Model Selection — Recent Models and Hybrids for PV Forecasting
 
+> **Note (29 November 2026, decision 17):** This is the record of the model-selection document of 22 November and is kept as it was. The paper and the README now present TRG-Net as one of the compared forecasters, not as the proposed model; the selection itself did not change.
+
 > Snapshot of the claude.ai doc (https://claude.ai/artifact/41Yc6HTYGq6ACS3PhWNAmf), revision 38, 22 November 2026, after GPT reviews 4–7, with the proposal changes from reviews 10–11 (no-BCE control, Iqbal full text). The doc is the working copy.
 
 2026-11-21 · @Görkem Utku Kaymaz

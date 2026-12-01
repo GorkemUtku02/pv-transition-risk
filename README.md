@@ -4,23 +4,24 @@ Code, results and paper source for a short-term PV power forecasting study: **wh
 the weather regime changes, and does that hold at other sites?** 29 forecasters are compared inside weather-regime
 transitions: eight deep models (xLSTM, Mamba, TimeXer, PatchTST, iTransformer, DLinear, CNN-BiLSTM-Attention,
 TCN-BiLSTM), the pairwise averages and a static ensemble of the three experts, five learned combinations, versions
-of TRG-Net (a new network that gates the three experts by a predicted risk of a regime change), LightGBM, the
-zero-shot Chronos-2 foundation model, persistence and smart persistence. No numerical weather prediction is used.
+of a risk-gated network (TRG-Net, which gates the three experts by a predicted risk of a regime change), LightGBM, the
+zero-shot Chronos-2 foundation model, persistence and smart persistence. All are trained, scored and reported in
+the same way; the study does not put forward any one of them. No numerical weather prediction is used.
 
 - **Data.** DKASC Alice Springs (2019–2020, 15 min) is the only training set: every model, setting and choice is made
   on it. State Grid stations 1, 2 and 6 (Chen & Xu, 2022) are test sets only: models trained on DKASC are applied to
   them without retraining (decision 10).
 - **Protocol.** Chronological 70 / 10 / 20 split. Every rule is in a dated decision log (`docs/kararlar.md`). The
-  one planned test (TRG-Net against its own components) was fixed on validation and scored once (decision 9); the
-  comparison of all forecasters, the model confidence set and the other analyses were made after it and are
-  labelled exploratory. Every result file carries a provenance record.
-- **Paper.** LaTeX draft in `paper/`; its tables and number macros are generated from the result files. The study
-  was first written up around TRG-Net and was reframed around the comparison of all forecasters after all test
-  results had been seen (decision 14); no analysis or result changed.
+  comparison of all forecasters, the model confidence set and most other analyses were defined after the test split
+  was scored and are labelled exploratory; one test, of TRG-Net against its own components, had its rules fixed on
+  validation before (decision 9). Every result file carries a provenance record.
+- **Paper.** LaTeX source in `paper/`, prepared for *Solar Energy* (`docs/gonderim-listesi.md`); its tables and
+  number macros are generated from the result files. Presentation decisions are in the decision log (decisions 14
+  and 17); no analysis or result changed with them.
 
-## Status (28 November 2026)
+## Status (29 November 2026)
 
-All experiments are done and the paper draft is written.
+All experiments are done; the paper is being prepared for submission to *Solar Energy*.
 
 ## Main results
 
@@ -73,8 +74,8 @@ i.e. not distinguishable from the best at the 10% level (exploratory, day bootst
   (`results/exploratory_pairwise.json`). The best hybrid chosen on validation (xLSTM+Mamba average) beat smart
   persistence (Δ −0.85 / −2.67; Holm p 0.027 / 0.002) and Chronos-2 (Holm p 0.004 / < 0.001), but not the best
   single model (Holm p 0.40 / 0.99).
-- **Planned test (decision 9): TRG-Net against the strongest of its own components** (1 h: xLSTM+Mamba average;
-  4 h: xLSTM). Not supported: 11.66 vs 11.28 (Δ +0.38, upper bound 0.92) and 14.90 vs 14.67 (Δ +0.23, upper bound
+- **Risk-gated network (planned test, decision 9).** TRG-Net against the strongest of its own components (1 h:
+  xLSTM+Mamba average; 4 h: xLSTM). Not supported: 11.66 vs 11.28 (Δ +0.38, upper bound 0.92) and 14.90 vs 14.67 (Δ +0.23, upper bound
   0.97); the all-daytime guard failed (1.066, 1.081). The risk loss gave no gain (Δ +0.13 / +0.12 against the same
   network without it), its risk head was a weaker classifier than a stand-alone LightGBM (ROC-AUC 0.72 / 0.74 vs
   0.86 / 0.85), a gate given the true future label (Oracle) did not help, and larger risk-loss weights (λ = 0.3 and
@@ -98,8 +99,8 @@ Transition windows, nRMSE % at 1 h / 4 h (`results/transfer_inference.json`, `re
 | xLSTM | 27.16 / 26.88 | 16.95 / 25.96 | 13.54 / 18.90 |
 
 - No DKASC-trained model beat smart persistence at 1 h, at any station; Chronos-2 had the lowest error in 4 of the
-  6 station–horizon cases. Among the trained models, TimeXer and the averages containing it transferred best; xLSTM
-  was the worst in 5 of 6 cases.
+  6 station–horizon cases. Among the DKASC-trained models (persistence aside), TimeXer and the averages containing it
+  transferred best; xLSTM had the highest error in 5 of 6 cases (Mamba at station 6, 4 h).
 
 **In short:** in-domain, the recent deep models, their simple combinations and LightGBM are statistically one group
 inside the transitions, and combining (simple, learned or gated) adds little; at a new site without training
@@ -123,7 +124,7 @@ parallel, resumable training script are in `pvtr/deep/` and `scripts/train_model
 (`kaggle/`). The 96 standalone runs (8 models × 4 datasets × 3 seeds) were trained on Kaggle on 24 Nov 2026 and are
 in `results/deep/` (validation forecasts; test forecasts without labels, not scored). Their validation scores, with
 the equal-weight averages of each pair of experts, LightGBM, persistence and smart persistence on the same rows, are in
-`results/validation_scores.csv` (`scripts/score_validation.py`, `pvtr/scoring.py`). Main claim since 25 Nov 2026
+`results/validation_scores.csv` (`scripts/score_validation.py`, `pvtr/scoring.py`). Planned test since 25 Nov 2026
 (`docs/kararlar.md`, decision 4): TRG-Net against the strongest of its own components and their simple combinations;
 the strongest of all models is reported alongside. TRG-Net, its no-BCE control and its Oracle are in
 `pvtr/deep/trgnet.py` and `scripts/train_trgnet.py`, with the details and the lambda rule fixed before any result
@@ -137,7 +138,7 @@ B1a, B1b, B2, C, C-ramp; decision 7) are scored out-of-fold on validation (`scri
 (`scripts/run_chronos.py`, run name `chronos2`) and is scored with `scripts/score_chronos.py`. The test split is
 scored once with `scripts/score_test_split.py` (decision 9; it first recomputes every choice from its inputs and
 refuses if one disagrees with its file). Decision 10: every model is trained on DKASC only; other datasets are test
-sets. For transfer, TRG-Net, its no-BCE control, xLSTM, Mamba and TimeXer are trained once on DKASC without DHI and
+sets. For transfer, xLSTM, Mamba, TimeXer, TRG-Net and its no-BCE control are trained once on DKASC without DHI and
 applied unchanged to State Grid 1, 2 and 6 (`pvtr/transfer.py`, `scripts/run_transfer.py`, Kaggle plan name
 `transfer`; runs in `results/deep/dkasc-nodhi/` and `results/deep/<station>-transfer/`). On State Grid the
 "Total solar irradiance" column is the irradiance input in place of DKASC's GHI, an assumption described in

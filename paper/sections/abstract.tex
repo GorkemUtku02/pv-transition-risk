@@ -1,20 +1,18 @@
 \begin{abstract}
 Short-term photovoltaic (PV) power forecasts are least accurate when the weather regime changes, yet new forecasters
 are mostly proposed one at a time, tested at one site and compared without a test of significance. We compared
-\McsModels{} forecasters inside weather-regime transitions under one protocol whose rules were fixed on validation
-data and recorded with their dates: eight deep models (among them xLSTM, Mamba and TimeXer), their averages and a
-static ensemble, five learned combinations, versions of a new network that gates three experts by a predicted risk of
-a regime change (TRG-Net), LightGBM, the zero-shot foundation model Chronos-2 and two persistence baselines. All
-models were trained on 15-min data of the Desert Knowledge Australia Solar Centre (Alice Springs, 2019--2020). On its
-test period, a model confidence set kept \McsOneN{} of the \McsModels{} forecasters at 1~h and \McsFourN{} at 4~h:
-the trained deep models except DLinear, their simple combinations, all TRG-Net versions and LightGBM could not be
-told apart, while smart persistence, Chronos-2 and the learned combinations fell behind. Combining added little: no
-two-model hybrid was significantly better than both of its components, and TRG-Net did not beat the strongest of its
-components in the planned test (\MainOneDiff{} and \MainFourDiff{} percentage points of capacity worse at 1~h and
-4~h). The experts' errors were highly correlated (about \DivCorrTestOne{}) and had the same sign on about three
-quarters of the transition windows. Applied without retraining to three plants in China, no model trained at Alice
-Springs beat smart persistence at 1~h, and Chronos-2 was the most accurate in four of six cases. The ranking also
-depended on the error measure: under the mean absolute error, smart persistence ranked first at 1~h.
+\McsModels{} forecasters inside weather-regime transitions under one recorded protocol: eight deep models (among them
+xLSTM, Mamba and TimeXer), their averages and a static ensemble, five learned combinations, versions of a network that
+gates three experts by a predicted risk of a regime change (TRG-Net), LightGBM, the zero-shot foundation model
+Chronos-2 and two persistence baselines. All models were trained on 15-min data from Alice Springs, Australia (DKASC,
+2019--2020). On its test period, an exploratory model confidence set kept \McsOneN{} of the \McsModels{} forecasters
+at 1~h and \McsFourN{} at 4~h: the trained deep models except DLinear, their simple combinations, all TRG-Net versions
+and LightGBM could not be told apart, while smart persistence, Chronos-2 and the learned combinations fell behind.
+Combining added little, as the experts' errors were highly correlated (about \DivCorrTestOne{}): no two-model hybrid
+was significantly better than both of its components, and the risk-gated network did not beat its strongest component.
+Applied without retraining to three plants in China, no model trained at Alice Springs beat smart persistence at 1~h,
+and Chronos-2 was the most accurate in four of six cases. The ranking depended on the error measure: under the mean
+absolute error, smart persistence ranked first at 1~h.
 \end{abstract}
 
 \begin{keyword}
