@@ -1,22 +1,22 @@
 {
   "output": "paper/generated/tab_exploratory.tex",
   "output_sha256": "b3f900ef8c4bdfae6489a9d03e8bef5f09868f14e4954920a0db4a845a885e01",
-  "created_utc": "2026-11-29T13:14:07+00:00",
+  "created_utc": "2026-12-01T07:44:32+00:00",
   "command": [
     "scripts/make_latex.py"
   ],
-  "git_head": "c6870e4b49a8db1937f8ddadfef6fdfbf862a8bc",
+  "git_head": "d269f23d3048ede9ec4deba9d5758d7cff9550f0",
   "worktree": "clean",
   "differing": [],
-  "code_sha256": "eff15eaaea71651c08fc47ad5bd113fcdc5d0999da6575f9f8d19b8ed62b7071",
+  "code_sha256": "9b3f91de5b9af7c376946a550015c38d63333b508d5b7a0a1e6f42fd7410f163",
   "code_files": {
     "pvtr/__init__.py": "bd7d39ea0fe1745770fddef5096e15449ae85618b5ed15e3b80804ea3ef2e157",
     "pvtr/provenance.py": "62eee31f8b6653e6e82fe0080779f5225ebd66800d10664e764de044b22bc847",
     "requirements-gpu.txt": "dd94dabf503e64dcd0638a6e165a80555b602a52800b4068d02675969792ce8b",
     "requirements.txt": "50a8c744e557264b13933a87e0e64797ffc71961c8e45ffa2309777aa9d64ffa",
-    "scripts/make_latex.py": "41ac16f660dc6623198b4caf8550230517a6fa2c2b5e0390ec7aaeedc7b3ef3a"
+    "scripts/make_latex.py": "79dfcb0c4fad90a8b0689ef047b7aa416fad7a9b6ebd03186b4495dc7a9064e9"
   },
-  "code_scope_sha256": "a5c1777a03666dd29b977bcdb1887a065dc4830dc89fb0fa574b1f846684c9b4",
+  "code_scope_sha256": "bd89e3a2d08760f2cb694d02b1343c6c811ff8b131186a7d09a1675c4a3a01b8",
   "inputs": [
     {
       "role": "T10_model_confidence_set.csv",
@@ -399,7 +399,7 @@
     "yq": "3.1.0"
   },
   "hardware": {
-    "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+    "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
     "machine": "x86_64",
     "processor": "x86_64"
   },

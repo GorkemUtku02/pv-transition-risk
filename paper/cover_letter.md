@@ -33,8 +33,8 @@ the ranking changed when the mean absolute error was used instead of the RMSE. T
 solar forecasting methods are developed, evaluated and transferred to new plants, the core readership of *Solar
 Energy*, and they report negative results in full rather than only the configurations that worked.
 
-**Significance.** The study offers practitioners a clear recommendation (a well-trained recent model or a simple average
-at a site with history; a pretrained or persistence model at a new site) and researchers a reusable evaluation design:
+**Significance.** For practitioners, the results show which kinds of forecaster performed alike at a site with history
+and which held up at new plants; for researchers, the study offers a reusable evaluation design:
 a dated decision log, a day-level paired-seed bootstrap, a single scoring of the test split and a provenance record
 for every result. The code and records are available to the editors and reviewers on request.
 

@@ -1,4 +1,4 @@
-## 1. Kritik hatalar
+﻿## 1. Kritik hatalar
 
 **K1 — Transfer sıralamasındaki “xLSTM was the worst in five of the six cases” yanlış.** [T4 tablosundaki](</C:/Users/gutku_zfmr6br/Desktop/pv-transition-risk/results/paper/tables/T4_transfer_scores.csv>) altı istasyon-ufuk karşılaştırmasının yalnızca dördünde xLSTM en kötü. State Grid 2’de 1 saatte TRG-Net daha kötü; State Grid 6’da 4 saatte Mamba daha kötü. Bu sayı makalenin transfer sonucunu yanlış özetliyor. “Dört durumda en kötüydü” diye düzeltin.
 
