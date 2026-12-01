@@ -35,8 +35,10 @@ not depend on the validation split.
 Models trained at one desert site lost much of their accuracy at three plants in another climate, to the point that
 none beat smart persistence at 1~h, while Chronos-2 was the most accurate in four of six cases. This supports the
 conclusion of \citet{guarino2026foundation} that zero-shot foundation models suit plants without historical data, and
-it warns against transferring a network trained elsewhere without adaptation; adapting the trained models to the target
-site, which we excluded by design, is the obvious next step. The large seed-to-seed spread after transfer also warns
+it warns against transferring a network trained elsewhere without adaptation. An exploratory fine-tuning on 28 days
+of local data narrowed the gap but did not reverse it: at 1~h no fine-tuned model beat smart persistence and none beat
+Chronos-2, while models trained on the whole local history were clearly the most accurate. For a new plant, a
+foundation model or smart persistence is therefore the safer start until a longer local history exists. The large seed-to-seed spread after transfer also warns
 against conclusions from a single trained model.
 
 Which forecaster is ``best'' also depends on the cost of an error. nRMSE, fixed before the study, penalises the large

@@ -70,3 +70,17 @@ diffuse irradiance, with the same code, settings and seeds, and applied unchange
 State Grid stations 1, 2 and 6. Nothing is learned on the targets: no scaler, threshold or weight. That each applied
 run used the weights of its source run was checked independently. Each station is scored on its own common rows with
 its own smart persistence as reference; Chronos-2 runs zero-shot. No success criterion applies to State Grid.
+
+\subsection{Fine-tuning at the new plants}\label{sec:protocol-finetune}
+The fine-tuning experiment (decision 19) was designed after the transfer results had been seen and is exploratory;
+its rules were fixed and committed before any of its runs. Each DHI-free DKASC model (the three experts, TRG-Net and,
+through them, the pairwise averages) starts from the weights of its transfer run, checked by their SHA-256 hash, and is
+trained further on the last 28 calendar days of the station's training split with learning rate $10^{-4}$ (one tenth
+of the training rate); every other setting, including early stopping on the station's validation split, is that of the
+main runs. The 28 days stand for a new plant with little history; the days had to be complete, otherwise no run would
+start. The same experts were trained from random weights on the same 28 days, and the runs trained from random weights
+on each station's whole training split are reported as scores only. The primary comparison, fixed in advance, is each
+fine-tuned model against smart persistence; the comparisons with the same model zero-shot, with Chronos-2 and with the
+same model trained from scratch on the same days are secondary. Each comparison uses the statistics above, with Holm's
+correction over the six station--horizon cases. All 63 runs were made on one computer (RTX 4050 GPU); the test splits
+were scored once, after a rehearsal on the validation splits.

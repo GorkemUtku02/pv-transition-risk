@@ -21,11 +21,11 @@ the same way; the study does not put forward any one of them. No numerical weath
 
 ## Status (1 December 2026)
 
-The experiments of the paper draft are done; the paper is being prepared for submission to *Solar Energy*. One more
-experiment is running (decision 19 and its addendum, rules fixed before any run): the transferred models fine-tuned
-on each State Grid station's last 28 days of data (a new plant with little history). Primary comparison: each
-fine-tuned model against smart persistence; secondary: zero-shot transfer, training from scratch on the same 28 days
-and Chronos-2 (`scripts/run_finetune.py`, `scripts/score_finetune.py`). A learning-rate sensitivity check is planned (decision 20,
+The experiments of the paper draft are done; the paper is being prepared for submission to *Solar Energy*. The
+fine-tuning experiment (decision 19, exploratory, rules fixed before any run) is done and scored once: the transferred
+models fine-tuned on each State Grid station's last 28 days. No fine-tuned model beat smart persistence at 1 h; at
+4 h TimeXer and the two averages containing it did at stations 2 and 6; none beat Chronos-2
+(`results/finetune_scores.csv`, `results/finetune_inference.json`, paper Section "Fine-tuning on the last 28 days of a new plant"). A learning-rate sensitivity check is planned (decision 20,
 exploratory, validation split only): the eight standalone deep models on DKASC at 3e-4 and 3e-3 besides the 1e-3 of
 every run (`scripts/run_lr_check.py` on Kaggle, `scripts/score_lr_check.py`).
 

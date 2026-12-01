@@ -83,6 +83,21 @@ persistence.}
 
 \input{generated/tab_transfer}
 
+\subsection{Fine-tuning on the last 28 days of a new plant}\label{sec:finetune}
+After the transfer results had been seen, an exploratory experiment asked whether a short history at the new plant
+closes the gap (Section~\ref{sec:protocol-finetune}). Each DHI-free DKASC model was trained further on the last 28
+days of the station's training split; the same architectures were also trained from random weights on the same 28
+days, and, as scores only, on the whole training split (Table~\ref{tab:finetune}). Fine-tuning reduced the error of
+the transferred models in most cases, and starting from the DKASC weights was far better than training on 28 days
+from scratch. It did not change the result at 1~h: in none of the \FtCases{} model--station cases did a fine-tuned
+model beat smart persistence (\FtWinsOne{} significant cases). At 4~h, \FtWinsFour{} of the \FtCases{} cases were
+significant, all at stations 2 and 6 and all for \FtWinModelsFour{}; none at station~1. No fine-tuned model was
+significantly better than the zero-shot Chronos-2. Models trained from scratch on the whole training split of each
+station had the lowest 4-h errors (\FtAllFourMin{} to \FtAllFourMax{}\% of capacity), so the gain comes mainly with a
+long local history.
+
+\input{generated/tab_finetune}
+
 \subsection{Sensitivity to the error measure}\label{sec:metric}
 Under the mean absolute error the ranking changed (Supplementary Table S8 and Fig.~S3). At 1~h the rank correlation
 between the two rankings was \MetricRhoOne{}: smart persistence, at rank \MetricSpRankRmseOne{} of \MetricModels{} by

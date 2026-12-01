@@ -5,8 +5,8 @@ Every number the paper prints comes from here: the tables are written from resul
 written from the result files by scripts/make_paper_tables.py) and the macros in paper/generated/numbers.tex from
 results/test_inference.json, results/exploratory_test.json and results/transfer_inference.json (and, decision 16,
 results/exploratory_metric.json, results/exploratory_diversity.json; the phase-1 feasibility values from
-results/feasibility_dkasc_locked.csv). The text uses the macros, so no number is
-typed by hand."""
+results/feasibility_dkasc_locked.csv; decision 19, results/finetune_scores.csv and results/finetune_inference.json).
+The text uses the macros, so no number is typed by hand."""
 import json
 import math
 import sys
@@ -223,6 +223,74 @@ def t_transfer():
                   " & " + " & ".join(["1 h", "4 h"] * 4) + r" \\"]
     j = len(lines) - 1 - lines[::-1].index(r"\bottomrule")
     lines[j:j] = [" & ".join(r) + r" \\" for r in rows]
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+FT_MODELS = ("xlstm", "mamba", "timexer", "trgnet-l0.1", "xlstm+mamba", "xlstm+timexer", "mamba+timexer")
+FT_FAMILIES = (("zero-shot", "transferred, no station data"), ("fine-tuned, 28 days", "fine-tuned, last 28 days"),
+               ("from scratch, 28 days", "from scratch, last 28 days"),
+               ("from scratch, all", "from scratch, whole training split"))
+FT_SITES = ("sg1", "sg2", "sg6")
+
+
+def ft_primary_wins():
+    """{(model, site, horizon): True if the fine-tuned model beats smart persistence (upper bound < 0, Holm p < 0.05)}."""
+    inf = json.loads((RES / "finetune_inference.json").read_text(encoding="utf-8"))
+    holm = inf["Holm (six station-horizon cases per comparison)"]
+    out = {}
+    for m in FT_MODELS:
+        key = f"{m} | fine-tuned, 28 days against smart persistence"
+        for ds in FT_SITES:
+            for hn in HZ:
+                c = inf[ds]["comparisons"][hn][key]["superiority"]
+                out[(m, ds, hn)] = bool(c["upper bound of difference"] < 0 and holm[key][f"{ds} {hn}"] < 0.05)
+    return out
+
+
+def ft_table() -> dict:
+    """{(model, family): {(site, horizon): mean of the per-seed transition-window nRMSE}}, baselines as 'single'."""
+    d = pd.read_csv(RES / "finetune_scores.csv")
+    d = d[(d["subset"] == "transition window") & d["horizon"].isin(HZ)]
+    per = d[d["forecast"].str.match(r"seed \d")].groupby(["model", "dataset", "horizon"])["nRMSE %"].mean()
+    one = d[d["forecast"] == "single"].set_index(["model", "dataset", "horizon"])["nRMSE %"]
+    return {**{k: v for k, v in per.items()}, **{k: v for k, v in one.items()}}
+
+
+def t_finetune():
+    v, wins = ft_table(), ft_primary_wins()
+    cols = [(ds, hn) for ds in FT_SITES for hn in HZ]
+    rows = []
+    for fam, label in FT_FAMILIES:
+        if rows:
+            rows.append("MID")
+        for m in FT_MODELS:
+            key = f"{m} | {fam}"
+            if (key, "sg1", "1 h") not in v:
+                continue
+            cells = []
+            for ds, hn in cols:
+                x = f(v[(key, ds, hn)])
+                cells.append(x + (r"$^{\ast}$" if fam == "fine-tuned, 28 days" and wins[(m, ds, hn)] else ""))
+            rows.append([tex(name(m)), tex(label)] + cells)
+    rows.append("MID")
+    for m in ("Chronos-2", "smart persistence", "persistence"):
+        rows.append([tex(name(m)), "--"] + [f(v[(m, ds, hn)]) for ds, hn in cols])
+    path = OUT / "tab_finetune.tex"
+    table(path, "\\textbf{Exploratory} (decision 19): State Grid stations, test split, transition-window nRMSE (\\% of "
+          "capacity), mean of the per-seed values. Fine-tuned: the DKASC models without DHI trained further on the "
+          "last 28 days of the station's training split (learning rate $10^{-4}$); from scratch: the same models "
+          "trained from random weights on the same 28 days or on the whole training split (the latter reported as "
+          "scores only). $^{\\ast}$: the fine-tuned model is better than smart persistence (one-sided 95\\% upper "
+          "bound of $\\Delta < 0$ and Holm-adjusted p $< 0.05$ over the six station-horizon cases). Descriptive; "
+          "designed after the transfer results had been seen.", "tab:finetune", "ll" + "r" * len(cols),
+          ["Model", "Training", r"\multicolumn{2}{c}{State Grid 1}", r"\multicolumn{2}{c}{State Grid 2}",
+           r"\multicolumn{2}{c}{State Grid 6}"], [], "")
+    lines = path.read_text(encoding="utf-8").splitlines()
+    i = lines.index(r"\midrule")
+    lines[i:i] = [r"\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}", " & & " + " & ".join(["1 h", "4 h"] * 3)
+                  + r" \\"]
+    j = len(lines) - 1 - lines[::-1].index(r"\bottomrule")
+    lines[j:j] = [r"\midrule" if r == "MID" else " & ".join(r) + r" \\" for r in rows]
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
@@ -443,19 +511,31 @@ def numbers():
         r = fe[(fe["dataset"] == "dkasc") & (fe["horizon"] == hn)].iloc[0]
         out += [macro(f"FeasAucFull{H}", f(r["ROC-AUC full"])), macro(f"FeasAucNaive{H}", f(r["ROC-AUC naive"])),
                 macro(f"FeasRate{H}", f(r["change rate test %"], 0))]
+    wins, v = ft_primary_wins(), ft_table()
+    for hn, H in (("1 h", "One"), ("4 h", "Four")):
+        w = [k for k, b in wins.items() if b and k[2] == hn]
+        out += [macro(f"FtWins{H}", str(len(w))),
+                macro(f"FtWinModels{H}", ", ".join(sorted({tex(name(k[0])) for k in w})) or "none")]
+    out.append(macro("FtCases", str(len(FT_MODELS) * len(FT_SITES))))
+    best_all = min(v[(f"{m} | from scratch, all", ds, "4 h")] for m in FT_MODELS for ds in FT_SITES
+                   if (f"{m} | from scratch, all", ds, "4 h") in v)
+    worst_all = max(v[(f"{m} | from scratch, all", ds, "4 h")] for m in FT_MODELS for ds in FT_SITES
+                    if (f"{m} | from scratch, all", ds, "4 h") in v)
+    out += [macro("FtAllFourMin", f(best_all)), macro("FtAllFourMax", f(worst_all))]
     (OUT / "numbers.tex").write_text("\n".join(out) + "\n", encoding="utf-8")
 
 
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     for fn in (t_scores, t_planned, t_components, t_exploratory, t_risk, t_transfer, t_transfer_tests, t_dhi,
-               t_pairwise, t_lambda, t_diversity, t_metric, numbers):
+               t_pairwise, t_lambda, t_diversity, t_metric, t_finetune, numbers):
         fn()
     inputs = [(p.name, p) for p in sorted(TAB.glob("*.csv"))]
     inputs += [(n, RES / n) for n in ("test_inference.json", "exploratory_test.json", "transfer_inference.json",
                                       "exploratory_pairwise.json", "exploratory_lambda.json", "exploratory_mcs.json",
                                       "exploratory_metric.json", "exploratory_diversity.json",
-                                      "feasibility_dkasc_locked.csv")]
+                                      "feasibility_dkasc_locked.csv", "finetune_scores.csv",
+                                      "finetune_inference.json")]
     inputs += [(f"selection {n}", RES / "selection" / n) for n in ("lambda.json", "rival.json")]
     for p in sorted(OUT.glob("*.tex")):
         write_manifest(p, inputs, {"latex": p.name})
