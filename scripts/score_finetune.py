@@ -30,6 +30,7 @@ Outputs: results/finetune_scores.csv and results/finetune_inference.json (+ reco
 --rehearse: the same computation on the validation splits (val_predictions.npz; no test forecast is opened, no record
 is written, the outputs go to a temporary folder). It only shows that every step runs; its numbers are not used."""
 import argparse
+import dataclasses
 import json
 import sys
 import tempfile
@@ -54,12 +55,21 @@ from pvtr.deep.train import TrainConfig  # noqa: E402
 from pvtr.provenance import ROOT, manifest_path, rel_path, write_manifest  # noqa: E402
 
 DEEP = ROOT / "results" / "deep"
+INDEX_UNITS = ("ns", "us")
 OUT_SCORES = ROOT / "results" / "finetune_scores.csv"
 OUT_INFERENCE = ROOT / "results" / "finetune_inference.json"
 ZERO, FT_LAST = "zero-shot", "fine-tuned, 28 days"
 SC_LAST, SC_ALL = "from scratch, 28 days", "from scratch, all"
 START_ROLE, WEIGHTS_ROLE = ft.START_ROLE, ft.WEIGHTS_ROLE
 PRIMARY = "smart persistence"  # decision 19: the primary comparison of every fine-tuned model
+
+
+def run_fingerprint(folder: Path, model: str, candidates: dict) -> str:
+    """The window fingerprint (of `candidates`, by index unit) that the model's seed-0 run was made on."""
+    sha = json.loads((folder / model / "seed0" / "summary.json").read_text(encoding="utf-8")).get("data sha256")
+    if sha not in candidates.values():
+        raise SystemExit(f"{rel_path(folder / model / 'seed0')} was made on other windows")
+    return sha
 
 
 def family_dirs(ds: str) -> dict:
@@ -111,12 +121,15 @@ def main() -> int:
     inf = {"split": split, "B": a.B, "rng seed": stats.RNG_SEED, "learning rate": ft.FT_LR, "last days": ft.LAST_DAYS,
            "primary comparison": f"each fine-tuned model against {PRIMARY}",
            "State Grid": "descriptive (decisions 2.5 and 10)"}
-    scores, pvals = [], {}
+    scores, pvals, units = [], {}, {}
     for ds in ft.TARGETS:
         df_t = load_protocol(ds, "dkasc-locked")
         data = {"all": st.windows_of(df_t)}
         data["last"] = ft.last_days(data["all"], ft.LAST_DAYS)
-        fps = {k: data_fingerprint(v) for k, v in data.items()}
+        # The same windows hash differently with the index stored in ns (Kaggle) or us (pandas 3 on the project
+        # computer): a run is accepted on either, the values being the same (decision 19, addendum of 1 December).
+        fps = {k: {u: data_fingerprint(dataclasses.replace(v, index=v.index.as_unit(u))) for u in INDEX_UNITS}
+               for k, v in data.items()}
         n_t = len(df_t)
         d_all = data["all"]
         common = scoring.common_rows(d_all, scoring.window_observed(df_t), split)
@@ -129,7 +142,9 @@ def main() -> int:
                     checks[f"{m} | {fam}"] = st.check_applied(folder, m, src["data sha256"], weights)
                 else:
                     check_training(folder, m, fam, ds)
-                fc[f"{m} | {fam}"] = sts.with_seed_mean(st.forecasts_of(folder, m, n_t, fps[key], split))
+                fp = run_fingerprint(folder, m, fps[key])
+                units[f"{ds} | {m} | {fam}"] = next(u for u, v in fps[key].items() if v == fp)
+                fc[f"{m} | {fam}"] = sts.with_seed_mean(st.forecasts_of(folder, m, n_t, fp, split))
                 for s in SEEDS:
                     inputs.append((f"{split} forecasts {folder.name}/{m}/seed{s}", folder / m / f"seed{s}" /
                                    ("test_forecasts.npz" if split == "test" else "val_predictions.npz")))
@@ -137,7 +152,8 @@ def main() -> int:
                 if all(x in models for x in p):
                     fc[f"{'+'.join(p)} | {fam}"] = scoring.pair_average({x: fc[f"{x} | {fam}"] for x in p}, p)
         d_dir = DEEP / tr.target_name(ds)
-        fc["Chronos-2"] = {"single": st.forecasts_of(d_dir, st.CHRONOS, n_t, fps["all"], split, seeds=(0,))["seed 0"]}
+        fc["Chronos-2"] = {"single": st.forecasts_of(d_dir, st.CHRONOS, n_t, run_fingerprint(d_dir, st.CHRONOS, fps["all"]),
+                                                     split, seeds=(0,))["seed 0"]}
         inputs.append((f"{split} forecasts {d_dir.name}/{st.CHRONOS}/seed0", d_dir / st.CHRONOS / "seed0" /
                        ("test_forecasts.npz" if split == "test" else "val_predictions.npz")))
         fc["smart persistence"] = {"single": base["smart persistence"]}
@@ -162,6 +178,7 @@ def main() -> int:
                             r["superiority"]["p"]
         inf[ds] = {"zero-shot runs": checks, "comparisons": comps}
         print(f"{ds}: scored", flush=True)
+    inf["window index unit of each family's runs"] = units
     inf["Holm (six station-horizon cases per comparison)"] = {k: stats.holm(v) for k, v in pvals.items()}
 
     out_scores, out_inf = OUT_SCORES, OUT_INFERENCE

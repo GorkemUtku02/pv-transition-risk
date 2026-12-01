@@ -166,3 +166,27 @@ def test_score_finetune_checks_how_a_run_was_trained(tmp_path):
     for folder, fam in bad:
         with pytest.raises(SystemExit):
             sf.check_training(folder, "xlstm", fam, "sg1", deep)
+
+
+
+def test_score_finetune_accepts_either_index_unit(tmp_path):
+    """The same windows hash differently with an ns or a us index (Kaggle and the project computer); a run is
+    accepted on either fingerprint of the windows rebuilt for scoring, and on no other."""
+    import sys
+
+    from pvtr.provenance import ROOT
+
+    sys.path.insert(0, str(ROOT / "scripts"))
+    spec = importlib.util.spec_from_file_location("sf_units", ROOT / "scripts" / "score_finetune.py")
+    sf = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(sf)
+    assert sf.INDEX_UNITS == ("ns", "us")
+    fps = {"ns": "a" * 64, "us": "b" * 64}
+    run = tmp_path / "m" / "seed0"
+    run.mkdir(parents=True)
+    for sha in fps.values():
+        (run / "summary.json").write_text(json.dumps({"data sha256": sha}))
+        assert sf.run_fingerprint(tmp_path, "m", fps) == sha
+    (run / "summary.json").write_text(json.dumps({"data sha256": "c" * 64}))
+    with pytest.raises(SystemExit):
+        sf.run_fingerprint(tmp_path, "m", fps)
