@@ -1,4 +1,4 @@
-% Main file for Overleaf. Class: elsarticle (available on Overleaf). Target journal: Solar Energy (Elsevier, ISES).
+% Main file for Overleaf. Class: elsarticle (available on Overleaf; checked with elsarticle 3.3). Target journal: Solar Energy (Elsevier, ISES).
 % Every number in the text comes from generated/numbers.tex and every results table from generated/*.tex,
 % written by scripts/make_latex.py from the result files. Do not type numbers by hand.
 \documentclass[preprint,12pt,number,sort&compress]{elsarticle}
@@ -25,8 +25,8 @@ hybrids and a foundation model in regime transitions, with transfer to three pla
 
 \author[hu]{G{\"o}rkem Utku Kaymaz\corref{cor}}
 \cortext[cor]{Corresponding author. E-mail: [to be added].}
-\affiliation[hu]{organization={Hali{\c c} University, Department of Computer Engineering},
-            city={Istanbul}, country={T{\"u}rkiye}}
+\affiliation[hu]{organization={Haliç University, Department of Computer Engineering},
+            city={Istanbul}, country={Türkiye}}
 % Single author (owner's decision, 1 Dec 2026). E-mail address and ORCID iD to be added.
 
 \input{sections/abstract}
@@ -44,7 +44,7 @@ hybrids and a foundation model in regime transitions, with transfer to three pla
 \input{sections/conclusion}
 \input{sections/declarations}
 
-\bibliographystyle{elsarticle-num}
+\bibliographystyle{elsarticle-num-names}  % numbered, with author names for \citet (Elsevier's style)
 \bibliography{references}
 
 \end{document}

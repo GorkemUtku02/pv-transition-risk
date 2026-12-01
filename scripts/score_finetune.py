@@ -6,20 +6,25 @@ scripts/score_transfer.py), per horizon and subset, the scores of
   zero-shot             the DKASC-without-DHI runs applied unchanged (results/deep/<station>-transfer/, decision 10)
   fine-tuned, 28 days   the same runs trained further on the last 28 days of the station's training split
                         (<station>-ft4w/)
-  from scratch, 28 days the experts trained on those 28 days (<station>-4w/)
-  from scratch, all     the experts trained on the station's whole training split (<station>/, Kaggle session 2; a
-                        reference for a site with a long history, scores only)
+  from scratch, 28 days the experts trained from random weights on those 28 days (<station>-4w/)
+  from scratch, all     the experts trained from random weights on the whole training split (<station>/, Kaggle
+                        session 2; decision 10 had kept them out of every result; a reference for a site with a
+                        long history, scores only)
 for xLSTM, Mamba, TimeXer, their equal-weight pairs and TRG-Net (from scratch: the experts and pairs only), and of
 Chronos-2 zero-shot, smart persistence and persistence. Then, per horizon (1 h, 4 h), the paired-seed day bootstrap
 of the main test (scripts/score_test_split.py, compare; transition windows; one-sided, A better than B) for each
-fine-tuned model against: the same model zero-shot, smart persistence, Chronos-2 and the same model from scratch on
-the same 28 days. Holm adjustment within each comparison and model, over the six station-horizon cases. All State
-Grid results are descriptive (decisions 2.5 and 10).
+fine-tuned model against smart persistence (the primary comparison: the transfer result to be revisited is that no
+DKASC-trained model beat smart persistence at 1 h) and, as secondary comparisons, against the same model zero-shot,
+Chronos-2 and the same model from scratch on the same 28 days. Holm adjustment within
+each comparison and model, over the six station-horizon cases. All State Grid results are descriptive (decisions
+2.5 and 10): no comparison is a condition of success.
 
 Every run must pass pvtr.deep.runner.run_status and have been made on the windows rebuilt here (the last-28-days
-windows for the 28-day families). A fine-tuned run must have the learning rate pvtr.deep.finetune.FT_LR and name the
-station's transfer run as its starting point; a from-scratch run must have the usual learning rate and no starting
-point. The transfer runs are checked as in scripts/score_transfer.py (source run, irradiance column, weights check).
+windows for the 28-day families). Its whole training configuration must be the one of decision 19
+(pvtr.deep.train.TrainConfig with its seed; learning rate pvtr.deep.finetune.FT_LR for a fine-tuned run). A
+fine-tuned run's record must list the station's transfer run and the weights file as inputs, and the weights file's
+SHA-256 in the record must equal the one in that transfer run's summary; a from-scratch run must have neither. The
+transfer runs are checked as in scripts/score_transfer.py (source run, irradiance column, weights check).
 Outputs: results/finetune_scores.csv and results/finetune_inference.json (+ records).
 
 --rehearse: the same computation on the validation splits (val_predictions.npz; no test forecast is opened, no record
@@ -51,8 +56,10 @@ from pvtr.provenance import ROOT, manifest_path, rel_path, write_manifest  # noq
 DEEP = ROOT / "results" / "deep"
 OUT_SCORES = ROOT / "results" / "finetune_scores.csv"
 OUT_INFERENCE = ROOT / "results" / "finetune_inference.json"
-ZERO, FT_LAST, SC_ALL, SC_LAST = "zero-shot", "fine-tuned, 28 days", "from scratch, all", "from scratch, 28 days"
-START_ROLE = "fine-tuning start: transfer run (weights sha256)"
+ZERO, FT_LAST = "zero-shot", "fine-tuned, 28 days"
+SC_LAST, SC_ALL = "from scratch, 28 days", "from scratch, all"
+START_ROLE, WEIGHTS_ROLE = ft.START_ROLE, ft.WEIGHTS_ROLE
+PRIMARY = "smart persistence"  # decision 19: the primary comparison of every fine-tuned model
 
 
 def family_dirs(ds: str) -> dict:
@@ -63,21 +70,34 @@ def family_dirs(ds: str) -> dict:
             SC_LAST: (DEEP / ft.dataset_name(ds, ft.SCRATCH_REGIME), ft.SCRATCH_MODELS, "last")}
 
 
-def check_training(folder: Path, model: str, family: str, ds: str) -> None:
-    """Fine-tuned runs: learning rate FT_LR and the station's transfer run as the starting point in the record.
-    From-scratch runs: the usual learning rate and no starting point."""
+def expected_config(family: str, seed: int) -> dict:
+    """The whole training configuration decision 19 expects: TrainConfig with the run's seed, and FT_LR for a
+    fine-tuned run (no smoke setting, no other change)."""
+    lr = ft.FT_LR if family == FT_LAST else TrainConfig.lr
+    return TrainConfig(lr=lr, seed=int(seed)).as_dict()
+
+
+def check_training(folder: Path, model: str, family: str, ds: str, deep: Path = DEEP) -> None:
+    """The run's train config is expected_config. Fine-tuned runs: the record lists the station's transfer run and
+    the weights file, whose SHA-256 equals the 'weights sha256' of that transfer run's summary. From-scratch runs:
+    neither input."""
     for s in SEEDS:
         run = folder / model / f"seed{s}"
         summ = json.loads((run / "summary.json").read_text(encoding="utf-8"))
         meta = json.loads(manifest_path(run / "summary.json").read_text(encoding="utf-8"))
-        lr = summ.get("train config", {}).get("lr")
+        cfg = summ.get("train config")
+        if cfg != expected_config(family, s):
+            raise SystemExit(f"{rel_path(run)}: train config {cfg} is not the one of decision 19 for {family!r}")
         starts = [i for i in meta.get("inputs", []) if i.get("role") == START_ROLE]
+        wts = [i for i in meta.get("inputs", []) if i.get("role") == WEIGHTS_ROLE]
         if family == FT_LAST:
-            want = rel_path(ft.transfer_summary(ds, model, s))
-            if lr != ft.FT_LR or len(starts) != 1 or Path(starts[0]["path"]).as_posix() != want:
-                raise SystemExit(f"{rel_path(run)}: not a fine-tuned run of decision 19 (lr {lr}, start {starts})")
-        elif lr != TrainConfig.lr or starts:
-            raise SystemExit(f"{rel_path(run)}: not a from-scratch run (lr {lr}, start {starts})")
+            want = ft.transfer_summary(ds, model, s, deep)
+            if len(starts) != 1 or Path(starts[0]["path"]).as_posix() != rel_path(want):
+                raise SystemExit(f"{rel_path(run)}: the record does not name {rel_path(want)} as its start")
+            if len(wts) != 1 or wts[0].get("sha256") != ft.start_weights(ds, model, s, deep):
+                raise SystemExit(f"{rel_path(run)}: the recorded weights are not those of {rel_path(want)}")
+        elif starts or wts:
+            raise SystemExit(f"{rel_path(run)}: a from-scratch run with a starting point in its record")
 
 
 def main() -> int:
@@ -88,8 +108,10 @@ def main() -> int:
     split = "val" if a.rehearse else "test"
     weights = st.weights_check()
     inputs = list(inputs_for(list(ft.TARGETS), "dkasc-locked")) + [("weights check", st.WEIGHTS_CHECK)]
-    scores, inf, pvals = [], {"split": split, "B": a.B, "rng seed": stats.RNG_SEED, "learning rate": ft.FT_LR,
-                              "last days": ft.LAST_DAYS}, {}
+    inf = {"split": split, "B": a.B, "rng seed": stats.RNG_SEED, "learning rate": ft.FT_LR, "last days": ft.LAST_DAYS,
+           "primary comparison": f"each fine-tuned model against {PRIMARY}",
+           "State Grid": "descriptive (decisions 2.5 and 10)"}
+    scores, pvals = [], {}
     for ds in ft.TARGETS:
         df_t = load_protocol(ds, "dkasc-locked")
         data = {"all": st.windows_of(df_t)}
@@ -129,7 +151,7 @@ def main() -> int:
             for fam, scratch in ((FT_LAST, SC_LAST),):
                 for name in [k.split(" | ")[0] for k in fc if k.endswith(f" | {fam}")]:
                     a_fc = fc[f"{name} | {fam}"]
-                    against = {"zero-shot": fc[f"{name} | {ZERO}"], "smart persistence": fc["smart persistence"],
+                    against = {PRIMARY: fc["smart persistence"], "zero-shot": fc[f"{name} | {ZERO}"],
                                "Chronos-2": fc["Chronos-2"]}
                     if f"{name} | {scratch}" in fc:
                         against["from scratch, same data"] = fc[f"{name} | {scratch}"]

@@ -19,12 +19,13 @@ the same way; the study does not put forward any one of them. No numerical weath
   number macros are generated from the result files. Presentation decisions are in the decision log (decisions 14
   and 17); no analysis or result changed with them.
 
-## Status (29 November 2026)
+## Status (1 December 2026)
 
 The experiments of the paper draft are done; the paper is being prepared for submission to *Solar Energy*. One more
-experiment is planned (decision 19, rules fixed before any run): the transferred models fine-tuned on each State Grid
-station's last 28 days of data (a new plant with little history), against zero-shot transfer, training from scratch
-on the same 28 days, Chronos-2 and smart persistence (`scripts/run_finetune.py`, `scripts/score_finetune.py`).
+experiment is running (decision 19 and its addendum, rules fixed before any run): the transferred models fine-tuned
+on each State Grid station's last 28 days of data (a new plant with little history). Primary comparison: each
+fine-tuned model against smart persistence; secondary: zero-shot transfer, training from scratch on the same 28 days
+and Chronos-2 (`scripts/run_finetune.py`, `scripts/score_finetune.py`).
 
 ## Main results
 

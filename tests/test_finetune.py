@@ -47,17 +47,30 @@ def test_last_days_keeps_only_the_last_days_of_the_training_split(raw):
     assert runner.data_fingerprint(cut) != runner.data_fingerprint(d)
     with pytest.raises(ValueError):
         ft.last_days(d, len(train_dates) + 1)
+    import dataclasses
+
+    gap = np.asarray(d.split).astype(object)
+    gap[np.asarray(d.index.normalize()) == train_dates[-3]] = "missing"  # a date without training rows
+    with pytest.raises(ValueError):  # the period would have a gap
+        ft.last_days(dataclasses.replace(d, split=gap.astype(str)), 10)
 
 
 def test_names_and_settings():
     assert ft.dataset_name("sg1", "ft4w") == "sg1-ft4w" and ft.dataset_name("sg6", "4w") == "sg6-4w"
-    for bad in (("dkasc", "ft4w"), ("sg1", "ft")):
+    for bad in (("dkasc", "ft4w"), ("sg1", "ft8w"), ("sg2", "ft")):
         with pytest.raises(ValueError):
             ft.dataset_name(*bad)
     assert set(ft.SCRATCH_MODELS) < set(ft.MODELS) and ft.FT_LR < 1e-3 and ft.LAST_DAYS == 28
     rf = _script("run_finetune")
 
-    assert set(rf.ORDER) == {*ft.REGIMES, ft.SCRATCH_REGIME}
+    assert set(rf.ORDER) == {*ft.REGIMES, ft.SCRATCH_REGIME} and rf.ORDER[0] == ft.SCRATCH_REGIME
+
+
+def test_run_finetune_refuses_other_epochs_or_patience(monkeypatch):
+    rf = _script("run_finetune")
+    for argv in (["--max-epochs", "30"], ["--patience", "3"]):
+        monkeypatch.setattr("sys.argv", ["run_finetune.py", *argv])
+        assert rf.main() == 2
 
 
 def test_start_weights_come_from_the_transfer_run(tmp_path):
@@ -118,23 +131,38 @@ def test_finetuned_run_starts_from_checked_weights(raw, tmp_path, monkeypatch):
 
 def test_score_finetune_checks_how_a_run_was_trained(tmp_path):
     sf = _script("score_finetune")
+    from pvtr.deep.train import TrainConfig
     from pvtr.provenance import manifest_path, rel_path
 
-    def make(fam, lr, start):
+    deep = tmp_path / "deep"
+    for s in (0, 1, 2):
+        summ = ft.transfer_summary("sg1", "xlstm", s, deep)
+        summ.parent.mkdir(parents=True, exist_ok=True)
+        summ.write_text(json.dumps({"transfer": True, "source run": f"{ft.SOURCE}/xlstm/seed{s}",
+                                    "weights sha256": f"w{s}"}))
+
+    def make(fam, lr, start, weights="ok", **change):
         for s in (0, 1, 2):
             run = tmp_path / fam / "xlstm" / f"seed{s}"
             run.mkdir(parents=True, exist_ok=True)
-            (run / "summary.json").write_text(json.dumps({"train config": {"lr": lr}}))
-            start_path = rel_path(ft.transfer_summary("sg1", "xlstm", s))
-            inputs = [{"role": sf.START_ROLE, "path": start_path}] if start else []
+            cfg = {**TrainConfig(lr=lr, seed=s).as_dict(), **change}
+            (run / "summary.json").write_text(json.dumps({"train config": cfg}))
+            inputs = []
+            if start:
+                inputs.append({"role": sf.START_ROLE, "path": rel_path(ft.transfer_summary("sg1", "xlstm", s, deep))})
+            if weights:
+                inputs.append({"role": sf.WEIGHTS_ROLE, "sha256": f"w{s}" if weights == "ok" else "other"})
             manifest_path(run / "summary.json").write_text(json.dumps({"inputs": inputs}))
         return tmp_path / fam
 
-    sf.check_training(make("a", ft.FT_LR, True), "xlstm", sf.FT_LAST, "sg1")
-    sf.check_training(make("b", 1e-3, False), "xlstm", sf.SC_LAST, "sg1")
-    with pytest.raises(SystemExit):
-        sf.check_training(make("c", 1e-3, True), "xlstm", sf.FT_LAST, "sg1")
-    with pytest.raises(SystemExit):
-        sf.check_training(make("d", ft.FT_LR, False), "xlstm", sf.FT_LAST, "sg1")
-    with pytest.raises(SystemExit):
-        sf.check_training(make("e", 1e-3, True), "xlstm", sf.SC_ALL, "sg1")
+    sf.check_training(make("a", ft.FT_LR, True), "xlstm", sf.FT_LAST, "sg1", deep)
+    sf.check_training(make("b", 1e-3, False, weights=None), "xlstm", sf.SC_LAST, "sg1", deep)
+    bad = [(make("c", 1e-3, True), sf.FT_LAST),  # learning rate
+           (make("d", ft.FT_LR, False), sf.FT_LAST),  # no start in the record
+           (make("e", ft.FT_LR, True, weights="other"), sf.FT_LAST),  # other weights
+           (make("f", ft.FT_LR, True, patience=3), sf.FT_LAST),  # another setting
+           (make("g", 1e-3, False, weights=None, limit_batches=2), sf.SC_LAST),  # a smoke run
+           (make("h", 1e-3, True), sf.SC_ALL)]  # a from-scratch run with a start
+    for folder, fam in bad:
+        with pytest.raises(SystemExit):
+            sf.check_training(folder, "xlstm", fam, "sg1", deep)

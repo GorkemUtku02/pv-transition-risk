@@ -13,16 +13,18 @@ strict check. Instead:
   random initial weights, the usual learning rate) on the same windows: results/deep/<station>-4w/... The
   from-scratch runs on the whole training split already exist (results/deep/<station>/, Kaggle session 2 of
   24 November 2026; decision 10 kept them out of every result, decision 19 uses them as a reference).
-* The last LAST_DAYS days are marked by last_days(): earlier training rows get the split label 'before', so they are
-  never an origin; the validation and test rows, every input and every target stay as they are. An origin's input
-  window still reaches 24 h back, so a station needs LAST_DAYS + 1 days of history.
+* The last LAST_DAYS days are marked by last_days(): the LAST_DAYS calendar dates that end on the last date of the
+  training split, every one of which must have training rows (otherwise it raises: no gap, no shorter period);
+  earlier training rows get the split label 'before', so they are never an origin; the validation and test rows,
+  every input and every target stay as they are. An origin's input window still reaches 24 h back, so a station
+  needs LAST_DAYS + 1 days of history.
 * run_task is what scripts/run_finetune.py submits. For a fine-tuned run it calls run_finetune, which, in the fresh
   process of that run (spawn), replaces the model factory (pvtr.deep.experts.make_expert or
   pvtr.deep.trgnet.make_trgnet) by one that loads the starting weights right after building the model, and then
   calls pvtr.deep.runner.run_one or pvtr.deep.trgnet.run_trg unchanged. The files and the record of a run are the
-  usual ones; the summary's train config shows the learning rate, and the record lists the station's transfer run
-  (whose summary holds the SHA-256 of the starting weights) as an input. The weights file must have that SHA-256,
-  otherwise the run stops before training.
+  usual ones; the summary's train config shows the learning rate, and the record lists as inputs the station's
+  transfer run (whose summary holds the SHA-256 of the starting weights) and the weights file itself. The weights
+  file must have that SHA-256, otherwise the run stops before training.
 """
 import dataclasses
 import json
@@ -41,6 +43,8 @@ LAST_DAYS = 28
 FT_LR = 1e-4  # pvtr.deep.train.TrainConfig.lr is 1e-3
 REGIMES = {"ft4w": LAST_DAYS}  # fine-tuned on the last LAST_DAYS days of the training split
 SCRATCH_REGIME = "4w"
+START_ROLE = "fine-tuning start: transfer run (weights sha256)"  # record input roles of a fine-tuned run
+WEIGHTS_ROLE = "fine-tuning start: weights"
 DEEP = ROOT / "results" / "deep"
 
 
@@ -52,7 +56,8 @@ def dataset_name(target: str, regime: str) -> str:
 
 def last_days(data, days: int = LAST_DAYS):
     """A copy of the windows whose training rows before the last `days` calendar days of the training split are
-    marked 'before'. Raises unless exactly `days` days keep the label 'train'."""
+    marked 'before'. The kept dates lie in the `days` calendar dates ending on the last training date; it raises
+    unless every one of them has training rows, so the period has no gap."""
     split = np.asarray(data.split).astype(object)
     train = split == "train"
     if not train.any():
@@ -64,7 +69,8 @@ def last_days(data, days: int = LAST_DAYS):
     out = dataclasses.replace(data, split=split.astype(str))
     kept = np.unique(dates[out.split == "train"])
     if len(kept) != days:
-        raise ValueError(f"the last {days} days of the training split have {len(kept)} dates with training rows")
+        raise ValueError(f"the last {days} calendar days of the training split have training rows on {len(kept)} "
+                         "dates only")
     return out
 
 

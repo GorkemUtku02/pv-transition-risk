@@ -204,15 +204,12 @@ def t_risk():
 
 def t_transfer():
     t = pd.read_csv(TAB / "T4_transfer_scores.csv").set_index("model")
-    models = ["trgnet-l0.1", "trgnet-l0", "xlstm", "mamba", "timexer", "xlstm+mamba", "xlstm+timexer",
-              "mamba+timexer", "Chronos-2", "smart persistence", "persistence"]
+    models = ["xlstm", "mamba", "timexer", "xlstm+mamba", "xlstm+timexer", "mamba+timexer", "trgnet-l0.1",
+              "trgnet-l0", "Chronos-2", "smart persistence", "persistence"]  # decision 17: no model set apart
     cols = [f"{d}, {h}" for d in ("dkasc", "sg1-transfer", "sg2-transfer", "sg6-transfer") for h in HZ]
     rows = []
     for m in models:
-        nm = tex(name(m))
-        if m == "trgnet-l0.1":
-            nm = r"\textbf{" + nm + "}"
-        rows.append([nm] + [f(t.loc[m, c]) if (m in t.index and c in t.columns) else "--" for c in cols])
+        rows.append([tex(name(m))] + [f(t.loc[m, c]) if (m in t.index and c in t.columns) else "--" for c in cols])
     path = OUT / "tab_transfer.tex"
     table(path, "Transfer (decision 10): transition-window nRMSE (\\% of capacity), mean of the per-seed values. "
           "Deep models trained once on DKASC without DHI and applied unchanged to State Grid stations 1, 2 and 6; "

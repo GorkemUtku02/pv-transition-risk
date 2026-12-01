@@ -1,20 +1,22 @@
 """Fine-tuning at the State Grid stations (decision 19 in docs/kararlar.md); new runs only, nothing is scored here.
 
 For each station of pvtr.deep.finetune.TARGETS and each seed:
-  <station>-ft4w  the models of pvtr.deep.finetune.MODELS, starting from their DKASC-without-DHI weights
-                  (runs/weights/dkasc-nodhi/, decision 10), trained further on the last 28 days of the station's
+  <station>-4w    the experts of pvtr.deep.finetune.SCRATCH_MODELS from scratch on the last 28 days of the station's
                   training split;
-  <station>-4w    the experts of pvtr.deep.finetune.SCRATCH_MODELS from scratch on those 28 days.
+  <station>-ft4w  the models of pvtr.deep.finetune.MODELS, starting from their DKASC-without-DHI weights
+                  (runs/weights/dkasc-nodhi/, decision 10), trained further on those 28 days.
 Everything else is as in every other run: the training loop, batch size, weight decay, maximum epochs and patience,
 the station's validation split for early stopping, the files and the record (results/deep/<dataset>/<model>/seed<k>/).
 Fine-tuned runs use the learning rate pvtr.deep.finetune.FT_LR. The windows are the ones the transfer runs were
 applied to (pvtr.transfer: same columns as the DHI-free DKASC frame, irradiance input = the file's "Total solar
 irradiance" column, checked again here). Before a fine-tuned run starts, its weights file must have the SHA-256 that
-the station's transfer run recorded.
+the station's transfer run recorded; the record of the run lists that transfer run's summary and the weights file
+as inputs. The maximum epochs and the patience are those of every other run (pvtr.deep.train.TrainConfig); the
+script refuses other values (inspection 36, K1).
 
 The scheduler is the one of scripts/run_transfer.py: finished runs (pvtr.deep.runner.run_status) are skipped, an
 unfinished folder is moved to runs/rejected/, one trainer per repository (lock), a time budget ends the session
-cleanly, and the next start continues where it stopped. The short runs (28 days) go first.
+cleanly, and the next start continues where it stopped. The from-scratch runs go first.
 Usage: python scripts/run_finetune.py [--seeds 0 1 2] [--workers 1] [--hours 4] [--regimes 4w ft4w] [--smoke]
 --smoke: station sg1, seed 0, one epoch of two batches per run, into runs/smoke/ (shows that every kind of run
 starts; nothing from it is used)."""
@@ -39,14 +41,14 @@ from pvtr import transfer as tr  # noqa: E402
 from pvtr.deep import finetune as ft  # noqa: E402
 from pvtr.deep import windows  # noqa: E402
 from pvtr.deep.runner import run_status, save_cache  # noqa: E402
+from pvtr.deep.train import TrainConfig  # noqa: E402
 from pvtr.provenance import ROOT, rel_path  # noqa: E402
 
 ORDER = ("4w", "ft4w")
 
 
 def build_tasks(a, out_root: Path, weights_root: Path, threads: int, runs_per_gpu: int) -> list:
-    train = dict(max_epochs=1, patience=1, limit_batches=2) if a.smoke else dict(max_epochs=a.max_epochs,
-                                                                                 patience=a.patience)
+    train = dict(max_epochs=1, patience=1, limit_batches=2) if a.smoke else {}  # otherwise TrainConfig's own
     src_cols = windows.build(tr.without_dhi(load_protocol("dkasc", "dkasc-locked"))).columns
     stamp = time.strftime("%Y%m%d-%H%M%S")
     tasks = []
@@ -84,7 +86,7 @@ def build_tasks(a, out_root: Path, weights_root: Path, threads: int, runs_per_gp
                         t["init"] = str(ROOT / "runs" / "weights" / ft.SOURCE / m / f"seed{s}.pt")
                         t["init sha256"] = ft.start_weights(ds, m, s)
                         t["train"]["lr"] = ft.FT_LR
-                        t["inputs"].append(["fine-tuning start: transfer run (weights sha256)", str(summ)])
+                        t["inputs"] += [[ft.START_ROLE, str(summ)], [ft.WEIGHTS_ROLE, t["init"]]]
                     tasks.append(t)
     return tasks
 
@@ -97,10 +99,14 @@ def main() -> int:
     ap.add_argument("--workers", type=int, default=1)
     ap.add_argument("--hours", type=float, default=None, help="time budget of this session")
     ap.add_argument("--min-hours-left", type=float, default=0.75)  # no new run starts later than this
-    ap.add_argument("--max-epochs", type=int, default=60)
-    ap.add_argument("--patience", type=int, default=8)
+    ap.add_argument("--max-epochs", type=int, default=TrainConfig.max_epochs)
+    ap.add_argument("--patience", type=int, default=TrainConfig.patience)
     ap.add_argument("--smoke", action="store_true")
     a = ap.parse_args()
+    if (a.max_epochs, a.patience) != (TrainConfig.max_epochs, TrainConfig.patience):
+        print(f"decision 19 keeps max epochs {TrainConfig.max_epochs} and patience {TrainConfig.patience}; "
+              f"got {a.max_epochs} and {a.patience}", flush=True)
+        return 2
     if a.smoke:
         a.targets, a.seeds = ["sg1"], [0]
     lock = hold_lock(ROOT / "runs" / "train.lock")
