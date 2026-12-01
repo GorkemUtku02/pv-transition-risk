@@ -1,22 +1,22 @@
 {
   "output": "paper/generated/tab_dhi.tex",
   "output_sha256": "c92a0fdc9ce15ba2abe9f47d2f19d545fc4e3a08543d5562fdb887d36c21ee63",
-  "created_utc": "2026-12-01T07:44:32+00:00",
+  "created_utc": "2026-12-01T19:30:27+00:00",
   "command": [
     "scripts/make_latex.py"
   ],
-  "git_head": "d269f23d3048ede9ec4deba9d5758d7cff9550f0",
+  "git_head": "a7d14a165c4b557224a90d846bc87438da17613a",
   "worktree": "clean",
   "differing": [],
-  "code_sha256": "9b3f91de5b9af7c376946a550015c38d63333b508d5b7a0a1e6f42fd7410f163",
+  "code_sha256": "f137d66428161b3367fc19d6bf422ef595647a00b3075ee3b96a889936370f40",
   "code_files": {
     "pvtr/__init__.py": "bd7d39ea0fe1745770fddef5096e15449ae85618b5ed15e3b80804ea3ef2e157",
     "pvtr/provenance.py": "62eee31f8b6653e6e82fe0080779f5225ebd66800d10664e764de044b22bc847",
     "requirements-gpu.txt": "dd94dabf503e64dcd0638a6e165a80555b602a52800b4068d02675969792ce8b",
     "requirements.txt": "50a8c744e557264b13933a87e0e64797ffc71961c8e45ffa2309777aa9d64ffa",
-    "scripts/make_latex.py": "79dfcb0c4fad90a8b0689ef047b7aa416fad7a9b6ebd03186b4495dc7a9064e9"
+    "scripts/make_latex.py": "245f0922dbea4b5fbdab6f40be80c8ea30006a22c1ef739b13aaaf1888958faa"
   },
-  "code_scope_sha256": "bd89e3a2d08760f2cb694d02b1343c6c811ff8b131186a7d09a1675c4a3a01b8",
+  "code_scope_sha256": "b2014c3ace9f40b675d907a8beaeaadc6728517ce674d88a3329745d8e5d44ae",
   "inputs": [
     {
       "role": "T10_model_confidence_set.csv",
@@ -137,6 +137,18 @@
       "name": "feasibility_dkasc_locked.csv",
       "path": "results/feasibility_dkasc_locked.csv",
       "sha256": "0324b81c4ffc605dbb8a5afbb8a4070b8e11408d459f017908320f6cea187c85"
+    },
+    {
+      "role": "finetune_scores.csv",
+      "name": "finetune_scores.csv",
+      "path": "results/finetune_scores.csv",
+      "sha256": "b80fcf8e2cfd9ce0468d530643505c87bceeb87b33ff2bf9149c2494cd1e224f"
+    },
+    {
+      "role": "finetune_inference.json",
+      "name": "finetune_inference.json",
+      "path": "results/finetune_inference.json",
+      "sha256": "e430092a017e047cad68d5d55241ba4b50fff6995c202cae34815db58b625ec8"
     },
     {
       "role": "selection lambda.json",
@@ -325,6 +337,7 @@
     "pydantic": "2.13.5",
     "pydantic_core": "2.46.5",
     "pyee": "13.0.1",
+    "pyflakes": "4.1.0",
     "Pygments": "2.21.0",
     "PyGObject": "3.48.2",
     "PyJWT": "2.7.0",

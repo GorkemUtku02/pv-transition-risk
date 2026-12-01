@@ -1,0 +1,49 @@
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Exploratory} (decision 19): State Grid stations, test split, transition-window nRMSE (\% of capacity), mean of the per-seed values. Fine-tuned: the DKASC models without DHI trained further on the last 28 days of the station's training split (learning rate $10^{-4}$); from scratch: the same models trained from random weights on the same 28 days or on the whole training split (the latter reported as scores only). $^{\ast}$: the fine-tuned model is better than smart persistence (one-sided 95\% upper bound of $\Delta < 0$ and Holm-adjusted p $< 0.05$ over the six station-horizon cases). Descriptive; designed after the transfer results had been seen.}
+\label{tab:finetune}
+\footnotesize
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llrrrrrr}
+\toprule
+Model & Training & \multicolumn{2}{c}{State Grid 1} & \multicolumn{2}{c}{State Grid 2} & \multicolumn{2}{c}{State Grid 6} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+ & & 1 h & 4 h & 1 h & 4 h & 1 h & 4 h \\
+\midrule
+xLSTM & transferred, no station data & 27.16 & 26.88 & 16.95 & 25.96 & 13.54 & 18.90 \\
+Mamba & transferred, no station data & 23.01 & 23.36 & 13.56 & 22.75 & 10.86 & 20.87 \\
+TimeXer & transferred, no station data & 16.88 & 21.85 & 13.04 & 17.55 & 11.44 & 18.41 \\
+TRG-Net & transferred, no station data & 20.71 & 21.18 & 14.13 & 22.21 & 11.46 & 19.89 \\
+xLSTM+Mamba (avg.) & transferred, no station data & 24.58 & 24.23 & 14.87 & 23.30 & 11.26 & 19.22 \\
+xLSTM+TimeXer (avg.) & transferred, no station data & 17.58 & 20.30 & 13.70 & 20.21 & 10.98 & 17.63 \\
+Mamba+TimeXer (avg.) & transferred, no station data & 15.79 & 19.03 & 12.36 & 19.00 & 10.55 & 18.78 \\
+\midrule
+xLSTM & fine-tuned, last 28 days & 17.46 & 24.43 & 14.33 & 18.44 & 13.73 & 16.64 \\
+Mamba & fine-tuned, last 28 days & 21.51 & 21.37 & 13.03 & 16.59 & 11.33 & 18.78 \\
+TimeXer & fine-tuned, last 28 days & 14.05 & 19.54 & 10.40 & 13.42$^{\ast}$ & 10.20 & 15.82$^{\ast}$ \\
+TRG-Net & fine-tuned, last 28 days & 14.79 & 22.23 & 12.64 & 17.61 & 11.20 & 19.05 \\
+xLSTM+Mamba (avg.) & fine-tuned, last 28 days & 18.25 & 21.36 & 12.67 & 16.04 & 11.41 & 17.06 \\
+xLSTM+TimeXer (avg.) & fine-tuned, last 28 days & 14.11 & 18.67 & 11.44 & 14.85$^{\ast}$ & 10.85 & 15.35$^{\ast}$ \\
+Mamba+TimeXer (avg.) & fine-tuned, last 28 days & 15.36 & 18.37 & 10.89 & 14.06$^{\ast}$ & 10.18 & 16.46$^{\ast}$ \\
+\midrule
+xLSTM & from scratch, last 28 days & 31.09 & 30.00 & 30.36 & 29.69 & 27.15 & 35.07 \\
+Mamba & from scratch, last 28 days & 35.53 & 41.57 & 30.27 & 31.37 & 30.40 & 42.79 \\
+TimeXer & from scratch, last 28 days & 15.67 & 19.71 & 12.63 & 15.98 & 12.49 & 15.83 \\
+xLSTM+Mamba (avg.) & from scratch, last 28 days & 29.65 & 27.89 & 26.32 & 22.20 & 24.99 & 36.67 \\
+xLSTM+TimeXer (avg.) & from scratch, last 28 days & 20.00 & 22.03 & 17.56 & 21.33 & 17.53 & 23.33 \\
+Mamba+TimeXer (avg.) & from scratch, last 28 days & 22.07 & 26.49 & 16.96 & 18.29 & 17.77 & 26.18 \\
+\midrule
+xLSTM & from scratch, whole training split & 10.92 & 15.45 & 8.96 & 14.40 & 9.59 & 14.58 \\
+Mamba & from scratch, whole training split & 10.75 & 15.65 & 9.47 & 14.63 & 9.24 & 13.51 \\
+TimeXer & from scratch, whole training split & 10.46 & 14.92 & 8.69 & 11.53 & 9.41 & 13.35 \\
+xLSTM+Mamba (avg.) & from scratch, whole training split & 10.55 & 15.15 & 8.91 & 14.18 & 9.22 & 13.45 \\
+xLSTM+TimeXer (avg.) & from scratch, whole training split & 10.20 & 14.43 & 8.49 & 12.34 & 9.20 & 13.30 \\
+Mamba+TimeXer (avg.) & from scratch, whole training split & 10.13 & 14.54 & 8.55 & 12.47 & 9.16 & 13.02 \\
+\midrule
+Chronos-2 (zero-shot) & -- & 10.96 & 20.46 & 9.34 & 14.12 & 10.11 & 16.84 \\
+Smart persistence & -- & 11.04 & 18.92 & 10.14 & 17.01 & 10.09 & 18.13 \\
+Persistence & -- & 19.16 & 45.48 & 15.16 & 32.49 & 16.66 & 40.61 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
