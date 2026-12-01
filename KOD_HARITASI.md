@@ -178,6 +178,8 @@ Genel düzen:
 | [`scripts/run_transfer.py`](scripts/run_transfer.py) | DKASC'de DHI'sız eğitim, sonra State Grid'e uygulama (Kaggle'da) | `results/deep/dkasc-nodhi/`, `results/deep/sg*-transfer/` |
 | [`scripts/check_transfer_weights.py`](scripts/check_transfer_weights.py) | Uygulamaların kaynak eğitimin ağırlıklarını kullandığının kontrolü | [`results/data_checks/transfer_weights.json`](results/data_checks/transfer_weights.json) |
 | [`scripts/score_transfer.py`](scripts/score_transfer.py) | Transferin bir kez puanlanması | [`results/transfer_scores.csv`](results/transfer_scores.csv), [`results/transfer_inference.json`](results/transfer_inference.json) |
+| [`pvtr/deep/finetune.py`](pvtr/deep/finetune.py), [`scripts/run_finetune.py`](scripts/run_finetune.py) | İstasyonun son 28 günüyle ince ayar ve sıfırdan eğitim, dizüstünde (karar 19) | `results/deep/sg*-ft4w/`, `sg*-4w/` |
+| [`scripts/score_finetune.py`](scripts/score_finetune.py) | İnce ayarın bir kez puanlanması (karar 19) | `results/finetune_scores.csv`, `results/finetune_inference.json` |
 
 ## 14. Keşifsel analizler (test açıldıktan sonra)
 
@@ -218,7 +220,7 @@ Genel düzen:
 | Sızıntı ve bölüm sınırları | [`test_no_leakage.py`](tests/test_no_leakage.py), [`test_boundaries.py`](tests/test_boundaries.py) |
 | Ölçütler, puanlama, istatistik | [`test_metrics.py`](tests/test_metrics.py), [`test_scoring.py`](tests/test_scoring.py), [`test_stats.py`](tests/test_stats.py), [`test_score_test_split.py`](tests/test_score_test_split.py), [`test_mcs.py`](tests/test_mcs.py) |
 | Modeller ve eğitim | [`test_deep.py`](tests/test_deep.py), [`test_trgnet.py`](tests/test_trgnet.py), [`test_third_party.py`](tests/test_third_party.py), [`test_chronos.py`](tests/test_chronos.py), [`test_combiners.py`](tests/test_combiners.py) |
-| Transfer | [`test_transfer.py`](tests/test_transfer.py), [`test_score_transfer.py`](tests/test_score_transfer.py) |
+| Transfer | [`test_transfer.py`](tests/test_transfer.py), [`test_score_transfer.py`](tests/test_score_transfer.py), [`test_finetune.py`](tests/test_finetune.py) |
 | Kaggle ve kanıt kayıtları | [`test_kaggle.py`](tests/test_kaggle.py), [`test_provenance.py`](tests/test_provenance.py) |
 | Keşifsel analizler ve makale | [`test_pairwise_hybrids.py`](tests/test_pairwise_hybrids.py), [`test_lambda_extension.py`](tests/test_lambda_extension.py), [`test_supplementary_checks.py`](tests/test_supplementary_checks.py), [`test_paper_outputs.py`](tests/test_paper_outputs.py) |
 | Genel | [`test_experiments_smoke.py`](tests/test_experiments_smoke.py) (Faz 1 betiklerinin uçtan uca denemesi), [`conftest.py`](tests/conftest.py) (ortak sentetik veri) |
