@@ -117,3 +117,7 @@ def test_summary_and_run_checks(tmp_path, monkeypatch):
     with pytest.raises(SystemExit):
         sl.check_run(run, 3e-4, 1, "abc")
     assert set(sl.folders()) == {1e-3, 3e-4, 3e-3} and sl.folders()[1e-3].name == "dkasc"
+    sl.check_hardware([{"learning rate": 1e-3, "gpu": "Tesla T4"}, {"learning rate": 3e-4, "gpu": "Tesla T4"}])
+    for other in ("NVIDIA GeForce RTX 4050 Laptop GPU", None):
+        with pytest.raises(SystemExit):
+            sl.check_hardware([{"learning rate": 1e-3, "gpu": "Tesla T4"}, {"learning rate": 3e-3, "gpu": other}])

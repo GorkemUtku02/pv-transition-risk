@@ -12,7 +12,9 @@ the other rate is better); the rank correlation (Spearman and Kendall tau-b) bet
 1e-3 and their order at each model's best rate, and at each other rate. Descriptive only: no test, no threshold.
 
 Every run must pass pvtr.deep.runner.run_status, have been made on the windows rebuilt here ('data sha256'), and
-have the whole training configuration of decision 20 (pvtr.deep.train.TrainConfig with its seed and learning rate).
+have the whole training configuration of decision 20 (pvtr.deep.train.TrainConfig with its seed and learning rate);
+the runs of decision 20 must have been trained on the GPU type of the main runs (summary 'gpu'; inspection 38, E1).
+The test forecasts these runs wrote (without labels) are neither read nor scored.
 Outputs: results/lr_check_scores.csv and results/lr_check_summary.json (+ records)."""
 import dataclasses
 import json
@@ -57,6 +59,15 @@ def check_run(run: Path, lr: float, seed: int, fingerprint: str) -> dict:
     if summ.get("data sha256") != fingerprint:
         raise SystemExit(f"{rel_path(run)} was trained on other windows")
     return summ
+
+
+def check_hardware(records: list) -> None:
+    """records: dicts with 'learning rate' and 'gpu'. Every run of another learning rate must have used a GPU type of
+    the main runs (1e-3)."""
+    ref = {r["gpu"] for r in records if r["learning rate"] == lc.REFERENCE_LR}
+    other = {r["gpu"] for r in records if r["learning rate"] != lc.REFERENCE_LR}
+    if not ref or not other <= ref:
+        raise SystemExit(f"decision 20 runs on {sorted(map(str, other))}, the main runs on {sorted(map(str, ref))}")
 
 
 def ranks(values) -> np.ndarray:
@@ -135,7 +146,8 @@ def main() -> int:
                 run = folder / m / f"seed{s}"
                 summ = check_run(run, lr, s, fingerprint)
                 epochs.append({"model": m, "learning rate": lr, "seed": s, "best epoch": summ.get("best epoch"),
-                               "epochs run": summ.get("epochs run")})
+                               "epochs run": summ.get("epochs run"), "gpu": summ.get("gpu"),
+                               "runs sharing the GPU": summ.get("runs sharing the GPU")})
                 with np.load(run / "val_predictions.npz", allow_pickle=False) as z:
                     per_seed[s] = scoring.on_axis(z["row"], z["forecast"], len(df))
                 inputs.append((f"validation forecasts {folder.name}/{m}/seed{s}", run / "val_predictions.npz"))
@@ -148,6 +160,7 @@ def main() -> int:
                                                 yref)
                         rows.append({"horizon": hn, "subset": subset, "n": int(len(idx)), "model": m,
                                      "learning rate": lr, "seed": s, "nRMSE %": sc["nRMSE %"], "nMAE %": sc["nMAE %"]})
+    check_hardware(epochs)
     res = pd.DataFrame(rows)
     mean = (res.groupby(["horizon", "subset", "n", "model", "learning rate"], sort=False)[["nRMSE %", "nMAE %"]]
             .mean().reset_index().assign(seed="mean of seeds"))

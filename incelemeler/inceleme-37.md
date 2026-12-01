@@ -1,4 +1,4 @@
-## 1. Kritik hatalar
+﻿## 1. Kritik hatalar
 
 **Bu turda kritik hata bulmadım.** İnceleme 36’nın K1, E1, E2 ve E3 maddeleri karar ekinde ve kodda karşılık bulmuş:
 
