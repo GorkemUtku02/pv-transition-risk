@@ -17,7 +17,7 @@ Kurallar 29 Kasım 2026'da derginin "Guide for authors" sayfasından okundu.
 
 ## Gönderimden önce doldurulacaklar (yazarlar)
 
-- [ ] E-postalar ve ORCID'ler (`paper/main.tex`, `\cortext`).
+- [ ] E-posta ve ORCID (`paper/main.tex`, `\cortext`). Yazar yalnız Görkem Utku Kaymaz, sorumlu yazar da o (proje sahibinin kararı, 1 Aralık 2026).
 - [ ] Hocanın onayı: yazar sırası, iletişim yazarı, CRediT rolleri, yapay zekâ beyanı.
 - [ ] Üç hakem önerisi: son üç yılda ortak çalışma yok, derginin editör kurulunda değil, farklı ülkelerden.
 - [ ] Repo private yapıldıysa makaledeki "Code availability" cümlesi doğru (editör ve hakemlere, istek üzerine).

@@ -1,4 +1,4 @@
-## 1. Kritik hatalar
+﻿## 1. Kritik hatalar
 
 **K1 — Şekil 1, analizlerin zamanlamasını yanlış gösteriyor.** Girişteki şekil açıklaması “Every choice was made on DKASC validation data … before the test split was opened” diyor. Oysa protokol ve karar kaydı, tüm modellerin karşılaştırması ile model güven kümesi dahil çoğu analizin test açıldıktan sonra tanımlandığını söylüyor. Bu çelişki, keşifsel analizleri önceden belirlenmiş gibi gösterebilir. Açıklamayı, yalnızca önceden sabitlenen seçimleri ayıracak şekilde düzeltin; örneğin “The primary metric and planned test were fixed before the test split was opened; analyses defined later are labelled exploratory.”
 

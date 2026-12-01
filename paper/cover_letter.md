@@ -9,12 +9,12 @@ The Editor-in-Chief
 
 Dear Editor,
 
-We submit the manuscript "Which photovoltaic power forecasters stay accurate when the weather changes? A comparison of
+I submit the manuscript "Which photovoltaic power forecasters stay accurate when the weather changes? A comparison of
 deep models, hybrids and a foundation model in regime transitions, with transfer to three plants in China" for
 consideration as a Regular Paper in *Solar Energy*.
 
 **Novelty.** New PV forecasting architectures are usually proposed one at a time, tested at one site against
-baselines of the authors' choice and compared without a test of significance. We compare 29 forecasters (eight recent
+baselines of the authors' choice and compared without a test of significance. The manuscript compares 29 forecasters (eight recent
 deep models including xLSTM, Mamba and TimeXer, their averages and a static ensemble, five learned combinations, a
 network that gates three experts by a predicted risk of a weather-regime change, LightGBM, the zero-shot foundation
 model Chronos-2 and two persistence baselines) inside weather-regime transitions, where forecast errors are largest,
@@ -26,7 +26,7 @@ against both of its components, and the models are applied without retraining to
 **Why it matters and why *Solar Energy*.** The results qualify claims that are common in the PV forecasting literature.
 Inside the transitions of the DKASC test period, the recent deep models, their simple averages and LightGBM could not be
 told apart; no hybrid was significantly better than both of its components; and a network that gates the experts by a
-predicted risk of a regime change did not beat its strongest component. We trace this to the experts' errors, which were highly correlated and
+predicted risk of a regime change did not beat its strongest component. The study traces this to the experts' errors, which were highly correlated and
 had the same sign on about three quarters of the transition windows. At three State Grid plants, no DKASC-trained model
 beat smart persistence one hour ahead, while the zero-shot Chronos-2 was the most accurate in four of six cases, and
 the ranking changed when the mean absolute error was used instead of the RMSE. These findings bear directly on how
@@ -38,7 +38,7 @@ and which held up at new plants; for researchers, the study offers a reusable ev
 a dated decision log, a day-level paired-seed bootstrap, a single scoring of the test split and a provenance record
 for every result. The code and records are available to the editors and reviewers on request.
 
-**Suggested reviewers** (none has collaborated with the authors):
+**Suggested reviewers** (none has collaborated with the author):
 1. [Name, affiliation, country, institutional e-mail] -- e.g. an author of the weather-regime-conditioned evaluation of
    Hathat et al. (Energies, 2026).
 2. [Name, affiliation, country, institutional e-mail] -- e.g. an author of the meta-learning forecaster of Sarmas et
@@ -46,11 +46,11 @@ for every result. The code and records are available to the editors and reviewer
 3. [Name, affiliation, country, institutional e-mail] -- e.g. an author of the foundation-model comparison of Guarino
    et al. (Energy Conversion and Management, 2026).
 
-The manuscript is original, has not been published and is not under consideration elsewhere. All authors approved the
-submission. The use of generative AI tools is declared in the manuscript. The authors declare no competing interests.
+The manuscript is original, has not been published and is not under consideration elsewhere. The use of generative AI
+tools is declared in the manuscript. The author declares no competing interests.
 
 Sincerely,
 
-Alireza Souri (corresponding author), on behalf of both authors
+Görkem Utku Kaymaz (corresponding author)
 Department of Computer Engineering, Haliç University, Istanbul, Türkiye
 [e-mail]
